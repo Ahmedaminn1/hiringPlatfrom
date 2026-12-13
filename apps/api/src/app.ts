@@ -3,7 +3,7 @@ import { bodyLimit } from 'hono/body-limit';
 import { verifyToken, type JwtConfig } from './auth/jwt.js';
 import type { SmsSender } from './auth/otp.js';
 import type { Db } from './db/session.js';
-import { problemFor, sendError, unauthorized } from './http/errors/index.js';
+import { forbidden, problemFor, sendError, unauthorized } from './http/errors/index.js';
 import { serializeError } from './logging.js';
 import { MAX_DOCUMENT_BYTES, registerAuthRoutes, registerHealthRoutes, registerModuleRoutes } from './modules/index.js';
 import type { FileStore } from './shared/file-store.js';
@@ -66,6 +66,14 @@ const PUBLIC_PATTERNS: readonly RegExp[] = [...PUBLIC_ROUTES]
   .map((r) => new RegExp(`^${r.replace(/:[a-z_]+/g, '[^/]+')}$`));
 const isPublic = (key: string): boolean => PUBLIC_ROUTES.has(key) || PUBLIC_PATTERNS.some((p) => p.test(key));
 
+/** The kind of user an area of the API belongs to; null for paths no kind owns (they are public or shared). */
+function areaOwner(path: string): 'candidate' | 'staff' | 'admin' | null {
+  if (path.startsWith('/v1/me/')) return 'candidate';
+  if (path.startsWith('/v1/company/') || path.startsWith('/v1/employer/')) return 'staff';
+  if (path.startsWith('/v1/admin/')) return 'admin';
+  return null;
+}
+
 const MAX_BODY_BYTES = 1024 * 1024;
 /** The one route that takes a file: the file, plus room for the multipart wrapping. */
 const UPLOAD_PATH = '/v1/employer/verification/documents';
@@ -113,6 +121,10 @@ export function buildApp(opts: AppOptions): Hono<AppEnv> {
       log.warn('token_rejected', { request_id: c.get('requestId'), reason: e instanceof Error ? e.name : 'unknown' });
       throw unauthorized();
     }
+    // Each area belongs to one kind of user, decided here before any handler runs: /me is for candidates, /company and /employer
+    // for company staff, /admin for platform admins. A new route under these prefixes is protected without anyone remembering to.
+    const owner = areaOwner(c.req.path);
+    if (owner && c.get('claims')?.actor_kind !== owner) throw forbidden();
     return next();
   });
 
