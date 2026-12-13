@@ -295,6 +295,9 @@ const settingsOf = {};
 const offersOf = {};
 const internshipsOf = {};
 const myDocuments = {};
+// Candidate accounts: a phone has one unless it contains 98000 (the sign-up test) until it makes one.
+const accounts = {};
+const hasAccount = (phone) => accounts[phone] !== undefined || !phone.includes('98000');
 const cvOf = {};
 // A candidate has a CV unless the test says otherwise; the CV tests use phones containing 99000 and start without one.
 const hasCv = (phone) => cvOf[phone] ?? !phone.includes('99000');
@@ -603,6 +606,27 @@ createServer(async (req, res) => {
     }
     Object.assign(offer, await readBody(req));
     return res.end(JSON.stringify(offer));
+  }
+  if (path === '/v1/auth/candidate/login') {
+    const b = await readBody(req);
+    const phone = Object.keys(accounts).find((p) => p === b.identifier || accounts[p].email === b.identifier);
+    if (!phone || accounts[phone].password !== b.password)
+      return problem(res, 401, 'invalid_credentials', 'الإيميل أو الباسورد غلط، أو الحساب مقفول مؤقتًا. حاول تاني بعد شوية.');
+    return res.end(JSON.stringify({ access_token: `at-${phone}`, refresh_token: `rt-${phone}-0000000000000000`, expires_in: 900 }));
+  }
+  if (path === '/v1/me/account') {
+    const phone = /^Bearer at-(\+\d+)$/.exec(req.headers.authorization ?? '')?.[1];
+    if (!phone) return problem(res, 401, 'unauthorized', 'سجّل دخول الأول.');
+    if (req.method === 'PUT') {
+      const b = await readBody(req);
+      if (Object.keys(accounts).some((p) => p !== phone && accounts[p].email === b.email))
+        return problem(res, 409, 'email_taken', 'الإيميل ده مستخدم لحساب تاني.');
+      accounts[phone] = { full_name: b.full_name, email: b.email, password: b.password };
+    }
+    const a = accounts[phone];
+    return res.end(
+      JSON.stringify({ has_account: hasAccount(phone), full_name: a?.full_name ?? null, email: a?.email ?? null, phone_e164: phone }),
+    );
   }
   if (path === '/v1/me/cv') {
     const phone = /^Bearer at-(\+\d+)$/.exec(req.headers.authorization ?? '')?.[1];

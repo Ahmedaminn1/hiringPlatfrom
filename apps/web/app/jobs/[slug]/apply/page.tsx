@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { ApiError } from '../../../../lib/api';
-import { getApplyForm, getPublicJob, unwrapForPage, type ApplyForm } from '../../../../lib/candidate';
+import { getApplyForm, getMyAccount, getPublicJob, unwrapForPage, type ApplyForm } from '../../../../lib/candidate';
 import { dateLabel, numberLabel } from '../../../../lib/labels';
 import { getMyCv } from '../../../../lib/cv';
 import { requireAccessToken } from '../../../../lib/session';
@@ -20,7 +20,11 @@ export default async function Apply({ params }: { params: Promise<{ slug: string
   let gone = false;
   let failed = false;
   let needsCv = false;
+  let needsAccount = false;
   try {
+    // A signed-in phone is not yet an account: the candidate makes one first (name, email, password).
+    const acct = await getMyAccount(token);
+    if (acct.ok && !acct.data.has_account) needsAccount = true;
     const job = await getPublicJob(slug);
     if (!job.ok) {
       if (job.problem.status === 404) notFound();
@@ -42,6 +46,8 @@ export default async function Apply({ params }: { params: Promise<{ slug: string
     failed = true;
     console.error(JSON.stringify({ event: 'apply_form_failed', reason: e.message, status: e.status }));
   }
+
+  if (needsAccount) redirect(`/me/account?next=${encodeURIComponent(here)}`);
 
   if (gone || failed || !form) {
     return (

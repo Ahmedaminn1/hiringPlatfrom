@@ -5,6 +5,20 @@ const SixDigits = z.string().regex(/^[0-9]{6}$/);
 
 export const OtpRequestBody = z.object({ phone_e164: Phone, purpose: z.literal('login').default('login') });
 export const OtpVerifyBody = z.object({ phone_e164: Phone, code: SixDigits });
+/** Candidate sign-in: an email or a phone in +E.164, and the password. */
+export const CandidateLoginBody = z
+  .object({
+    identifier: z
+      .string()
+      .trim()
+      .toLowerCase()
+      .max(254)
+      .refine((v) => /^\+[1-9][0-9]{7,14}$/.test(v) || z.string().email().safeParse(v).success),
+    password: z.string().min(1).max(256),
+  })
+  .strict();
+export type CandidateLoginBody = z.infer<typeof CandidateLoginBody>;
+
 export const RefreshBody = z.object({ refresh_token: z.string().min(20).max(200) });
 export const StaffLoginBody = z
   .object({
