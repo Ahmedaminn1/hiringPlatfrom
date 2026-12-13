@@ -45,6 +45,11 @@ export default async function Home() {
         <Link className="button secondary" href="/jobs">
           شوف الوظايف
         </Link>
+        <ul className="trust" aria-label="مميزات">
+          <li>وظايف متراجعة</li>
+          <li>دخول من غير باسورد</li>
+          <li>حالة طلبك قدامك</li>
+        </ul>
       </section>
 
       {jobs.length > 0 ? (
@@ -73,14 +78,23 @@ export default async function Home() {
 
       <ol className="features">
         <li>
+          <span className="step" aria-hidden="true">
+            1
+          </span>
           <h2>ادخل برقم موبايلك</h2>
           <p>من غير باسورد: كود على موبايلك وخلاص.</p>
         </li>
         <li>
+          <span className="step" aria-hidden="true">
+            2
+          </span>
           <h2>قدّم على الوظيفة</h2>
           <p>جاوب أسئلة الشركة وابعت طلبك.</p>
         </li>
         <li>
+          <span className="step" aria-hidden="true">
+            3
+          </span>
           <h2>تابع ردّك</h2>
           <p>حالة طلبك واضحة، وبياناتك تحت تحكمك.</p>
         </li>

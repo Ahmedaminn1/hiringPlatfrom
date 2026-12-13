@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
+import { Icon, type IconName } from './icons';
 import { NavLink } from './nav-link';
 
 export interface MenuGroup {
   title: string;
-  links: { href: string; label: string; exact?: boolean }[];
+  links: { href: string; label: string; exact?: boolean; icon?: IconName }[];
 }
 
 /**
@@ -31,7 +32,8 @@ export function SideMenu({
             <p aria-hidden="true">{g.title}</p>
             {g.links.map((l) => (
               <NavLink key={l.href} href={l.href} exact={l.exact}>
-                {l.label}
+                {l.icon ? <Icon name={l.icon} /> : null}
+                <span>{l.label}</span>
               </NavLink>
             ))}
           </div>
