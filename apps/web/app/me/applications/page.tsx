@@ -44,9 +44,12 @@ export default async function MyApplications({ searchParams }: { searchParams: P
   return (
     <main>
       <h1>طلباتي</h1>
-      <p className="crumb">
-        <Link href="/me/onboarding">استلامي</Link> · <Link href="/me/profile">ملفي</Link> · <Link href="/me/privacy">بياناتي وخصوصيتي</Link>
-      </p>
+      <nav className="me-nav" aria-label="حسابي">
+        <Link href="/me/profile">ملفي</Link>
+        <Link href="/me/internships">تدريبي</Link>
+        <Link href="/me/onboarding">استلامي</Link>
+        <Link href="/me/privacy">بياناتي وخصوصيتي</Link>
+      </nav>
       {sp.applied ? (
         <p className="notice" role="status">
           الطلب اتبعت. هتلاقيه هنا وتتابع حالته.

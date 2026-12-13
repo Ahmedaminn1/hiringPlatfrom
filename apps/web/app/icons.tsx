@@ -1,0 +1,42 @@
+/** Small line icons for the side menus. Decorative: the link text always carries the meaning. */
+const PATHS = {
+  grid: 'M3 3h8v8H3zM13 3h8v5h-8zM13 11h8v10h-8zM3 14h8v7H3z',
+  briefcase: 'M3 7h18v13H3zM9 7V4h6v3M3 13h18',
+  flag: 'M5 21V4M5 4h11l-2 4 2 4H5',
+  chat: 'M4 4h16v12H9l-5 4z',
+  trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',
+  building: 'M4 21V3h10v18M14 9h6v12M8 7h2M8 11h2M8 15h2M3 21h18',
+  shield: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5',
+  cap: 'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5',
+  sliders: 'M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4',
+  clipboard: 'M8 4h8v3H8zM6 5H5v16h14V5h-1M9 12h6M9 16h6',
+  clock: 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2',
+  chart: 'M4 20V10M10 20V4M16 20v-8M22 20H2',
+  users: 'M9 11a3 3 0 100-6 3 3 0 000 6zM3 20c0-3.5 3-6 6-6s6 2.5 6 6M16 5a3 3 0 010 6M21 20c0-2.5-1.5-4.5-4-5.5',
+  card: 'M3 3h18v18H3zM8 11a2 2 0 100-4 2 2 0 000 4zM5 17c.5-2 5.5-2 6 0M14 9h4M14 13h4',
+  award: 'M12 14a5 5 0 100-10 5 5 0 000 10zM8.5 13.5L7 21l5-3 5 3-1.5-7.5',
+  eyeoff: 'M3 3l18 18M10.5 6.2A9 9 0 0121 12a13 13 0 01-2.5 3.2M6.3 7.5A13 13 0 003 12s3.5 6 9 6a9 9 0 003.5-.7',
+  wallet: 'M3 6h18v12H3zM3 10h18M7 15h4',
+} as const;
+
+export type IconName = keyof typeof PATHS;
+
+export function Icon({ name }: { name: IconName }) {
+  return (
+    <svg
+      className="icon"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d={PATHS[name]} />
+    </svg>
+  );
+}

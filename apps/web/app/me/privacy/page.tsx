@@ -47,9 +47,10 @@ export default async function Privacy({ searchParams }: { searchParams: Promise<
     <main>
       <h1>موافقاتي وبياناتي</h1>
       <p>كل موافقة لغرض واحد. تقدر تسحبها في أي وقت، والسحب بيتنفذ فورًا.</p>
-      <p className="crumb">
-        <Link href="/me/applications">طلباتي</Link> · <Link href="/me/profile">ملفي</Link>
-      </p>
+      <nav className="me-nav" aria-label="حسابي">
+        <Link href="/me/applications">طلباتي</Link>
+        <Link href="/me/profile">ملفي</Link>
+      </nav>
       {!data ? (
         <p className="error" role="alert">
           مقدرناش نحمّل الصفحة دلوقتي. جرّب تاني.
