@@ -2531,3 +2531,126 @@ ol.features li::before {
   background: var(--brand-soft);
   color: var(--brand-dark);
 }
+
+/* ==== Clear routes: side menu with icons, a visible "you are here" bar, and links that look like links. ==== */
+.side a {
+  gap: 0.625rem;
+  border-radius: 0.625rem;
+  font-weight: 500;
+  position: relative;
+}
+
+.side a .icon {
+  flex: none;
+  opacity: 0.75;
+}
+
+.side a:hover .icon,
+.side a[aria-current='page'] .icon {
+  opacity: 1;
+}
+
+.side a[aria-current='page'] {
+  background: rgb(255 255 255 / 0.14);
+  font-weight: 700;
+}
+
+.side a[aria-current='page']::before {
+  content: '';
+  position: absolute;
+  inset-block: 0.5rem;
+  inset-inline-start: 0;
+  inline-size: 3px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+
+.side-group > p {
+  margin: 0.75rem 0.75rem 0.25rem;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid rgb(255 255 255 / 0.12);
+  color: rgb(255 255 255 / 0.55);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.side-group:first-child > p {
+  border-block-start: 0;
+}
+
+@media (max-width: 63.99rem) {
+  .side a .icon {
+    display: none;
+  }
+  .side-group > p {
+    display: none;
+  }
+  .side a {
+    border: 1px solid rgb(255 255 255 / 0.14);
+    border-radius: 999px;
+  }
+  .side a[aria-current='page'] {
+    border-color: var(--accent);
+  }
+  .side a[aria-current='page']::before {
+    content: none;
+  }
+}
+
+/* Links in the page body: coloured, underlined on hover, always at least 44px to tap. */
+main a:not(.button):not(.avatar) {
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1.5px;
+}
+
+main a:not(.button):hover {
+  text-decoration: underline;
+}
+
+/* Overview cards are links: show it. */
+.stat {
+  position: relative;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s,
+    border-color 0.15s;
+}
+
+a.stat:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand);
+  box-shadow: var(--shadow-up);
+  text-decoration: none;
+}
+
+a.stat::after {
+  content: '\2190';
+  position: absolute;
+  inset-block-end: 0.625rem;
+  inset-inline-end: 0.875rem;
+  color: var(--brand);
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+a.stat:hover::after,
+a.stat:focus-visible::after {
+  opacity: 1;
+}
+
+/* Back links and the small breadcrumbs. */
+.crumb a {
+  gap: 0.25rem;
+  padding-inline: 0.75rem;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.crumb a:hover {
+  background: #cfe9e5;
+}
