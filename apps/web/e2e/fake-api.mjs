@@ -322,6 +322,40 @@ const offersOfPhone = (phone) =>
         },
       ]
     : []);
+// Interviews proposed to a candidate: a phone containing 96000 has one open proposal in its profile; 96001 has a missed-interview reply to give.
+const myIv = {};
+const interviewsOfPhone = (phone) =>
+  (myIv[phone] ??= phone.includes('96000')
+    ? [
+        {
+          id: '97000000-0000-4000-8000-0000000000aa',
+          job_title: 'مندوب مبيعات تجريبي',
+          company_name: 'شركة تجريبية',
+          location: 'شارع التحرير ١٢، الدقي، الجيزة',
+          status: 'proposed',
+          slots: [slotAt(2, 10), slotAt(3, 10)],
+          scheduled: null,
+          confirm_deadline: slotAt(1, 10).start,
+          can_apologize: false,
+          open: true,
+        },
+      ]
+    : []);
+const myAb = {};
+const absencesOfPhone = (phone) =>
+  (myAb[phone] ??= phone.includes('96001')
+    ? [
+        {
+          id: '97000000-0000-4000-8000-0000000000bb',
+          job_title: 'مندوب مبيعات تجريبي',
+          company_name: 'شركة تجريبية',
+          interview_start: slotAt(-1, 10).start,
+          response_due_at: slotAt(1, 10).start,
+          answered: false,
+          open: true,
+        },
+      ]
+    : []);
 const cvOf = {};
 // A candidate has a CV unless the test says otherwise; the CV tests use phones containing 99000 and start without one.
 const hasCv = (phone) => cvOf[phone] ?? !phone.includes('99000');
@@ -651,6 +685,24 @@ createServer(async (req, res) => {
     return res.end(
       JSON.stringify({ has_account: hasAccount(phone), full_name: a?.full_name ?? null, email: a?.email ?? null, phone_e164: phone }),
     );
+  }
+  const myIvRoute = /^\/v1\/me\/(interviews|absences)(?:\/([^/]+)\/(actions|response))?$/.exec(path);
+  if (myIvRoute) {
+    const phone = /^Bearer at-(\+\d+)$/.exec(req.headers.authorization ?? '')?.[1];
+    if (!phone) return problem(res, 401, 'unauthorized', 'سجّل دخول الأول.');
+    const isIv = myIvRoute[1] === 'interviews';
+    const list = isIv ? interviewsOfPhone(phone) : absencesOfPhone(phone);
+    if (!myIvRoute[2]) return res.end(JSON.stringify(list));
+    const item = list.find((x) => x.id === myIvRoute[2]);
+    if (!item) return problem(res, 404, 'interview_not_found', 'مش موجود.');
+    const b = await readBody(req);
+    if (isIv) {
+      if (b.action === 'choose_slot')
+        Object.assign(item, { status: 'confirmed', scheduled: item.slots[b.slot_index ?? 0], can_apologize: true });
+      else if (b.action === 'request_reschedule') item.status = 'reschedule_requested';
+      else if (b.action === 'cancel') Object.assign(item, { status: 'cancelled_by_candidate', open: false });
+    } else Object.assign(item, { answered: true, open: false });
+    return res.end(JSON.stringify(item));
   }
   const myOffer = /^\/v1\/me\/offers(?:\/([^/]+)\/respond)?$/.exec(path);
   if (myOffer) {

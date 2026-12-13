@@ -45,3 +45,18 @@ export type AbsenceResponse = (typeof ABSENCE_RESPONSES)[number];
 export const getAbsenceLink = (token: string) => call<AbsenceLinkView>(`/v1/links/absences/${token}`);
 export const respondToAbsence = (token: string, body: { response: AbsenceResponse; note?: string }) =>
   call<AbsenceLinkView>(`/v1/links/absences/${token}/response`, { method: 'POST', body });
+
+/** The signed-in candidate's own interviews and absence replies, answered from the profile (no link, no message). */
+export interface MyInterview extends InterviewLinkView {
+  id: string;
+  open: boolean;
+}
+export interface MyAbsence extends AbsenceLinkView {
+  id: string;
+}
+export const listMyInterviews = (token: string) => call<MyInterview[]>('/v1/me/interviews', { token });
+export const actOnMyInterview = (id: string, body: InterviewAction, token: string) =>
+  call<MyInterview>(`/v1/me/interviews/${encodeURIComponent(id)}/actions`, { method: 'POST', token, body });
+export const listMyAbsences = (token: string) => call<MyAbsence[]>('/v1/me/absences', { token });
+export const respondToMyAbsence = (id: string, body: { response: AbsenceResponse; note?: string }, token: string) =>
+  call<MyAbsence>(`/v1/me/absences/${encodeURIComponent(id)}/response`, { method: 'POST', token, body });

@@ -277,3 +277,28 @@ test('an offer from a company shows in the profile, and the candidate answers it
   await expect(page.getByRole('button', { name: 'أقبل العرض' })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'عروض سابقة' })).toBeVisible();
 });
+
+test('an interview proposal shows in the profile: the candidate picks a time there, and can still decline', async ({ page }) => {
+  await signIn(page, `01096000${digits(3)}`, '/me/profile');
+  await expect(page.getByRole('heading', { name: 'مقابلة: مندوب مبيعات تجريبي' })).toBeVisible();
+  await expect(page.getByText('شارع التحرير')).toBeVisible();
+  await page.getByRole('button', { name: 'أكّد الميعاد' }).click();
+  await expect(page.locator('p.error')).toContainText('اختار ميعاد');
+  await page.getByRole('radio').first().check();
+  await page.getByRole('button', { name: 'أكّد الميعاد' }).click();
+  await expect(page.getByRole('button', { name: 'أكّد الميعاد' })).toHaveCount(0);
+  await expect(page.getByRole('status').first()).toContainText('الميعاد اتأكد');
+  await expect(page.getByText('الميعاد المتأكد')).toBeVisible();
+  await expect(page.getByText('مش هقدر أحضر')).toBeVisible();
+});
+
+test('a missed interview is answered from the profile', async ({ page }) => {
+  await signIn(page, `01096001${digits(3)}`, '/me/profile');
+  await expect(page.getByRole('heading', { name: 'الشركة سجلت إنك ماحضرتش المقابلة' })).toBeVisible();
+  await page.getByRole('button', { name: 'ابعت ردّي' }).click();
+  await expect(page.locator('p.error')).toContainText('اختار إيه اللي حصل');
+  await page.getByLabel('حصلت لي ظرف طارئ').check();
+  await page.getByRole('button', { name: 'ابعت ردّي' }).click();
+  await expect(page.getByRole('status').first()).toContainText('ردّك اتسجّل');
+  await expect(page.getByRole('heading', { name: 'الشركة سجلت إنك ماحضرتش المقابلة' })).toHaveCount(0);
+});

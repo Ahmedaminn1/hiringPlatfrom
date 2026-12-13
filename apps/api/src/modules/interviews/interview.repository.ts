@@ -83,6 +83,24 @@ export class InterviewRepository extends BaseRepository {
     return this.scalar<Record<string, unknown> | null>("SELECT app.interview_for_link(decode($1, 'hex')) AS v", [tokenHash]);
   }
 
+  /** The signed-in candidate's own interviews, newest first (one JSON document each, as the link view plus the id). */
+  async mine(): Promise<Record<string, unknown>[]> {
+    return (await this.many<{ v: Record<string, unknown> }>('SELECT m AS v FROM app.my_interviews() AS m')).map((r) => r.v);
+  }
+
+  /** The same actions as the link, by interview id; the function checks the interview is the candidate's. */
+  actMine(id: string, action: string, slotIndex: number | null, text: string | null): Promise<void> {
+    return this.exec('SELECT app.my_interview_act($1, $2, $3, $4)', [id, action, slotIndex, text]);
+  }
+
+  async myAbsences(): Promise<Record<string, unknown>[]> {
+    return (await this.many<{ v: Record<string, unknown> }>('SELECT m AS v FROM app.my_absences() AS m')).map((r) => r.v);
+  }
+
+  respondMyAbsence(id: string, response: string, note: string | null): Promise<void> {
+    return this.exec('SELECT app.my_absence_respond($1, $2, $3)', [id, response, note]);
+  }
+
   actOnLink(tokenHash: string, action: string, slotIndex: number | null, text: string | null): Promise<void> {
     return this.exec("SELECT app.interview_link_act(decode($1, 'hex'), $2, $3, $4)", [tokenHash, action, slotIndex, text]);
   }

@@ -74,6 +74,27 @@ export class InterviewService {
     return this.linkView(tokenHash);
   }
 
+  /** The candidate's own interviews for their profile: what the link shows, plus the id and whether it can still be answered. */
+  async mine() {
+    return (await this.repo.mine()).map((v) => ({ id: v.id as string, ...presentLinkView(v), open: v.open === true }));
+  }
+
+  async actMine(id: string, input: LinkActionInput) {
+    const text =
+      input.action === 'request_reschedule' ? (input.suggested_time ?? input.reason) : input.action === 'cancel' ? input.reason : undefined;
+    await this.repo.actMine(id, input.action, input.slot_index ?? null, text?.trim() || null);
+    return (await this.mine()).find((x) => x.id === id) ?? null;
+  }
+
+  async myAbsences() {
+    return (await this.repo.myAbsences()).map((v) => ({ id: v.id as string, ...presentAbsenceView(v) }));
+  }
+
+  async respondMyAbsence(id: string, input: AbsenceResponseInput) {
+    await this.repo.respondMyAbsence(id, input.response, input.note?.trim() || null);
+    return (await this.myAbsences()).find((x) => x.id === id) ?? null;
+  }
+
   async absenceView(tokenHash: string) {
     const v = await this.repo.absenceForLink(tokenHash);
     if (!v) throw fail('link_invalid');
