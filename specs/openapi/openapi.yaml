@@ -274,7 +274,7 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/CandidateAccount' }
-        '409': { description: الإيميل ده مستخدم لحساب تاني, content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } } }
+        '409': { description: الإيميل ده مستخدم لحساب تاني, content: { application/problem+json: { schema: { $ref: '#/components/schemas/Error' } } } }
   /me/cv:
     get:
       tags: [candidate]
