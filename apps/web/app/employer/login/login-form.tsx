@@ -2,6 +2,7 @@
 
 import { useActionState } from 'react';
 import { login, type StaffLoginState } from './actions';
+import { PasswordInput } from '../../password-input';
 
 export function StaffLoginForm({ next }: { next: string }) {
   const [state, action, pending] = useActionState<StaffLoginState, FormData>(login, {});
@@ -20,10 +21,10 @@ export function StaffLoginForm({ next }: { next: string }) {
         aria-invalid={state.error ? true : undefined}
       />
       <label htmlFor="password">الباسورد</label>
-      <input
+      <PasswordInput
         id="password"
         name="password"
-        type="password"
+
         autoComplete="current-password"
         dir="ltr"
         required

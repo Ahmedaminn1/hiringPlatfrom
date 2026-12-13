@@ -1,12 +1,10 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 // Self-hosted: the font files ship with the app (served from /_next/static), so no request ever goes to a font CDN.
-import '@fontsource/ibm-plex-sans-arabic/400.css';
-import '@fontsource/ibm-plex-sans-arabic/500.css';
-import '@fontsource/ibm-plex-sans-arabic/600.css';
-import '@fontsource/ibm-plex-sans-arabic/700.css';
-import '@fontsource/lalezar/400.css';
-import '@fontsource/aref-ruqaa-ink/700.css';
+import '@fontsource/readex-pro/400.css';
+import '@fontsource/readex-pro/500.css';
+import '@fontsource/readex-pro/600.css';
+import '@fontsource/readex-pro/700.css';
 import Link from 'next/link';
 import './globals.css';
 import { hasSession } from '../lib/session';
@@ -26,11 +24,6 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html lang="ar" dir="rtl">
       <body>
-        <div className="masthead" aria-hidden="true">
-          <span>العدد الأول · القاهرة</span>
-          <span>ملحق الوظايف</span>
-          <span>الطبعة: حديثة على الويب</span>
-        </div>
         <header className="site">
           <nav aria-label="التنقل">
             <Link href="/" className="brand" aria-label="الرئيسية">

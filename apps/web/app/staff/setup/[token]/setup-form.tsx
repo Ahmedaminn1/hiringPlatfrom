@@ -3,6 +3,7 @@
 import { useActionState } from 'react';
 import { keepFields } from '../../../../lib/keep-fields';
 import { setPassword, type SetupState } from './actions';
+import { PasswordInput } from '../../../password-input';
 
 export function SetupForm({ token }: { token: string }) {
   const [state, action, pending] = useActionState<SetupState, FormData>(setPassword, {});
@@ -14,10 +15,10 @@ export function SetupForm({ token }: { token: string }) {
     <form action={action} onSubmit={keepFields(action)} className="form" noValidate>
       <input type="hidden" name="token" value={token} />
       <label htmlFor="password">الباسورد الجديد</label>
-      <input id="password" name="password" type="password" autoComplete="new-password" dir="ltr" required {...marked('password')} />
+      <PasswordInput id="password" name="password" autoComplete="new-password" dir="ltr" required {...marked('password')} />
       <p className="hint">10 حروف على الأقل.</p>
       <label htmlFor="confirm">اكتبه تاني</label>
-      <input id="confirm" name="confirm" type="password" autoComplete="new-password" dir="ltr" required {...marked('confirm')} />
+      <PasswordInput id="confirm" name="confirm" autoComplete="new-password" dir="ltr" required {...marked('confirm')} />
       {state.error ? (
         <p id="setup-error" className="error" role="alert">
           {state.error}

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useActionState } from 'react';
 import { loginWithPassword, type PasswordLoginState } from './actions';
+import { PasswordInput } from '../password-input';
 
 /** The everyday sign-in: email or phone, and the password of the account made the first time. */
 export function PasswordForm({ next }: { next: string }) {
@@ -24,7 +25,7 @@ export function PasswordForm({ next }: { next: string }) {
         aria-describedby={state.error ? 'pw-error' : undefined}
       />
       <label htmlFor="password">الباسورد</label>
-      <input id="password" name="password" type="password" autoComplete="current-password" dir="ltr" required />
+      <PasswordInput id="password" name="password" autoComplete="current-password" dir="ltr" required />
       {state.error ? (
         <p id="pw-error" className="error" role="alert">
           {state.error}

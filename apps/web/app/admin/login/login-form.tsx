@@ -3,6 +3,7 @@
 import { useActionState } from 'react';
 import { keepFields } from '../../../lib/keep-fields';
 import { signInAdmin, type AdminLoginState } from './actions';
+import { PasswordInput } from '../../password-input';
 
 export function AdminLoginForm({ next }: { next: string }) {
   const [state, action, pending] = useActionState<AdminLoginState, FormData>(signInAdmin, {});
@@ -22,7 +23,7 @@ export function AdminLoginForm({ next }: { next: string }) {
         aria-invalid={invalid}
       />
       <label htmlFor="password">الباسورد</label>
-      <input id="password" name="password" type="password" autoComplete="current-password" dir="ltr" required aria-invalid={invalid} />
+      <PasswordInput id="password" name="password" autoComplete="current-password" dir="ltr" required aria-invalid={invalid} />
       <label htmlFor="totp">كود تطبيق التحقق</label>
       <input
         id="totp"
