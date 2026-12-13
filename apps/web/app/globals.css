@@ -20,7 +20,7 @@ body {
   margin: 0;
   background: var(--surface);
   color: var(--ink);
-  font-family: 'Readex Pro', system-ui, sans-serif;
+  font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
   font-size: 1rem;
   line-height: 1.7;
 }
@@ -2488,12 +2488,6 @@ ol.features li::before {
   color: #9fb0c3;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  main > * {
-    animation: rise 0.35s ease-out both;
-  }
-}
-
 @keyframes rise {
   from {
     opacity: 0;
@@ -2820,7 +2814,7 @@ main .apply-box a.report {
 }
 
 body {
-  font-family: 'Readex Pro', system-ui, sans-serif;
+  font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
   background: var(--page);
   color: var(--ink);
 }
@@ -2925,31 +2919,6 @@ html body .site nav a:not(.brand):not([href='/login']):hover {
   to {
     clip-path: inset(0 0 0 0);
   }
-}
-main {
-  animation: rise 0.35s ease-out both;
-}
-.hero h1::after {
-  animation: scribble 0.7s 0.35s ease-out both;
-}
-.hero::after {
-  animation: pop 0.5s 0.25s cubic-bezier(0.2, 1.4, 0.4, 1) both;
-}
-.latest li,
-.features li,
-.results .job {
-  animation: rise 0.4s ease-out both;
-}
-.latest li:nth-child(2),
-.features li:nth-child(2) {
-  animation-delay: 0.06s;
-}
-.latest li:nth-child(3),
-.features li:nth-child(3) {
-  animation-delay: 0.12s;
-}
-.latest li:nth-child(n + 4) {
-  animation-delay: 0.18s;
 }
 .acct[open] .acct-panel {
   animation: drop 0.16s ease-out both;
@@ -3128,450 +3097,598 @@ html body .site nav a[href='/login'][aria-current='page'] {
   color: #fff;
 }
 
-/* ==== Wuzzafny, modern: soft white cards, rounded shapes, navy / green / mint, Readex Pro. Look only. ==== */
+/* ==== Journal theme (design system, "جرنال الوظايف"): newsprint paper, navy ink, one green, red scribble. Look only. ==== */
 :root {
-  --radius: 12px;
-}
-body {
-  background: var(--page);
+  --ink: #081e3a;
+  --muted: #3d4756;
+  --paper: #ede8dc;
+  --ad: #f4f0e6;
+  --rule: #9c9a90;
+  --red: #d7262e;
+  --line: #9c9a90;
+  --field: #9c9a90;
+  --page: #ede8dc;
+  --chip: #e3ddcd;
+  --brand: #00805f;
+  --brand-dark: #005f48;
+  --brand-soft: #ddebe2;
+  --deep: #081e3a;
+  --night: #081e3a;
+  --amber: #00b58a;
+  --radius: 4px;
+  --shadow: none;
+  --shadow-up: none;
+  --display: 'Lalezar', 'IBM Plex Sans Arabic', serif;
+  --hand: 'Aref Ruqaa Ink', 'IBM Plex Sans Arabic', serif;
 }
 
-/* Header: solid white bar that stays on top, so nothing shows through it. */
-.site {
-  position: sticky;
-  inset-block-start: 0;
-  z-index: 50;
-  background: rgb(255 255 255 / 0.94);
-  backdrop-filter: saturate(1.4) blur(10px);
-  border-block-end: 1px solid var(--line);
-  box-shadow: none;
-}
-.site nav {
-  gap: 0.25rem 0.375rem;
-  padding-block: 0.5rem;
-}
-.site a.brand {
-  margin-inline-end: 1.25rem;
-}
-.site a.brand .wordmark {
-  block-size: 36px;
-  inline-size: auto;
-}
-.site nav a:not(.brand):not([href='/login']) {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: 44px;
-  padding-inline: 0.875rem;
-  border-radius: 8px;
-  color: #2b3a50;
-  font-size: 1rem;
-  font-weight: 500;
-}
-.site nav a:not(.brand):not([href='/login']):hover {
-  background: var(--chip);
+body {
+  background-color: var(--paper);
+  background-image: radial-gradient(#081e3a10 1px, transparent 1.2px);
+  background-size: 5px 5px;
   color: var(--ink);
 }
-.site nav a[aria-current='page'] {
-  background: var(--brand-soft);
+
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: 0;
+}
+h1 {
+  font-size: 2.25rem;
+  line-height: 1.25;
+}
+main h2 {
+  font-size: 1.75rem;
+  line-height: 1.3;
+}
+h3 {
+  color: var(--ink);
+}
+
+a {
   color: var(--brand);
+}
+main a:not(.button):not(.avatar) {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* The masthead strip and the double rule above the header. */
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  max-inline-size: 80rem;
+  margin-inline: auto;
+  padding: 0.5rem 1.5rem 0.4rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.masthead span:nth-child(2) {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+@media (max-width: 30rem) {
+  .masthead span:not(:nth-child(2)) {
+    display: none;
+  }
+  .masthead {
+    justify-content: center;
+  }
+}
+
+.site {
+  background: transparent;
+  backdrop-filter: none;
   box-shadow: none;
+  border-block-start: 4px double var(--ink);
+  border-block-end: 0;
+}
+.site a {
+  color: var(--ink);
+  font-weight: 700;
+}
+.site nav a[aria-current='page'] {
+  background: transparent;
+  color: var(--brand);
+  box-shadow: inset 0 -3px 0 var(--brand);
+}
+.site a.brand .wordmark {
+  mix-blend-mode: multiply;
 }
 .site nav a[href='/login'],
 .acct > summary {
-  margin-inline-start: auto;
-  padding-inline: 1.25rem;
-  border-radius: 8px;
-  background: var(--ink);
+  background: var(--brand);
   color: #fff;
-  box-shadow: none;
+  box-shadow: inset 0 0 0 1.5px var(--ink);
 }
 .site nav a[href='/login']:hover,
 .acct > summary:hover {
-  background: var(--brand);
-  color: #fff;
-}
-html body .site nav a[href='/login'][aria-current='page'] {
   background: var(--ink);
   color: #fff;
 }
-.acct {
-  margin-inline-start: auto;
-}
 .acct-panel {
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: var(--shadow-up);
+  background: var(--ad);
+  border: 1.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--amber);
 }
 .acct-panel a:hover,
 .acct-panel button:hover {
-  background: var(--brand-soft);
-  color: var(--brand);
+  background: var(--chip);
 }
 
-/* Buttons and fields. */
+/* Buttons: green with a navy ring; the second kind is outlined in navy. */
 .button,
 button.button {
   background: var(--brand);
   color: #fff;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  box-shadow: none;
-  font-weight: 600;
+  border: 0;
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+  font-weight: 700;
 }
 .button:not(.secondary):hover {
-  background: var(--brand-dark);
+  background: var(--ink);
 }
 .button.secondary {
-  background: #fff;
+  background: transparent;
   color: var(--ink);
-  border: 1px solid var(--field);
+  box-shadow: none;
+  border: 1.5px solid var(--ink);
 }
 .button.secondary:hover {
   background: var(--chip);
 }
-html body .form input[type='tel'],
-html body .form input[type='text'],
-html body .form input[type='email'],
-html body .form input[type='password'],
-html body .form input[type='search'],
-html body .form select,
-html body .form textarea {
-  border-radius: 8px;
-  border: 1px solid var(--field);
-  background: #fff;
+
+input[type='text'],
+input[type='tel'],
+input[type='email'],
+input[type='password'],
+input[type='search'],
+input[type='number'],
+input[type='date'],
+select,
+textarea {
+  background: #faf7ef;
+  border: 1.5px solid var(--rule);
+  color: var(--ink);
 }
-html body .form input:focus,
-html body .form select:focus,
-html body .form textarea:focus {
-  border-color: var(--brand);
-  box-shadow: 0 0 0 3px rgb(0 181 138 / 0.25);
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 1px;
+  border-color: var(--ink);
 }
 
-/* Cards: white, hairline border, soft depth, a small lift on hover. */
+/* Boxes: flat, ruled, no shadow. */
+.panel,
+.state,
+.card-job,
+.job,
+.notice,
+.error,
+.stat,
+.terms,
+.split-side > section,
+main.auth form.form,
+main.auth > .form,
+main > .form,
+ol.features li,
+.metric {
+  box-shadow: none;
+}
 .panel,
 .state,
 .stat,
-.card-job,
+main.auth form.form,
+main.auth > .form,
+main > .form,
 ol.features li,
-html body main.auth form.form,
-html body main.auth > .form,
-main > .form {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-}
-.card-job,
-.job {
-  transition:
-    transform 0.18s,
-    box-shadow 0.18s,
-    border-color 0.18s;
-}
-.card-job:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-up);
-  border-color: #cfd8e1;
+.card-job {
+  background: var(--ad);
+  border: 1.5px solid var(--rule);
+  background-image: none;
 }
 .card-job .avatar {
-  background: var(--brand-soft);
-  color: var(--brand);
-  border: 0;
-  border-radius: 10px;
+  background: var(--chip);
+  background-image: none;
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  font-family: var(--display);
 }
 .chips span,
 .pill,
 .tag {
   background: var(--chip);
   color: var(--ink);
-  border: 0;
-  border-radius: 6px;
+  border: 1px solid var(--rule);
 }
 .pill.on {
-  background: var(--brand-soft);
+  background: transparent;
   color: var(--brand);
-  border: 0;
+  border: 2px solid var(--brand);
+  font-weight: 700;
 }
 .notice {
-  border-radius: 10px;
+  background: #e3efe6;
+  border: 1.5px solid var(--brand);
+  color: #14532d;
 }
 .error {
-  border-radius: 10px;
+  background: #f8e4e1;
+  border: 1.5px solid #a1281f;
+  color: #8c1d18;
 }
 
-/* Home: a white hero with the photo, a floating search card, and a mint wave. */
+/* Home: the hero is the front page. Big ink headline with the red scribble, the navy torn search band, and the stamp. */
 .hero {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: center;
-  gap: 0.25rem 3rem;
-  padding: 2rem 1.25rem 4.5rem;
-  background: #fff;
+  background: transparent;
   background-image: none;
   color: var(--ink);
   text-align: start;
-  border: 0;
-  border-radius: 20px;
-  box-shadow: var(--shadow);
-  overflow: hidden;
-}
-.hero::before {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  inset-block-end: 0;
-  block-size: 72px;
-  background: #e3f6ef;
-  clip-path: ellipse(75% 100% at 40% 100%);
-  pointer-events: none;
-}
-.hero > * {
-  position: relative;
-  grid-column: 1;
+  padding: 2rem 0 1.5rem;
+  border-block-end: 4px double var(--ink);
+  overflow: visible;
 }
 .hero h1 {
-  max-inline-size: 36rem;
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  line-height: 1.25;
+  max-inline-size: 38rem;
   color: var(--ink);
-  font-size: clamp(2rem, 4vw, 2.875rem);
-  font-weight: 700;
-  line-height: 1.4;
-  text-shadow: none;
+  text-shadow: 3px 3px 0 #081e3a22;
+}
+.hero h1::after {
+  content: '';
+  display: block;
+  inline-size: min(20rem, 70%);
+  block-size: 18px;
+  margin-block-start: 0.25rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 18' fill='none'%3E%3Cpath d='M316 10C230 4 120 5 6 13' stroke='%23d7262e' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E")
+    no-repeat center / 100% 100%;
 }
 .hero p,
 .hero .search label {
-  color: #5a6678;
+  color: var(--ink);
 }
 .hero p {
   font-size: 1.125rem;
+  font-weight: 500;
+}
+.hero .skyline {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-end: 0;
+  inline-size: min(26rem, 42%);
+  block-size: auto;
+  aspect-ratio: 2 / 1;
+  background: url('/cairo-skyline.png') center / contain no-repeat;
+  pointer-events: none;
+}
+.hero::after {
+  content: 'وظايف جديدة كل يوم';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  inline-size: 8.5rem;
+  block-size: 8.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  text-align: center;
+  border: 3px solid var(--brand);
+  border-radius: 50%;
+  color: var(--red);
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  transform: rotate(-16deg);
+  background: var(--paper);
+  pointer-events: none;
+}
+@media (max-width: 40rem) {
+  .hero .skyline,
+  .hero::after {
+    display: none;
+  }
 }
 .hero .search {
-  max-inline-size: 34rem;
-  margin-inline: 0;
-  padding: 0.75rem;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  box-shadow: var(--shadow-up);
+  max-inline-size: none;
+  margin-block: 1.5rem 0.5rem;
+  padding: 1.25rem 1.25rem 1.9rem;
+  background: var(--ink);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 4px),
+    95% calc(100% - 9px),
+    90% calc(100% - 2px),
+    85% calc(100% - 4px),
+    80% 100%,
+    75% calc(100% - 2px),
+    70% calc(100% - 9px),
+    65% calc(100% - 5px),
+    60% calc(100% - 4px),
+    55% calc(100% - 7px),
+    50% calc(100% - 9px),
+    45% calc(100% - 4px),
+    40% 100%,
+    35% calc(100% - 4px),
+    30% calc(100% - 5px),
+    25% calc(100% - 5px),
+    20% calc(100% - 5px),
+    15% calc(100% - 4px),
+    10% calc(100% - 9px),
+    5% calc(100% - 11px),
+    0 calc(100% - 11px)
+  );
 }
 .hero .search label {
-  color: var(--ink);
-  font-size: 0.875rem;
-  font-weight: 500;
-  padding-inline: 0.25rem;
+  color: #fff;
+  font-family: var(--display);
+  font-size: 1.5rem;
 }
 .hero .search-row input {
   border: 0;
-  background: transparent;
-  box-shadow: none;
+  background: #fff;
 }
 .hero .search-row .button {
   background: var(--brand);
   color: #fff;
-  border-radius: 8px;
+  box-shadow: inset 0 0 0 1.5px var(--amber);
 }
 .hero .button.secondary,
 main .hero a.button.secondary {
-  background: #fff;
+  background: transparent;
   color: var(--ink);
-  border: 1px solid var(--field);
+  border: 1.5px solid var(--ink);
 }
 .hero .trust li {
   color: var(--ink);
 }
-.hero .trust li::before {
-  color: var(--brand);
-}
-.hero-photo {
-  display: none;
-}
-@media (min-width: 56rem) {
-  .hero {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    padding: 2.75rem 2.5rem 5.5rem;
-  }
-  .hero .hero-photo {
-    display: block;
-    grid-column: 2;
-    grid-row: 1 / span 7;
-    align-self: stretch;
-    inline-size: 100%;
-    block-size: 100%;
-    min-block-size: 22rem;
-    object-fit: cover;
-    object-position: 30% center;
-    border-radius: 20px;
-  }
-}
 .popular a,
 main .popular a {
-  background: #fff;
+  background: var(--ad);
   color: var(--ink);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font-weight: 500;
+  border: 1.5px solid var(--rule);
+  font-weight: 700;
+  text-decoration: none;
 }
 .popular a:hover,
 main .popular a:hover {
-  border-color: var(--brand);
-  color: var(--brand);
-  transform: translateY(-1px);
+  border-color: var(--ink);
+  color: var(--ink);
 }
 .popular span {
-  color: #5a6678;
+  color: var(--ink);
 }
 
 main > section h2,
 main.home > section > h2 {
-  font-weight: 600;
-}
-html body ol.features li::before,
-html body .features .step {
-  background: var(--ink);
-  color: #fff;
-  border-radius: 50%;
-  font-family: inherit;
-}
-html body .features li:nth-child(3) .step {
-  background: var(--amber);
-  color: var(--ink);
+  display: inline-block;
+  border-block-end: 4px solid var(--red);
 }
 
-/* The company banner: navy, with the photo on one side. */
-.cta {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: center;
-  gap: 0.5rem 2rem;
-  padding: 2rem 1.5rem;
+ol.features li::before {
   background: var(--ink);
+  color: var(--paper);
+  font-family: var(--display);
+}
+
+.cta {
+  background: transparent;
   background-image: none;
-  border: 0;
-  border-radius: 20px;
-  box-shadow: none;
-  color: #fff;
-  overflow: hidden;
+  color: var(--ink);
+  border-block: 4px double var(--ink);
+  padding-inline: 0;
 }
-.cta h2,
-.cta p {
-  color: #fff;
-  border: 0;
+.cta h2 {
+  color: var(--ink);
+  border-block-end: 5px solid var(--red);
+  display: inline-block;
 }
 .cta p {
-  color: #c9d2dc;
+  color: var(--ink);
 }
 main .cta a.button {
-  justify-self: start;
-  background: var(--amber);
-  color: var(--ink);
-  font-weight: 700;
-  box-shadow: none;
-}
-main .cta a.button:hover {
-  background: #fff;
-}
-.cta-photo {
-  display: none;
-}
-@media (min-width: 56rem) {
-  .cta {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    padding: 0;
-  }
-  .cta > * {
-    grid-column: 1;
-    padding-inline: 3rem;
-  }
-  .cta h2 {
-    padding-block-start: 3rem;
-  }
-  .cta a.button {
-    margin-inline: 3rem;
-    margin-block-end: 3rem;
-    padding-inline: 1.5rem;
-  }
-  .cta .cta-photo {
-    display: block;
-    grid-column: 2;
-    grid-row: 1 / span 4;
-    inline-size: 100%;
-    block-size: 100%;
-    min-block-size: 18rem;
-    object-fit: cover;
-    object-position: 25% center;
-    padding: 0;
-  }
+  background: var(--brand);
+  color: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--ink);
 }
 
-/* Footer: white, one hairline above. */
+/* Footer: paper with the double rule. */
 .foot {
-  background: #fff;
-  border-block-start: 1px solid var(--line);
+  background: transparent;
   color: var(--ink);
+  border-block-start: 4px double var(--ink);
 }
 .foot a,
 .foot nav a,
 .foot p {
-  color: #2b3a50;
-}
-.foot a:hover {
-  color: var(--brand);
+  color: var(--ink);
 }
 
-/* The jobs filter: a white card with rounded checkboxes. */
+/* Side menus keep the ink colour; the active bar is mint. */
+.side {
+  background: var(--ink);
+  background-image: none;
+}
+
+html body .hero,
+html body .cta,
+html body .hero .search,
+html body .features li,
+html body .latest li {
+  box-shadow: none;
+}
+html body ol.features li::before {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--display);
+}
+html body .logo-mark,
+html body .hero .search-row input,
+html body .site a.brand {
+  box-shadow: none;
+}
+
+html body .features .step {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--display);
+  box-shadow: none;
+}
+
+/* ==== Navbar and cards: tidy, consistent, readable. ==== */
+.site nav {
+  gap: 0.25rem 0.5rem;
+  padding-block: 0.5rem;
+}
+.site a.brand {
+  margin-inline-end: 1.5rem;
+}
+.site a.brand .wordmark {
+  block-size: 38px !important;
+}
+.site nav a:not(.brand):not([href='/login']) {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: 0.9rem;
+  font-size: 1.0625rem;
+  border-radius: 0 !important;
+}
+.site nav a:not(.brand):not([href='/login']):hover {
+  box-shadow: inset 0 -3px 0 var(--rule);
+}
+.site nav a[aria-current='page'] {
+  box-shadow: inset 0 -3px 0 var(--brand);
+}
+.site nav a[href='/login'] {
+  margin-inline-start: auto;
+  padding-inline: 1.25rem;
+}
+.acct {
+  margin-inline-start: auto;
+}
+
+.card-job,
+.job {
+  position: relative;
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+.card-job {
+  border: 1.5px solid var(--ink);
+  border-block-start-width: 4px;
+}
+.card-job:hover,
+main .latest li:hover {
+  transform: translate(2px, -2px);
+  box-shadow: -4px 4px 0 var(--amber);
+}
+.card-job h3,
+.job h2,
+.job h3 {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.card-job h3 a,
+.job h2 a,
+.job h3 a,
+main .job h2 a,
+main .latest h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.card-job h3 a:hover,
+.job h2 a:hover,
+main .job h2 a:hover,
+main .latest h3 a:hover {
+  color: var(--brand);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+.card-job .company,
+.job .company {
+  color: var(--muted);
+  font-weight: 500;
+}
+.panel {
+  border: 1.5px solid var(--ink);
+  border-block-start-width: 3px;
+  padding: 1.25rem;
+}
+.panel h2,
+.panel h3 {
+  margin-block-start: 0;
+}
+
+/* ==== The jobs filter: a clean ruled checklist. ==== */
 .browse-filters {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  background: var(--ad);
+  border: 1.5px solid var(--ink);
+  border-block-start-width: 3px;
   padding: 0.5rem 1rem 1rem;
 }
 .filter-head {
-  border-block-end: 1px solid var(--line);
+  padding-block: 0.25rem;
+  border-block-end: 1.5px solid var(--ink);
+  margin-block-end: 0.25rem;
 }
 .filter-head strong {
-  font-family: inherit;
-  font-size: 1.0625rem;
-  font-weight: 600;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.375rem;
 }
 .filter-group {
-  border-block-end: 1px solid var(--line);
+  margin-block-start: 0;
+  padding-block: 0.75rem 0.5rem;
+  border-block-end: 1px dashed var(--rule);
 }
 .filter-group:last-child {
   border-block-end: 0;
 }
+.filter-group p {
+  margin: 0 0 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
 @media (min-width: 52rem) {
   main .filter-group a {
-    border-radius: 8px;
+    padding-inline: 0.5rem;
+    margin-inline: -0.5rem;
+    font-weight: 500;
   }
   main .filter-group a:hover {
     background: var(--chip);
   }
   main .filter-group a::before {
-    border: 1.5px solid #8a96a6;
-    border-radius: 6px;
-    background: #fff;
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    border: 1.5px solid var(--ink);
+    background: #faf7ef;
   }
   main .filter-group a[aria-current='true'] {
     color: var(--ink);
-    font-weight: 600;
+    font-weight: 700;
   }
   main .filter-group a[aria-current='true']::before {
-    border-color: var(--brand);
+    border-color: var(--ink);
     background: var(--brand);
-    box-shadow: inset 0 0 0 3px #fff;
+    box-shadow: inset 0 0 0 3px #faf7ef;
   }
-}
-main .filter-group a[aria-current='true'] {
-  border-radius: 10px;
-}
-
-/* Side menus stay navy; the active bar is mint. */
-.side {
-  background: var(--ink);
-  background-image: none;
-  border-radius: 14px;
 }
 
 /* ==== Password fields with an eye. ==== */
@@ -3580,7 +3697,7 @@ main .filter-group a[aria-current='true'] {
   display: block;
 }
 html body .form .pw input {
-  padding-inline-end: 3rem;
+  padding-inline: 3rem;
   inline-size: 100%;
 }
 .pw-toggle {
@@ -3628,4 +3745,106 @@ html body .form .pw input {
   .acct > summary {
     padding-inline: 0.6rem;
   }
+}
+
+/* ==== Journal, softened: the same paper, ink and scribble, with rounded shapes and calm depth. ==== */
+:root {
+  --radius: 14px;
+}
+html body .site {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 50;
+  background: rgb(237 232 220 / 0.96);
+  backdrop-filter: blur(8px);
+}
+html body .site nav a:not(.brand):not([href='/login']),
+html body .site nav a[href='/login'],
+html body .acct > summary,
+html body .acct-panel a,
+html body .acct-panel button {
+  border-radius: 10px;
+}
+html body .acct-panel {
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgb(8 30 58 / 0.16);
+}
+html body .button,
+html body button.button,
+html body .button.secondary {
+  border-radius: 10px;
+}
+html body .form input[type='tel'],
+html body .form input[type='text'],
+html body .form input[type='email'],
+html body .form input[type='password'],
+html body .form input[type='search'],
+html body .form select,
+html body .form textarea,
+html body .hero .search-row input {
+  border-radius: 10px;
+}
+html body .panel,
+html body .state,
+html body .stat,
+html body .card-job,
+html body ol.features li,
+html body .browse-filters,
+html body main > .form,
+html body .notice,
+html body .error {
+  border-radius: 14px;
+}
+html body main.auth form.form,
+html body main.auth > .form {
+  border: 1.5px solid var(--ink);
+  border-radius: 16px;
+  background: var(--ad);
+  box-shadow: 0 10px 28px rgb(8 30 58 / 0.12);
+}
+html body .card-job {
+  border: 1.5px solid var(--ink);
+  box-shadow: none;
+}
+html body .card-job:hover,
+html body main .latest li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgb(8 30 58 / 0.14);
+}
+html body .card-job .avatar {
+  border-radius: 12px;
+}
+html body .chips span,
+html body .pill,
+html body .tag,
+html body .popular a,
+html body main .popular a {
+  border-radius: 8px;
+}
+html body .hero .search {
+  border-radius: 16px;
+  clip-path: none;
+  padding: 1.25rem;
+}
+html body .hero .skyline {
+  border-radius: 16px;
+}
+html body .features .step,
+html body ol.features li::before {
+  border-radius: 50%;
+}
+html body .side {
+  border-radius: 14px;
+}
+html body .cta {
+  border-radius: 18px;
+}
+html body main .filter-group a::before {
+  border-radius: 6px;
+}
+
+/* The ruled sections keep straight double rules; only the boxes inside are rounded. */
+html body .hero,
+html body .cta {
+  border-radius: 0;
 }

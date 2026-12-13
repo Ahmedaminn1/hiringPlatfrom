@@ -48,10 +48,10 @@ for (const path of PAGES) {
 
     test('uses the self-hosted Arabic font and loads nothing from another origin', async ({ page }) => {
       const { foreign, errors } = await open(page, path);
-      expect(await page.evaluate(() => getComputedStyle(document.body).fontFamily)).toContain('Readex Pro');
-      expect(await page.evaluate(() => document.fonts.check('16px "Readex Pro"', 'مرحبا'))).toBe(true);
+      expect(await page.evaluate(() => getComputedStyle(document.body).fontFamily)).toContain('IBM Plex Sans Arabic');
+      expect(await page.evaluate(() => document.fonts.check('16px "IBM Plex Sans Arabic"', 'مرحبا'))).toBe(true);
       const loaded = await page.evaluate(() => [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family));
-      expect(loaded.some((f) => f.includes('Readex Pro'))).toBe(true);
+      expect(loaded.some((f) => f.includes('IBM Plex Sans Arabic'))).toBe(true);
       expect(foreign, `requests to other origins: ${foreign.join(', ')}`).toEqual([]);
       expect(errors, `console errors: ${errors.join(' | ')}`).toEqual([]);
     });
