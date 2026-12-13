@@ -70,8 +70,12 @@ test('E82 a candidate applies, accepts the terms, says the pay arrived and hands
 test('E83-E84 the company accepts an applicant, reviews work and marks the pay', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'one account, one project');
   await signIn(page, `/employer/internships/${INTERNSHIP}`);
+  await expect(page.getByRole('heading', { name: 'منى س.' })).toBeVisible();
   await page.getByRole('button', { name: 'اقبله' }).click();
   await expect(page.getByRole('status')).toContainText('اتسجّل');
+  await expect(page.getByRole('heading', { name: 'منى سعيد' })).toBeVisible();
+  await page.getByRole('button', { name: 'اعرض بيانات التواصل' }).click();
+  await expect(page.getByText('+201011112222')).toBeVisible();
   await page.goto('/employer/internships/tracker');
   await page.getByRole('button', { name: 'اقبل', exact: true }).click();
   await expect(page.locator('p.error')).toContainText('ملاحظتك');

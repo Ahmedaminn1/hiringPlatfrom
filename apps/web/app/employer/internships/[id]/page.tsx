@@ -7,6 +7,7 @@ import { requireStaffToken } from '../../../../lib/staff-session';
 import { EmployeeFlash } from '../../employees/flash';
 import { UUID } from '../../employees/staff-act';
 import { internDecisionAction } from './actions';
+import { InternContactBox } from './contact-box';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'متقدمين التدريب — وظفني' };
@@ -93,17 +94,20 @@ export default async function InternApplicants({
           {list.map((a, n) => (
             <li key={a.id} className="panel">
               <div className="row-head">
-                <h2>متقدم {numberLabel(n + 1)}</h2>
+                <h3>{a.candidate_name ?? `متقدم ${numberLabel(n + 1)}`}</h3>
                 <span className={`pill ${a.status === 'accepted' ? 'on' : 'off'}`}>{APPLICATION_STATUS[a.status]}</span>
               </div>
-              <p className="hint">قدّم {dateLabel(a.created_at)}</p>
+              <p className="hint">
+                {a.city ? `${a.city} · ` : ''}قدّم {dateLabel(a.created_at)}
+              </p>
               {a.motivation ? <p>{a.motivation}</p> : null}
               {a.entry_task_answer ? (
                 <>
-                  <h3>مهمة الدخول</h3>
+                  <h4>مهمة الدخول</h4>
                   <p className="prose">{a.entry_task_answer}</p>
                 </>
               ) : null}
+              {a.status === 'accepted' ? <InternContactBox internship={id} application={a.id} /> : null}
               {a.status === 'submitted' || a.status === 'shortlisted' ? (
                 <form action={internDecisionAction} className="inline-form">
                   <input type="hidden" name="internship" value={id} />

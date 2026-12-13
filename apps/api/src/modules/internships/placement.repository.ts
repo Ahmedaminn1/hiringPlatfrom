@@ -106,6 +106,22 @@ export class PlacementRepository extends BaseRepository {
     );
   }
 
+  /** The company's list: each applicant with the name and city (the name is cut down in the route until they are shortlisted). */
+  applicantsOf(internshipId: string): Promise<(ApplicationRow & { full_name: string; city: string | null })[]> {
+    return this.many(
+      `SELECT a.id, a.internship_id, a.status::text AS status, a.motivation, a.entry_task_answer, a.entry_task_submitted_at, a.created_at,
+              c.full_name, c.city
+         FROM app.internship_applications a JOIN app.candidates c ON c.id = a.candidate_id
+        WHERE a.internship_id = $1 AND a.status <> 'withdrawn' ORDER BY a.created_at`,
+      [internshipId],
+    );
+  }
+
+  /** Phone and email of an accepted applicant; every opening is written to the audit log. */
+  unlockContact(id: string): Promise<{ phone_e164: string; email: string | null }> {
+    return this.one('SELECT phone_e164, email::text AS email FROM app.unlock_intern_contact($1)', [id], 'application_not_found');
+  }
+
   application(id: string): Promise<ApplicationRow> {
     return this.one<ApplicationRow>(`SELECT ${APPLICATION} FROM app.internship_applications WHERE id = $1`, [id], 'application_not_found');
   }
