@@ -2488,12 +2488,6 @@ ol.features li::before {
   color: #9fb0c3;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  main > * {
-    animation: rise 0.35s ease-out both;
-  }
-}
-
 @keyframes rise {
   from {
     opacity: 0;
@@ -2851,6 +2845,258 @@ body {
   background: var(--brand);
 }
 
+/* ==== No underlines: links are told apart by weight, colour and a tinted hover. ==== */
+html body a,
+html body a:hover,
+html body a:focus-visible,
+html body main a,
+html body main a:hover {
+  text-decoration: none !important;
+}
+html body main a:not(.button):not(.avatar):not(.tap):not(.stat):not(.report) {
+  font-weight: 600;
+}
+html body main p a:hover,
+html body main li a:hover,
+html body .foot a:hover,
+html body .hint a:hover {
+  color: var(--ink);
+  background: var(--chip);
+}
+/* Section titles keep their ink and lose the red rule; the hero's hand-drawn scribble stays. */
+html body main > section h2,
+html body main.home > section > h2,
+html body .cta h2 {
+  border-block-end: 0;
+  display: block;
+}
+/* The current page in the navbar is a tinted tab, not a line. */
+html body .site nav a[aria-current='page'],
+html body .site nav a:not(.brand):not([href='/login']):hover {
+  box-shadow: none;
+  background: var(--chip);
+  color: var(--brand);
+}
+html body .site nav a:not(.brand):not([href='/login']):hover {
+  color: var(--ink);
+}
+
+/* ==== Motion: short, purposeful, and off for anyone who asks for less. ==== */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: rotate(-16deg) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-16deg) scale(1);
+  }
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes scribble {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.acct[open] .acct-panel {
+  animation: drop 0.16s ease-out both;
+}
+.button,
+.site nav a,
+.popular a,
+.chips span,
+.pill,
+.filter-group a,
+main .filters a,
+input,
+select,
+textarea {
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s,
+    transform 0.15s;
+}
+.button:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+.button:not(:disabled):active {
+  transform: translateY(1px);
+}
+.popular a:hover {
+  transform: translateY(-2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Narrow phones: the header must fit with every link. */
+@media (max-width: 30rem) {
+  .site nav {
+    gap: 0;
+    padding-inline: 0.25rem;
+  }
+  .site a.brand {
+    margin-inline-end: 0.25rem;
+  }
+  html body .site nav a:not(.brand):not([href='/login']) {
+    padding-inline: 0.5rem;
+    font-size: 0.9375rem;
+  }
+  .site nav a[href='/login'] {
+    margin-inline-start: auto;
+    padding-inline: 0.75rem;
+  }
+  .acct {
+    margin-inline-start: auto;
+  }
+}
+
+/* ==== Forms: roomy, calm and consistent. ==== */
+html body .form {
+  gap: 0.25rem;
+}
+main.auth {
+  max-inline-size: 30rem;
+  padding-block-start: 2.5rem;
+}
+main.auth > h1 {
+  font-size: 2.5rem;
+  margin-block-end: 0.25rem;
+}
+main.auth > p {
+  margin-block-end: 1.5rem;
+}
+html body main.auth form.form,
+html body main.auth > .form {
+  padding: 1.5rem 1.5rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--shadow-up);
+}
+html body .form label,
+html body .form legend {
+  display: block;
+  margin-block: 0.875rem 0.125rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+html body .form > label:first-child,
+html body .form > input[type='hidden'] + label {
+  margin-block-start: 0;
+}
+html body .form input[type='tel'],
+html body .form input[type='text'],
+html body .form input[type='email'],
+html body .form input[type='password'],
+html body .form input[type='search'],
+html body .form select,
+html body .form textarea {
+  min-block-size: 3rem;
+  padding-inline: 0.875rem;
+  background: #faf7ef;
+  border: 1.5px solid var(--rule);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s,
+    background-color 0.15s;
+}
+html body .form input:hover,
+html body .form select:hover,
+html body .form textarea:hover {
+  border-color: var(--ink);
+}
+html body .form input:focus,
+html body .form select:focus,
+html body .form textarea:focus {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px #00b58a55;
+  background: #fff;
+}
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--ink);
+  box-shadow: 0 0 0 1000px #faf7ef inset;
+  transition: background-color 9999s;
+}
+html body .form .button,
+html body .form button.button,
+html body .form button[type='submit'] {
+  margin-block-start: 1.5rem;
+}
+html body main.auth .form .button,
+html body main.auth .form button[type='submit'] {
+  inline-size: 100%;
+  min-block-size: 3rem;
+  font-size: 1.0625rem;
+}
+html body .form p.hint {
+  margin: 1rem 0 0;
+  text-align: center;
+}
+html body .form .error {
+  margin-block: 1rem 0;
+}
+html body main.auth > p.hint {
+  margin-block-start: 1.25rem;
+  text-align: center;
+}
+
+/* Links under the sign-in forms: plain centred text links, not pills. */
+html body main.auth > .crumb {
+  margin: 1rem 0 0;
+  text-align: center;
+}
+html body main.auth > .crumb a {
+  background: none;
+  padding: 0 0.5rem;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+html body main.auth > .crumb a:hover {
+  background: none;
+  color: var(--ink);
+}
+/* The sign-in link in the header stays filled on its own page. */
+html body .site nav a[href='/login'][aria-current='page'] {
+  background: var(--brand);
+  color: #fff;
+}
+
 /* ==== Journal theme (design system, "جرنال الوظايف"): newsprint paper, navy ink, one green, red scribble. Look only. ==== */
 :root {
   --ink: #081e3a;
@@ -2874,13 +3120,6 @@ body {
   --shadow-up: none;
   --display: 'Lalezar', 'IBM Plex Sans Arabic', serif;
   --hand: 'Aref Ruqaa Ink', 'IBM Plex Sans Arabic', serif;
-}
-
-/* Square corners and no soft shadows anywhere: paper, not cards. */
-body *,
-body *::before,
-body *::after {
-  border-radius: 4px !important;
 }
 
 body {
@@ -3144,7 +3383,7 @@ ol.features li,
   padding: 1rem;
   text-align: center;
   border: 3px solid var(--brand);
-  border-radius: 50% !important;
+  border-radius: 50%;
   color: var(--red);
   font-family: var(--hand);
   font-weight: 700;
@@ -3394,42 +3633,6 @@ main .latest h3 a:hover {
   margin-block-start: 0;
 }
 
-/* ==== No underlines: links are told apart by weight, colour and a tinted hover. ==== */
-html body a,
-html body a:hover,
-html body a:focus-visible,
-html body main a,
-html body main a:hover {
-  text-decoration: none !important;
-}
-html body main a:not(.button):not(.avatar):not(.tap):not(.stat):not(.report) {
-  font-weight: 600;
-}
-html body main p a:hover,
-html body main li a:hover,
-html body .foot a:hover,
-html body .hint a:hover {
-  color: var(--ink);
-  background: var(--chip);
-}
-/* Section titles keep their ink and lose the red rule; the hero's hand-drawn scribble stays. */
-html body main > section h2,
-html body main.home > section > h2,
-html body .cta h2 {
-  border-block-end: 0;
-  display: block;
-}
-/* The current page in the navbar is a tinted tab, not a line. */
-html body .site nav a[aria-current='page'],
-html body .site nav a:not(.brand):not([href='/login']):hover {
-  box-shadow: none;
-  background: var(--chip);
-  color: var(--brand);
-}
-html body .site nav a:not(.brand):not([href='/login']):hover {
-  color: var(--ink);
-}
-
 /* ==== The jobs filter: a clean ruled checklist. ==== */
 .browse-filters {
   background: var(--ad);
@@ -3488,109 +3691,42 @@ html body .site nav a:not(.brand):not([href='/login']):hover {
   }
 }
 
-/* ==== Motion: short, purposeful, and off for anyone who asks for less. ==== */
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+/* ==== Password fields with an eye. ==== */
+.pw {
+  position: relative;
+  display: block;
 }
-@keyframes pop {
-  from {
-    opacity: 0;
-    transform: rotate(-16deg) scale(0.6);
-  }
-  to {
-    opacity: 1;
-    transform: rotate(-16deg) scale(1);
-  }
+html body .form .pw input {
+  padding-inline: 3rem;
+  inline-size: 100%;
 }
-@keyframes drop {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes scribble {
-  from {
-    clip-path: inset(0 0 0 100%);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-main {
-  animation: rise 0.35s ease-out both;
-}
-.hero h1::after {
-  animation: scribble 0.7s 0.35s ease-out both;
-}
-.hero::after {
-  animation: pop 0.5s 0.25s cubic-bezier(0.2, 1.4, 0.4, 1) both;
-}
-.latest li,
-.features li,
-.results .job {
-  animation: rise 0.4s ease-out both;
-}
-.latest li:nth-child(2),
-.features li:nth-child(2) {
-  animation-delay: 0.06s;
-}
-.latest li:nth-child(3),
-.features li:nth-child(3) {
-  animation-delay: 0.12s;
-}
-.latest li:nth-child(n + 4) {
-  animation-delay: 0.18s;
-}
-.acct[open] .acct-panel {
-  animation: drop 0.16s ease-out both;
-}
-.button,
-.site nav a,
-.popular a,
-.chips span,
-.pill,
-.filter-group a,
-main .filters a,
-input,
-select,
-textarea {
+.pw-toggle {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 44px;
+  min-block-size: 44px;
+  margin: auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #5a6678;
+  cursor: pointer;
   transition:
-    background-color 0.15s,
     color 0.15s,
-    border-color 0.15s,
-    box-shadow 0.15s,
-    transform 0.15s;
+    background-color 0.15s;
 }
-.button:not(:disabled):hover {
-  transform: translateY(-1px);
-}
-.button:not(:disabled):active {
-  transform: translateY(1px);
-}
-.popular a:hover {
-  transform: translateY(-2px);
-}
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
+.pw-toggle:hover,
+.pw-toggle[aria-pressed='true'] {
+  color: var(--brand);
+  background: var(--brand-soft);
 }
 
-/* Narrow phones: the header must fit with every link. */
+/* Narrow phones: the header must fit with every link (after the layers above, so it wins). */
 @media (max-width: 30rem) {
   .site nav {
     gap: 0;
@@ -3600,14 +3736,115 @@ textarea {
     margin-inline-end: 0.25rem;
   }
   html body .site nav a:not(.brand):not([href='/login']) {
-    padding-inline: 0.5rem;
-    font-size: 0.9375rem;
+    padding-inline: 0.375rem;
+    font-size: 0.875rem;
   }
-  .site nav a[href='/login'] {
-    margin-inline-start: auto;
-    padding-inline: 0.75rem;
+  html body .site nav a[href='/login'] {
+    padding-inline: 0.625rem;
   }
-  .acct {
-    margin-inline-start: auto;
+  .acct > summary {
+    padding-inline: 0.6rem;
   }
+}
+
+/* ==== Journal, softened: the same paper, ink and scribble, with rounded shapes and calm depth. ==== */
+:root {
+  --radius: 14px;
+}
+html body .site {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 50;
+  background: rgb(237 232 220 / 0.96);
+  backdrop-filter: blur(8px);
+}
+html body .site nav a:not(.brand):not([href='/login']),
+html body .site nav a[href='/login'],
+html body .acct > summary,
+html body .acct-panel a,
+html body .acct-panel button {
+  border-radius: 10px;
+}
+html body .acct-panel {
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgb(8 30 58 / 0.16);
+}
+html body .button,
+html body button.button,
+html body .button.secondary {
+  border-radius: 10px;
+}
+html body .form input[type='tel'],
+html body .form input[type='text'],
+html body .form input[type='email'],
+html body .form input[type='password'],
+html body .form input[type='search'],
+html body .form select,
+html body .form textarea,
+html body .hero .search-row input {
+  border-radius: 10px;
+}
+html body .panel,
+html body .state,
+html body .stat,
+html body .card-job,
+html body ol.features li,
+html body .browse-filters,
+html body main > .form,
+html body .notice,
+html body .error {
+  border-radius: 14px;
+}
+html body main.auth form.form,
+html body main.auth > .form {
+  border: 1.5px solid var(--ink);
+  border-radius: 16px;
+  background: var(--ad);
+  box-shadow: 0 10px 28px rgb(8 30 58 / 0.12);
+}
+html body .card-job {
+  border: 1.5px solid var(--ink);
+  box-shadow: none;
+}
+html body .card-job:hover,
+html body main .latest li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgb(8 30 58 / 0.14);
+}
+html body .card-job .avatar {
+  border-radius: 12px;
+}
+html body .chips span,
+html body .pill,
+html body .tag,
+html body .popular a,
+html body main .popular a {
+  border-radius: 8px;
+}
+html body .hero .search {
+  border-radius: 16px;
+  clip-path: none;
+  padding: 1.25rem;
+}
+html body .hero .skyline {
+  border-radius: 16px;
+}
+html body .features .step,
+html body ol.features li::before {
+  border-radius: 50%;
+}
+html body .side {
+  border-radius: 14px;
+}
+html body .cta {
+  border-radius: 18px;
+}
+html body main .filter-group a::before {
+  border-radius: 6px;
+}
+
+/* The ruled sections keep straight double rules; only the boxes inside are rounded. */
+html body .hero,
+html body .cta {
+  border-radius: 0;
 }

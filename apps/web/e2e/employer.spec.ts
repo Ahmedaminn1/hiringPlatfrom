@@ -357,7 +357,7 @@ test.describe('E21-E25 interviews and decisions', () => {
     await page.getByLabel('نهاية الميعاد 1').fill('2027-06-01T12:00');
     await page.getByLabel('مكان المقابلة').fill('مكتب الشركة، المعادي');
     await page.getByRole('button', { name: 'ابعت المواعيد' }).click();
-    await expect(page.getByRole('status')).toContainText('بعتنا المواعيد للمرشح');
+    await expect(page.getByRole('status')).toContainText('المواعيد ظهرت في ملف المرشح');
     await expect(page.getByText('مواعيد مقترحة، مستنيين رد المرشح')).toBeVisible();
     await expect(page.getByText('المكان: مكتب الشركة، المعادي')).toBeVisible();
     await expect(page.getByText('اقترح مواعيد مقابلة')).toHaveCount(0); // one open interview at a time
@@ -383,7 +383,7 @@ test.describe('E21-E25 interviews and decisions', () => {
       await page.getByRole('button', { name: 'ابعت المواعيد' }).click();
     };
     await propose('02', 'مكتب');
-    await expect(page.getByRole('status')).toContainText('بعتنا المواعيد');
+    await expect(page.getByRole('status')).toContainText('المواعيد ظهرت في ملف المرشح');
     await page.getByRole('button', { name: 'الغي المقابلة' }).click();
     await expect(page.getByRole('status')).toContainText('الغينا المقابلة');
     await propose('03', 'فشل');

@@ -23,7 +23,7 @@ test('E75 an offer is refused while incomplete, previewed as it is typed, sent, 
   await page.getByLabel('المواعيد').fill('الأحد–الخميس');
   await expect(page.getByRole('region', { name: 'معاينة العرض' })).toContainText('مسؤول مبيعات');
   await page.getByRole('button', { name: 'ابعت العرض' }).click();
-  await expect(page.getByRole('status')).toContainText('بعتنا العرض');
+  await expect(page.getByRole('status')).toContainText('العرض ظهر في ملف المرشح');
   await page.getByText('سحب العرض', { exact: true }).click();
   await page.getByRole('button', { name: 'أيوه، اسحب العرض' }).click();
   await expect(page.getByRole('status')).toContainText('سحبنا العرض');

@@ -58,7 +58,9 @@ export default async function OfferPage({
       ) : null}
       {sp.sent ? (
         <p className={sp.sent === 'nosms' ? 'error' : 'notice'} role="status">
-          {sp.sent === 'nosms' ? 'العرض اتسجّل بس الرسالة ماراحتش. اسحبه وابعته تاني.' : 'بعتنا العرض للمرشح.'}
+          {sp.sent === 'nosms'
+            ? 'العرض اتسجّل بس الرسالة ماراحتش. اسحبه وابعته تاني.'
+            : 'العرض ظهر في ملف المرشح على وظفني، وهيشوفه ويرد عليه من هناك.'}
         </p>
       ) : null}
       {sp.withdrawn ? (

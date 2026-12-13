@@ -193,12 +193,12 @@ export const proposeInterview = (
   token: string,
   body: { slots: { start: string; end: string }[]; location: string; confirm_deadline?: string },
 ) =>
-  call<{ interview_id: string; status: 'proposed'; link_expires_at: string; sms: 'sent' | 'failed' }>(
+  call<{ interview_id: string; status: 'proposed'; link_expires_at: string; sms: 'sent' | 'failed' | 'in_app' }>(
     `/v1/company/applications/${encodeURIComponent(id)}/interviews`,
     { method: 'POST', token, body },
   );
 export const cancelInterview = (id: string, token: string, reason?: string) =>
-  call<{ interview_id: string; status: string; sms: 'sent' | 'failed' | 'not_needed' }>(
+  call<{ interview_id: string; status: string; sms: 'sent' | 'failed' | 'not_needed' | 'in_app' }>(
     `/v1/company/interviews/${encodeURIComponent(id)}/cancel`,
     { method: 'POST', token, body: reason ? { reason } : {} },
   );

@@ -70,8 +70,8 @@ importers:
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource/ibm-plex-sans-arabic':
-        specifier: 5.3.0
-        version: 5.3.0
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource/lalezar':
         specifier: ^5.3.1
         version: 5.3.1
@@ -693,8 +693,8 @@ packages:
   '@fontsource/aref-ruqaa-ink@5.3.1':
     resolution: {integrity: sha512-AE0+qUIcIdjDnKKqAQHUr2CMEmzYRasrPNCOcBZRci3g1HGEUZ9g+74lQ1KkK2qcSeGAd5wThv7UPO+giR+58g==}
 
-  '@fontsource/ibm-plex-sans-arabic@5.3.0':
-    resolution: {integrity: sha512-ZZ4g+JDgQY0NqSh4o0MNWU1sHQmtcee1g++aKAwyJvZxnT5y51JXsN1cIXnaQaMd40dcbK6QFYa+Z1LbaiNuqA==}
+  '@fontsource/ibm-plex-sans-arabic@5.3.1':
+    resolution: {integrity: sha512-MGCFBnmbHH3AAsJCVVQE6MteuXGHhTub4RiRkgWog/Gqso7U1tGVQfH7Y6QgxKaF5am/b3i4g1wMvA/OpKuafw==}
 
   '@fontsource/lalezar@5.3.1':
     resolution: {integrity: sha512-Tlu6oqTWyOfZV4FmSZ28yxSDCv8hHR79liWRIP636Ev95MLHRMiAOXuheL2cN8UAgJfJv2qH8WBVVVPjoXwisA==}
@@ -3536,7 +3536,7 @@ snapshots:
 
   '@fontsource/aref-ruqaa-ink@5.3.1': {}
 
-  '@fontsource/ibm-plex-sans-arabic@5.3.0': {}
+  '@fontsource/ibm-plex-sans-arabic@5.3.1': {}
 
   '@fontsource/lalezar@5.3.1': {}
 

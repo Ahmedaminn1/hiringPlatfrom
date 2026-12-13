@@ -1,37 +1,12 @@
-import type { Claims } from '../../auth/jwt.js';
 import { withSession } from '../../db/session.js';
 import { idParam, readBody, requireActor, type ModuleDeps } from '../../http/route-kit.js';
 import type { Router } from '../../types.js';
-import { InterviewService, type PendingSms } from './interview.service.js';
-import { absenceLink, hashFromPath, interviewLink } from './link-token.js';
-import { absenceReplySms, interviewCancelledSms, interviewInvitationSms } from './messages.js';
+import { InterviewService } from './interview.service.js';
+import { hashFromPath } from './link-token.js';
 import { AbsenceResponseInput, AttendanceInput, CancelInput, LinkActionInput, ProposeInput } from './schemas.js';
 
-export type SmsOutcome = 'sent' | 'failed';
-
-/**
- * Sends an SMS after the transaction that asked for it has committed, then records the result on its notification. A failure
- * never undoes the interview: the company sees `sms: failed` and can cancel and propose again. Neither the phone nor the text is logged.
- */
-async function deliver({ db, log, sms, webBaseUrl }: ModuleDeps, claims: Claims, p: PendingSms): Promise<SmsOutcome> {
-  const url =
-    p.kind === 'invitation'
-      ? interviewLink(webBaseUrl, p.token!.token)
-      : p.kind === 'absence'
-        ? absenceLink(webBaseUrl, p.token!.token)
-        : undefined;
-  const body =
-    p.kind === 'invitation' ? interviewInvitationSms(url!) : p.kind === 'absence' ? absenceReplySms(url!) : interviewCancelledSms();
-  let sent = true;
-  try {
-    await sms.sendText(p.phone_e164, body, { kind: p.kind, url });
-  } catch (e) {
-    sent = false;
-    log.warn('sms_failed', { kind: p.kind, error: e instanceof Error ? e.message.slice(0, 60) : 'unknown' });
-  }
-  await withSession(db, claims, (tx) => InterviewService.for(tx).recordSms(p.notification_id, sent, null));
-  return sent ? 'sent' : 'failed';
-}
+/** No message goes out: the candidate finds the interview (and any absence reply) in their own profile. */
+export type SmsOutcome = 'in_app';
 
 /** The company's side: propose, list, cancel, attendance (owner and recruiter; a department manager may only read). */
 export function registerCompanyInterviewRoutes(app: Router, deps: ModuleDeps): void {
@@ -42,8 +17,10 @@ export function registerCompanyInterviewRoutes(app: Router, deps: ModuleDeps): v
     const id = idParam(c);
     const input = await readBody(c, ProposeInput);
     const r = await withSession(db, claims, (tx) => InterviewService.for(tx).propose(id, input));
-    const sms = await deliver(deps, claims, r.sms);
-    return c.json({ interview_id: r.interview_id, status: 'proposed', link_expires_at: r.link_expires_at, sms }, 201);
+    return c.json(
+      { interview_id: r.interview_id, status: 'proposed', link_expires_at: r.link_expires_at, sms: 'in_app' as SmsOutcome },
+      201,
+    );
   });
 
   app.get('/company/applications/:id/interviews', async (c) => {
@@ -56,9 +33,8 @@ export function registerCompanyInterviewRoutes(app: Router, deps: ModuleDeps): v
     const claims = requireActor(c, 'staff');
     const id = idParam(c);
     const input = await readBody(c, CancelInput);
-    const r = await withSession(db, claims, (tx) => InterviewService.for(tx).cancel(id, input));
-    const sms = r.sms ? await deliver(deps, claims, r.sms) : 'not_needed';
-    return c.json({ interview_id: id, status: 'cancelled_by_company', sms });
+    await withSession(db, claims, (tx) => InterviewService.for(tx).cancel(id, input));
+    return c.json({ interview_id: id, status: 'cancelled_by_company', sms: 'in_app' as SmsOutcome });
   });
 
   app.post('/company/interviews/:id/attendance', async (c) => {
@@ -66,8 +42,12 @@ export function registerCompanyInterviewRoutes(app: Router, deps: ModuleDeps): v
     const id = idParam(c);
     const input = await readBody(c, AttendanceInput);
     const r = await withSession(db, claims, (tx) => InterviewService.for(tx).markAttendance(id, input));
-    const sms = r.sms ? await deliver(deps, claims, r.sms) : 'not_needed';
-    return c.json({ interview_id: id, status: input.attended ? 'attended' : 'no_show', response_due_at: r.response_due_at, sms });
+    return c.json({
+      interview_id: id,
+      status: input.attended ? 'attended' : 'no_show',
+      response_due_at: r.response_due_at,
+      sms: 'in_app' as SmsOutcome,
+    });
   });
 }
 
@@ -82,6 +62,31 @@ export function registerInterviewLinkRoutes(app: Router, { db }: ModuleDeps): vo
     const hash = hashFromPath(c.req.param('token'));
     const input = await readBody(c, LinkActionInput);
     return c.json(await withSession(db, null, (tx) => InterviewService.for(tx).actOnLink(hash, input)));
+  });
+
+  /** The signed-in candidate's own interviews, answered from their profile (no link needed). */
+  app.get('/me/interviews', async (c) => {
+    const claims = requireActor(c, 'candidate');
+    return c.json(await withSession(db, claims, (tx) => InterviewService.for(tx).mine()));
+  });
+
+  app.post('/me/interviews/:id/actions', async (c) => {
+    const claims = requireActor(c, 'candidate');
+    const id = idParam(c);
+    const input = await readBody(c, LinkActionInput);
+    return c.json(await withSession(db, claims, (tx) => InterviewService.for(tx).actMine(id, input)));
+  });
+
+  app.get('/me/absences', async (c) => {
+    const claims = requireActor(c, 'candidate');
+    return c.json(await withSession(db, claims, (tx) => InterviewService.for(tx).myAbsences()));
+  });
+
+  app.post('/me/absences/:id/response', async (c) => {
+    const claims = requireActor(c, 'candidate');
+    const id = idParam(c);
+    const input = await readBody(c, AbsenceResponseInput);
+    return c.json(await withSession(db, claims, (tx) => InterviewService.for(tx).respondMyAbsence(id, input)));
   });
 
   app.get('/links/absences/:token', async (c) => {

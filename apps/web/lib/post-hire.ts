@@ -22,6 +22,14 @@ export interface OfferForCandidate extends OfferInput {
   status: Offer['status'];
   notice_ar: string;
 }
+/** One of the signed-in candidate's own offers, shown in their profile. */
+export interface MyOffer extends OfferInput {
+  id: string;
+  company_name: string;
+  expires_at: string | null;
+  sent_at: string | null;
+  status: Offer['status'];
+}
 export interface Employee {
   id: string;
   full_name: string;
@@ -43,13 +51,21 @@ export const createOffer = (applicationId: string, body: OfferInput, token: stri
 export const updateOffer = (id: string, body: OfferInput, token: string) =>
   call<Offer>(`/v1/employer/offers/${enc(id)}`, { method: 'PATCH', token, body });
 export const sendOffer = (id: string, expiry_days: number, token: string) =>
-  call<Offer & { sms: 'sent' | 'failed' }>(`/v1/employer/offers/${enc(id)}/send`, { method: 'POST', token, body: { expiry_days } });
+  call<Offer & { sms: 'sent' | 'failed' | 'in_app' }>(`/v1/employer/offers/${enc(id)}/send`, {
+    method: 'POST',
+    token,
+    body: { expiry_days },
+  });
 export const withdrawOffer = (id: string, token: string) =>
   call<unknown>(`/v1/employer/offers/${enc(id)}/withdraw`, { method: 'POST', token });
 
 export const getOfferByLink = (linkToken: string) => call<OfferForCandidate>(`/v1/links/offers/${enc(linkToken)}`);
 export const respondToOffer = (linkToken: string, body: { accept: boolean; decline_reason?: string }) =>
   call<{ result: 'accepted' | 'declined' | 'expired' }>(`/v1/links/offers/${enc(linkToken)}/respond`, { method: 'POST', body });
+
+export const listMyOffers = (token: string) => call<MyOffer[]>('/v1/me/offers', { token });
+export const respondToMyOffer = (id: string, body: { accept: boolean; decline_reason?: string }, token: string) =>
+  call<{ result: 'accepted' | 'declined' | 'expired' }>(`/v1/me/offers/${enc(id)}/respond`, { method: 'POST', token, body });
 
 export const listEmployees = (token: string) =>
   call<{ items: Employee[]; counts: Record<string, number> }>('/v1/employer/employees', { token });

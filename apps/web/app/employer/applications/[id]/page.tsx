@@ -68,7 +68,7 @@ export default async function EmployerApplication({
       ) : null}
       {sp.interview ? (
         <p className="notice" role="status">
-          بعتنا المواعيد للمرشح برسالة.
+          المواعيد ظهرت في ملف المرشح على وظفني، وهيختار ويرد من هناك.
         </p>
       ) : null}
       {sp.cancelled ? (
@@ -221,7 +221,10 @@ export default async function EmployerApplication({
                   <summary>اقترح مواعيد مقابلة</summary>
                   <form action={proposeInterviewAction} className="form">
                     <input type="hidden" name="id" value={a.application_id} />
-                    <p className="hint">اقترح لحد 3 مواعيد (بتوقيت القاهرة، كل ميعاد 4 ساعات بالكتير). المرشح بيختار ويأكد من رسالة SMS.</p>
+                    <p className="hint">
+                      اقترح لحد 3 مواعيد (بتوقيت القاهرة، كل ميعاد 4 ساعات بالكتير). المرشح بيختار ويأكد من ملفه على وظفني (مفيش رسالة
+                      بتتبعت).
+                    </p>
                     {[1, 2, 3].map((n) => (
                       <div key={n}>
                         <label htmlFor={`start_${n}`}>بداية الميعاد {n}</label>

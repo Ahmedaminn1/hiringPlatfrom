@@ -1,13 +1,27 @@
-// Phase 3, batch 4: interviews by SMS link. Criteria I1-I16 in docs/phase-3/BATCH-4-INTERVIEWS.md.
+// Phase 3, batch 4: interviews. Criteria I1-I16 in docs/phase-3/BATCH-4-INTERVIEWS.md. No message is sent: the candidate answers from their profile.
 // Database rules (slots, one open interview, link actions, apology cutoff, attendance, isolation) are in
 // supabase/tests/interview_links_test.sql; this file checks the API around them: roles, the SMS after commit, the links, the contract.
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
 import type { PGlite } from '@electric-sql/pglite';
 import { checkResponse, loadSpec } from '@hiring/contracts';
 import { buildApp } from '../src/app.js';
-import { candidateToken, inject, makeTestDb, staffToken, token, testClientIp, JWT_CFG, PEPPER, A, B, OWNER_A, RECRUITER_A, OWNER_B, CAND } from './helpers.js';
+import {
+  candidateToken,
+  inject,
+  makeTestDb,
+  staffToken,
+  token,
+  testClientIp,
+  JWT_CFG,
+  PEPPER,
+  A,
+  B,
+  OWNER_A,
+  RECRUITER_A,
+  OWNER_B,
+  CAND,
+} from './helpers.js';
 import type { Router } from '../src/types.js';
 
 const MANAGER_A = 'a1000000-0000-0000-0000-000000000003';
@@ -16,13 +30,11 @@ const APP1 = 'a4000000-0000-0000-0000-000000000001'; // shortlisted
 const APP2 = 'a4000000-0000-0000-0000-000000000002'; // submitted
 const CAND2 = 'c0000000-0000-0000-0000-000000000020';
 const BASE = 'https://jobs.example.test';
-const TOKEN_RE = new RegExp(`${BASE}/([ia])/([A-Za-z0-9_-]{43})`);
 
 let app: Router;
 let raw: PGlite;
 const tokens: Record<string, string> = {};
 const outbox: { phone: string; body: string }[] = [];
-let smsDown = false;
 let quotaBefore = -1;
 const spec = loadSpec();
 
@@ -36,12 +48,7 @@ const conforms = (operationId: string, r: { statusCode: number; headers: Record<
 };
 const hoursFromNow = (h: number) => new Date(Date.now() + h * 3_600_000).toISOString();
 const slot = (h: number) => ({ start: hoursFromNow(h), end: hoursFromNow(h + 1) });
-const lastLink = () => {
-  const m = TOKEN_RE.exec(outbox[outbox.length - 1]?.body ?? '');
-  assert.ok(m, 'the last SMS has no link');
-  return { kind: m[1], token: m[2]! };
-};
-const sha = (t: string) => createHash('sha256').update(t).digest('hex');
+const myInterviews = async () => (await call('GET', '/me/interviews', 'cand')).json() as { id: string; status: string }[];
 
 before(async () => {
   const t = await makeTestDb();
@@ -55,7 +62,6 @@ before(async () => {
     sms: {
       async sendOtp() {},
       async sendText(phone, body) {
-        if (smsDown) throw new Error('sms_provider_unreachable');
         outbox.push({ phone, body });
       },
     },
@@ -72,6 +78,7 @@ before(async () => {
       ('${APP1}','${CAND}','${JOB}','${A}','cv','shortlisted','direct',now()),
       ('${APP2}','${CAND2}','${JOB}','${A}','cv','submitted','direct',now());`);
   tokens.cand = await candidateToken();
+  tokens.cand2 = await token({ actor_kind: 'candidate', sub: CAND2, candidate_id: CAND2 });
   tokens.ownerA = await staffToken(OWNER_A, A);
   tokens.recruiterA = await staffToken(RECRUITER_A, A);
   tokens.managerA = await staffToken(MANAGER_A, A);
@@ -106,22 +113,15 @@ test('I2 slots are checked: future, end after start, at most 6, a place is requi
   assert.equal(past.json().code, 'invalid_slots');
 });
 
-let firstToken = '';
-test('I3 a proposal saves the interview, then sends one SMS with a link that holds only a random token; the database keeps its hash', async () => {
+test('I3 a proposal saves the interview and sends nothing: no SMS, no WhatsApp', async () => {
   const r = await propose('recruiterA');
   assert.equal(r.statusCode, 201, r.body);
   conforms('proposeInterview', r);
-  assert.equal(r.json().sms, 'sent');
-  assert.equal(outbox.length, 1);
-  assert.equal(outbox[0]!.phone, '+201100000010');
-  assert.doesNotMatch(outbox[0]!.body, /Mona|Sales rep|\+20/);
-  const { kind, token: t } = lastLink();
-  assert.equal(kind, 'i');
-  firstToken = t;
-  const row = (await raw.query<{ h: string; n: string }>(`SELECT encode(link_token_hash,'hex') AS h,
-      (SELECT status::text FROM app.notifications WHERE template = 'interview_invitation') AS n FROM app.interviews`)).rows[0]!;
-  assert.equal(row.h, sha(t));
-  assert.equal(row.n, 'sent');
+  assert.equal(r.json().sms, 'in_app');
+  assert.equal(outbox.length, 0);
+  assert.doesNotMatch(r.body, /[A-Za-z0-9_-]{43}/, 'no link token in the answer');
+  const row = (await raw.query<{ n: number }>(`SELECT count(*)::int AS n FROM app.interviews WHERE link_token_hash IS NOT NULL`)).rows[0]!;
+  assert.equal(row.n, 1);
 });
 
 test('I4 one open interview per application', async () => {
@@ -130,19 +130,23 @@ test('I4 one open interview per application', async () => {
   assert.equal(r.json().code, 'interview_already_active');
 });
 
-test('I5 the link page needs no login and shows the job, company, place and slots, with no personal data', async () => {
-  const r = await call('GET', `/links/interviews/${firstToken}`, null);
+test('I5 the candidate sees the interview in their profile, with the job, company, place and slots and no personal data; nobody else does', async () => {
+  assert.equal((await call('GET', '/me/interviews', 'ownerA')).statusCode, 403, "a company cannot read a candidate's interviews");
+  assert.deepEqual((await call('GET', '/me/interviews', 'cand2')).json(), []);
+  const r = await call('GET', '/me/interviews', 'cand');
   assert.equal(r.statusCode, 200, r.body);
-  conforms('getInterviewByLink', r);
-  const v = r.json();
+  conforms('listMyInterviews', r);
+  const [v] = r.json();
+  assert.equal(r.json().length, 1);
   assert.equal(v.job_title, 'Sales rep');
   assert.equal(v.status, 'proposed');
+  assert.equal(v.open, true);
   assert.equal(v.slots.length, 2);
   assert.doesNotMatch(r.body, /Mona|\+20|c0000000|a4000000/);
 });
 
-test('I6 a wrong, unknown or malformed token is the same 410', async () => {
-  for (const t of ['short', 'x'.repeat(43), firstToken.slice(0, 42) + '!']) {
+test('I6 a wrong, unknown or malformed link token is the same 410', async () => {
+  for (const t of ['short', 'x'.repeat(43), 'y'.repeat(42) + '!']) {
     for (const [m, u, p] of [
       ['GET', `/links/interviews/${t}`],
       ['POST', `/links/interviews/${t}/actions`, { action: 'confirm' }],
@@ -156,13 +160,16 @@ test('I6 a wrong, unknown or malformed token is the same 410', async () => {
   }
 });
 
-test('I7 with two slots the candidate must pick one; asking for another time is recorded; then picking confirms', async () => {
-  const act = (body: unknown) => call('POST', `/links/interviews/${firstToken}/actions`, null, body);
+test('I7 with two slots the candidate must pick one; asking for another time is recorded; then picking confirms; only the owner can act', async () => {
+  const id = (await myInterviews())[0]!.id;
+  const act = (body: unknown, who = 'cand') => call('POST', `/me/interviews/${id}/actions`, who, body);
+  assert.equal((await act({ action: 'confirm' }, 'cand2')).statusCode, 404, 'another candidate cannot act on it');
+  assert.equal((await act({ action: 'confirm' }, 'ownerA')).statusCode, 403);
   assert.equal((await act({ action: 'confirm' })).json().code, 'invalid_slot');
   assert.equal((await act({ action: 'choose_slot', slot_index: 1, phone: 'x' })).statusCode, 400);
   const re = await act({ action: 'request_reschedule', suggested_time: 'Sunday morning' });
   assert.equal(re.statusCode, 200, re.body);
-  conforms('actOnInterviewByLink', re);
+  conforms('actOnMyInterview', re);
   assert.equal(re.json().status, 'reschedule_requested');
   const ok = await act({ action: 'choose_slot', slot_index: 1 });
   assert.equal(ok.statusCode, 200, ok.body);
@@ -173,14 +180,13 @@ test('I7 with two slots the candidate must pick one; asking for another time is 
   assert.equal(st.rows[0]!.status, 'interview_scheduled');
 });
 
-test('I8 the company lists the interviews of an application, without the link token', async () => {
+test('I8 the company lists the interviews of an application, without any link token', async () => {
   const r = await call('GET', `/company/applications/${APP1}/interviews`, 'ownerA');
   assert.equal(r.statusCode, 200, r.body);
   conforms('listApplicationInterviews', r);
   const [i] = r.json();
   assert.equal(i.status, 'confirmed');
   assert.ok(i.scheduled.start);
-  assert.doesNotMatch(r.body, new RegExp(firstToken));
   assert.doesNotMatch(r.body, /link_token/);
 });
 
@@ -191,70 +197,61 @@ test('I9 attendance cannot be marked before the interview starts', async () => {
   assert.equal(r.json().code, 'interview_not_started');
 });
 
-test('I10 the company cancels a confirmed interview: the candidate gets an SMS, and a new proposal is allowed', async () => {
+test('I10 the company cancels a confirmed interview: the candidate sees it cancelled, no message goes out, and a new proposal is allowed', async () => {
   const id = (await call('GET', `/company/applications/${APP1}/interviews`, 'ownerA')).json()[0].id;
   assert.equal((await call('POST', `/company/interviews/${id}/cancel`, 'managerA', {})).statusCode, 403);
   assert.equal((await call('POST', `/company/interviews/${id}/cancel`, 'ownerB', {})).statusCode, 404);
-  const before = outbox.length;
   const r = await call('POST', `/company/interviews/${id}/cancel`, 'ownerA', { reason: 'Manager travelling' });
   assert.equal(r.statusCode, 200, r.body);
   conforms('cancelInterview', r);
-  assert.equal(r.json().sms, 'sent');
-  assert.equal(outbox.length, before + 1);
-  assert.match(outbox[outbox.length - 1]!.body, /لغت/);
+  assert.equal(r.json().sms, 'in_app');
   assert.equal((await call('POST', `/company/interviews/${id}/cancel`, 'ownerA', {})).json().code, 'interview_not_open');
-  assert.equal((await call('GET', `/links/interviews/${firstToken}`, null)).json().status, 'cancelled_by_company');
+  assert.equal((await myInterviews())[0]!.status, 'cancelled_by_company');
+  assert.equal(outbox.length, 0);
 });
 
-test('I11 when the SMS cannot be sent the interview is still saved, the answer says sms=failed and the notification is failed', async () => {
-  smsDown = true;
-  try {
-    const r = await propose('ownerA', APP1, { slots: [slot(30)], location: 'Office' });
-    assert.equal(r.statusCode, 201, r.body);
-    assert.equal(r.json().sms, 'failed');
-  } finally {
-    smsDown = false;
-  }
-  const n = await raw.query<{ status: string }>(`SELECT status::text FROM app.notifications WHERE template = 'interview_invitation' ORDER BY created_at DESC LIMIT 1`);
-  assert.equal(n.rows[0]!.status, 'failed');
-  // the company cancels and proposes again: a fresh link goes out
-  const id = (await call('GET', `/company/applications/${APP1}/interviews`, 'ownerA')).json()[0].id;
-  assert.equal((await call('POST', `/company/interviews/${id}/cancel`, 'ownerA', {})).json().sms, 'not_needed');
-  assert.equal((await propose('ownerA', APP1, { slots: [slot(30)], location: 'Office' })).json().sms, 'sent');
+test('I11 after a cancellation a fresh interview can be proposed; still nothing is sent', async () => {
+  const r = await propose('ownerA', APP1, { slots: [slot(30)], location: 'Office' });
+  assert.equal(r.statusCode, 201, r.body);
+  assert.equal(r.json().sms, 'in_app');
+  assert.equal((await myInterviews())[0]!.status, 'proposed');
+  assert.equal(outbox.length, 0);
 });
 
-let absenceToken = '';
-test('I12 a no-show after a confirmed interview sends the candidate a reply link; the answer is once, within 48 hours', async () => {
-  const { token: t } = lastLink();
-  const ok = await call('POST', `/links/interviews/${t}/actions`, null, { action: 'confirm' }); // one slot: no index needed
+test("I12 a no-show after a confirmed interview opens a reply in the candidate's profile; the answer is once, within 48 hours", async () => {
+  const mine = (await myInterviews())[0]!.id;
+  const ok = await call('POST', `/me/interviews/${mine}/actions`, 'cand', { action: 'confirm' }); // one slot: no index needed
   assert.equal(ok.json().status, 'confirmed', ok.body);
-  await raw.exec(`UPDATE app.interviews SET scheduled_slot = tstzrange(now() - interval '2 hours', now() - interval '1 hour') WHERE status = 'confirmed'`);
+  await raw.exec(
+    `UPDATE app.interviews SET scheduled_slot = tstzrange(now() - interval '2 hours', now() - interval '1 hour') WHERE status = 'confirmed'`,
+  );
   const id = (await call('GET', `/company/applications/${APP1}/interviews`, 'ownerA')).json()[0].id;
   assert.equal((await call('POST', `/company/interviews/${id}/attendance`, 'managerA', { attended: false })).statusCode, 403);
   const r = await call('POST', `/company/interviews/${id}/attendance`, 'recruiterA', { attended: false });
   assert.equal(r.statusCode, 200, r.body);
   conforms('markAttendance', r);
   assert.equal(r.json().status, 'no_show');
-  assert.equal(r.json().sms, 'sent');
+  assert.equal(r.json().sms, 'in_app');
   assert.ok(Date.parse(r.json().response_due_at) > Date.now() + 47 * 3_600_000);
-  const link = lastLink();
-  assert.equal(link.kind, 'a');
-  absenceToken = link.token;
-  assert.match(outbox[outbox.length - 1]!.body, /حصة التقديم/);
 
-  const v = await call('GET', `/links/absences/${absenceToken}`, null);
+  assert.deepEqual((await call('GET', '/me/absences', 'cand2')).json(), []);
+  const v = await call('GET', '/me/absences', 'cand');
   assert.equal(v.statusCode, 200, v.body);
-  conforms('getAbsenceByLink', v);
-  assert.equal(v.json().open, true);
-  assert.equal((await call('POST', `/links/absences/${absenceToken}/response`, null, { response: 'sleeping' })).statusCode, 400);
-  const a = await call('POST', `/links/absences/${absenceToken}/response`, null, { response: 'emergency', note: 'Family' });
+  conforms('listMyAbsences', v);
+  assert.equal(v.json().length, 1);
+  assert.equal(v.json()[0].open, true);
+  const absence = v.json()[0].id;
+  assert.equal((await call('POST', `/me/absences/${absence}/response`, 'cand2', { response: 'other' })).statusCode, 410);
+  assert.equal((await call('POST', `/me/absences/${absence}/response`, 'cand', { response: 'sleeping' })).statusCode, 400);
+  const a = await call('POST', `/me/absences/${absence}/response`, 'cand', { response: 'emergency', note: 'Family' });
   assert.equal(a.statusCode, 200, a.body);
-  conforms('respondToAbsenceByLink', a);
+  conforms('respondToMyAbsence', a);
   assert.equal(a.json().answered, true);
   assert.equal(a.json().open, false);
-  const again = await call('POST', `/links/absences/${absenceToken}/response`, null, { response: 'other' });
+  const again = await call('POST', `/me/absences/${absence}/response`, 'cand', { response: 'other' });
   assert.equal(again.statusCode, 409);
   assert.equal(again.json().code, 'already_answered');
+  assert.equal(outbox.length, 0, 'not one message in the whole flow');
 });
 
 test('I13 attendance on another company’s interview is 404; a mark is not repeated', async () => {

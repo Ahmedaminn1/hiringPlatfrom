@@ -41,7 +41,7 @@ function offerToken(c: Ctx): string {
 }
 
 /** Offer letters, the candidate's offer link, and the new employees (specs/openapi/openapi-post-hire.yaml). */
-export function registerPostHireRoutes(app: Router, { db, sms, log, webBaseUrl }: ModuleDeps): void {
+export function registerPostHireRoutes(app: Router, { db }: ModuleDeps): void {
   /** A staff request: the role is checked in the same transaction as the work. */
   const asStaff = <T>(
     c: Ctx,
@@ -97,25 +97,36 @@ export function registerPostHireRoutes(app: Router, { db, sms, log, webBaseUrl }
     const sent = await asStaff(c, [...HIRING], async (repo) => {
       const token = await repo.send(id, expiry_days);
       const offer = await repo.offer(id);
-      const { phone_e164 } = await repo.contact(offer.application_id);
-      return { token, offer, phone: phone_e164 };
+      return { token, offer };
     });
-    // After the commit, like the interview links: a failed message never undoes the offer, and neither is logged.
-    const url = `${webBaseUrl}/o/${sent.token}`;
-    let delivered = true;
-    try {
-      await sms.sendText(sent.phone, `عندك عرض شغل. شوف التفاصيل ورد من هنا:\n${url}`, { kind: 'offer', url });
-    } catch (e) {
-      delivered = false;
-      log.warn('sms_failed', { kind: 'offer', error: e instanceof Error ? e.message.slice(0, 60) : 'unknown' });
-    }
-    return c.json({ ...offerView(sent.offer), sms: delivered ? 'sent' : 'failed' });
+    // No message goes out: the offer shows in the candidate's own profile, where they accept or decline it.
+    // The link token stays valid for anyone who still holds one.
+    return c.json({ ...offerView(sent.offer), sms: 'in_app' });
   });
 
   app.post('/employer/offers/:id/withdraw', async (c) => {
     const id = idParam(c);
     await asStaff(c, [...HIRING], (repo) => repo.withdraw(id));
     return c.body(null, 204);
+  });
+
+  /** The candidate's own offers, in their profile. */
+  app.get('/me/offers', async (c) => {
+    const claims = requireActor(c, 'candidate');
+    const rows = await withSession(db, claims, (tx) => new PostHireRepository(tx).myOffers());
+    return c.json(rows.map((o) => ({ ...o, expires_at: iso(o.expires_at), sent_at: iso(o.sent_at) })));
+  });
+
+  app.post('/me/offers/:id/respond', async (c) => {
+    const claims = requireActor(c, 'candidate');
+    const id = idParam(c);
+    const input = await readBody(c, OfferResponse);
+    const result = await withSession(db, claims, async (tx) => {
+      const repo = new PostHireRepository(tx);
+      await repo.respondMine(id, input.accept, input.accept ? null : (input.decline_reason ?? null));
+      return (await repo.myOffers()).find((o) => o.id === id)?.status ?? 'expired';
+    });
+    return c.json({ result });
   });
 
   app.get('/links/offers/:token', async (c) => {

@@ -5,7 +5,21 @@ import type { PGlite } from '@electric-sql/pglite';
 import { checkResponse, loadSpec } from '@hiring/contracts';
 import { buildApp } from '../src/app.js';
 import type { Router } from '../src/types.js';
-import { inject, makeTestDb, staffToken, testClientIp, JWT_CFG, PEPPER, A, B, OWNER_A, RECRUITER_A, OWNER_B, CAND } from './helpers.js';
+import {
+  inject,
+  makeTestDb,
+  staffToken,
+  candidateToken,
+  testClientIp,
+  JWT_CFG,
+  PEPPER,
+  A,
+  B,
+  OWNER_A,
+  RECRUITER_A,
+  OWNER_B,
+  CAND,
+} from './helpers.js';
 
 const JOB = 'a2000000-0000-0000-0000-0000000000f1';
 const APP = 'a4000000-0000-0000-0000-0000000000f1';
@@ -63,7 +77,6 @@ const offer = {
   probation_months: 3,
 };
 let offerId = '';
-let link = '';
 
 test('OF1 an offer is drafted, edited and sent; another company never sees it', async () => {
   assert.equal((await call('POST', `/employer/applications/${APP}/offers`, 'ownerB', offer)).statusCode, 404);
@@ -81,23 +94,33 @@ test('OF1 an offer is drafted, edited and sent; another company never sees it', 
   const sent = await call('POST', `/employer/offers/${offerId}/send`, 'ownerA', { expiry_days: 5 }, 'sendOffer');
   assert.equal(sent.statusCode, 200, sent.body);
   assert.equal(sent.json().status, 'sent');
-  assert.equal(sent.json().sms, 'sent');
-  link = /https:\/\/jobs\.test\/o\/([0-9a-f]{48})/.exec(messages.at(-1)!.body)![1]!;
-  assert.ok(!sent.body.includes(link), 'the token is only in the message');
+  assert.equal(sent.json().sms, 'in_app');
+  assert.equal(messages.length, 0, "no message goes out: the offer shows in the candidate's profile");
+  assert.ok(!/[0-9a-f]{48}/.test(sent.body), 'the link token is never in the response');
   assert.equal((await call('PATCH', `/employer/offers/${offerId}`, 'ownerA', offer)).statusCode, 409);
 });
 
-test('OF2 the link shows the offer without a login; accepting makes the employee once', async () => {
-  assert.equal((await call('GET', `/links/offers/${'0'.repeat(48)}`, null)).statusCode, 404);
-  const seen = await call('GET', `/links/offers/${link}`, null, undefined, 'getOfferByLink');
-  assert.equal(seen.statusCode, 200, seen.body);
-  assert.equal(seen.json().salary_amount, 9500);
-  const ok = await call('POST', `/links/offers/${link}/respond`, null, { accept: true }, 'respondToOfferByLink');
+test('OF2 the candidate sees the offer in their profile, and accepting makes the employee once', async () => {
+  tokens.cand = await candidateToken();
+  assert.equal((await call('GET', '/me/offers', 'ownerA')).statusCode, 403, "a company cannot read a candidate's offers");
+  const mine = await call('GET', '/me/offers', 'cand', undefined, 'listMyOffers');
+  assert.equal(mine.statusCode, 200, mine.body);
+  assert.equal(mine.json().length, 1);
+  assert.equal(mine.json()[0].status, 'sent');
+  assert.equal(mine.json()[0].salary_amount, 9500);
+  assert.equal(mine.json()[0].id, offerId);
+  assert.equal(
+    (await call('POST', `/me/offers/${'0'.repeat(8)}-0000-4000-8000-${'0'.repeat(12)}/respond`, 'cand', { accept: true })).statusCode,
+    404,
+  );
+  const ok = await call('POST', `/me/offers/${offerId}/respond`, 'cand', { accept: true }, 'respondToMyOffer');
   assert.equal(ok.statusCode, 200, ok.body);
   assert.equal(ok.json().result, 'accepted');
-  assert.equal((await call('POST', `/links/offers/${link}/respond`, null, { accept: false })).statusCode, 409);
+  assert.equal((await call('POST', `/me/offers/${offerId}/respond`, 'cand', { accept: false })).statusCode, 409);
   const hired = await raw.query<{ status: string }>(`SELECT status FROM app.applications WHERE id = '${APP}'`);
   assert.equal(hired.rows[0]!.status, 'hired');
+  const after = await call('GET', '/me/offers', 'cand');
+  assert.equal(after.json()[0].status, 'accepted');
 });
 
 test('OF3 the new employee is listed; an outside one is added; another company sees neither', async () => {
