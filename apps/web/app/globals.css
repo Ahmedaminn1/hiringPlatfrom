@@ -2500,3 +2500,34 @@ ol.features li::before {
     transform: translateY(6px);
   }
 }
+
+/* Account links: pill tabs instead of underlined text separated by dots. */
+.me-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-end: 1.25rem;
+}
+
+.me-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--tap);
+  padding-inline: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--shadow);
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+
+.me-nav a:hover {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+}
