@@ -27,3 +27,18 @@ test('E95 a candidate uploads, replaces and deletes their CV', async ({ page }, 
   await page.getByRole('button', { name: 'امسح السيرة' }).click();
   await expect(page.getByText('لسه ما رفعتش')).toBeVisible();
 });
+
+test('E96 no CV, no application: the apply page asks for it first and brings the candidate back', async ({ page }, info) => {
+  await page.goto('/login?next=%2Fjobs%2Fsynthetic-1%2Fapply');
+  await page.getByLabel('رقم الموبايل').fill(`0101${info.project.name === 'desktop' ? 2 : 1}990001`);
+  await page.getByRole('button', { name: 'ابعتلي الكود' }).click();
+  await page.getByLabel('كود التحقق').fill('123456');
+  await page.getByRole('button', { name: 'دخول' }).click();
+  await expect(page.getByRole('heading', { name: 'قبل ما تقدّم: ارفع سيرتك الذاتية' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'قدّم' })).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+  await page.getByLabel(/ارفعها/).setInputFiles({ name: 'cv.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4') });
+  await page.getByRole('button', { name: 'ارفع', exact: true }).click();
+  await expect(page).toHaveURL(/\/jobs\/synthetic-1\/apply$/);
+  await expect(page.getByRole('heading', { name: /التقديم على/ })).toBeVisible();
+});

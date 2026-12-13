@@ -39,10 +39,11 @@ const call = (method: string, url: string, who: string | null, payload?: unknown
 before(async () => {
   const t = await makeTestDb();
   raw = t.raw;
-  app = buildApp({ db: t.db, jwt: JWT_CFG, clientIp: testClientIp, otpPepper: PEPPER, sms: { async sendOtp() {} , async sendText() {} } });
+  app = buildApp({ db: t.db, jwt: JWT_CFG, clientIp: testClientIp, otpPepper: PEPPER, sms: { async sendOtp() {}, async sendText() {} } });
   await raw.exec(`
     INSERT INTO app.staff_users(id,company_id,full_name,email,role) VALUES ('${MANAGER_A}','${A}','Manager A','ma@a.test','dept_manager');
     INSERT INTO app.candidates(id,full_name,phone_e164,phone_verified_at) VALUES ('${CAND2}','Omar Said','+201100000020',now());
+    INSERT INTO app.candidate_files(candidate_id,kind,storage_key,mime_type,size_bytes) SELECT id,'cv','cv/'||id||'.pdf','application/pdf',10 FROM app.candidates;
     UPDATE app.candidates SET full_name = 'Mona Ali Hassan' WHERE id = 'c0000000-0000-0000-0000-000000000010';
     INSERT INTO app.jobs(id,company_id,slug,category,title,description,city,employment_type,workplace,work_days,weekly_hours,salary_min,salary_max,salary_basis,status,published_at,created_by) VALUES
       ('${JOB}','${A}','ca-1','sales','A1','...','Cairo','full_time','onsite','{0,1,2}',40,8000,9000,'net','published',now(),'${OWNER_A}'),

@@ -6,7 +6,20 @@ import test, { before } from 'node:test';
 import { checkRequestBody, checkResponse, loadSpec, normalizePath, type Operation } from '@hiring/contracts';
 import { buildApp, PUBLIC_ROUTES } from '../src/app.js';
 import type { Router } from '../src/types.js';
-import { candidateToken, inject, makeTestDb, staffToken, testClientIp, token, JWT_CFG, PEPPER, A, OWNER_A, RECRUITER_A } from './helpers.js';
+import {
+  candidateToken,
+  inject,
+  makeTestDb,
+  staffToken,
+  testClientIp,
+  token,
+  JWT_CFG,
+  PEPPER,
+  A,
+  OWNER_A,
+  RECRUITER_A,
+  CAND,
+} from './helpers.js';
 
 const spec = loadSpec();
 const byKey = new Map(spec.operations.map((o) => [`${o.method} ${o.servedPath}`, o]));
@@ -24,12 +37,26 @@ before(async () => {
   const { db, raw } = await makeTestDb();
   rawDb = raw;
   // One shown-salary job and one confidential job, so the public list is checked with real content, not only empty.
-  for (const [slug, show, conf, at] of [['c-open', true, false, '2026-12-01T10:00:00Z'], ['c-conf', false, true, '2026-12-02T10:00:00Z']] as const) {
+  for (const [slug, show, conf, at] of [
+    ['c-open', true, false, '2026-12-01T10:00:00Z'],
+    ['c-conf', false, true, '2026-12-02T10:00:00Z'],
+  ] as const) {
     await raw.exec(`INSERT INTO app.jobs(company_id,slug,category,title,description,city,employment_type,workplace,work_days,start_time,end_time,weekly_hours,salary_min,salary_max,salary_basis,show_salary,confidential,status,published_at,created_by)
       VALUES ('${A}','${slug}','sales','وظيفة','وصف','القاهرة','full_time','onsite','{0,1,2}','09:00','17:00',40,8000,10000,'net',${show},${conf},'published','${at}','${OWNER_A}')`);
   }
   await raw.exec(`INSERT INTO app.admin_users(id, full_name, email) VALUES ('${ADMIN}', 'Admin', 'admin@contract.test')`);
-  app = buildApp({ db, jwt: JWT_CFG, clientIp: testClientIp, otpPepper: PEPPER, sms: { async sendOtp(p, c) { sent[p] = c; } , async sendText() {} } });
+  app = buildApp({
+    db,
+    jwt: JWT_CFG,
+    clientIp: testClientIp,
+    otpPepper: PEPPER,
+    sms: {
+      async sendOtp(p, c) {
+        sent[p] = c;
+      },
+      async sendText() {},
+    },
+  });
 });
 
 // Only /v1 routes are the product contract; /health/* are operational endpoints outside it.
@@ -45,7 +72,13 @@ const implemented = () => {
 let ip = 0;
 const freshIp = () => `10.30.${Math.floor(++ip / 250)}.${ip % 250}`;
 async function call(operation: Operation, o: { url?: string; headers?: Record<string, string>; payload?: unknown }) {
-  const res = await inject(app, { method: operation.method, url: o.url ?? operation.servedPath, headers: o.headers, payload: o.payload as object, remoteAddress: freshIp() });
+  const res = await inject(app, {
+    method: operation.method,
+    url: o.url ?? operation.servedPath,
+    headers: o.headers,
+    payload: o.payload as object,
+    remoteAddress: freshIp(),
+  });
   const contentType = res.headers['content-type'] ?? '';
   const body = res.body === '' ? undefined : contentType.includes('json') ? res.json() : res.body;
   return { status: res.statusCode, contentType, body };
@@ -62,7 +95,9 @@ const isProblem = (r: { status: number; contentType: string; body: unknown }) =>
 };
 
 test('C1 every /v1 route the API serves is described in the spec', () => {
-  const missing = implemented().filter(([key]) => !byKey.has(key)).map(([key]) => key);
+  const missing = implemented()
+    .filter(([key]) => !byKey.has(key))
+    .map(([key]) => key);
   assert.deepEqual(missing, [], `routes with no entry in specs/openapi: ${missing.join(', ')}`);
   assert.ok(implemented().length >= 7);
 });
@@ -155,7 +190,12 @@ test('C11 company jobs and the admin review match the spec, through a whole life
   const owner = { authorization: `Bearer ${await staffToken(OWNER_A, A)}` };
   const admin = { authorization: `Bearer ${await token({ actor_kind: 'admin', sub: ADMIN })}` };
   const body = {
-    category: 'sales', title: 'مندوب', description: 'وصف', city: 'القاهرة', employment_type: 'full_time', workplace: 'onsite',
+    category: 'sales',
+    title: 'مندوب',
+    description: 'وصف',
+    city: 'القاهرة',
+    employment_type: 'full_time',
+    workplace: 'onsite',
     schedule: { work_days: [0, 1, 2], start_time: '09:00', end_time: '17:00', weekly_hours: 24 },
     salary: { min: 7000, max: 9000, basis: 'net' },
     requirements: [{ kind: 'must', text: 'خبرة' }],
@@ -182,7 +222,11 @@ test('C11 company jobs and the admin review match the spec, through a whole life
   const queue = await call(op('getJobReviewQueue'), { headers: admin });
   assert.equal(queue.status, 200);
   conforms(op('getJobReviewQueue'), queue);
-  const back = await call(op('reviewJob'), { url: at(op('reviewJob')), headers: admin, payload: { decision: 'return_to_company', reason_code: 'unclear' } });
+  const back = await call(op('reviewJob'), {
+    url: at(op('reviewJob')),
+    headers: admin,
+    payload: { decision: 'return_to_company', reason_code: 'unclear' },
+  });
   assert.equal(back.status, 200);
   conforms(op('reviewJob'), back);
   const read = await call(op('getCompanyJob'), { url: at(op('getCompanyJob')), headers: owner });
@@ -225,26 +269,48 @@ test('C12 applying matches the spec: apply form, consent, one job, a batch, my a
   conforms(op('grantConsent'), granted);
   conforms(op('listMyConsents'), await call(op('listMyConsents'), { headers: cand }));
 
-  const one = { job_id: job, idempotency_key: 'contract-0001', consent: { text_version: 'v1', policy_version: 'p1' },
-    answers: [{ question_id: q, answer: 'صباحي' }], requirement_answers: [{ requirement_id: req, answer: true }], tracking: { application_source: 'search' } };
+  const one = {
+    job_id: job,
+    idempotency_key: 'contract-0001',
+    consent: { text_version: 'v1', policy_version: 'p1' },
+    answers: [{ question_id: q, answer: 'صباحي' }],
+    requirement_answers: [{ requirement_id: req, answer: true }],
+    tracking: { application_source: 'search' },
+  };
   assert.ok(checkRequestBody(op('createApplication'), 'application/json', one).ok);
+  await raw.exec(
+    `INSERT INTO app.candidate_files(candidate_id,kind,storage_key,mime_type,size_bytes) VALUES ('${CAND}','cv','cv/contract.pdf','application/pdf',10)`,
+  );
   const created = await call(op('createApplication'), { headers: cand, payload: one });
   assert.equal(created.status, 201);
   conforms(op('createApplication'), created);
-  const missing = await call(op('createApplication'), { headers: cand, payload: { ...one, job_id: 'a2000000-0000-0000-0000-0000000000c2', idempotency_key: 'contract-0002' } });
+  const missing = await call(op('createApplication'), {
+    headers: cand,
+    payload: { ...one, job_id: 'a2000000-0000-0000-0000-0000000000c2', idempotency_key: 'contract-0002' },
+  });
   isProblem(missing);
   const dup = await call(op('createApplication'), { headers: cand, payload: { ...one, idempotency_key: 'contract-0003' } });
   assert.equal(dup.status, 409);
   conforms(op('createApplication'), dup);
   const other = 'c0000000-0000-0000-0000-0000000000c2'; // no processing consent
   await raw.exec(`INSERT INTO app.candidates(id,full_name,phone_e164,phone_verified_at) VALUES ('${other}','C2','+201100000099',now())`);
+  await raw.exec(
+    `INSERT INTO app.candidate_files(candidate_id,kind,storage_key,mime_type,size_bytes) VALUES ('${other}','cv','cv/other.pdf','application/pdf',10)`,
+  );
   const rejected = await call(op('createApplication'), {
-    headers: { authorization: `Bearer ${await token({ actor_kind: 'candidate', sub: other, candidate_id: other })}` }, payload: one });
+    headers: { authorization: `Bearer ${await token({ actor_kind: 'candidate', sub: other, candidate_id: other })}` },
+    payload: one,
+  });
   assert.equal(rejected.status, 422);
   conforms(op('createApplication'), rejected);
   assert.equal((rejected.body as { code: string }).code, 'consent_required');
 
-  const batch = { items: [{ ...one, idempotency_key: 'contract-0005' }, { job_id: 'a2000000-0000-0000-0000-0000000000c2', idempotency_key: 'contract-0006', consent: one.consent }] };
+  const batch = {
+    items: [
+      { ...one, idempotency_key: 'contract-0005' },
+      { job_id: 'a2000000-0000-0000-0000-0000000000c2', idempotency_key: 'contract-0006', consent: one.consent },
+    ],
+  };
   assert.ok(checkRequestBody(op('createApplicationsBatch'), 'application/json', batch).ok);
   const b = await call(op('createApplicationsBatch'), { headers: cand, payload: batch });
   assert.equal(b.status, 200);
@@ -298,7 +364,11 @@ test('C13 the company side of applications matches the spec: list, shortlist, de
   const moved = await call(op('changeApplicationStage'), { url: at(op('changeApplicationStage'), appId), headers: owner, payload: body });
   assert.equal(moved.status, 200);
   conforms(op('changeApplicationStage'), moved);
-  const refused = await call(op('changeApplicationStage'), { url: at(op('changeApplicationStage'), appId), headers: owner, payload: { to_status: 'rejected' } });
+  const refused = await call(op('changeApplicationStage'), {
+    url: at(op('changeApplicationStage'), appId),
+    headers: owner,
+    payload: { to_status: 'rejected' },
+  });
   assert.equal(refused.status, 400);
   conforms(op('changeApplicationStage'), refused);
   const shortlist = await call(op('getShortlist'), { url: at(op('getShortlist'), job), headers: owner });
@@ -307,7 +377,10 @@ test('C13 the company side of applications matches the spec: list, shortlist, de
   const contact = await call(op('unlockContact'), { url: at(op('unlockContact'), appId), headers: owner });
   assert.equal(contact.status, 200);
   conforms(op('unlockContact'), contact);
-  const missing = await call(op('getApplicationForCompany'), { url: at(op('getApplicationForCompany'), 'a4000000-0000-0000-0000-0000000000ff'), headers: owner });
+  const missing = await call(op('getApplicationForCompany'), {
+    url: at(op('getApplicationForCompany'), 'a4000000-0000-0000-0000-0000000000ff'),
+    headers: owner,
+  });
   assert.equal(missing.status, 404);
   conforms(op('getApplicationForCompany'), missing);
 });

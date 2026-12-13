@@ -3,7 +3,9 @@ import { notFound } from 'next/navigation';
 import { ApiError } from '../../../../lib/api';
 import { getApplyForm, getPublicJob, unwrapForPage, type ApplyForm } from '../../../../lib/candidate';
 import { dateLabel, numberLabel } from '../../../../lib/labels';
+import { getMyCv } from '../../../../lib/cv';
 import { requireAccessToken } from '../../../../lib/session';
+import { CvBox } from '../../../me/profile/cv-box';
 import { ApplyFormView } from './apply-form';
 
 export const dynamic = 'force-dynamic';
@@ -17,6 +19,7 @@ export default async function Apply({ params }: { params: Promise<{ slug: string
   let form: ApplyForm | null = null;
   let gone = false;
   let failed = false;
+  let needsCv = false;
   try {
     const job = await getPublicJob(slug);
     if (!job.ok) {
@@ -25,6 +28,9 @@ export default async function Apply({ params }: { params: Promise<{ slug: string
       else failed = true;
     } else {
       title = job.data.title;
+      // No CV, no application: the candidate uploads it here and comes straight back.
+      const cv = await getMyCv(token);
+      if (cv.ok && !cv.data.has_cv) needsCv = true;
       const f = await getApplyForm(job.data.id, token);
       if (f.ok) form = f.data;
       else if (f.problem.status === 410) gone = true;
@@ -47,6 +53,21 @@ export default async function Apply({ params }: { params: Promise<{ slug: string
             {gone ? 'شوف وظايف تانية' : 'حاول تاني'}
           </Link>
         </section>
+      </main>
+    );
+  }
+
+  if (needsCv) {
+    return (
+      <main>
+        <p className="crumb">
+          <Link href={`/jobs/${encodeURIComponent(slug)}`}>← الوظيفة</Link>
+        </p>
+        <h1>قبل ما تقدّم: ارفع سيرتك الذاتية</h1>
+        <p className="notice" role="status">
+          عشان تقدّم على «{title}» لازم يكون عندك سيرة ذاتية (CV) مرفوعة. بعد الرفع هترجع لصفحة التقديم على طول.
+        </p>
+        <CvBox has={false} next={here} />
       </main>
     );
   }

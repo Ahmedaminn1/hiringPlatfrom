@@ -296,6 +296,8 @@ const offersOf = {};
 const internshipsOf = {};
 const myDocuments = {};
 const cvOf = {};
+// A candidate has a CV unless the test says otherwise; the CV tests use phones containing 99000 and start without one.
+const hasCv = (phone) => cvOf[phone] ?? !phone.includes('99000');
 const internOf = {};
 const poolOf = {};
 const poolConsent = new Set();
@@ -610,12 +612,12 @@ createServer(async (req, res) => {
       cvOf[phone] = true;
       res.statusCode = 201;
     } else if (req.method === 'DELETE') {
-      delete cvOf[phone];
+      cvOf[phone] = false;
       res.statusCode = 204;
       return res.end();
     }
     return res.end(
-      JSON.stringify(cvOf[phone] ? { has_cv: true, size_bytes: 8, uploaded_at: '2026-12-12T10:00:00.000Z' } : { has_cv: false }),
+      JSON.stringify(hasCv(phone) ? { has_cv: true, size_bytes: 8, uploaded_at: '2026-12-12T10:00:00.000Z' } : { has_cv: false }),
     );
   }
   if (/^\/v1\/me\/onboarding(\/[^/]+\/upload)?$/.test(path)) {
