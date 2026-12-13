@@ -60,6 +60,13 @@ const ungrouped = <T extends { placement_id: string }>(row: T): Omit<T, 'placeme
   delete copy.placement_id;
   return copy as Omit<T, 'placement_id'>;
 };
+/** First name and the first letter of the next until the applicant is shortlisted; the full name from then on. */
+function shownName(fullName: string, status: string): string {
+  if (status === 'shortlisted' || status === 'accepted') return fullName;
+  const [first, second] = fullName.trim().split(/\s+/);
+  return second ? `${first} ${[...second][0]}.` : (first ?? '');
+}
+
 const applicationView = (a: ApplicationRow) => ({
   ...a,
   entry_task_submitted_at: iso(a.entry_task_submitted_at),
@@ -154,9 +161,21 @@ export function registerPlacementRoutes(app: Router, { db }: ModuleDeps): void {
     const id = idParam(c);
     const rows = await asStaff(c, HIRING, async (repo) => {
       if (!(await repo.internshipExists(id))) throw fail('internship_not_found');
-      return repo.applicationsOf(id);
+      return repo.applicantsOf(id);
     });
-    return c.json(rows.map(applicationView));
+    return c.json(
+      rows.map(({ full_name, ...a }) => ({ ...applicationView(a), candidate_name: shownName(full_name, a.status), city: a.city })),
+    );
+  });
+
+  app.post('/employer/internship-applications/:id/contact', async (c) => {
+    const id = idParam(c);
+    return c.json(
+      await asStaff(c, HIRING, async (repo) => {
+        await repo.application(id); // 404 before anything else
+        return repo.unlockContact(id);
+      }),
+    );
   });
 
   app.post('/employer/internship-applications/:id/decision', async (c) => {

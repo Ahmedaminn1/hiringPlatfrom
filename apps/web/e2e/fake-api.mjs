@@ -727,12 +727,13 @@ createServer(async (req, res) => {
     if (!who) return problem(res, 401, 'unauthorized', 'سجّل دخول الأول.');
     const st = (trackOf[who] ??= {
       applicant: {
-        id: 'ap1',
+        id: '96000000-0000-4000-8000-000000000001',
         internship_id: 'n1',
         status: 'submitted',
         motivation: 'بحب المحتوى',
         entry_task_answer: 'تلات أفكار',
         created_at: '2026-12-09T10:00:00.000Z',
+        city: 'القاهرة',
       },
       placement: {
         id: 'pl1',
@@ -747,7 +748,16 @@ createServer(async (req, res) => {
         deliverables: [{ id: 'd1', title: 'خطة المحتوى', link: 'https://example.test/plan', accepted: null, mentor_feedback: null }],
       },
     });
-    if (path.endsWith('/applications')) return res.end(JSON.stringify([st.applicant]));
+    if (path.endsWith('/applications'))
+      return res.end(
+        JSON.stringify([
+          { ...st.applicant, candidate_name: ['accepted', 'shortlisted'].includes(st.applicant.status) ? 'منى سعيد' : 'منى س.' },
+        ]),
+      );
+    if (path.endsWith('/contact')) {
+      if (st.applicant.status !== 'accepted') return problem(res, 409, 'contact_locked', 'بيانات التواصل بتتفتح بعد القبول.');
+      return res.end(JSON.stringify({ phone_e164: '+201011112222', email: 'mona@example.test' }));
+    }
     if (path.endsWith('/decision')) st.applicant.status = (await readBody(req)).decision === 'accept' ? 'accepted' : 'rejected';
     if (path.endsWith('/mark-paid')) st.placement.stipends[0].status = 'marked_paid';
     if (path.endsWith('/review')) Object.assign(st.placement.deliverables[0], { accepted: (await readBody(req)).accepted });

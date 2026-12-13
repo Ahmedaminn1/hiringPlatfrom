@@ -144,12 +144,24 @@ test('IN5 a candidate applies once; the company accepts, and the payment schedul
   await call('GET', '/me/internship-applications', 'cand', undefined, 'listMyInternshipApplications');
 
   assert.equal((await call('GET', `/employer/internships/${id}/applications`, 'ownerB')).statusCode, 404);
-  await call('GET', `/employer/internships/${id}/applications`, 'ownerA', undefined, 'listInternshipApplications');
+  const listed = await call('GET', `/employer/internships/${id}/applications`, 'ownerA', undefined, 'listInternshipApplications');
+  assert.equal(listed.statusCode, 200, listed.body);
+  const row = listed.json().find((a: { id: string }) => a.id === applicationId);
+  assert.match(row.candidate_name, /\.$|^\S+$/, 'before the shortlist the name is cut down');
+  const contact = `/employer/internship-applications/${applicationId}/contact`;
+  assert.equal((await call('POST', contact, 'ownerA', undefined, 'unlockInternApplicantContact')).statusCode, 409);
+  assert.equal((await call('POST', contact, 'ownerB')).statusCode, 404);
   const decide = `/employer/internship-applications/${applicationId}/decision`;
   assert.equal((await call('POST', decide, 'ownerA', { decision: 'reject' })).statusCode, 400);
   const accepted = await call('POST', decide, 'ownerA', { decision: 'accept' });
   assert.equal(accepted.statusCode, 200, accepted.body);
   assert.equal(accepted.json().status, 'accepted');
+  const after = await call('GET', `/employer/internships/${id}/applications`, 'ownerA');
+  const named = after.json().find((a: { id: string }) => a.id === applicationId);
+  assert.ok(named.candidate_name.length > 0 && !named.candidate_name.endsWith('.'), 'the full name once accepted');
+  const opened = await call('POST', contact, 'ownerA');
+  assert.equal(opened.statusCode, 200, opened.body);
+  assert.match(opened.json().phone_e164, /^\+/);
 });
 
 test('IN6 the intern accepts the terms, delivers, and the mentor answers', async () => {
