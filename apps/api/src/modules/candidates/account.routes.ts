@@ -32,7 +32,9 @@ class AccountRepository extends BaseRepository {
 }
 
 const view = (a: AccountRow | null) =>
-  a ? { has_account: a.has_account, full_name: a.full_name || null, email: a.email, phone_e164: a.phone_e164 } : { has_account: false, full_name: null, email: null, phone_e164: null };
+  a
+    ? { has_account: a.has_account, full_name: a.full_name || null, email: a.email, phone_e164: a.phone_e164 }
+    : { has_account: false, full_name: null, email: null, phone_e164: null };
 
 /** The candidate's own account: whether it exists yet, and making it (migration 033). Sign-in itself is /auth/candidate/login. */
 export function registerAccountRoutes(app: Router, { db }: ModuleDeps): void {

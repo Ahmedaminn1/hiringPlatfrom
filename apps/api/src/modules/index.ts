@@ -1,7 +1,13 @@
 import type { ModuleDeps } from '../http/route-kit.js';
 import type { Router } from '../types.js';
 import { registerApplicationRoutes, registerCompanyApplicationRoutes } from './applications/index.js';
-import { registerAccountRoutes, registerConsentRoutes, registerCvRoutes, registerPrivacyRoutes, registerProfileRoutes } from './candidates/index.js';
+import {
+  registerAccountRoutes,
+  registerConsentRoutes,
+  registerCvRoutes,
+  registerPrivacyRoutes,
+  registerProfileRoutes,
+} from './candidates/index.js';
 import { registerCompanyInterviewRoutes, registerInterviewLinkRoutes } from './interviews/index.js';
 import { registerJobRoutes } from './jobs/index.js';
 import { registerSubscriptionRoutes } from './subscriptions/index.js';
