@@ -94,6 +94,14 @@ export function registerInternshipRoutes(app: Router, { db }: ModuleDeps): void 
     return c.json(await publicly((repo) => repo.publicList(q.program ?? null, q.category ?? null)));
   });
 
+  app.get('/admin/internships', async (c) => {
+    const claims = requireActor(c, 'admin');
+    const rows = (await withSession(db, claims, (tx) => new InternshipRepository(tx).adminList())) as {
+      published_at: Date | string | null;
+    }[];
+    return c.json(rows.map((r) => ({ ...r, published_at: r.published_at === null ? null : new Date(r.published_at).toISOString() })));
+  });
+
   app.post('/admin/internship-programs', async (c) => {
     const claims = requireActor(c, 'admin');
     const input = await readBody(c, ProgramInput);

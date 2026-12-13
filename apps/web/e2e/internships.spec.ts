@@ -82,3 +82,43 @@ test('E83-E84 the company accepts an applicant, reviews work and marks the pay',
   await page.getByRole('button', { name: 'دفعتها' }).click();
   await expect(page.getByText('الشركة دفعتها')).toBeVisible();
 });
+
+test('E82 a company opens its internship, sees the details, and changes a draft', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'one account, one project');
+  await signIn(page, '/employer/internships/new');
+  await page.getByLabel('الدفعة').selectOption('p1');
+  await page.getByLabel('المسمى').fill('تدريب للتعديل');
+  await page.getByLabel('وصف التدريب').fill('وصف التدريب الأول هنا');
+  await page.getByLabel('المكافأة الشهرية (صافي، جنيه)').fill('3000');
+  await page.getByLabel('المدرب (من فريقك)').selectOption('m1');
+  await page.getByLabel('خبرته في التخصص').fill('خمس سنين إدارة محتوى لبراندات أكل');
+  await page.getByLabel('المهمة', { exact: true }).fill('اكتب 3 أفكار بوست لمنتج');
+  for (const n of [1, 2, 3]) {
+    await page.getByLabel(`هيتعلم إيه ${n}`).fill(`الجزء ${n}`);
+    await page.getByLabel(`هيسلّم إيه ${n}`).fill('خطة مكتوبة ومعاها نماذج');
+  }
+  await page.getByRole('button', { name: 'احفظ مسودة' }).click();
+  await page.getByRole('link', { name: 'تدريب للتعديل', exact: true }).first().click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('تدريب للتعديل');
+  await expect(page.getByText('وصف التدريب الأول هنا')).toBeVisible();
+  await page.getByRole('link', { name: 'عدّل التدريب وانشره' }).click();
+  await expect(page.getByLabel('المسمى')).toHaveValue('تدريب للتعديل');
+  await page.getByLabel('المسمى').fill('تدريب بعد التعديل');
+  await page.getByRole('button', { name: 'احفظ التعديل' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('تدريب بعد التعديل');
+  await expect(page.getByRole('status')).toContainText('حفظنا');
+});
+
+test('E83 the admin sees every internship and opens the section to the public', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'one account, one project');
+  await page.goto('/admin/login');
+  await page.getByLabel('الإيميل').fill('admin2@example.test');
+  await page.getByLabel('الباسورد').fill('Passw0rd!');
+  await page.getByLabel('كود تطبيق التحقق').fill('123456');
+  await page.getByRole('button', { name: 'دخول' }).click();
+  await page.waitForURL(/\/admin$/);
+  await page.goto('/admin/internships');
+  await expect(page.getByText('لسه مقفول عن الجمهور')).toBeVisible();
+  await page.getByRole('button', { name: 'افتح التدريب للجمهور' }).click();
+  await expect(page.getByText('ظاهر للجمهور')).toBeVisible();
+});

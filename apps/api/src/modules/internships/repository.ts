@@ -111,6 +111,20 @@ export class InternshipRepository extends BaseRepository {
     return this.many(`SELECT ${PROGRAM} FROM app.internship_programs WHERE status = 'recruiting' ORDER BY starts_on, title`);
   }
 
+  /** Every internship on the platform with its company and cohort, for the admin's overview. */
+  adminList() {
+    return this.many(
+      `SELECT i.id, i.title, i.status::text AS status, c.name AS company_name, c.id AS company_id,
+              pr.title AS program_title, pr.slug AS program_slug, pr.status::text AS program_status,
+              i.city, i.seats, to_char(i.starts_on, 'YYYY-MM-DD') AS starts_on, i.weeks,
+              i.stipend_monthly::float8 AS stipend_monthly, i.published_at
+         FROM app.internships i
+         JOIN app.companies c ON c.id = i.company_id
+         LEFT JOIN app.internship_programs pr ON pr.id = i.program_id
+        ORDER BY i.created_at DESC LIMIT 200`,
+    );
+  }
+
   async launched(): Promise<boolean> {
     return this.scalar<boolean>('SELECT app.internships_launched() AS v');
   }

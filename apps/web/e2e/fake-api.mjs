@@ -4,6 +4,7 @@
 //    The job answer carries fit_hint with a match_score on purpose: the candidate screens must never show it (rule C1).
 //  - Candidate state is kept per phone, so parallel tests that use different numbers never touch each other.
 //    A number ending in 9999 has used its whole weekly quota; one ending in 8888 has already applied to synthetic-1.
+import { randomUUID } from 'node:crypto';
 import { createServer } from 'node:http';
 import process from 'node:process';
 import { URL } from 'node:url';
@@ -755,19 +756,39 @@ createServer(async (req, res) => {
   if (/^\/v1\/employer\/(internships(\/.+)?|mentors|internship-programs)$/.test(path)) {
     const who = /^Bearer sat-(owner[23]?|viewer)$/.exec(req.headers.authorization ?? '')?.[1];
     if (!who) return problem(res, 401, 'unauthorized', 'سجّل دخول الأول.');
-    const mine = (internshipsOf[who] ??= []);
+    const mine = (internshipsOf[who] ??= [
+      {
+        id: '95000000-0000-4000-8000-000000000001',
+        title: 'تدريب تجريبي منشور',
+        status: 'published',
+        description: 'تدريب بيانات تجريبية',
+        starts_on: '2027-02-02',
+        weeks: 8,
+        seats: 2,
+        stipend_monthly: 4000,
+        stipend_method: 'instapay',
+        learning_plan: [],
+      },
+    ]);
     if (path === '/v1/employer/mentors') return res.end(JSON.stringify([{ id: 'm1', full_name: 'مدرب تجريبي' }]));
     if (path === '/v1/employer/internship-programs') return res.end(JSON.stringify([PROGRAM]));
     if (path === '/v1/employer/internships') {
       if (req.method === 'POST') {
         const b = await readBody(req);
-        mine.push({ ...b, id: `n${mine.length + 1}`, status: 'draft' });
+        mine.push({ ...b, id: randomUUID(), status: 'draft', learning_plan: [] });
         res.statusCode = 201;
         return res.end(JSON.stringify(mine.at(-1)));
       }
       return res.end(JSON.stringify(mine));
     }
-    if (path.endsWith('/publish')) mine.at(-1).status = 'published';
+    const one = mine.find((i) => path.startsWith(`/v1/employer/internships/${i.id}`));
+    if (one && req.method === 'PATCH' && path === `/v1/employer/internships/${one.id}`) {
+      if (one.status !== 'draft') return problem(res, 409, 'internship_not_editable', 'التدريب ده مش بيتعدّل.');
+      Object.assign(one, await readBody(req));
+      return res.end(JSON.stringify(one));
+    }
+    if (one && path.endsWith('/learning-plan')) one.learning_plan = await readBody(req);
+    if (path.endsWith('/publish')) (one ?? mine.at(-1)).status = 'published';
     return res.end('{}');
   }
   const mineOffer = /^\/v1\/me\/applications\/([^/]+)\/talent-pool$/.exec(path);
@@ -884,7 +905,11 @@ createServer(async (req, res) => {
       lists[done[1]] = lists[done[1]].filter((x) => x.id !== done[2]);
       return res.end('{}');
     }
-    const settings = (settingsOf[who] ??= { weekly_application_limit: 10, open_internships_enabled: false });
+    const settings = (settingsOf[who] ??= {
+      weekly_application_limit: 10,
+      open_internships_enabled: false,
+      internships_public_enabled: false,
+    });
     if (path === '/v1/admin/settings') {
       if (req.method === 'PATCH') {
         const b = await readBody(req);
@@ -893,6 +918,21 @@ createServer(async (req, res) => {
       }
       return res.end(JSON.stringify(settings));
     }
+    if (path === '/v1/admin/internships')
+      return res.end(
+        JSON.stringify(
+          Object.values(internshipsOf)
+            .flat()
+            .map((i) => ({
+              ...i,
+              company_id: 'c1',
+              company_name: 'شركة تجريبية',
+              program_title: PROGRAM.title,
+              program_slug: PROGRAM.slug,
+              program_status: 'recruiting',
+            })),
+        ),
+      );
     if (path === '/v1/admin/audit-log')
       return res.end(
         JSON.stringify([

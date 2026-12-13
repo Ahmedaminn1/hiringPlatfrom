@@ -198,3 +198,13 @@ test('IN7 a payment is marked and confirmed; the internship ends with an outcome
   assert.equal((await call('POST', end, 'ownerA', { outcome: 'completed_no_offer' })).statusCode, 200);
   assert.equal((await call('POST', end, 'ownerA', { outcome: 'completed_no_offer' })).statusCode, 422);
 });
+
+test('INA the admin lists every internship with its company and program; a company cannot', async () => {
+  assert.equal((await call('GET', '/admin/internships', 'ownerA')).statusCode, 403);
+  const list = await call('GET', '/admin/internships', 'admin');
+  assert.equal(list.statusCode, 200, list.body);
+  const items = list.json() as { id: string; company_name: string; program_title: string | null }[];
+  const mine = items.find((i) => i.id === id);
+  assert.ok(mine, 'the draft made in IN2 is listed');
+  assert.ok(mine.company_name.length > 0);
+});
