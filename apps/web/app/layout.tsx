@@ -5,11 +5,13 @@ import '@fontsource/ibm-plex-sans-arabic/400.css';
 import '@fontsource/ibm-plex-sans-arabic/500.css';
 import '@fontsource/ibm-plex-sans-arabic/600.css';
 import '@fontsource/ibm-plex-sans-arabic/700.css';
+import '@fontsource/lalezar/400.css';
+import '@fontsource/aref-ruqaa-ink/700.css';
 import Link from 'next/link';
 import './globals.css';
 import { hasSession } from '../lib/session';
 import { AccountMenu } from './account-menu';
-import { LogoMark } from './logo';
+import { LogoMark, Wordmark } from './logo';
 import { NavLink } from './nav-link';
 
 export const metadata: Metadata = {
@@ -24,13 +26,16 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html lang="ar" dir="rtl">
       <body>
+        <div className="masthead" aria-hidden="true">
+          <span>العدد الأول · القاهرة</span>
+          <span>ملحق الوظايف</span>
+          <span>الطبعة: حديثة على الويب</span>
+        </div>
         <header className="site">
           <nav aria-label="التنقل">
             <Link href="/" className="brand" aria-label="الرئيسية">
+              <Wordmark />
               <LogoMark />
-              <span className="brand-name" aria-hidden="true">
-                وظفني
-              </span>
             </Link>
             <NavLink href="/jobs">الوظايف</NavLink>
             <NavLink href="/internships">التدريب</NavLink>

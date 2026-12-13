@@ -23,6 +23,7 @@ export default async function Home() {
   return (
     <main className="home">
       <section className="hero">
+        <span className="skyline" aria-hidden="true" />
         <h1>قدّم على شغلك الجاي في دقايق، وتابع طلبك خطوة بخطوة</h1>
         <p>وظايف متراجعة قبل النشر، وحالة طلبك قدامك طول الوقت.</p>
         <form action="/jobs" method="get" className="search" role="search">
