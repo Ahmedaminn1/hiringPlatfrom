@@ -7,6 +7,7 @@ import '@fontsource/ibm-plex-sans-arabic/600.css';
 import '@fontsource/ibm-plex-sans-arabic/700.css';
 import Link from 'next/link';
 import './globals.css';
+import { LogoMark } from './logo';
 import { NavLink } from './nav-link';
 
 export const metadata: Metadata = {
@@ -23,9 +24,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <header className="site">
           <nav aria-label="التنقل">
             <Link href="/" className="brand" aria-label="الرئيسية">
-              <span className="mark" aria-hidden="true">
-                و
-              </span>
+              <LogoMark />
               <span className="brand-name" aria-hidden="true">
                 وظفني
               </span>
@@ -45,7 +44,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <Link href="/privacy">سياسة الخصوصية</Link>
             <Link href="/terms">الشروط</Link>
           </nav>
-          <p>وظفني — وظايف متراجعة قبل النشر</p>
+          <p className="foot-brand">
+            <LogoMark size={22} />
+            <span>وظفني — وظايف متراجعة قبل النشر</span>
+          </p>
         </footer>
       </body>
     </html>
