@@ -2654,3 +2654,63 @@ a.stat:focus-visible::after {
 .crumb a:hover {
   background: #cfe9e5;
 }
+
+/* The sign-in link in the header stands out. */
+.site nav a[href='/login'] {
+  background: var(--brand);
+  color: #fff;
+  padding-inline: 1rem;
+}
+
+.site nav a[href='/login']:hover {
+  background: var(--brand-dark);
+  color: #fff;
+}
+
+/* Narrow phones: the header must fit with every link, including sign-in. */
+@media (max-width: 30rem) {
+  .site nav {
+    gap: 0;
+    padding-inline: 0.25rem;
+  }
+  .site a {
+    padding-inline: 0.5rem;
+    font-size: 0.9375rem;
+  }
+  .site a.brand .brand-name {
+    display: none;
+  }
+  .site nav a[href='/login'] {
+    padding-inline: 0.75rem;
+  }
+}
+
+/* "Report this job": a visible secondary action, not a faint underlined line. */
+a.report {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--tap);
+  margin-block-start: 0.5rem;
+  border: 1px solid #f0c9c4;
+  border-radius: 0.75rem;
+  background: #fff7f6;
+  color: #b42318;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a.report::before {
+  content: '\2691';
+  margin-inline-end: 0.5rem;
+}
+
+main a.report:hover {
+  background: #feeceb;
+  text-decoration: none;
+}
+
+main .apply-box a.report {
+  display: flex;
+  color: #b42318;
+}

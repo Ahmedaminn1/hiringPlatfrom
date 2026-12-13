@@ -46,6 +46,7 @@ export default async function MyApplications({ searchParams }: { searchParams: P
       <h1>طلباتي</h1>
       <nav className="me-nav" aria-label="حسابي">
         <Link href="/me/profile">ملفي</Link>
+        <Link href="/me/internships">تدريبي</Link>
         <Link href="/me/onboarding">استلامي</Link>
         <Link href="/me/privacy">بياناتي وخصوصيتي</Link>
       </nav>
