@@ -20,6 +20,20 @@ export interface Internship {
   seats: number;
   stipend_monthly: number;
   learning_plan?: Outcome[];
+  program_id?: string | null;
+  category?: string;
+  description?: string;
+  city?: string | null;
+  workplace?: string;
+  hours_per_week?: number;
+  stipend_basis?: string;
+  stipend_method?: string;
+  mentor_staff_id?: string;
+  mentor_hours_per_week?: number;
+  mentor_background?: string;
+  entry_task?: string;
+  entry_task_minutes?: number;
+  published_at?: string | null;
 }
 export interface PublicInternship {
   id: string;
@@ -43,6 +57,8 @@ export const listMentors = (token: string) => call<{ id: string; full_name: stri
 export const listOpenPrograms = (token: string) => call<Program[]>('/v1/employer/internship-programs', { token });
 export const createInternship = (body: Record<string, unknown>, token: string) =>
   call<{ id: string }>('/v1/employer/internships', { method: 'POST', token, body });
+export const updateInternship = (id: string, body: Record<string, unknown>, token: string) =>
+  call<{ id: string }>(`/v1/employer/internships/${encodeURIComponent(id)}`, { method: 'PATCH', token, body });
 export const savePlan = (id: string, body: Outcome[], token: string) =>
   call<unknown>(`/v1/employer/internships/${encodeURIComponent(id)}/learning-plan`, { method: 'PUT', token, body });
 export const publishInternship = (id: string, token: string) =>
@@ -139,3 +155,21 @@ export const END_OUTCOMES: Record<string, string> = {
   completed_no_offer: 'خلص من غير عرض',
   ended_early: 'انتهى بدري',
 };
+
+export interface AdminInternship {
+  id: string;
+  title: string;
+  status: Internship['status'];
+  company_id: string;
+  company_name: string;
+  program_title: string | null;
+  program_slug: string | null;
+  program_status: string | null;
+  city: string | null;
+  seats: number;
+  starts_on: string;
+  weeks: number;
+  stipend_monthly: number;
+  published_at: string | null;
+}
+export const listAdminInternships = (token: string) => call<AdminInternship[]>('/v1/admin/internships', { token });

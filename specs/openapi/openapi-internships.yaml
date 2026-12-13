@@ -390,6 +390,14 @@ paths:
                   paid_on_time_pct: { type: number }
 
   # ------------------------------------------------------------------ admin
+  /admin/internships:
+    get:
+      tags: [admin-internships]
+      operationId: listAllInternships
+      description: كل تدريبات المنصة (شركة، دفعة، حالة) للأدمن. بتظهر للجمهور بس بعد الإطلاق.
+      x-roles: [admin, senior_admin]
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: array, items: { type: object } } } } }
   /admin/internship-programs:
     post:
       tags: [admin-internships]

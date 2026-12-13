@@ -2,6 +2,7 @@
 
 import { redirect } from 'next/navigation';
 import { actAsAdmin } from '../../../lib/admin-page';
+import { saveSetting } from '../../../lib/admin';
 import { createProgram } from '../../../lib/internships';
 
 const HERE = '/admin/internships';
@@ -22,4 +23,10 @@ export async function programAction(form: FormData): Promise<void> {
     redirect(`${HERE}?problem=program_incomplete`);
   }
   await actAsAdmin(HERE, (t) => createProgram(body, t));
+}
+
+/** Turns the public internships section on or off (a senior admin's decision, kept in the audit log). */
+export async function launchAction(form: FormData): Promise<void> {
+  const on = form.get('on') === '1';
+  await actAsAdmin(HERE, (t) => saveSetting('internships_public_enabled', on, t));
 }
