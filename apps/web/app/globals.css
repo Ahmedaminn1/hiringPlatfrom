@@ -2722,3 +2722,11 @@ main .apply-box a.report {
   min-height: 44px;
   min-width: 44px;
 }
+
+/* The hint under the page title on the jobs page: its link is a real touch target. */
+.jobs-page > .hint a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+}
