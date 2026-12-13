@@ -41,7 +41,8 @@ export class ApplicationRepository extends BaseRepository {
   }
 
   async apply(item: ApplyItem): Promise<ApplyOutcome> {
-    if (!(await this.hasCv())) return { outcome: 'rejected', application_id: null, replayed: false, reason: 'cv_required', problem_ids: null };
+    if (!(await this.hasCv()))
+      return { outcome: 'rejected', application_id: null, replayed: false, reason: 'cv_required', problem_ids: null };
     return this.applyChecked(item);
   }
 
