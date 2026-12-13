@@ -12,7 +12,7 @@ function phone(suffix = ''): string {
 }
 
 async function signIn(page: Page, number: string, next?: string) {
-  await page.goto(next ? `/login?next=${encodeURIComponent(next)}` : '/login');
+  await page.goto(next ? `/login?new=1&next=${encodeURIComponent(next)}` : '/login?new=1');
   await page.getByLabel('رقم الموبايل').fill(number);
   await page.getByRole('button', { name: 'ابعتلي الكود' }).click();
   await page.getByLabel('كود التحقق').fill('123456');
@@ -43,7 +43,7 @@ test.describe('sign-in', () => {
   });
 
   test('a wrong code is explained and the number is kept for another try', async ({ page }) => {
-    await page.goto('/login');
+    await page.goto('/login?new=1');
     await page.getByLabel('رقم الموبايل').fill(phone());
     await page.getByRole('button', { name: 'ابعتلي الكود' }).click();
     await page.getByLabel('كود التحقق').fill('000000');
@@ -53,7 +53,7 @@ test.describe('sign-in', () => {
   });
 
   test('a bad number is refused before anything is sent; too many requests shows the API message', async ({ page }) => {
-    await page.goto('/login');
+    await page.goto('/login?new=1');
     await page.getByLabel('رقم الموبايل').fill('12345');
     await page.getByRole('button', { name: 'ابعتلي الكود' }).click();
     await expect(page.locator('p.error')).toContainText('رقم موبايل مصري');
@@ -200,5 +200,57 @@ test.describe('my applications', () => {
     await expect(page).toHaveURL(/withdrawn=1$/);
     await expect(page.getByText('سحبت الطلب', { exact: true })).toBeVisible();
     await expect(page.getByText('سحب الطلب', { exact: true })).toHaveCount(0);
+  });
+});
+
+test.describe('candidate account', () => {
+  // A phone containing 98000 has no account yet in the stand-in API.
+  const newPhone = () => `01098000${digits(3)}`;
+  const email = () => `cand${digits(8)}@example.com`;
+
+  test('first time: code once, make the account, then sign in with email and password', async ({ page, context }) => {
+    const number = newPhone();
+    const mail = email();
+    await signIn(page, number, '/jobs/synthetic-1/apply');
+    await expect(page).toHaveURL(/\/me\/account\?/);
+    await page.getByLabel('الاسم').fill('أحمد تجريبي');
+    await page.getByLabel('الإيميل').fill(mail);
+    await page.getByLabel(/^الباسورد \(/).fill('correct-horse-9');
+    await page.getByLabel('اكتب الباسورد تاني').fill('correct-horse-9');
+    await page.getByRole('button').last().click();
+    await expect(page).toHaveURL(/\/jobs\/synthetic-1\/apply$/);
+
+    await context.clearCookies();
+    await page.goto('/login');
+    await page.getByLabel('الإيميل أو الموبايل').fill(mail);
+    await page.getByLabel('الباسورد', { exact: true }).fill('correct-horse-9');
+    await page.getByRole('button', { name: 'ادخل بحسابك' }).click();
+    await expect(page).toHaveURL(/\/me\/applications$/);
+  });
+
+  test('sign in with the phone number and the password', async ({ page, context }) => {
+    const number = newPhone();
+    await signIn(page, number);
+    await page.getByLabel('الاسم').fill('منى تجريبي');
+    await page.getByLabel('الإيميل').fill(email());
+    await page.getByLabel(/^الباسورد \(/).fill('correct-horse-9');
+    await page.getByLabel('اكتب الباسورد تاني').fill('correct-horse-9');
+    await page.getByRole('button').last().click();
+    await expect(page).toHaveURL(/\/me\/applications$/);
+    await context.clearCookies();
+    await page.goto('/login');
+    await page.getByLabel('الإيميل أو الموبايل').fill(number);
+    await page.getByLabel('الباسورد', { exact: true }).fill('correct-horse-9');
+    await page.getByRole('button', { name: 'ادخل بحسابك' }).click();
+    await expect(page).toHaveURL(/\/me\/applications$/);
+  });
+
+  test('a wrong password is explained and nothing signs in', async ({ page }) => {
+    await page.goto('/login');
+    await page.getByLabel('الإيميل أو الموبايل').fill(email());
+    await page.getByLabel('الباسورد', { exact: true }).fill('whatever-123');
+    await page.getByRole('button', { name: 'ادخل بحسابك' }).click();
+    await expect(page.locator('p.error')).toBeVisible();
+    await expect(page).toHaveURL(/\/login/);
   });
 });

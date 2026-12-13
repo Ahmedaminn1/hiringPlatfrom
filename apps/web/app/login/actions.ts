@@ -2,7 +2,7 @@
 
 import { redirect } from 'next/navigation';
 import { ApiError } from '../../lib/api';
-import { requestOtp, verifyOtp } from '../../lib/candidate';
+import { candidateLogin, getMyAccount, requestOtp, verifyOtp } from '../../lib/candidate';
 import { toE164, toOtpCode } from '../../lib/phone';
 import { safeNext } from '../../lib/safe-path';
 import { setSession } from '../../lib/session';
@@ -49,6 +49,42 @@ export async function login(_prev: LoginState, form: FormData): Promise<LoginSta
     tokens = r.data;
   } catch (e) {
     if (e instanceof ApiError) return { step: 'code', phone, error: NETWORK };
+    throw e;
+  }
+  await setSession(tokens);
+  const next = safeNext(String(form.get('next') ?? ''));
+  // The first time (or after a forgotten password) the candidate goes on to make the account / a new password.
+  const reset = form.get('reset') === '1';
+  let hasAccount = true;
+  try {
+    const a = await getMyAccount(tokens.access_token);
+    if (a.ok) hasAccount = a.data.has_account;
+  } catch (e) {
+    if (!(e instanceof ApiError)) throw e;
+  }
+  if (!hasAccount || reset) redirect(`/me/account?${reset && hasAccount ? 'reset=1&' : ''}next=${encodeURIComponent(next)}`);
+  redirect(next);
+}
+
+export interface PasswordLoginState {
+  error?: string;
+  typed?: string;
+}
+
+/** Sign-in of a candidate who made an account: email or phone, and the password. */
+export async function loginWithPassword(_prev: PasswordLoginState, form: FormData): Promise<PasswordLoginState> {
+  const typed = String(form.get('identifier') ?? '').trim();
+  const password = String(form.get('password') ?? '');
+  const identifier = typed.includes('@') ? typed.toLowerCase() : toE164(typed);
+  if (!identifier) return { error: 'اكتب الإيميل أو رقم موبايل مصري صح.', typed };
+  if (!password) return { error: 'اكتب الباسورد.', typed };
+  let tokens;
+  try {
+    const r = await candidateLogin(identifier, password);
+    if (!r.ok) return { error: r.problem.message_ar, typed };
+    tokens = r.data;
+  } catch (e) {
+    if (e instanceof ApiError) return { error: NETWORK, typed };
     throw e;
   }
   await setSession(tokens);

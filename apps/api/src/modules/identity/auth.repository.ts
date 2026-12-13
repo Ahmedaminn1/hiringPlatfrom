@@ -6,6 +6,11 @@ export interface StaffLoginRow {
   password_hash: string;
   locked: boolean;
 }
+export interface CandidateLoginRow {
+  candidate_id: string;
+  password_hash: string;
+  locked: boolean;
+}
 export interface AdminLoginRow {
   admin_id: string;
   password_hash: string;
@@ -50,6 +55,14 @@ export class AuthRepository extends BaseRepository {
       'SELECT admin_id, password_hash, totp_secret_enc, totp_enabled, locked FROM app.admin_login_lookup($1)',
       [email],
     );
+  }
+
+  candidateLookup(identifier: string): Promise<CandidateLoginRow | null> {
+    return this.maybeOne<CandidateLoginRow>('SELECT candidate_id, password_hash, locked FROM app.candidate_login_lookup($1)', [identifier]);
+  }
+
+  candidateLoginRecord(candidateId: string, passwordOk: boolean): Promise<string> {
+    return this.scalar<string>('SELECT app.candidate_login_record($1, $2) AS v', [candidateId, passwordOk]);
   }
 
   staffLoginRecord(staffId: string, passwordOk: boolean): Promise<string> {

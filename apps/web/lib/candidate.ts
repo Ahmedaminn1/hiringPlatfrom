@@ -60,6 +60,18 @@ export const requestOtp = (phone_e164: string) =>
   call<unknown>('/v1/auth/otp/request', { method: 'POST', body: { phone_e164, purpose: 'login' } });
 export const verifyOtp = (phone_e164: string, code: string) =>
   call<TokenPair>('/v1/auth/otp/verify', { method: 'POST', body: { phone_e164, code } });
+export interface Account {
+  has_account: boolean;
+  full_name: string | null;
+  email: string | null;
+  phone_e164: string | null;
+}
+/** Email or phone (+E.164) and the password of a candidate who made an account. */
+export const candidateLogin = (identifier: string, password: string) =>
+  call<TokenPair>('/v1/auth/candidate/login', { method: 'POST', body: { identifier, password } });
+export const getMyAccount = (token: string) => call<Account>('/v1/me/account', { token });
+export const saveMyAccount = (body: { full_name: string; email: string; password: string }, token: string) =>
+  call<Account>('/v1/me/account', { method: 'PUT', token, body });
 export const refreshTokens = (refresh_token: string) => call<TokenPair>('/v1/auth/refresh', { method: 'POST', body: { refresh_token } });
 export const logoutApi = (refresh_token: string) => call<unknown>('/v1/auth/logout', { method: 'POST', body: { refresh_token } });
 

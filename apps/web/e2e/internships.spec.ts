@@ -2,7 +2,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
 async function signIn(page: Page, next: string) {
-  await page.goto(`/employer/login?next=${encodeURIComponent(next)}`);
+  await page.goto(`/employer/login?new=1&next=${encodeURIComponent(next)}`);
   await page.getByLabel('الإيميل').fill('owner@example.test');
   await page.getByLabel('الباسورد').fill('Passw0rd!');
   await page.getByRole('button', { name: 'دخول' }).click();
@@ -45,7 +45,7 @@ const INTERNSHIP = '95000000-0000-4000-8000-000000000001';
 
 test('E82 a candidate applies, accepts the terms, says the pay arrived and hands in work', async ({ page }, info) => {
   const phone = `0101${info.project.name === 'desktop' ? 2 : 1}640000`;
-  await page.goto('/login?next=%2Finternships%2Fn1%2Fapply');
+  await page.goto('/login?new=1&next=%2Finternships%2Fn1%2Fapply');
   await page.getByLabel('رقم الموبايل').fill(phone);
   await page.getByRole('button', { name: 'ابعتلي الكود' }).click();
   await page.getByLabel('كود التحقق').fill('123456');

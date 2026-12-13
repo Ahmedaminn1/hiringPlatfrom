@@ -169,6 +169,29 @@ paths:
           description: OK
           content: { application/json: { schema: { $ref: '#/components/schemas/TokenPair' } } }
         '401': { $ref: '#/components/responses/Unauthorized' }
+  /auth/candidate/login:
+    post:
+      tags: [auth]
+      operationId: candidateLogin
+      summary: دخول المرشح اللي عمل حساب (إيميل أو رقم موبايل + باسورد)
+      security: []
+      x-roles: [anonymous]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [identifier, password]
+              additionalProperties: false
+              properties:
+                identifier: { type: string, maxLength: 254, description: 'إيميل، أو رقم بصيغة +201XXXXXXXXX' }
+                password: { type: string, format: password, minLength: 1, maxLength: 256 }
+      responses:
+        '200':
+          description: OK
+          content: { application/json: { schema: { $ref: '#/components/schemas/TokenPair' } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
   /auth/staff/login:
     post:
       tags: [auth]
@@ -216,6 +239,42 @@ paths:
         '410': { description: اللينك مش شغال أو انتهى }
 
   # ------------------------------------------------------------------ candidate
+  /me/account:
+    get:
+      tags: [candidate]
+      operationId: getMyAccount
+      summary: هل المرشح عمل حساب (إيميل وباسورد) ولا لسه
+      x-roles: [candidate]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CandidateAccount' }
+    put:
+      tags: [candidate]
+      operationId: saveMyAccount
+      summary: يعمل الحساب (الاسم والإيميل والباسورد)، أو يحط باسورد جديد بعد ما يدخل بكود على الموبايل
+      x-roles: [candidate]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [full_name, email, password]
+              additionalProperties: false
+              properties:
+                full_name: { type: string, minLength: 2, maxLength: 100 }
+                email: { type: string, format: email, maxLength: 254 }
+                password: { type: string, format: password, minLength: 8, maxLength: 256 }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CandidateAccount' }
+        '409': { description: الإيميل ده مستخدم لحساب تاني, content: { application/problem+json: { schema: { $ref: '#/components/schemas/Error' } } } }
   /me/cv:
     get:
       tags: [candidate]
@@ -1702,6 +1761,14 @@ components:
         match_score: { type: number }
         reasons: { type: array, items: { type: string } }
 
+    CandidateAccount:
+      type: object
+      required: [has_account, full_name, email, phone_e164]
+      properties:
+        has_account: { type: boolean }
+        full_name: { type: [string, 'null'] }
+        email: { type: [string, 'null'] }
+        phone_e164: { type: [string, 'null'] }
     TokenPair:
       type: object
       properties:

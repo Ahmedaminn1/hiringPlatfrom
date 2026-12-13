@@ -14,7 +14,7 @@ async function enterCode(page: Page, number: string) {
 }
 
 test('E53-E56 who saw my data, a copy of it, an appeal and a deletion request', async ({ page }, info) => {
-  await page.goto('/login?next=%2Fme%2Fprivacy');
+  await page.goto('/login?new=1&next=%2Fme%2Fprivacy');
   await enterCode(page, phone(info.project.name, 1));
   await expect(page.getByRole('list', { name: 'مين شاف بياناتي' })).toContainText('شركة تجريبية');
 
@@ -41,6 +41,7 @@ test('E57 reporting a job needs a sign-in and a reason', async ({ page }, info) 
   await page.goto('/jobs/synthetic-1');
   await page.getByRole('link', { name: 'بلّغ عن الوظيفة' }).click();
   await expect(page).toHaveURL(/\/login\?next=/);
+  await page.getByRole('link', { name: 'سجّل برقم موبايلك' }).click();
   await enterCode(page, phone(info.project.name, 2));
   await expect(page).toHaveURL(/\/jobs\/synthetic-1\/report$/);
   await page.getByRole('button', { name: 'ابعت البلاغ' }).click();
@@ -66,7 +67,7 @@ test('E58 a company with no account leaves its details', async ({ page }) => {
 });
 
 test('E62-E63 the profile is saved, a fact is confirmed, and a consent is withdrawn only when ticked', async ({ page }, info) => {
-  await page.goto('/login?next=%2Fme%2Fprofile');
+  await page.goto('/login?new=1&next=%2Fme%2Fprofile');
   await enterCode(page, phone(info.project.name, 3));
   await page.getByLabel('المحافظة').fill('القاهرة');
   await page.getByRole('button', { name: 'احفظ' }).click();

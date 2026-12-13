@@ -4,7 +4,7 @@ import { expect, test, type Page } from '@playwright/test';
 const app = (n: number) => `c0000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
 
 async function signIn(page: Page, next: string) {
-  await page.goto(`/employer/login?next=${encodeURIComponent(next)}`);
+  await page.goto(`/employer/login?new=1&next=${encodeURIComponent(next)}`);
   await page.getByLabel('الإيميل').fill('owner@example.test');
   await page.getByLabel('الباسورد').fill('Passw0rd!');
   await page.getByRole('button', { name: 'دخول' }).click();

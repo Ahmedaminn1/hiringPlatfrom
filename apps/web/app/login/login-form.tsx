@@ -4,11 +4,12 @@ import { useActionState } from 'react';
 import { maskPhone } from '../../lib/phone';
 import { login, type LoginState } from './actions';
 
-export function LoginForm({ next }: { next: string }) {
+export function LoginForm({ next, reset }: { next: string; reset?: boolean }) {
   const [state, action, pending] = useActionState<LoginState, FormData>(login, { step: 'phone' });
   return (
     <form action={action} className="form" noValidate>
       <input type="hidden" name="next" value={next} />
+      {reset ? <input type="hidden" name="reset" value="1" /> : null}
       {state.step === 'phone' ? (
         <>
           <label htmlFor="phone">رقم الموبايل</label>
@@ -25,7 +26,7 @@ export function LoginForm({ next }: { next: string }) {
             aria-invalid={state.error ? true : undefined}
             aria-describedby={state.error ? 'login-error' : undefined}
           />
-          <p className="hint">هنبعتلك كود على الرقم ده. مفيش باسورد تفتكره.</p>
+          <p className="hint">هنبعتلك كود على الرقم ده عشان نتأكد إنه رقمك.</p>
           {state.error ? (
             <p id="login-error" className="error" role="alert">
               {state.error}

@@ -8,7 +8,7 @@ import { withSession, type Db } from '../../db/session.js';
 import { fail } from '../../http/errors/index.js';
 import type { Logger } from '../../types.js';
 import { AuthRepository, type AdminLoginRow, type StaffLoginRow } from './auth.repository.js';
-import type { PasswordSetupBody, StaffLoginBody } from './schemas.js';
+import type { CandidateLoginBody, PasswordSetupBody, StaffLoginBody } from './schemas.js';
 
 export interface TokenPair {
   access_token: string;
@@ -72,6 +72,27 @@ export class AuthService {
     if (v.status === 'expired') throw fail('otp_expired');
     if (v.status !== 'ok' || !v.candidate_id) throw fail('otp_invalid');
     return this.candidateTokens(v.candidate_id, refresh);
+  }
+
+  /**
+   * A candidate with an account signs in with email or phone and the password. One answer for an unknown account, a wrong
+   * password and a locked account; the database counts failures and locks (migration 033).
+   */
+  async candidateLogin(body: CandidateLoginBody): Promise<TokenPair> {
+    const account = await this.repo((r) => r.candidateLookup(body.identifier));
+    if (!account || account.locked) {
+      await verifyPassword(body.password, await dummyHash()); // same time as a real check
+      throw fail('invalid_credentials');
+    }
+    const passwordOk = await verifyPassword(body.password, account.password_hash);
+    const refresh = newRefreshToken();
+    const status = await this.repo(async (r) => {
+      const st = await r.candidateLoginRecord(account.candidate_id, passwordOk);
+      if (st === 'ok') await r.candidateRefreshCreate(account.candidate_id, hashRefresh(refresh));
+      return st;
+    });
+    if (status !== 'ok') throw fail('invalid_credentials');
+    return this.candidateTokens(account.candidate_id, refresh);
   }
 
   /**

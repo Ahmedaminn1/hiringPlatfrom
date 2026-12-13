@@ -2714,3 +2714,11 @@ main .apply-box a.report {
   display: flex;
   color: #b42318;
 }
+
+/* Links inside a hint line (sign-in page) are real touch targets. */
+.auth .hint a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+}

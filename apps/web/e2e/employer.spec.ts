@@ -15,7 +15,7 @@ async function attempt(page: Page, email: string, password: string) {
   await page.getByRole('button', { name: 'دخول' }).click();
 }
 async function signIn(page: Page, email = 'owner@example.test', password = 'Passw0rd!', next?: string) {
-  await page.goto(next ? `/employer/login?next=${encodeURIComponent(next)}` : '/employer/login');
+  await page.goto(next ? `/employer/login?new=1&next=${encodeURIComponent(next)}` : '/employer/login');
   await page.getByLabel('الإيميل').fill(email);
   await page.getByLabel('الباسورد').fill(password);
   await page.getByRole('button', { name: 'دخول' }).click();
