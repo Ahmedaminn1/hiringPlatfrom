@@ -53,6 +53,9 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
   return (
     <main className="jobs-page">
       <h1>الوظايف</h1>
+      <p className="hint">
+        بتدوّر على تدريب مدفوع؟ <Link href="/internships">شوف التدريب المدفوع</Link>
+      </p>
       <form action="/jobs" method="get" className="search" role="search">
         <label htmlFor="q">دوّر على وظيفة</label>
         {Object.entries(chosen)

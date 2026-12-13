@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
 import { ApiError } from '../../lib/api';
 import { getPublicInternships, getPublicPrograms, type Program, type PublicInternship } from '../../lib/internships';
 import { dateLabel, numberLabel, workplaceLabel } from '../../lib/labels';
@@ -11,15 +10,31 @@ export default async function PublicInternships() {
   let programs: Program[] = [];
   let places: PublicInternship[] = [];
   let failed = false;
+  let soon = false;
   try {
     const [p, i] = await Promise.all([getPublicPrograms(), getPublicInternships()]);
-    // 404 before launch: the page does not exist yet.
-    if (!p.ok || !i.ok) notFound();
-    programs = p.data;
-    places = i.data;
+    // Before the admin opens the programme the API answers 404: show a "coming soon" page.
+    if (p.ok && i.ok) {
+      programs = p.data;
+      places = i.data;
+    } else soon = true;
   } catch (e) {
     if (!(e instanceof ApiError)) throw e;
     failed = true;
+  }
+
+  if (soon) {
+    return (
+      <main>
+        <h1>التدريب المدفوع</h1>
+        <section className="state">
+          <p>التدريب المدفوع هيتفتح قريبًا. هنظهر هنا أول ما يتفتح التقديم.</p>
+          <Link className="button" href="/jobs">
+            شوف الوظايف دلوقتي
+          </Link>
+        </section>
+      </main>
+    );
   }
 
   if (failed) {
