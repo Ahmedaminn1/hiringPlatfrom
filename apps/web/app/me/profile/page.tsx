@@ -1,8 +1,11 @@
 import Link from 'next/link';
 import { ApiError } from '../../../lib/api';
-import { unwrapForPage } from '../../../lib/candidate';
+import { listMyApplications, unwrapForPage } from '../../../lib/candidate';
 import { FACT_STATUS, FACT_TYPES } from '../../../lib/labels';
 import { getMyCv } from '../../../lib/cv';
+import { APPLICATION_STATUS, myInternApplications, myPlacements, PLACEMENT_STATUS } from '../../../lib/internships';
+import { dateLabel, numberLabel } from '../../../lib/labels';
+import { Progress } from '../applications/progress';
 import { getProfile, type Fact } from '../../../lib/profile';
 import { requireAccessToken } from '../../../lib/session';
 import { factAction } from './actions';
@@ -33,6 +36,12 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
   const token = await requireAccessToken(HERE);
   const profile = await load(token);
   const cv = await getMyCv(token).catch(() => null);
+  // What the candidate applied for and how far each got. A failed load only hides that section.
+  const applied = await listMyApplications(token).catch(() => null);
+  const applications = applied?.ok ? applied.data : null;
+  const [internApps, placed] = await Promise.all([myInternApplications(token).catch(() => null), myPlacements(token).catch(() => null)]);
+  const internApplications = internApps?.ok ? internApps.data : [];
+  const placements = placed?.ok ? placed.data : [];
   return (
     <main className="wide">
       <h1>ملفي</h1>
@@ -59,7 +68,16 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
             <section className="panel">
               <ul className="rows">
                 <li>
-                  <Link href="/me/applications">طلباتي</Link>
+                  <Link href="/me/applications">كل طلباتي</Link>
+                </li>
+                <li>
+                  <Link href="/me/internships">تدريبي</Link>
+                </li>
+                <li>
+                  <Link href="/me/onboarding">استلامي</Link>
+                </li>
+                <li>
+                  <Link href="/me/account?reset=1">تغيير الباسورد</Link>
                 </li>
                 <li>
                   <Link href="/me/privacy">موافقاتي وبياناتي</Link>
@@ -74,6 +92,69 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
               <ProfileForm profile={profile} />
             </section>
             <CvBox has={cv?.ok ? cv.data.has_cv : false} uploadedAt={cv?.ok ? cv.data.uploaded_at : undefined} />
+            <section className="panel" aria-labelledby="my-applications">
+              <h2 id="my-applications">الوظايف اللي قدّمت عليها</h2>
+              {applications === null ? (
+                <p className="hint">مقدرناش نحمّل طلباتك دلوقتي.</p>
+              ) : applications.length === 0 ? (
+                <p className="hint">
+                  لسه ما قدّمتش على وظيفة. <Link href="/jobs">شوف الوظايف</Link>
+                </p>
+              ) : (
+                <>
+                  <ul className="rows">
+                    {applications.slice(0, 5).map((a) => (
+                      <li key={a.id}>
+                        <h3>
+                          <Link href={`/jobs/${encodeURIComponent(a.job.slug)}`}>{a.job.title}</Link>
+                        </h3>
+                        <p className="hint">
+                          {a.job.company_name ?? 'شركة غير معلنة'}
+                          {a.submitted_at ? ` · اتبعت ${dateLabel(a.submitted_at)}` : ''}
+                        </p>
+                        <p className="status">{a.status_label_ar}</p>
+                        <Progress status={a.status} />
+                      </li>
+                    ))}
+                  </ul>
+                  <p>
+                    <Link href="/me/applications">كل طلباتي ({numberLabel(applications.length)})</Link>
+                  </p>
+                </>
+              )}
+            </section>
+            <section className="panel" aria-labelledby="my-internships">
+              <h2 id="my-internships">تدريبي</h2>
+              {internApplications.length === 0 && placements.length === 0 ? (
+                <p className="hint">
+                  لسه ما قدّمتش على تدريب. <Link href="/internships">شوف التدريب المدفوع</Link>
+                </p>
+              ) : (
+                <>
+                  <ul className="rows">
+                    {placements.map((p) => (
+                      <li key={p.id}>
+                        <h3>{p.title ?? 'تدريبك'}</h3>
+                        <p className="status">{PLACEMENT_STATUS[p.status]}</p>
+                        <p className="hint">
+                          من {dateLabel(p.starts_on)} لـ {dateLabel(p.ends_on)}
+                        </p>
+                      </li>
+                    ))}
+                    {internApplications.map((a) => (
+                      <li key={a.id}>
+                        <h3>طلب تدريب</h3>
+                        <p className="status">{APPLICATION_STATUS[a.status]}</p>
+                        <p className="hint">اتبعت {dateLabel(a.created_at)}</p>
+                      </li>
+                    ))}
+                  </ul>
+                  <p>
+                    <Link href="/me/internships">تفاصيل تدريبي</Link>
+                  </p>
+                </>
+              )}
+            </section>
             <section className="panel">
               <h2>معلومات عنك</h2>
               {profile.facts.length === 0 ? (

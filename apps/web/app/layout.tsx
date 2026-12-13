@@ -8,6 +8,7 @@ import '@fontsource/ibm-plex-sans-arabic/700.css';
 import Link from 'next/link';
 import './globals.css';
 import { hasSession } from '../lib/session';
+import { AccountMenu } from './account-menu';
 import { LogoMark } from './logo';
 import { NavLink } from './nav-link';
 
@@ -35,7 +36,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             <NavLink href="/internships">التدريب</NavLink>
             <NavLink href="/me/applications">طلباتي</NavLink>
             <NavLink href="/employer">للشركات</NavLink>
-            {signedIn ? null : (
+            {signedIn ? (
+              <AccountMenu />
+            ) : (
               <NavLink href="/login" exact>
                 دخول
               </NavLink>

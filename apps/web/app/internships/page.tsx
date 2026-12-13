@@ -100,9 +100,6 @@ export default async function PublicInternships() {
           <li>الشركة بتدفعلك مباشرة، ولو ما وصلتش بنراجع البلاغ.</li>
           <li>التدريب بيقوّي فرصتك، بس مش وعد بشغل.</li>
         </ul>
-        <p className="crumb">
-          <Link href="/me/internships">تدريبي</Link>
-        </p>
       </section>
     </main>
   );
