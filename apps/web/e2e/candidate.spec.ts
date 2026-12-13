@@ -267,3 +267,13 @@ test('a signed-in candidate has a profile menu in the header, with the CV page f
   await page.getByRole('button', { name: 'خروج' }).click();
   await expect(page.getByRole('link', { name: 'دخول', exact: true })).toBeVisible();
 });
+
+test('an offer from a company shows in the profile, and the candidate answers it there', async ({ page }) => {
+  await signIn(page, `01097000${digits(3)}`, '/me/profile');
+  await expect(page.getByRole('heading', { name: 'مسؤول مبيعات تجريبي' })).toBeVisible();
+  await expect(page.getByText('شركة تجريبية').first()).toBeVisible();
+  await page.getByRole('button', { name: 'أقبل العرض' }).click();
+  await expect(page.getByRole('status')).toContainText('قبلت العرض');
+  await expect(page.getByRole('button', { name: 'أقبل العرض' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'عروض سابقة' })).toBeVisible();
+});

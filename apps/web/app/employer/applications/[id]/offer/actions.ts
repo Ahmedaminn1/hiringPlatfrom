@@ -51,7 +51,7 @@ export async function offerAction(_prev: OfferState, form: FormData): Promise<Of
     if (send) {
       const sent = await sendOffer(saved.data.id, Number(text('expiry_days') || 3), token);
       if (!sent.ok) return { error: sent.problem.message_ar };
-      outcome = sent.data.sms === 'sent' ? 'sent=1' : 'sent=nosms';
+      outcome = sent.data.sms === 'failed' ? 'sent=nosms' : 'sent=1';
     }
   } catch (e) {
     if (e instanceof ApiError) return { error: 'مقدرناش نوصّل للخدمة دلوقتي. جرّب تاني.' };

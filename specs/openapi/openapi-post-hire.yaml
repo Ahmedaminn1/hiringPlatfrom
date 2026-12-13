@@ -100,6 +100,43 @@ paths:
         '409': { description: العرض اتقبل أو اترفض بالفعل }
 
   # ------------------------------------------------------------------ candidate: offer link (no login)
+  /me/offers:
+    get:
+      tags: [candidate-h90]
+      operationId: listMyOffers
+      x-roles: [candidate]
+      description: عروض المرشح اللي داخل (اتبعتت أو اتردّ عليها، مش المسودات). بتظهر في ملفه، من غير رسالة.
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/MyOffer' } } } } }
+  /me/offers/{id}/respond:
+    post:
+      tags: [candidate-h90]
+      operationId: respondToMyOffer
+      x-roles: [candidate]
+      description: نفس app.respond_offer بس بالرقم، وبعد التأكد إن العرض بتاع المرشح اللي داخل. القبول بيعمل ملف موظف وقايمة استلام.
+      parameters: [ $ref: '#/components/parameters/Id' ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [accept]
+              properties:
+                accept: { type: boolean }
+                decline_reason: { type: [string, 'null'], enum: [salary, schedule_location, other_offer, personal, null] }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [result]
+                properties:
+                  result: { type: string, enum: [accepted, declined, expired] }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { description: العرض اتقفل قبل كده }
   /links/offers/{token}:
     get:
       tags: [candidate-h90]
@@ -472,7 +509,25 @@ components:
             responded_at: { type: [string, 'null'], format: date-time }
             decline_reason: { type: [string, 'null'] }
             created_at: { type: string, format: date-time }
-            sms: { type: string, enum: [sent, failed], description: 'في رد الإرسال بس' }
+            sms: { type: string, enum: [sent, failed, in_app], description: 'في رد الإرسال بس. in_app = العرض ظهر في ملف المرشح من غير رسالة' }
+    MyOffer:
+      type: object
+      required: [id, application_id, company_name, title, start_date, salary_amount, salary_basis, schedule_text, probation_months, status, expires_at]
+      properties:
+        id: { type: string, format: uuid }
+        application_id: { type: string, format: uuid }
+        company_name: { type: string }
+        title: { type: string }
+        start_date: { type: string, format: date }
+        salary_amount: { type: number }
+        salary_basis: { $ref: '#/components/schemas/SalaryBasis' }
+        commission_text: { type: [string, 'null'] }
+        schedule_text: { type: string }
+        probation_months: { type: integer }
+        benefits_text: { type: [string, 'null'] }
+        expires_at: { type: [string, 'null'], format: date-time }
+        sent_at: { type: [string, 'null'], format: date-time }
+        status: { $ref: '#/components/schemas/OfferStatus' }
     OfferForCandidate:
       type: object
       required: [company_name, title, start_date, salary_amount, salary_basis, schedule_text, probation_months, status, expires_at]

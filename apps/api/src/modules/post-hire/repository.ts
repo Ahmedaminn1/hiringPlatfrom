@@ -134,6 +134,23 @@ export class PostHireRepository extends BaseRepository {
     );
   }
 
+  /** The signed-in candidate's own offers (sent or answered, never drafts), newest first. */
+  myOffers() {
+    return this.many<
+      Record<string, unknown> & { id: string; start_date: Date | string; expires_at: Date | string; sent_at: Date | string; status: string }
+    >(
+      `SELECT id, application_id, company_name, title, to_char(start_date, 'YYYY-MM-DD') AS start_date,
+              salary_amount::float8 AS salary_amount, salary_basis::text AS salary_basis, commission_text, schedule_text,
+              probation_months, benefits_text, expires_at, sent_at, status::text AS status
+         FROM app.my_offers()`,
+    );
+  }
+
+  /** Answer one of the candidate's own offers; the function checks it is theirs. */
+  respondMine(id: string, accept: boolean, reason: string | null): Promise<string | null> {
+    return this.scalar<string | null>('SELECT app.respond_my_offer($1, $2, $3) AS v', [id, accept, reason]);
+  }
+
   respond(token: string, accept: boolean, reason: string | null): Promise<string | null> {
     return this.scalar<string | null>('SELECT app.respond_offer($1, $2, $3) AS v', [token, accept, reason]);
   }
