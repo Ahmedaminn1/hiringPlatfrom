@@ -254,3 +254,16 @@ test.describe('candidate account', () => {
     await expect(page).toHaveURL(/\/login/);
   });
 });
+
+test('a signed-in candidate has a profile menu in the header, with the CV page first and a way out', async ({ page }) => {
+  await signIn(page, phone());
+  await page.goto('/jobs');
+  await expect(page.getByRole('link', { name: 'دخول', exact: true })).toHaveCount(0);
+  await page.locator('summary', { hasText: 'ملفي' }).click();
+  await page.getByRole('link', { name: /السيرة الذاتية والمعلومات/ }).click();
+  await expect(page).toHaveURL(/\/me\/profile$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('ملفي');
+  await page.locator('summary', { hasText: 'ملفي' }).click();
+  await page.getByRole('button', { name: 'خروج' }).click();
+  await expect(page.getByRole('link', { name: 'دخول', exact: true })).toBeVisible();
+});
