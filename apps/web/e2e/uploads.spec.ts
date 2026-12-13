@@ -2,7 +2,7 @@
 import { expect, test } from '@playwright/test';
 
 test('E92 a new employee uploads a document from their account', async ({ page }, info) => {
-  await page.goto('/login?next=%2Fme%2Fonboarding');
+  await page.goto('/login?new=1&next=%2Fme%2Fonboarding');
   await page.getByLabel('رقم الموبايل').fill(`0101${info.project.name === 'desktop' ? 2 : 1}880000`);
   await page.getByRole('button', { name: 'ابعتلي الكود' }).click();
   await page.getByLabel('كود التحقق').fill('123456');
@@ -15,7 +15,7 @@ test('E92 a new employee uploads a document from their account', async ({ page }
 });
 
 test('E95 a candidate uploads, replaces and deletes their CV', async ({ page }, info) => {
-  await page.goto('/login?next=%2Fme%2Fprofile');
+  await page.goto('/login?new=1&next=%2Fme%2Fprofile');
   await page.getByLabel('رقم الموبايل').fill(`0101${info.project.name === 'desktop' ? 2 : 1}990000`);
   await page.getByRole('button', { name: 'ابعتلي الكود' }).click();
   await page.getByLabel('كود التحقق').fill('123456');
@@ -29,7 +29,7 @@ test('E95 a candidate uploads, replaces and deletes their CV', async ({ page }, 
 });
 
 test('E96 no CV, no application: the apply page asks for it first and brings the candidate back', async ({ page }, info) => {
-  await page.goto('/login?next=%2Fjobs%2Fsynthetic-1%2Fapply');
+  await page.goto('/login?new=1&next=%2Fjobs%2Fsynthetic-1%2Fapply');
   await page.getByLabel('رقم الموبايل').fill(`0101${info.project.name === 'desktop' ? 2 : 1}990001`);
   await page.getByRole('button', { name: 'ابعتلي الكود' }).click();
   await page.getByLabel('كود التحقق').fill('123456');

@@ -48,6 +48,7 @@ export default async function MyApplications({ searchParams }: { searchParams: P
         <Link href="/me/profile">ملفي</Link>
         <Link href="/me/internships">تدريبي</Link>
         <Link href="/me/onboarding">استلامي</Link>
+        <Link href="/me/account?reset=1">الباسورد</Link>
         <Link href="/me/privacy">بياناتي وخصوصيتي</Link>
       </nav>
       {sp.applied ? (

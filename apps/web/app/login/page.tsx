@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { safeNext } from '../../lib/safe-path';
 import { LoginForm } from './login-form';
 import { PasswordForm } from './password-form';
@@ -18,16 +19,27 @@ export default async function Login({ searchParams }: { searchParams: Promise<Re
       </main>
     );
   }
+  const q = `next=${encodeURIComponent(next)}`;
+  if (sp.new === '1') {
+    return (
+      <main className="auth">
+        <h1>أول مرة هنا؟</h1>
+        <p>اكتب رقم موبايلك مرة واحدة، هنبعتلك كود، وبعدها تعمل حسابك بالإيميل والباسورد.</p>
+        <LoginForm next={next} />
+        <p className="hint">
+          عندك حساب؟ <Link href={`/login?${q}`}>ادخل بالإيميل والباسورد</Link>
+        </p>
+      </main>
+    );
+  }
   return (
     <main className="auth">
       <h1>دخول</h1>
-      <p>ادخل بحسابك عشان تقدّم وتتابع طلباتك.</p>
+      <p>ادخل بالإيميل أو الموبايل والباسورد.</p>
       <PasswordForm next={next} />
-      <section className="panel first-time" aria-labelledby="first">
-        <h2 id="first">أول مرة هنا؟</h2>
-        <p>اكتب رقم موبايلك مرة واحدة، هنبعتلك كود، وبعدها تعمل حسابك بالإيميل والباسورد.</p>
-        <LoginForm next={next} />
-      </section>
+      <p className="hint">
+        لسه معندكش حساب؟ <Link href={`/login?new=1&${q}`}>سجّل برقم موبايلك</Link>
+      </p>
     </main>
   );
 }
