@@ -5,6 +5,7 @@ import { redirect } from 'next/navigation';
 import { ApiError } from '../../../lib/api';
 import { deleteMyCv, uploadMyCv } from '../../../lib/cv';
 import { MAX_DOCUMENT_BYTES } from '../../../lib/documents';
+import { safeNext } from '../../../lib/safe-path';
 import { requireAccessToken } from '../../../lib/session';
 
 export interface CvActionState {
@@ -31,6 +32,9 @@ export async function uploadCvAction(_prev: CvActionState, form: FormData): Prom
     throw e;
   }
   revalidatePath(HERE);
+  // From the apply page the candidate goes straight back to it; only a path on this site is accepted.
+  const next = form.get('next');
+  if (typeof next === 'string' && next) redirect(safeNext(next, HERE));
   return { done: true };
 }
 

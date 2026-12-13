@@ -4,7 +4,7 @@ import { useActionState } from 'react';
 import { MAX_DOCUMENT_BYTES } from '../../../lib/documents';
 import { deleteCvAction, uploadCvAction, type CvActionState } from './cv-actions';
 
-export function CvBox({ has, uploadedAt }: { has: boolean; uploadedAt?: string }) {
+export function CvBox({ has, uploadedAt, next }: { has: boolean; uploadedAt?: string; next?: string }) {
   const [state, action, pending] = useActionState<CvActionState, FormData>(uploadCvAction, {});
   return (
     <section className="panel" aria-labelledby="cv">
@@ -14,6 +14,7 @@ export function CvBox({ has, uploadedAt }: { has: boolean; uploadedAt?: string }
         ما تضمك للقايمة المختصرة، وكل مرة بتفتحها بتظهرلك في «مين شاف بياناتي».
       </p>
       <form action={action} className="form" aria-label="رفع السيرة الذاتية">
+        {next ? <input type="hidden" name="next" value={next} /> : null}
         <label htmlFor="cv-file">{has ? 'استبدلها' : 'ارفعها'} (PDF أو صورة، لحد 5 ميجا)</label>
         <input
           id="cv-file"

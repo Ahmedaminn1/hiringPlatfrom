@@ -33,7 +33,19 @@ export class ApplicationRepository extends BaseRepository {
     return this.scalar<unknown>('SELECT app.apply_form($1) AS v', [jobId]);
   }
 
-  apply(item: ApplyItem): Promise<ApplyOutcome> {
+  /** A candidate with no CV cannot apply: the platform asks for it before the first application. */
+  async hasCv(): Promise<boolean> {
+    return this.scalar<boolean>(
+      `SELECT EXISTS (SELECT 1 FROM app.candidate_files WHERE candidate_id = app.current_candidate() AND kind = 'cv') AS v`,
+    );
+  }
+
+  async apply(item: ApplyItem): Promise<ApplyOutcome> {
+    if (!(await this.hasCv())) return { outcome: 'rejected', application_id: null, replayed: false, reason: 'cv_required', problem_ids: null };
+    return this.applyChecked(item);
+  }
+
+  private applyChecked(item: ApplyItem): Promise<ApplyOutcome> {
     return this.one<ApplyOutcome>(
       `SELECT outcome, application_id, replayed, reason, problem_ids::text[] AS problem_ids
          FROM app.apply_to_job($1, $2, $3, $4, $5, $6::jsonb, $7::jsonb, $8::app.apply_method, $9)`,
