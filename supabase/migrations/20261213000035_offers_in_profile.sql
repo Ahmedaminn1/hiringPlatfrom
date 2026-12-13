@@ -59,12 +59,12 @@ END $$;
 -- عروض المرشح اللي داخل: اللي اتبعتت أو اتردّ عليها، مش المسودات.
 CREATE OR REPLACE FUNCTION app.my_offers()
 RETURNS TABLE (id uuid, application_id uuid, company_name text, title text, start_date date, salary_amount numeric,
-               salary_basis salary_basis, commission_text text, schedule_text text, probation_months smallint,
-               benefits_text text, expires_at timestamptz, sent_at timestamptz, status offer_status)
+               salary_basis app.salary_basis, commission_text text, schedule_text text, probation_months smallint,
+               benefits_text text, expires_at timestamptz, sent_at timestamptz, status app.offer_status)
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path = app, public, pg_temp AS $$
 SELECT o.id, o.application_id, co.name, o.title, o.start_date, o.salary_amount, o.salary_basis, o.commission_text,
        o.schedule_text, o.probation_months, o.benefits_text, o.expires_at, o.sent_at,
-       CASE WHEN o.status = 'sent' AND o.expires_at <= now() THEN 'expired'::offer_status ELSE o.status END
+       CASE WHEN o.status = 'sent' AND o.expires_at <= now() THEN 'expired'::app.offer_status ELSE o.status END
 FROM app.offer_letters o
 JOIN app.applications a ON a.id = o.application_id
 JOIN app.companies co ON co.id = o.company_id
