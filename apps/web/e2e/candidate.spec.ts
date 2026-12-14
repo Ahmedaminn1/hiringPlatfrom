@@ -302,3 +302,20 @@ test('a missed interview is answered from the profile', async ({ page }) => {
   await expect(page.getByRole('status').first()).toContainText('ردّك اتسجّل');
   await expect(page.getByRole('heading', { name: 'الشركة سجلت إنك ماحضرتش المقابلة' })).toHaveCount(0);
 });
+
+test('offers and interviews have their own clear sections in the profile, with a count in the menu', async ({ page }) => {
+  await signIn(page, `01097000${digits(3)}`, '/me/profile');
+  await expect(page.getByRole('heading', { name: /^عروض الشغل/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /^المقابلات/ })).toBeVisible();
+  await expect(page.getByText('لسه مفيش مقابلات مستنية ردّك')).toBeVisible();
+  await expect(page.locator('.inbox-banner')).toContainText('مستنيّك ردّك');
+  await page.locator('summary', { hasText: 'ملفي' }).click();
+  await expect(page.getByRole('link', { name: /^عروض الشغل/ })).toContainText('1');
+  await expect(page.getByRole('link', { name: /^المقابلات/ })).toBeVisible();
+});
+
+test('a candidate with nothing waiting sees the two sections empty, not missing', async ({ page }) => {
+  await signIn(page, phone(), '/me/profile');
+  await expect(page.getByText('لسه مفيش عروض مستنية ردّك')).toBeVisible();
+  await expect(page.getByText('لسه مفيش مقابلات مستنية ردّك')).toBeVisible();
+});

@@ -100,6 +100,25 @@ paths:
         '409': { description: العرض اتقبل أو اترفض بالفعل }
 
   # ------------------------------------------------------------------ candidate: offer link (no login)
+  /me/inbox:
+    get:
+      tags: [candidate-h90]
+      operationId: getMyInbox
+      x-roles: [candidate]
+      description: كام حاجة مستنية رد المرشح اللي داخل (عروض مفتوحة، مقترحات مقابلة، رد على غياب). للعدّاد في قايمة «ملفي».
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [offers, interviews, absences, total]
+                properties:
+                  offers: { type: integer }
+                  interviews: { type: integer }
+                  absences: { type: integer }
+                  total: { type: integer }
   /me/offers:
     get:
       tags: [candidate-h90]

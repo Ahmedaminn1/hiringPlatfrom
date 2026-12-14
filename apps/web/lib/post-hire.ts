@@ -63,6 +63,13 @@ export const getOfferByLink = (linkToken: string) => call<OfferForCandidate>(`/v
 export const respondToOffer = (linkToken: string, body: { accept: boolean; decline_reason?: string }) =>
   call<{ result: 'accepted' | 'declined' | 'expired' }>(`/v1/links/offers/${enc(linkToken)}/respond`, { method: 'POST', body });
 
+export interface Inbox {
+  offers: number;
+  interviews: number;
+  absences: number;
+  total: number;
+}
+export const getMyInbox = (token: string) => call<Inbox>('/v1/me/inbox', { token });
 export const listMyOffers = (token: string) => call<MyOffer[]>('/v1/me/offers', { token });
 export const respondToMyOffer = (id: string, body: { accept: boolean; decline_reason?: string }, token: string) =>
   call<{ result: 'accepted' | 'declined' | 'expired' }>(`/v1/me/offers/${enc(id)}/respond`, { method: 'POST', token, body });

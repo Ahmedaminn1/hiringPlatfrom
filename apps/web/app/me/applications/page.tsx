@@ -106,6 +106,16 @@ export default async function MyApplications({ searchParams }: { searchParams: P
                 <p className="company">{a.job.company_name ?? 'شركة غير معلنة'}</p>
                 <p className="status">{a.status_label_ar}</p>
                 <Progress status={a.status} />
+                {a.status === 'offer' ? (
+                  <Link className="button secondary" href="/me/profile#offers">
+                    شوف العرض واردّ عليه
+                  </Link>
+                ) : null}
+                {a.status === 'interview_scheduled' ? (
+                  <Link className="button secondary" href="/me/profile#interviews">
+                    شوف المقابلات
+                  </Link>
+                ) : null}
                 {a.submitted_at ? <p className="facts">اتبعت {dateLabel(a.submitted_at)}</p> : null}
                 <p className="crumb">
                   <Link href={`/me/applications/${a.id}/talent-pool`}>بنك مواهب الشركة</Link>
