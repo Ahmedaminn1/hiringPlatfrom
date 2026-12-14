@@ -16,6 +16,7 @@ import { LangProvider } from '../lib/i18n/client';
 import { getLangAndT } from '../lib/i18n/server';
 import { AccountMenu } from './account-menu';
 import { LangSwitch } from './lang-switch';
+import { NotificationBell } from './notification-bell';
 import { ThemeToggle } from './theme-toggle';
 import { LogoMark, Wordmark } from './logo';
 import { NavLink } from './nav-link';
@@ -57,7 +58,6 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
               <NavLink href="/jobs">{t('الوظايف')}</NavLink>
               <NavLink href="/internships">{t('التدريب')}</NavLink>
               <NavLink href="/me/applications">{t('طلباتي')}</NavLink>
-              <NavLink href="/employer">{t('للشركات')}</NavLink>
               {signedIn ? (
                 <AccountMenu offers={inbox.offers} interviews={inbox.interviews + inbox.absences} />
               ) : (
@@ -65,6 +65,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                   {t('دخول')}
                 </NavLink>
               )}
+              {signedIn ? <NotificationBell initial={inbox} /> : null}
               <LangSwitch lang={lang} />
               <ThemeToggle />
             </nav>
