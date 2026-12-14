@@ -861,6 +861,7 @@ html body .market a {
   align-items: center;
   min-block-size: 44px;
   min-inline-size: 44px;
+}
 
 /* ---------- dark-mode contrast fixes found by the page scan ---------- */
 html body .inbox-banner {
