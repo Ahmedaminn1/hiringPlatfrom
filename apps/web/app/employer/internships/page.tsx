@@ -4,44 +4,50 @@ import { dateLabel, numberLabel } from '../../../lib/labels';
 import { INTERNSHIP_STATUS, listInternships } from '../../../lib/internships';
 import { Unavailable } from '../../../lib/page-state';
 import { requireStaffToken } from '../../../lib/staff-session';
+import { getLangAndT } from '../../../lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'التدريب المدفوع — وظفني' };
+export async function generateMetadata() {
+  const { t } = await getLangAndT();
+  return { title: t('التدريب المدفوع — وظفني') };
+}
 
 const HERE = '/employer/internships';
 
 export default async function Internships({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const loc = await getLangAndT();
+  const { t } = loc;
   const sp = await searchParams;
   const { data, forbidden } = await loadForPage(listInternships(await requireStaffToken(HERE)), HERE);
   return (
     <main className="wide">
       <div className="page-head">
-        <h1>التدريب المدفوع</h1>
+        <h1>{t('التدريب المدفوع')}</h1>
         <Link className="button" href={`${HERE}/new`}>
-          + تدريب جديد
+          {t('+ تدريب جديد')}
         </Link>
       </div>
       <p className="crumb">
-        <Link href={`${HERE}/tracker`}>متابعة المتدربين</Link>
+        <Link href={`${HERE}/tracker`}>{t('متابعة المتدربين')}</Link>
       </p>
       {sp.published ? (
         <p className="notice" role="status">
-          نشرنا التدريب.
+          {t('نشرنا التدريب.')}
         </p>
       ) : null}
       {sp.saved ? (
         <p className="notice" role="status">
-          حفظنا التدريب كمسودة.
+          {t('حفظنا التدريب كمسودة.')}
         </p>
       ) : null}
       {!data ? (
-        <Unavailable here={HERE} forbidden={forbidden} what="التدريبات" />
+        <Unavailable here={HERE} forbidden={forbidden} what={t('التدريبات')} />
       ) : data.length === 0 ? (
         <section className="state" aria-live="polite">
-          <p>لسه معندكوش تدريبات.</p>
+          <p>{t('لسه معندكوش تدريبات.')}</p>
         </section>
       ) : (
-        <ul className="panel rows" aria-label="التدريبات">
+        <ul className="panel rows" aria-label={t('التدريبات')}>
           {data.map((i) => (
             <li key={i.id} className="row-head">
               <div>
@@ -51,14 +57,14 @@ export default async function Internships({ searchParams }: { searchParams: Prom
                   </Link>
                 </h2>
                 <p className="hint">
-                  يبدأ {dateLabel(i.starts_on)} · {numberLabel(i.weeks)} أسابيع · {numberLabel(i.seats)} أماكن ·{' '}
-                  {numberLabel(i.stipend_monthly)} جنيه في الشهر
+                  {t('يبدأ {date}', { date: dateLabel(i.starts_on, loc) ?? '' })} · {t('{n} أسابيع', { n: numberLabel(i.weeks, loc) })} ·{' '}
+                  {t('{n} أماكن', { n: numberLabel(i.seats, loc) })} · {t('{n} جنيه في الشهر', { n: numberLabel(i.stipend_monthly, loc) })}
                 </p>
               </div>
-              <span className={`pill ${i.status === 'published' ? 'on' : 'off'}`}>{INTERNSHIP_STATUS[i.status]}</span>
+              <span className={`pill ${i.status === 'published' ? 'on' : 'off'}`}>{t(INTERNSHIP_STATUS[i.status])}</span>
               {i.status === 'draft' ? (
                 <Link className="button secondary" href={`${HERE}/${i.id}/edit`}>
-                  عدّل
+                  {t('عدّل')}
                 </Link>
               ) : null}
             </li>

@@ -1,3 +1,4 @@
+import { msg } from '../../../../../lib/i18n/lang';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ApiError } from '../../../../../lib/api';
@@ -7,18 +8,22 @@ import { BASIS, listOffers, type Offer } from '../../../../../lib/post-hire';
 import { requireStaffToken } from '../../../../../lib/staff-session';
 import { withdrawOfferAction } from './actions';
 import { OfferForm } from './offer-form';
+import { getLangAndT } from '../../../../../lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'خطاب العرض — وظفني' };
+export async function generateMetadata() {
+  const { t } = await getLangAndT();
+  return { title: t('خطاب العرض — وظفني') };
+}
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const STATUS: Record<Offer['status'], string> = {
-  draft: 'مسودة',
-  sent: 'اتبعت، مستنيين الرد',
-  accepted: 'المرشح قبل العرض',
-  declined: 'المرشح اعتذر',
-  expired: 'انتهى من غير رد',
-  withdrawn: 'اتسحب',
+  draft: msg('مسودة'),
+  sent: msg('اتبعت، مستنيين الرد'),
+  accepted: msg('المرشح قبل العرض'),
+  declined: msg('المرشح اعتذر'),
+  expired: msg('انتهى من غير رد'),
+  withdrawn: msg('اتسحب'),
 };
 
 export default async function OfferPage({
@@ -28,6 +33,8 @@ export default async function OfferPage({
   params: Promise<{ id: string }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  const loc = await getLangAndT();
+  const { t } = loc;
   const { id } = await params;
   if (!UUID.test(id)) notFound();
   const sp = await searchParams;
@@ -48,35 +55,35 @@ export default async function OfferPage({
   return (
     <main className="wide">
       <p className="crumb">
-        <Link href={`/employer/applications/${id}`}>← ملف المتقدم</Link>
+        <Link href={`/employer/applications/${id}`}>{t('← ملف المتقدم')}</Link>
       </p>
-      <h1>خطاب عرض — {application.candidate_display_name}</h1>
+      <h1>{t('خطاب عرض — {name}', { name: application.candidate_display_name })}</h1>
       {sp.saved ? (
         <p className="notice" role="status">
-          حفظنا المسودة.
+          {t('حفظنا المسودة.')}
         </p>
       ) : null}
       {sp.sent ? (
         <p className={sp.sent === 'nosms' ? 'error' : 'notice'} role="status">
           {sp.sent === 'nosms'
-            ? 'العرض اتسجّل بس الرسالة ماراحتش. اسحبه وابعته تاني.'
-            : 'العرض ظهر في ملف المرشح على وظفني، وهيشوفه ويرد عليه من هناك.'}
+            ? t('العرض اتسجّل بس الرسالة ماراحتش. اسحبه وابعته تاني.')
+            : t('العرض ظهر في ملف المرشح على وظفني، وهيشوفه ويرد عليه من هناك.')}
         </p>
       ) : null}
       {sp.withdrawn ? (
         <p className="notice" role="status">
-          سحبنا العرض.
+          {t('سحبنا العرض.')}
         </p>
       ) : null}
       {sp.problem ? (
         <p className="error" role="alert">
-          مقدرناش نكمّل. جرّب تاني.
+          {t('مقدرناش نكمّل. جرّب تاني.')}
         </p>
       ) : null}
 
       {!offers ? (
         <p className="error" role="alert">
-          مقدرناش نحمّل العرض دلوقتي. جرّب تاني.
+          {t('مقدرناش نحمّل العرض دلوقتي. جرّب تاني.')}
         </p>
       ) : !open || open.status === 'draft' ? (
         <OfferForm key={open?.id ?? 'new'} applicationId={id} name={application.candidate_display_name} draft={open} />
@@ -84,24 +91,29 @@ export default async function OfferPage({
         <section className="panel">
           <div className="row-head">
             <h2>{open.title}</h2>
-            <span className="pill on">{STATUS[open.status]}</span>
+            <span className="pill on">{t(STATUS[open.status])}</span>
           </div>
           <ul className="terms">
-            <li>البداية: {dateLabel(open.start_date)}</li>
+            <li>{t('البداية: {date}', { date: dateLabel(open.start_date, loc) ?? '' })}</li>
             <li>
-              المرتب: {numberLabel(open.salary_amount)} جنيه ({BASIS[open.salary_basis]})
+              {t('المرتب: {amount} جنيه ({basis})', {
+                amount: numberLabel(open.salary_amount, loc),
+                basis: t(BASIS[open.salary_basis] ?? ''),
+              })}
             </li>
-            <li>المواعيد: {open.schedule_text}</li>
-            {open.status === 'sent' && open.expires_at ? <li>العرض سارٍ لحد {dateLabel(open.expires_at)}</li> : null}
+            <li>{t('المواعيد: {text}', { text: open.schedule_text })}</li>
+            {open.status === 'sent' && open.expires_at ? (
+              <li>{t('العرض سارٍ لحد {date}', { date: dateLabel(open.expires_at, loc) ?? '' })}</li>
+            ) : null}
           </ul>
           {open.status === 'sent' ? (
             <details className="withdraw">
-              <summary>سحب العرض</summary>
+              <summary>{t('سحب العرض')}</summary>
               <form action={withdrawOfferAction}>
                 <input type="hidden" name="application_id" value={id} />
                 <input type="hidden" name="offer_id" value={open.id} />
                 <button className="button secondary" type="submit">
-                  أيوه، اسحب العرض
+                  {t('أيوه، اسحب العرض')}
                 </button>
               </form>
             </details>
@@ -111,11 +123,11 @@ export default async function OfferPage({
 
       {past.length ? (
         <section className="panel" aria-labelledby="past">
-          <h2 id="past">عروض سابقة</h2>
+          <h2 id="past">{t('عروض سابقة')}</h2>
           <ul className="rows">
             {past.map((o) => (
               <li key={o.id}>
-                {o.title} — {STATUS[o.status]}
+                {o.title} — {t(STATUS[o.status])}
               </li>
             ))}
           </ul>

@@ -1,3 +1,4 @@
+import { msg } from '../../../../../lib/i18n/lang';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { unwrapForCompanyPage } from '../../../../../lib/company';
@@ -7,11 +8,15 @@ import { requireStaffToken } from '../../../../../lib/staff-session';
 import { EmployeeFlash } from '../../flash';
 import { UUID } from '../../staff-act';
 import { addDocumentAction, addTaskAction, itemAction } from './actions';
+import { getLangAndT } from '../../../../../lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'استلام موظف — وظفني' };
+export async function generateMetadata() {
+  const { t } = await getLangAndT();
+  return { title: t('استلام موظف — وظفني') };
+}
 
-const WHO = { employee: 'الموظف', company: 'الشركة', manager: 'المدير' } as const;
+const WHO = { employee: msg('الموظف'), company: msg('الشركة'), manager: msg('المدير') } as const;
 const done = (i: OnboardingItem) => i.status === 'accepted' || i.status === 'done';
 
 export default async function Onboarding({
@@ -21,6 +26,8 @@ export default async function Onboarding({
   params: Promise<{ id: string }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  const loc = await getLangAndT();
+  const { t } = loc;
   const { id } = await params;
   if (!UUID.test(id)) notFound();
   const sp = await searchParams;
@@ -46,26 +53,24 @@ export default async function Onboarding({
   return (
     <main className="wide">
       <p className="crumb">
-        <Link href="/employer/employees">← الموظفين الجداد</Link>
+        <Link href="/employer/employees">{t('← الموظفين الجداد')}</Link>
       </p>
       <h1>
-        استلام {employee.full_name} · {employee.job_title}
+        {t('استلام {name}', { name: employee.full_name })} · {employee.job_title}
       </h1>
-      <p>أول يوم: {dateLabel(employee.start_date)}</p>
+      <p>{t('أول يوم: {date}', { date: dateLabel(employee.start_date, loc) ?? '' })}</p>
       {items.length ? (
         <>
-          <p>
-            الاستلام: {numberLabel(finished)} من {numberLabel(items.length)}
-          </p>
-          <progress value={finished} max={items.length} aria-label="تقدم الاستلام" />
+          <p>{t('الاستلام: {done} من {total}', { done: numberLabel(finished, loc), total: numberLabel(items.length, loc) })}</p>
+          <progress value={finished} max={items.length} aria-label={t('تقدم الاستلام')} />
         </>
       ) : null}
-      <EmployeeFlash sp={sp} done="اتسجّل." />
+      <EmployeeFlash sp={sp} done={t('اتسجّل.')} />
 
       <div className="pair">
         <section className="panel" aria-labelledby="docs">
-          <h2 id="docs">مستندات من الموظف</h2>
-          {documents.length === 0 ? <p className="hint">مفيش مستندات مطلوبة.</p> : null}
+          <h2 id="docs">{t('مستندات من الموظف')}</h2>
+          {documents.length === 0 ? <p className="hint">{t('مفيش مستندات مطلوبة.')}</p> : null}
           <ul className="rows">
             {documents.map((i) => (
               <li key={i.id} className="row-head">
@@ -73,25 +78,25 @@ export default async function Onboarding({
                   <h3>{i.title}</h3>
                   {i.reject_note ? <p className="hint">{i.reject_note}</p> : null}
                 </div>
-                <span className={`pill ${done(i) ? 'on' : 'off'}`}>{ITEM_STATUS[i.status]}</span>
+                <span className={`pill ${done(i) ? 'on' : 'off'}`}>{t(ITEM_STATUS[i.status])}</span>
                 {i.status === 'uploaded' || i.status === 'accepted' ? (
                   <form action={`/employer/employees/documents/${i.id}?employee=${id}`} method="post">
                     <button className="button secondary" type="submit" aria-label={`نزّل: ${i.title}`}>
-                      نزّل
+                      {t('نزّل')}
                     </button>
                   </form>
                 ) : null}
                 {i.status === 'uploaded' ? (
                   <>
-                    {button(i, 'accepted', 'اقبل')}
+                    {button(i, 'accepted', t('اقبل'))}
                     <form action={itemAction} className="inline-form">
                       <input type="hidden" name="employee" value={id} />
                       <input type="hidden" name="item" value={i.id} />
                       <input type="hidden" name="status" value="rejected" />
-                      <label htmlFor={`n-${i.id}`}>سبب الرفض</label>
+                      <label htmlFor={`n-${i.id}`}>{t('سبب الرفض')}</label>
                       <input id={`n-${i.id}`} name="reject_note" type="text" maxLength={200} />
                       <button className="button secondary" type="submit" aria-label={`ارفض: ${i.title}`}>
-                        ارفض
+                        {t('ارفض')}
                       </button>
                     </form>
                   </>
@@ -100,58 +105,59 @@ export default async function Onboarding({
             ))}
           </ul>
           {employee.source === 'external' ? (
-            <p className="hint">الموظف ده اتضاف من بره المنصة، فمش هيقدر يرفع من حسابه.</p>
+            <p className="hint">{t('الموظف ده اتضاف من بره المنصة، فمش هيقدر يرفع من حسابه.')}</p>
           ) : (
-            <p className="hint">الموظف بيرفع من «طلباتي» ثم «استلامي».</p>
+            <p className="hint">{t('الموظف بيرفع من «طلباتي» ثم «استلامي».')}</p>
           )}
           <form action={addDocumentAction} className="form">
             <input type="hidden" name="employee" value={id} />
-            <label htmlFor="doc-title">اطلب مستند</label>
+            <label htmlFor="doc-title">{t('اطلب مستند')}</label>
             <input id="doc-title" name="title" type="text" maxLength={120} />
             <label className="check">
-              <input type="checkbox" name="sensitive" /> حساس (صاحب الشركة والتوظيف بس)
+              <input type="checkbox" name="sensitive" /> {t('حساس (صاحب الشركة والتوظيف بس)')}
             </label>
             <button className="button secondary" type="submit">
-              أضف المستند
+              {t('أضف المستند')}
             </button>
           </form>
         </section>
 
         <section className="panel" aria-labelledby="tasks">
-          <h2 id="tasks">مهام على الشركة</h2>
-          {tasks.length === 0 ? <p className="hint">مفيش مهام.</p> : null}
+          <h2 id="tasks">{t('مهام على الشركة')}</h2>
+          {tasks.length === 0 ? <p className="hint">{t('مفيش مهام.')}</p> : null}
           <ul className="rows">
             {tasks.map((i) => (
               <li key={i.id} className="row-head">
                 <div>
                   <h3>{i.title}</h3>
-                  <p className="hint">{WHO[i.assignee]}</p>
+                  <p className="hint">{t(WHO[i.assignee])}</p>
                 </div>
-                <span className={`pill ${done(i) ? 'on' : 'off'}`}>{ITEM_STATUS[i.status]}</span>
-                {done(i) ? button(i, 'pending', 'رجّعها') : button(i, 'done', 'خلصت')}
+                <span className={`pill ${done(i) ? 'on' : 'off'}`}>{t(ITEM_STATUS[i.status])}</span>
+                {done(i) ? button(i, 'pending', t('رجّعها')) : button(i, 'done', t('خلصت'))}
               </li>
             ))}
           </ul>
           <form action={addTaskAction} className="form">
             <input type="hidden" name="employee" value={id} />
-            <label htmlFor="title">مهمة جديدة</label>
+            <label htmlFor="title">{t('مهمة جديدة')}</label>
             <input id="title" name="title" type="text" maxLength={120} />
-            <label htmlFor="assignee">على مين</label>
+            <label htmlFor="assignee">{t('على مين')}</label>
             <select id="assignee" name="assignee" defaultValue="company">
-              <option value="company">الشركة</option>
-              <option value="manager">المدير</option>
+              <option value="company">{t('الشركة')}</option>
+              <option value="manager">{t('المدير')}</option>
             </select>
             <button className="button secondary" type="submit">
-              أضف المهمة
+              {t('أضف المهمة')}
             </button>
           </form>
         </section>
       </div>
       <p className="notice">
-        لما الاستلام يكمل، الموظف بيدخل فترة التجربة أوتوماتيك. <Link href={`/employer/employees/${id}/probation`}>شوف فترة التجربة</Link>
+        {t('لما الاستلام يكمل، الموظف بيدخل فترة التجربة أوتوماتيك.')}{' '}
+        <Link href={`/employer/employees/${id}/probation`}>{t('شوف فترة التجربة')}</Link>
       </p>
       <p className="crumb">
-        <Link href="/employer/employees/template">عدّل قالب الاستلام</Link>
+        <Link href="/employer/employees/template">{t('عدّل قالب الاستلام')}</Link>
       </p>
     </main>
   );

@@ -4,6 +4,7 @@ import { useActionState } from 'react';
 import { keepFields } from '../../../lib/keep-fields';
 import { dateTimeLabel } from '../../../lib/labels';
 import { createCompanyAction, type CreateCompanyState } from './actions';
+import { useLoc } from '../../../lib/i18n/client';
 
 export interface Prefill {
   lead_id?: string;
@@ -13,19 +14,21 @@ export interface Prefill {
 }
 
 export function CompanyForm({ prefill }: { prefill: Prefill }) {
+  const loc = useLoc();
+  const { t } = loc;
   const [state, action, pending] = useActionState<CreateCompanyState, FormData>(createCompanyAction, {});
 
   if (state.created) {
     const { name, email, link, expires } = state.created;
     return (
-      <section className="notice" aria-label="الشركة اتعملت">
-        <p role="status">اتعملت «{name}».</p>
-        <label htmlFor="setup-link">لينك عمل الباسورد — ابعته لـ {email} بس</label>
+      <section className="notice" aria-label={t('الشركة اتعملت')}>
+        <p role="status">{t('اتعملت «{name}».', { name })}</p>
+        <label htmlFor="setup-link">{t('لينك عمل الباسورد — ابعته لـ {email} بس', { email })}</label>
         <input id="setup-link" className="link-box" type="text" readOnly dir="ltr" value={link} onFocus={(e) => e.target.select()} />
-        <p>انسخه دلوقتي: مش هيظهر تاني. بيشتغل مرة واحدة لحد {dateTimeLabel(expires)}.</p>
+        <p>{t('انسخه دلوقتي: مش هيظهر تاني. بيشتغل مرة واحدة لحد {date}.', { date: dateTimeLabel(expires, loc) ?? '' })}</p>
         {/* A full load, so the form starts empty and the link is gone. */}
         <a className="button secondary" href="/admin/companies">
-          شركة تانية
+          {t('شركة تانية')}
         </a>
       </section>
     );
@@ -43,13 +46,13 @@ export function CompanyForm({ prefill }: { prefill: Prefill }) {
   return (
     <form action={action} onSubmit={keepFields(action)} className="form" noValidate>
       {prefill.lead_id ? <input type="hidden" name="lead_id" value={prefill.lead_id} /> : null}
-      <label htmlFor="name">اسم الشركة</label>
+      <label htmlFor="name">{t('اسم الشركة')}</label>
       <input {...field('name')} type="text" maxLength={200} />
-      <label htmlFor="industry">مجال الشغل (اختياري)</label>
+      <label htmlFor="industry">{t('مجال الشغل (اختياري)')}</label>
       <input id="industry" name="industry" type="text" maxLength={120} />
-      <label htmlFor="owner_name">اسم صاحب الحساب</label>
+      <label htmlFor="owner_name">{t('اسم صاحب الحساب')}</label>
       <input {...field('owner_name')} type="text" maxLength={120} />
-      <label htmlFor="owner_email">إيميله</label>
+      <label htmlFor="owner_email">{t('إيميله')}</label>
       <input {...field('owner_email')} type="email" dir="ltr" autoComplete="off" />
       {state.error ? (
         <p id="company-error" className="error" role="alert">
@@ -57,7 +60,7 @@ export function CompanyForm({ prefill }: { prefill: Prefill }) {
         </p>
       ) : null}
       <button className="button" type="submit" disabled={pending}>
-        {pending ? 'بنعمل الشركة…' : 'اعمل الشركة'}
+        {pending ? t('بنعمل الشركة…') : t('اعمل الشركة')}
       </button>
     </form>
   );

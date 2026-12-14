@@ -1,39 +1,46 @@
+import { msg } from '../../../lib/i18n/lang';
 import { getReports } from '../../../lib/admin';
 import { loadForAdmin } from '../../../lib/admin-page';
 import { dateTimeLabel, reportReasonLabel } from '../../../lib/labels';
 import { Outcome } from '../outcome';
 import { decideReportAction } from './actions';
+import { getLangAndT } from '../../../lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'البلاغات — وظفني', robots: { index: false, follow: false } };
+export async function generateMetadata() {
+  const { t } = await getLangAndT();
+  return { title: t('البلاغات — وظفني'), robots: { index: false, follow: false } };
+}
 
-const TARGETS: Record<string, string> = { job: 'وظيفة', company: 'شركة', candidate: 'مرشح' };
+const TARGETS: Record<string, string> = { job: msg('وظيفة'), company: msg('شركة'), candidate: msg('مرشح') };
 
 export default async function Reports({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const loc = await getLangAndT();
+  const { t } = loc;
   const sp = await searchParams;
   const all = await loadForAdmin('/admin/reports', getReports);
   const open = all?.filter((r) => r.status !== 'decided') ?? [];
   return (
     <main>
-      <h1>البلاغات</h1>
-      <Outcome sp={sp} done="القرار اتسجّل." />
+      <h1>{t('البلاغات')}</h1>
+      <Outcome sp={sp} done={t('القرار اتسجّل.')} />
       {!all ? (
         <p className="error" role="alert">
-          مقدرناش نحمّل البلاغات دلوقتي. جرّب تاني.
+          {t('مقدرناش نحمّل البلاغات دلوقتي. جرّب تاني.')}
         </p>
       ) : open.length === 0 ? (
-        <p className="hint">مفيش بلاغات مفتوحة.</p>
+        <p className="hint">{t('مفيش بلاغات مفتوحة.')}</p>
       ) : (
         <ul className="plain">
           {open.map((r) => (
             <li key={r.id} className="job">
               <h2>
-                {TARGETS[r.target_kind] ?? r.target_kind}: {reportReasonLabel(r.reason_code)}
+                {t(TARGETS[r.target_kind] ?? r.target_kind)}: {t(reportReasonLabel(r.reason_code))}
               </h2>
               <p>
-                {r.priority === 1 ? 'أولوية عالية. ' : ''}
-                {r.overdue ? 'متأخر. ' : ''}
-                {dateTimeLabel(r.created_at)}
+                {r.priority === 1 ? `${t('أولوية عالية.')} ` : ''}
+                {r.overdue ? `${t('متأخر.')} ` : ''}
+                {dateTimeLabel(r.created_at, loc)}
               </p>
               {r.body ? <p>{r.body}</p> : null}
               {/* The API gives only ids for what was reported. */}
@@ -42,13 +49,13 @@ export default async function Reports({ searchParams }: { searchParams: Promise<
               </p>
               <form action={decideReportAction} className="form">
                 <input type="hidden" name="id" value={r.id} />
-                <label htmlFor={`n-${r.id}`}>سبب القرار</label>
+                <label htmlFor={`n-${r.id}`}>{t('سبب القرار')}</label>
                 <textarea id={`n-${r.id}`} name="note" rows={3} required minLength={10} maxLength={2000} />
                 <button className="button" type="submit" name="decision" value="upheld">
-                  البلاغ صحيح
+                  {t('البلاغ صحيح')}
                 </button>
                 <button className="button secondary" type="submit" name="decision" value="dismissed">
-                  ارفض البلاغ
+                  {t('ارفض البلاغ')}
                 </button>
               </form>
             </li>

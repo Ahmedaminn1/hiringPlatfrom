@@ -1,27 +1,40 @@
 import Link from 'next/link';
 import { loadForPage } from '../../../lib/company';
-import { dateLabel, numberLabel } from '../../../lib/labels';
+import { dateLabel, numberLabel, type Loc } from '../../../lib/labels';
 import { Unavailable } from '../../../lib/page-state';
 import { EMPLOYEE_STATUS, listEmployees, type Employee } from '../../../lib/post-hire';
 import { requireStaffToken } from '../../../lib/staff-session';
 import { AddEmployeeForm } from './add-form';
+import { getLangAndT } from '../../../lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'الموظفين الجداد — وظفني' };
+export async function generateMetadata() {
+  const { t } = await getLangAndT();
+  return { title: t('الموظفين الجداد — وظفني') };
+}
 
 const HERE = '/employer/employees';
 const TABS = ['onboarding', 'probation', 'confirmed'] as const;
 
-function nextStep(e: Employee): string {
+function nextStep(e: Employee, loc: Loc): string {
+  const { t } = loc;
   const review = /^review_due_(\d+)$/.exec(e.next_action ?? '')?.[1];
-  if (review) return `تقييم يوم ${numberLabel(Number(review))}${e.next_action_due ? ` — ${dateLabel(e.next_action_due)}` : ''}`;
+  if (review) {
+    const due = e.next_action_due ? ` — ${dateLabel(e.next_action_due, loc)}` : '';
+    return `${t('تقييم يوم {n}', { n: numberLabel(Number(review), loc) })}${due}`;
+  }
   if (e.next_action === 'docs_missing') {
-    return `الاستلام: ${numberLabel(e.onboarding_progress.done)} من ${numberLabel(e.onboarding_progress.total)}`;
+    return t('الاستلام: {done} من {total}', {
+      done: numberLabel(e.onboarding_progress.done, loc),
+      total: numberLabel(e.onboarding_progress.total, loc),
+    });
   }
   return '—';
 }
 
 export default async function Employees({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const loc = await getLangAndT();
+  const { t } = loc;
   const sp = await searchParams;
   const token = await requireStaffToken(HERE);
   const { data, forbidden } = await loadForPage(listEmployees(token), HERE);
@@ -31,45 +44,45 @@ export default async function Employees({ searchParams }: { searchParams: Promis
 
   return (
     <main className="wide">
-      <p className="kicker">من التعيين لأول 90 يوم</p>
-      <h1>الموظفين الجداد</h1>
-      <p>كل اللي اتعيّنوا من المنصة، من خطاب العرض لحد قرار التثبيت.</p>
+      <p className="kicker">{t('من التعيين لأول 90 يوم')}</p>
+      <h1>{t('الموظفين الجداد')}</h1>
+      <p>{t('كل اللي اتعيّنوا من المنصة، من خطاب العرض لحد قرار التثبيت.')}</p>
       <p className="crumb">
-        <Link href="/employer/employees/template">قالب الاستلام</Link>
+        <Link href="/employer/employees/template">{t('قالب الاستلام')}</Link>
       </p>
       {sp.added ? (
         <p className="notice" role="status">
-          أضفنا الموظف.
+          {t('أضفنا الموظف.')}
         </p>
       ) : null}
       {!data ? (
-        <Unavailable here={HERE} forbidden={forbidden} what="الموظفين" />
+        <Unavailable here={HERE} forbidden={forbidden} what={t('الموظفين')} />
       ) : (
         <>
           <dl className="metrics">
-            {TABS.map((t) => (
-              <div key={t} className="metric">
-                <dt>{EMPLOYEE_STATUS[t]}</dt>
-                <dd>{numberLabel(data.counts[t] ?? 0)}</dd>
+            {TABS.map((tab) => (
+              <div key={tab} className="metric">
+                <dt>{t(EMPLOYEE_STATUS[tab])}</dt>
+                <dd>{numberLabel(data.counts[tab] ?? 0, loc)}</dd>
               </div>
             ))}
           </dl>
-          <nav className="filters" aria-label="مرحلة الموظف">
+          <nav className="filters" aria-label={t('مرحلة الموظف')}>
             <Link href={HERE} aria-current={show ? undefined : 'page'}>
-              الكل ({numberLabel(total)})
+              {t('الكل ({n})', { n: numberLabel(total, loc) })}
             </Link>
-            {TABS.map((t) => (
-              <Link key={t} href={`${HERE}?show=${t}`} aria-current={show === t ? 'page' : undefined}>
-                {EMPLOYEE_STATUS[t]} ({numberLabel(data.counts[t] ?? 0)})
+            {TABS.map((tab) => (
+              <Link key={tab} href={`${HERE}?show=${tab}`} aria-current={show === tab ? 'page' : undefined}>
+                {t(EMPLOYEE_STATUS[tab])} ({numberLabel(data.counts[tab] ?? 0, loc)})
               </Link>
             ))}
           </nav>
           {rows.length === 0 ? (
             <section className="state" aria-live="polite">
-              <p>{show ? 'مفيش حد في المرحلة دي.' : 'لسه مفيش موظفين. لما مرشح يقبل عرض هيظهر هنا.'}</p>
+              <p>{show ? t('مفيش حد في المرحلة دي.') : t('لسه مفيش موظفين. لما مرشح يقبل عرض هيظهر هنا.')}</p>
             </section>
           ) : (
-            <ul className="panel rows people" aria-label="الموظفين">
+            <ul className="panel rows people" aria-label={t('الموظفين')}>
               {rows.map((e) => (
                 <li key={e.id}>
                   <span className="avatar round" aria-hidden="true">
@@ -83,18 +96,20 @@ export default async function Employees({ searchParams }: { searchParams: Promis
                     </h2>
                     <p className="hint">
                       {e.job_title}
-                      {e.source === 'external' ? ' · من بره المنصة' : ''}
+                      {e.source === 'external' ? ` · ${t('من بره المنصة')}` : ''}
                     </p>
                   </div>
-                  <span className={`pill ${e.status === 'confirmed' ? 'on' : 'off'}`}>{EMPLOYEE_STATUS[e.status]}</span>
-                  <p className="hint">{e.probation_day ? `يوم ${numberLabel(e.probation_day)} من التجربة` : dateLabel(e.start_date)}</p>
-                  <p>{nextStep(e)}</p>
+                  <span className={`pill ${e.status === 'confirmed' ? 'on' : 'off'}`}>{t(EMPLOYEE_STATUS[e.status])}</span>
+                  <p className="hint">
+                    {e.probation_day ? t('يوم {n} من التجربة', { n: numberLabel(e.probation_day, loc) }) : dateLabel(e.start_date, loc)}
+                  </p>
+                  <p>{nextStep(e, loc)}</p>
                 </li>
               ))}
             </ul>
           )}
           <details className="panel">
-            <summary className="add-summary">+ أضف موظف من بره المنصة</summary>
+            <summary className="add-summary">{t('+ أضف موظف من بره المنصة')}</summary>
             <AddEmployeeForm />
           </details>
         </>

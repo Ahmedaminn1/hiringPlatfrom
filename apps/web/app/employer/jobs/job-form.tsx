@@ -1,30 +1,34 @@
 'use client';
 
+import { msg } from '../../../lib/i18n/lang';
 import { useActionState, useEffect, useRef } from 'react';
 import { CATEGORY_LABELS, MUST_ROWS, NICE_ROWS, QUESTION_ROWS, type FormValues } from '../../../lib/job-form';
 import { keepFields } from '../../../lib/keep-fields';
 import { saveJob, type JobFormState } from './actions';
+import { useLoc } from '../../../lib/i18n/client';
 
 const EMPLOYMENT = [
-  ['full_time', 'دوام كامل'],
-  ['part_time', 'دوام جزئي'],
-  ['freelance', 'عمل حر'],
-  ['internship', 'تدريب'],
+  ['full_time', msg('دوام كامل')],
+  ['part_time', msg('دوام جزئي')],
+  ['freelance', msg('عمل حر')],
+  ['internship', msg('تدريب')],
 ];
 const WORKPLACE = [
-  ['onsite', 'من مقر الشركة'],
-  ['remote', 'عن بُعد'],
-  ['hybrid', 'هجين'],
+  ['onsite', msg('من مقر الشركة')],
+  ['remote', msg('عن بُعد')],
+  ['hybrid', msg('هجين')],
 ];
 const SHIFT = [
-  ['none', 'من غير ورديات'],
-  ['morning_evening', 'صباحي ومسائي'],
-  ['rotating', 'ورديات متغيرة'],
+  ['none', msg('من غير ورديات')],
+  ['morning_evening', msg('صباحي ومسائي')],
+  ['rotating', msg('ورديات متغيرة')],
 ];
-const DAYS = ['الأحد', 'الإثنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة', 'السبت'];
+const DAYS = [msg('الأحد'), msg('الإثنين'), msg('التلات'), msg('الأربع'), msg('الخميس'), msg('الجمعة'), msg('السبت')];
 const range = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
 
 export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
+  const loc = useLoc();
+  const { t } = loc;
   const [state, action, pending] = useActionState<JobFormState, FormData>(saveJob, { errors: {} });
   const v = state.values ?? initial;
   const str = (k: string) => {
@@ -64,25 +68,25 @@ export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
         </p>
       ) : null}
 
-      <h2 className="step-title">١. الوظيفة</h2>
-      <label htmlFor="category">القطاع</label>
+      <h2 className="step-title">{t('١. الوظيفة')}</h2>
+      <label htmlFor="category">{t('القطاع')}</label>
       <select id="category" name="category" defaultValue={str('category')} {...invalid('category')}>
         <option value="" disabled>
-          اختار القطاع
+          {t('اختار القطاع')}
         </option>
         {Object.entries(CATEGORY_LABELS).map(([c, l]) => (
           <option key={c} value={c}>
-            {l}
+            {t(l ?? '')}
           </option>
         ))}
       </select>
       <Err k="category" />
 
-      <label htmlFor="title">مسمى الوظيفة</label>
+      <label htmlFor="title">{t('مسمى الوظيفة')}</label>
       <input id="title" name="title" type="text" maxLength={120} defaultValue={str('title')} {...invalid('title')} />
       <Err k="title" />
 
-      <label htmlFor="description">وصف الوظيفة</label>
+      <label htmlFor="description">{t('وصف الوظيفة')}</label>
       <textarea
         id="description"
         name="description"
@@ -93,49 +97,49 @@ export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
       />
       <Err k="description" />
 
-      <label htmlFor="city">المدينة</label>
+      <label htmlFor="city">{t('المدينة')}</label>
       <input id="city" name="city" type="text" defaultValue={str('city')} {...invalid('city')} />
       <Err k="city" />
-      <label htmlFor="area">المنطقة (اختياري)</label>
+      <label htmlFor="area">{t('المنطقة (اختياري)')}</label>
       <input id="area" name="area" type="text" defaultValue={str('area')} />
 
-      <label htmlFor="employment_type">نوع التوظيف</label>
+      <label htmlFor="employment_type">{t('نوع التوظيف')}</label>
       <select id="employment_type" name="employment_type" defaultValue={str('employment_type')} {...invalid('employment_type')}>
         <option value="" disabled>
-          اختار
+          {t('اختار')}
         </option>
         {EMPLOYMENT.map(([c, l]) => (
           <option key={c} value={c}>
-            {l}
+            {t(l ?? '')}
           </option>
         ))}
       </select>
       <Err k="employment_type" />
-      <label htmlFor="workplace">مكان الشغل</label>
+      <label htmlFor="workplace">{t('مكان الشغل')}</label>
       <select id="workplace" name="workplace" defaultValue={str('workplace')} {...invalid('workplace')}>
         <option value="" disabled>
-          اختار
+          {t('اختار')}
         </option>
         {WORKPLACE.map(([c, l]) => (
           <option key={c} value={c}>
-            {l}
+            {t(l ?? '')}
           </option>
         ))}
       </select>
       <Err k="workplace" />
 
-      <h2 className="step-title">٢. المواعيد والمرتب</h2>
+      <h2 className="step-title">{t('٢. المواعيد والمرتب')}</h2>
       <fieldset className="days">
-        <legend>أيام الشغل</legend>
+        <legend>{t('أيام الشغل')}</legend>
         {DAYS.map((d, i) => (
           <label key={d} className="check">
             <input type="checkbox" name="work_days" value={String(i)} defaultChecked={days.includes(String(i))} />
-            <span>{d}</span>
+            <span>{t(d)}</span>
           </label>
         ))}
         <Err k="work_days" />
       </fieldset>
-      <label htmlFor="start_time">من الساعة (اختياري)</label>
+      <label htmlFor="start_time">{t('من الساعة (اختياري)')}</label>
       <input
         id="start_time"
         name="start_time"
@@ -146,7 +150,7 @@ export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
         defaultValue={str('start_time')}
         {...invalid('times')}
       />
-      <label htmlFor="end_time">لحد الساعة</label>
+      <label htmlFor="end_time">{t('لحد الساعة')}</label>
       <input
         id="end_time"
         name="end_time"
@@ -158,7 +162,7 @@ export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
         {...invalid('times')}
       />
       <Err k="times" />
-      <label htmlFor="weekly_hours">ساعات الشغل في الأسبوع</label>
+      <label htmlFor="weekly_hours">{t('ساعات الشغل في الأسبوع')}</label>
       <input
         id="weekly_hours"
         name="weekly_hours"
@@ -169,18 +173,18 @@ export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
         {...invalid('weekly_hours')}
       />
       <Err k="weekly_hours" />
-      <label htmlFor="shift">الورديات</label>
+      <label htmlFor="shift">{t('الورديات')}</label>
       <select id="shift" name="shift" defaultValue={str('shift') || 'none'}>
         {SHIFT.map(([c, l]) => (
           <option key={c} value={c}>
-            {l}
+            {t(l ?? '')}
           </option>
         ))}
       </select>
 
       <fieldset>
-        <legend>المرتب (داخلي، مش بيظهر للمرشحين إلا لو اخترت)</legend>
-        <label htmlFor="salary_min">أقل مرتب (جنيه)</label>
+        <legend>{t('المرتب (داخلي، مش بيظهر للمرشحين إلا لو اخترت)')}</legend>
+        <label htmlFor="salary_min">{t('أقل مرتب (جنيه)')}</label>
         <input
           id="salary_min"
           name="salary_min"
@@ -191,7 +195,7 @@ export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
           {...invalid('salary_min')}
         />
         <Err k="salary_min" />
-        <label htmlFor="salary_max">أعلى مرتب (جنيه)</label>
+        <label htmlFor="salary_max">{t('أعلى مرتب (جنيه)')}</label>
         <input
           id="salary_max"
           name="salary_max"
@@ -202,27 +206,27 @@ export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
           {...invalid('salary_max')}
         />
         <Err k="salary_max" />
-        <label htmlFor="salary_basis">صافي ولا إجمالي</label>
+        <label htmlFor="salary_basis">{t('صافي ولا إجمالي')}</label>
         <select id="salary_basis" name="salary_basis" defaultValue={str('salary_basis') || 'net'}>
-          <option value="net">صافي</option>
-          <option value="gross">إجمالي</option>
+          <option value="net">{t('صافي')}</option>
+          <option value="gross">{t('إجمالي')}</option>
         </select>
-        <label htmlFor="salary_structure">شكل المرتب</label>
+        <label htmlFor="salary_structure">{t('شكل المرتب')}</label>
         <select id="salary_structure" name="salary_structure" defaultValue={str('salary_structure') || 'fixed'}>
-          <option value="fixed">ثابت</option>
-          <option value="fixed_plus_commission">ثابت وعمولة</option>
+          <option value="fixed">{t('ثابت')}</option>
+          <option value="fixed_plus_commission">{t('ثابت وعمولة')}</option>
         </select>
         <label className="check">
           <input type="checkbox" name="salary_show_in_ad" defaultChecked={checked('salary_show_in_ad')} />
-          <span>اظهر المرتب في الإعلان</span>
+          <span>{t('اظهر المرتب في الإعلان')}</span>
         </label>
       </fieldset>
 
       <label className="check">
         <input type="checkbox" name="confidential" defaultChecked={checked('confidential')} />
-        <span>اخفي اسم الشركة في الإعلان</span>
+        <span>{t('اخفي اسم الشركة في الإعلان')}</span>
       </label>
-      <label htmlFor="shortlist_size">حجم القايمة المختصرة</label>
+      <label htmlFor="shortlist_size">{t('حجم القايمة المختصرة')}</label>
       <input
         id="shortlist_size"
         name="shortlist_size"
@@ -234,27 +238,29 @@ export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
       />
       <Err k="shortlist_size" />
 
-      <h2 className="step-title">٣. الشروط والأسئلة</h2>
+      <h2 className="step-title">{t('٣. الشروط والأسئلة')}</h2>
       <fieldset>
-        <legend>الشروط الأساسية (لحد {MUST_ROWS})</legend>
-        <p className="hint">لو مش هتقدر تتأكد من الشرط من السيرة، علّم عليه «مش متأكد منه»، وهيتحول لسؤال أيوه/لأ إجباري وقت التقديم.</p>
+        <legend>{t('الشروط الأساسية (لحد {n})', { n: MUST_ROWS })}</legend>
+        <p className="hint">
+          {t('لو مش هتقدر تتأكد من الشرط من السيرة، علّم عليه «مش متأكد منه»، وهيتحول لسؤال أيوه/لأ إجباري وقت التقديم.')}
+        </p>
         {range(MUST_ROWS).map((i) => (
           <div key={i}>
-            <label htmlFor={`must_${i}`}>شرط أساسي {i}</label>
+            <label htmlFor={`must_${i}`}>{t('شرط أساسي {n}', { n: i })}</label>
             <input id={`must_${i}`} name={`must_${i}`} type="text" defaultValue={str(`must_${i}`)} {...invalid(`must_${i}`)} />
             <Err k={`must_${i}`} />
             <label className="check">
               <input type="checkbox" name={`must_${i}_uncertain`} defaultChecked={checked(`must_${i}_uncertain`)} />
-              <span>مش متأكد منه</span>
+              <span>{t('مش متأكد منه')}</span>
             </label>
           </div>
         ))}
       </fieldset>
       <fieldset>
-        <legend>الشروط المفضّلة (لحد {NICE_ROWS})</legend>
+        <legend>{t('الشروط المفضّلة (لحد {n})', { n: NICE_ROWS })}</legend>
         {range(NICE_ROWS).map((i) => (
           <div key={i}>
-            <label htmlFor={`nice_${i}`}>شرط مفضّل {i}</label>
+            <label htmlFor={`nice_${i}`}>{t('شرط مفضّل {n}', { n: i })}</label>
             <input id={`nice_${i}`} name={`nice_${i}`} type="text" defaultValue={str(`nice_${i}`)} {...invalid(`nice_${i}`)} />
             <Err k={`nice_${i}`} />
           </div>
@@ -262,22 +268,22 @@ export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
       </fieldset>
 
       <fieldset>
-        <legend>أسئلة للمتقدم (اختياري، لحد {QUESTION_ROWS})</legend>
+        <legend>{t('أسئلة للمتقدم (اختياري، لحد {n})', { n: QUESTION_ROWS })}</legend>
         {range(QUESTION_ROWS).map((i) => (
           <div key={i}>
-            <label htmlFor={`q_${i}_prompt`}>سؤال {i}</label>
+            <label htmlFor={`q_${i}_prompt`}>{t('سؤال {n}', { n: i })}</label>
             <input id={`q_${i}_prompt`} name={`q_${i}_prompt`} type="text" defaultValue={str(`q_${i}_prompt`)} {...invalid(`q_${i}`)} />
-            <label htmlFor={`q_${i}_type`}>نوع السؤال {i}</label>
+            <label htmlFor={`q_${i}_type`}>{t('نوع السؤال {n}', { n: i })}</label>
             <select id={`q_${i}_type`} name={`q_${i}_type`} defaultValue={str(`q_${i}_type`) || 'yes_no'}>
-              <option value="yes_no">أيوه / لأ</option>
-              <option value="choice">اختيار من متعدد</option>
-              <option value="text">إجابة مكتوبة</option>
+              <option value="yes_no">{t('أيوه / لأ')}</option>
+              <option value="choice">{t('اختيار من متعدد')}</option>
+              <option value="text">{t('إجابة مكتوبة')}</option>
             </select>
-            <label htmlFor={`q_${i}_options`}>اختيارات السؤال {i} (كل اختيار في سطر، للاختيار من متعدد بس)</label>
+            <label htmlFor={`q_${i}_options`}>{t('اختيارات السؤال {n} (كل اختيار في سطر، للاختيار من متعدد بس)', { n: i })}</label>
             <textarea id={`q_${i}_options`} name={`q_${i}_options`} rows={3} defaultValue={str(`q_${i}_options`)} />
             <label className="check">
               <input type="checkbox" name={`q_${i}_required`} defaultChecked={checked(`q_${i}_required`)} />
-              <span>إجباري</span>
+              <span>{t('إجباري')}</span>
             </label>
             <Err k={`q_${i}`} />
           </div>
@@ -285,7 +291,7 @@ export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
       </fieldset>
 
       <button className="button" type="submit" disabled={pending}>
-        {pending ? 'بنحفظ…' : id ? 'احفظ التعديل' : 'احفظ كمسودة'}
+        {pending ? t('بنحفظ…') : id ? t('احفظ التعديل') : t('احفظ كمسودة')}
       </button>
     </form>
   );

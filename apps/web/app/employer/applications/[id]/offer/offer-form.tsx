@@ -3,9 +3,11 @@
 import { startTransition, useActionState, useState, type FormEvent } from 'react';
 import type { Offer } from '../../../../../lib/post-hire';
 import { offerAction, type OfferState } from './actions';
+import { useT } from '../../../../../lib/i18n/client';
 
 /** The offer's terms. The letter beside them is redrawn as they are typed. */
 export function OfferForm({ applicationId, name, draft }: { applicationId: string; name: string; draft: Offer | null }) {
+  const t = useT();
   const [state, action, pending] = useActionState<OfferState, FormData>(offerAction, {});
   const [v, setV] = useState({
     title: draft?.title ?? '',
@@ -35,97 +37,100 @@ export function OfferForm({ applicationId, name, draft }: { applicationId: strin
   return (
     <div className="offer-layout">
       <form onSubmit={submit} className="form panel" noValidate>
-        <h2>تفاصيل العرض</h2>
+        <h2>{t('تفاصيل العرض')}</h2>
         <input type="hidden" name="application_id" value={applicationId} />
         <input type="hidden" name="offer_id" value={draft?.id ?? ''} />
         <div className="fields">
           <div>
-            <label htmlFor="title">المسمى</label>
+            <label htmlFor="title">{t('المسمى')}</label>
             <input {...field('title')} type="text" maxLength={120} />
           </div>
           <div>
-            <label htmlFor="start_date">تاريخ البداية</label>
+            <label htmlFor="start_date">{t('تاريخ البداية')}</label>
             <input {...field('start_date')} type="date" dir="ltr" />
           </div>
           <div>
-            <label htmlFor="salary_amount">المرتب الشهري (جنيه)</label>
+            <label htmlFor="salary_amount">{t('المرتب الشهري (جنيه)')}</label>
             <input {...field('salary_amount')} type="text" inputMode="numeric" dir="ltr" />
           </div>
           <div>
-            <label htmlFor="salary_basis">صافي ولا إجمالي</label>
+            <label htmlFor="salary_basis">{t('صافي ولا إجمالي')}</label>
             <select {...field('salary_basis')}>
-              <option value="net">صافي</option>
-              <option value="gross">إجمالي</option>
+              <option value="net">{t('صافي')}</option>
+              <option value="gross">{t('إجمالي')}</option>
             </select>
           </div>
           <div>
-            <label htmlFor="schedule_text">المواعيد</label>
-            <input {...field('schedule_text')} type="text" maxLength={300} placeholder="الأحد–الخميس · 9 ص – 5 م" />
+            <label htmlFor="schedule_text">{t('المواعيد')}</label>
+            <input {...field('schedule_text')} type="text" maxLength={300} placeholder={t('الأحد–الخميس · 9 ص – 5 م')} />
           </div>
           <div>
-            <label htmlFor="commission_text">العمولة (اختياري)</label>
+            <label htmlFor="commission_text">{t('العمولة (اختياري)')}</label>
             <input {...field('commission_text')} type="text" maxLength={500} />
           </div>
           <div>
-            <label htmlFor="probation_months">فترة التجربة</label>
+            <label htmlFor="probation_months">{t('فترة التجربة')}</label>
             <select {...field('probation_months')}>
-              <option value="3">3 شهور (الحد الأقصى)</option>
-              <option value="2">شهرين</option>
-              <option value="1">شهر</option>
-              <option value="0">من غير تجربة</option>
+              <option value="3">{t('3 شهور (الحد الأقصى)')}</option>
+              <option value="2">{t('شهرين')}</option>
+              <option value="1">{t('شهر')}</option>
+              <option value="0">{t('من غير تجربة')}</option>
             </select>
           </div>
           <div>
-            <label htmlFor="expiry_days">العرض ينتهي بعد</label>
+            <label htmlFor="expiry_days">{t('العرض ينتهي بعد')}</label>
             <select {...field('expiry_days')}>
-              <option value="3">3 أيام</option>
-              <option value="5">5 أيام</option>
-              <option value="7">7 أيام</option>
+              <option value="3">{t('3 أيام')}</option>
+              <option value="5">{t('5 أيام')}</option>
+              <option value="7">{t('7 أيام')}</option>
             </select>
           </div>
         </div>
-        <label htmlFor="benefits_text">مزايا أو ملاحظات (اختياري)</label>
+        <label htmlFor="benefits_text">{t('مزايا أو ملاحظات (اختياري)')}</label>
         <textarea {...field('benefits_text')} rows={2} maxLength={1000} />
-        <label htmlFor="targets_text">أهداف أول 3 شهور (اختياري)</label>
+        <label htmlFor="targets_text">{t('أهداف أول 3 شهور (اختياري)')}</label>
         <textarea {...field('targets_text')} rows={2} maxLength={1000} />
-        <p className="caution">خطاب العرض مش عقد عمل. العقد الرسمي مسؤولية الشركة.</p>
+        <p className="caution">{t('خطاب العرض مش عقد عمل. العقد الرسمي مسؤولية الشركة.')}</p>
         {state.error ? (
           <p className="error" role="alert">
             {state.error}
           </p>
         ) : null}
         <button className="button" type="submit" name="intent" value="send" disabled={pending}>
-          ابعت العرض
+          {t('ابعت العرض')}
         </button>
         <button className="button secondary" type="submit" name="intent" value="save" disabled={pending}>
-          احفظ مسودة
+          {t('احفظ مسودة')}
         </button>
       </form>
 
       <div>
-        <section className="panel letter" aria-label="معاينة العرض">
-          <p className="hint">معاينة</p>
-          <p>أهلًا {name}،</p>
+        <section className="panel letter" aria-label={t('معاينة العرض')}>
+          <p className="hint">{t('معاينة')}</p>
+          <p>{t('أهلًا {name}،', { name })}</p>
           <p>
-            يسعدنا نعرض عليك وظيفة <strong>{v.title || '…'}</strong> بالشروط دي:
+            {t('يسعدنا نعرض عليك وظيفة')} <strong>{v.title || '…'}</strong> {t('بالشروط دي:')}
           </p>
           <ul className="terms">
-            <li>تاريخ البداية: {v.start_date || '…'}</li>
+            <li>{t('تاريخ البداية: {date}', { date: v.start_date || '…' })}</li>
             <li>
-              المرتب: {v.salary_amount || '…'} جنيه {v.salary_basis === 'net' ? 'صافي' : 'إجمالي'}
+              {t('المرتب: {amount} جنيه {basis}', {
+                amount: v.salary_amount || '…',
+                basis: v.salary_basis === 'net' ? t('صافي') : t('إجمالي'),
+              })}
               {v.commission_text ? ` + ${v.commission_text}` : ''}
             </li>
-            <li>المواعيد: {v.schedule_text || '…'}</li>
-            <li>فترة التجربة: {v.probation_months === '0' ? 'مفيش' : `${v.probation_months} شهور`}</li>
+            <li>{t('المواعيد: {text}', { text: v.schedule_text || '…' })}</li>
+            <li>فترة التجربة: {v.probation_months === '0' ? t('مفيش') : `${v.probation_months} شهور`}</li>
           </ul>
-          <p>العرض سارٍ {v.expiry_days} أيام من وقت الإرسال. تقدر تقبله أو تعتذر من اللينك.</p>
+          <p>{t('العرض سارٍ {n} أيام من وقت الإرسال. تقدر تقبله أو تعتذر من اللينك.', { n: v.expiry_days })}</p>
         </section>
         <section className="panel">
-          <h2>بعد القبول، أوتوماتيك</h2>
+          <h2>{t('بعد القبول، أوتوماتيك')}</h2>
           <ol>
-            <li>ملف الموظف بيتعمل في «الموظفين الجداد».</li>
-            <li>قايمة الاستلام بتتجهز من قالب الشركة.</li>
-            <li>تقييمات يوم 30 و60 و90 بتتجدول.</li>
+            <li>{t('ملف الموظف بيتعمل في «الموظفين الجداد».')}</li>
+            <li>{t('قايمة الاستلام بتتجهز من قالب الشركة.')}</li>
+            <li>{t('تقييمات يوم 30 و60 و90 بتتجدول.')}</li>
           </ol>
         </section>
       </div>

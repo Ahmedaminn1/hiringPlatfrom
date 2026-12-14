@@ -1,10 +1,16 @@
-export const metadata = { title: 'اللينك مش شغال — وظفني', robots: { index: false, follow: false } };
+import { getLangAndT } from '../../../../lib/i18n/server';
 
-export default function SetupLinkNotFound() {
+export async function generateMetadata() {
+  const { t } = await getLangAndT();
+  return { title: t('اللينك مش شغال — وظفني'), robots: { index: false, follow: false } };
+}
+
+export default async function SetupLinkNotFound() {
+  const { t } = await getLangAndT();
   return (
     <main>
-      <h1>اللينك ده مش صحيح</h1>
-      <p>اتأكد إنك فتحت اللينك كله، أو اطلب لينك جديد من مسؤول المنصة.</p>
+      <h1>{t('اللينك ده مش صحيح')}</h1>
+      <p>{t('اتأكد إنك فتحت اللينك كله، أو اطلب لينك جديد من مسؤول المنصة.')}</p>
     </main>
   );
 }

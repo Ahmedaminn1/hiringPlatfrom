@@ -1,3 +1,4 @@
+import { msg } from '../../../lib/i18n/lang';
 import { getReviewQueue, type ReviewItem } from '../../../lib/admin';
 import { requireAdminToken } from '../../../lib/admin-session';
 import { ApiError } from '../../../lib/api';
@@ -14,22 +15,28 @@ import {
 } from '../../../lib/labels';
 import { redirect } from 'next/navigation';
 import { reviewAction } from './actions';
+import { getLangAndT } from '../../../lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'مراجعة الوظايف — وظفني', robots: { index: false, follow: false } };
+export async function generateMetadata() {
+  const { t } = await getLangAndT();
+  return { title: t('مراجعة الوظايف — وظفني'), robots: { index: false, follow: false } };
+}
 
 const HERE = '/admin/jobs';
-const DONE: Record<string, string> = { publish: 'الوظيفة اتنشرت.', return_to_company: 'الوظيفة رجعت للشركة ومعاها السبب.' };
+const DONE: Record<string, string> = { publish: msg('الوظيفة اتنشرت.'), return_to_company: msg('الوظيفة رجعت للشركة ومعاها السبب.') };
 const PROBLEMS: Record<string, string> = {
-  reason_required: 'اختار سبب الإرجاع.',
-  company_not_verified: 'مينفعش تتنشر: الشركة لسه مش موثّقة.',
-  plan_open_jobs_limit: 'مينفعش تتنشر: الشركة وصلت للحد الأقصى للوظايف المفتوحة في باقتها.',
-  job_not_pending_review: 'الوظيفة دي مبقتش في المراجعة.',
-  job_title_required: 'مينفعش تتنشر: لازم الشركة تختار المسمى الوظيفي من القايمة. رجّعها لها.',
-  failed: 'حصل خطأ ومقدرناش نكمّل. جرّب تاني.',
+  reason_required: msg('اختار سبب الإرجاع.'),
+  company_not_verified: msg('مينفعش تتنشر: الشركة لسه مش موثّقة.'),
+  plan_open_jobs_limit: msg('مينفعش تتنشر: الشركة وصلت للحد الأقصى للوظايف المفتوحة في باقتها.'),
+  job_not_pending_review: msg('الوظيفة دي مبقتش في المراجعة.'),
+  job_title_required: msg('مينفعش تتنشر: لازم الشركة تختار المسمى الوظيفي من القايمة. رجّعها لها.'),
+  failed: msg('حصل خطأ ومقدرناش نكمّل. جرّب تاني.'),
 };
 
 export default async function ReviewQueue({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const loc = await getLangAndT();
+  const { t } = loc;
   const sp = await searchParams;
   const token = await requireAdminToken(HERE);
   let jobs: ReviewItem[] | null = null;
@@ -40,12 +47,13 @@ export default async function ReviewQueue({ searchParams }: { searchParams: Prom
   } catch (e) {
     if (!(e instanceof ApiError)) throw e;
   }
-  const done = typeof sp.done === 'string' ? DONE[sp.done] : undefined;
-  const problem = typeof sp.problem === 'string' ? (PROBLEMS[sp.problem] ?? PROBLEMS.failed) : undefined;
+  const doneKey = typeof sp.done === 'string' ? DONE[sp.done] : undefined;
+  const done = doneKey ? t(doneKey) : undefined;
+  const problem = typeof sp.problem === 'string' ? t(PROBLEMS[sp.problem] ?? PROBLEMS.failed ?? '') : undefined;
 
   return (
     <main>
-      <h1>مراجعة الوظايف</h1>
+      <h1>{t('مراجعة الوظايف')}</h1>
       {done ? (
         <p className="notice" role="status">
           {done}
@@ -58,15 +66,15 @@ export default async function ReviewQueue({ searchParams }: { searchParams: Prom
       ) : null}
       {!jobs ? (
         <section className="state" role="alert">
-          <p>مقدرناش نحمّل القايمة دلوقتي. حدّث الصفحة وجرّب تاني.</p>
+          <p>{t('مقدرناش نحمّل القايمة دلوقتي. حدّث الصفحة وجرّب تاني.')}</p>
         </section>
       ) : jobs.length === 0 ? (
         <section className="state">
-          <p>مفيش وظايف مستنية مراجعة.</p>
+          <p>{t('مفيش وظايف مستنية مراجعة.')}</p>
         </section>
       ) : (
         <>
-          <p className="hint">{numberLabel(jobs.length)} مستنية، الأقدم الأول.</p>
+          <p className="hint">{t('{n} مستنية، الأقدم الأول.', { n: numberLabel(jobs.length, loc) })}</p>
           {jobs.map((j) => (
             <Job key={j.id} job={j} />
           ))}
@@ -76,31 +84,33 @@ export default async function ReviewQueue({ searchParams }: { searchParams: Prom
   );
 }
 
-function Job({ job: j }: { job: ReviewItem }) {
+async function Job({ job: j }: { job: ReviewItem }) {
+  const loc = await getLangAndT();
+  const { t } = loc;
   const { salary, schedule } = j;
   const facts: [string, string | null][] = [
-    ['المكان', `${j.city} — ${workplaceLabel(j.workplace)}`],
-    ['نوع التوظيف', employmentLabel(j.employment_type)],
+    [msg('المكان'), `${j.city} — ${t(workplaceLabel(j.workplace))}`],
+    [msg('نوع التوظيف'), t(employmentLabel(j.employment_type))],
     [
-      'المرتب',
-      salary.min !== null && salary.max !== null ? salaryLabel({ min: salary.min, max: salary.max, basis: salary.basis ?? '' }) : null,
+      msg('المرتب'),
+      salary.min !== null && salary.max !== null ? salaryLabel({ min: salary.min, max: salary.max, basis: salary.basis ?? '' }, loc) : null,
     ],
-    ['أيام الشغل', schedule.work_days?.length ? workDaysLabel(schedule.work_days) : null],
-    ['المواعيد', schedule.start_time ? `${schedule.start_time} – ${schedule.end_time}` : null],
-    ['ساعات الأسبوع', schedule.weekly_hours !== null ? numberLabel(schedule.weekly_hours) : null],
-    ['اتبعتت', dateTimeLabel(j.submitted_at)],
+    [msg('أيام الشغل'), schedule.work_days?.length ? workDaysLabel(schedule.work_days, loc) : null],
+    [msg('المواعيد'), schedule.start_time ? `${schedule.start_time} – ${schedule.end_time}` : null],
+    [msg('ساعات الأسبوع'), schedule.weekly_hours !== null ? numberLabel(schedule.weekly_hours, loc) : null],
+    [msg('اتبعتت'), dateTimeLabel(j.submitted_at, loc)],
   ];
   return (
     <article className="job" aria-labelledby={`t-${j.id}`}>
       <h2 id={`t-${j.id}`}>{j.title}</h2>
       <p className="company">
-        {j.company_name} — {verificationLabel(j.company_verification)}
+        {j.company_name} — {t(verificationLabel(j.company_verification))}
       </p>
-      {j.times_returned > 0 ? <p className="hint">رجعت للشركة قبل كده {numberLabel(j.times_returned)} مرة.</p> : null}
+      {j.times_returned > 0 ? <p className="hint">{t('رجعت للشركة قبل كده {n} مرة.', { n: numberLabel(j.times_returned, loc) })}</p> : null}
       {j.flags.length > 0 ? (
-        <ul className="error" aria-label="حاجات تتراجع">
+        <ul className="error" aria-label={msg('حاجات تتراجع')}>
           {j.flags.map((f) => (
-            <li key={f}>{reviewFlagLabel(f)}</li>
+            <li key={f}>{t(reviewFlagLabel(f))}</li>
           ))}
         </ul>
       ) : null}
@@ -114,15 +124,15 @@ function Job({ job: j }: { job: ReviewItem }) {
           ) : null,
         )}
       </dl>
-      <h3>الوصف</h3>
+      <h3>{msg('الوصف')}</h3>
       <p className="description">{j.description}</p>
       {j.requirements.length > 0 ? (
         <>
-          <h3>الشروط</h3>
+          <h3>{msg('الشروط')}</h3>
           <ul>
             {j.requirements.map((r, i) => (
               <li key={i}>
-                {r.text} ({r.kind === 'must' ? 'أساسي' : 'إضافي'})
+                {r.text} ({r.kind === 'must' ? msg('أساسي') : msg('إضافي')})
               </li>
             ))}
           </ul>
@@ -132,27 +142,27 @@ function Job({ job: j }: { job: ReviewItem }) {
         <input type="hidden" name="id" value={j.id} />
         <input type="hidden" name="decision" value="publish" />
         <button className="button" type="submit">
-          انشر الوظيفة
+          {msg('انشر الوظيفة')}
         </button>
       </form>
       <details>
-        <summary>رجّعها للشركة</summary>
+        <summary>{msg('رجّعها للشركة')}</summary>
         <form action={reviewAction} className="form">
           <input type="hidden" name="id" value={j.id} />
           <input type="hidden" name="decision" value="return_to_company" />
-          <label htmlFor={`reason-${j.id}`}>السبب</label>
+          <label htmlFor={`reason-${j.id}`}>{msg('السبب')}</label>
           <select id={`reason-${j.id}`} name="reason_code" required defaultValue="">
-            <option value="">اختار السبب</option>
+            <option value="">{msg('اختار السبب')}</option>
             {Object.entries(JOB_RETURN_REASONS).map(([code, label]) => (
               <option key={code} value={code}>
-                {label}
+                {t(label)}
               </option>
             ))}
           </select>
-          <label htmlFor={`note-${j.id}`}>ملاحظة للشركة (اختياري)</label>
+          <label htmlFor={`note-${j.id}`}>{msg('ملاحظة للشركة (اختياري)')}</label>
           <textarea id={`note-${j.id}`} name="note" rows={3} maxLength={1000} />
           <button className="button secondary" type="submit">
-            ابعت الإرجاع
+            {msg('ابعت الإرجاع')}
           </button>
         </form>
       </details>

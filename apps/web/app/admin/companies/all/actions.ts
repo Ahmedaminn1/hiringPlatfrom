@@ -5,6 +5,7 @@ import { decideVerification, newSetupLink, recordPayment, recordVerificationCall
 import { actAsAdmin } from '../../../../lib/admin-page';
 import { requireAdminToken } from '../../../../lib/admin-session';
 import { ApiError } from '../../../../lib/api';
+import { getT } from '../../../../lib/i18n/server';
 
 const HERE = '/admin/companies/all';
 const text = (form: FormData, k: string) => String(form.get(k) ?? '').trim();
@@ -45,6 +46,7 @@ export interface LinkState {
 }
 
 export async function setupLinkAction(_prev: LinkState, form: FormData): Promise<LinkState> {
+  const t = await getT();
   const token = await requireAdminToken(HERE);
   try {
     const r = await newSetupLink(text(form, 'staff_id'), token);
@@ -52,7 +54,7 @@ export async function setupLinkAction(_prev: LinkState, form: FormData): Promise
     if (r.problem.status === 401) redirect(`/admin/session/refresh?next=${encodeURIComponent(HERE)}`);
     return { error: r.problem.message_ar };
   } catch (e) {
-    if (e instanceof ApiError) return { error: 'مقدرناش نعمل اللينك دلوقتي. جرّب تاني.' };
+    if (e instanceof ApiError) return { error: t('مقدرناش نعمل اللينك دلوقتي. جرّب تاني.') };
     throw e;
   }
 }

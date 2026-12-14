@@ -1,38 +1,45 @@
+import { msg } from '../../../lib/i18n/lang';
 import { listCompanyJobs, listTeam, loadForPage } from '../../../lib/company';
 import { numberLabel, teamRoleLabel, teamStatusLabel } from '../../../lib/labels';
 import { Unavailable } from '../../../lib/page-state';
 import { requireStaffToken } from '../../../lib/staff-session';
 import { InviteForm } from './invite-form';
 import { MemberLink } from './member-link';
+import { getLangAndT } from '../../../lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'الفريق والصلاحيات — وظفني' };
+export async function generateMetadata() {
+  const { t } = await getLangAndT();
+  return { title: t('الفريق والصلاحيات — وظفني') };
+}
 
 // What each role may do, as the API enforces it.
 const PERMISSIONS: [string, boolean, boolean, boolean][] = [
-  ['إنشاء وظايف وإرسالها للمراجعة', true, true, false],
-  ['فتح بيانات التواصل مع المرشحين', true, true, false],
-  ['نقل المرشحين بين المراحل', true, true, false],
-  ['مشاهدة المتقدمين على وظايفه', true, true, true],
-  ['دعوة أعضاء وإدارة الاشتراك', true, false, false],
+  [msg('إنشاء وظايف وإرسالها للمراجعة'), true, true, false],
+  [msg('فتح بيانات التواصل مع المرشحين'), true, true, false],
+  [msg('نقل المرشحين بين المراحل'), true, true, false],
+  [msg('مشاهدة المتقدمين على وظايفه'), true, true, true],
+  [msg('دعوة أعضاء وإدارة الاشتراك'), true, false, false],
 ];
 const mark = (yes: boolean) => (yes ? '✓' : '—');
 
 export default async function Team() {
+  const loc = await getLangAndT();
+  const { t } = loc;
   const here = '/employer/team';
   const token = await requireStaffToken(here);
   const { data: team, forbidden } = await loadForPage(listTeam(token), here);
   const jobs = team ? await loadForPage(listCompanyJobs(token), here) : { data: null };
   return (
     <main className="wide">
-      <h1>الفريق والصلاحيات</h1>
+      <h1>{t('الفريق والصلاحيات')}</h1>
       {!team ? (
-        <Unavailable here={here} forbidden={forbidden} what="الفريق" />
+        <Unavailable here={here} forbidden={forbidden} what={t('الفريق')} />
       ) : (
         <>
           <section className="panel" aria-labelledby="members">
-            <h2 id="members">أعضاء الفريق ({numberLabel(team.length)})</h2>
-            <ul className="rows people team" aria-label="أعضاء الفريق">
+            <h2 id="members">{t('أعضاء الفريق ({n})', { n: numberLabel(team.length, loc) })}</h2>
+            <ul className="rows people team" aria-label={t('أعضاء الفريق')}>
               {team.map((m) => (
                 <li key={m.id}>
                   <span className="avatar round" aria-hidden="true">
@@ -45,7 +52,7 @@ export default async function Team() {
                     </p>
                   </div>
                   <p>
-                    {teamRoleLabel(m.role)} — {teamStatusLabel(m.status)}
+                    {t(teamRoleLabel(m.role))} — {t(teamStatusLabel(m.status))}
                   </p>
                   {m.role !== 'company_owner' && m.status !== 'disabled' ? <MemberLink id={m.id} email={m.email} /> : null}
                 </li>
@@ -54,20 +61,20 @@ export default async function Team() {
           </section>
           <div className="pair">
             <section className="panel" aria-labelledby="invite">
-              <h2 id="invite">ادعو عضو جديد</h2>
+              <h2 id="invite">{t('ادعو عضو جديد')}</h2>
               <InviteForm jobs={jobs.data ?? []} />
             </section>
             <section className="panel" aria-labelledby="perms">
-              <h2 id="perms">الصلاحيات</h2>
+              <h2 id="perms">{t('الصلاحيات')}</h2>
               <table className="perms">
                 <thead>
                   <tr>
                     <th scope="col">
-                      <span className="sr-only">الصلاحية</span>
+                      <span className="sr-only">{t('الصلاحية')}</span>
                     </th>
-                    <th scope="col">صاحب الشركة</th>
-                    <th scope="col">توظيف</th>
-                    <th scope="col">قسم</th>
+                    <th scope="col">{t('صاحب الشركة')}</th>
+                    <th scope="col">{t('توظيف')}</th>
+                    <th scope="col">{t('قسم')}</th>
                   </tr>
                 </thead>
                 <tbody>

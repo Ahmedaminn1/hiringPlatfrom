@@ -399,7 +399,7 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
                           {a.job.company_name ?? t('شركة غير معلنة')}
                           {a.submitted_at ? ` · ${t('اتبعت {date}', { date: dateLabel(a.submitted_at, loc) ?? '' })}` : ''}
                         </p>
-                        <p className="status">{a.status_label_ar}</p>
+                        <p className="status">{t(a.status_label_ar)}</p>
                         <Progress status={a.status} />
                         {a.status === 'offer' ? (
                           <p>
