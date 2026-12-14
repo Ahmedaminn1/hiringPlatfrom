@@ -6,8 +6,10 @@ import { join } from 'node:path';
 const web = join(process.cwd(), 'apps', 'web');
 const dictFile = join(web, 'lib', 'i18n', 'en.ts');
 const have = new Set();
-for (const m of readFileSync(dictFile, 'utf8').matchAll(/^\s*(['"])((?:\\.|(?!\1).)*)\1\s*:/gm))
-  have.add(m[2].replace(/\\(['"\\])/g, '$1'));
+// Prettier leaves a one-word key unquoted, so a key is either quoted or a bare word.
+for (const m of readFileSync(dictFile, 'utf8').matchAll(/^\s*(?:(['"])((?:\\.|(?!\1).)*)\1|([^\s'":/]+))\s*:/gm)) {
+  have.add(m[3] ?? m[2].replace(/\\(['"\\])/g, '$1'));
+}
 
 function* files(dir) {
   for (const n of readdirSync(dir)) {
@@ -27,7 +29,7 @@ const need = (text, where) => {
 for (const dir of ['app', 'lib']) {
   for (const f of files(join(web, dir))) {
     const src = readFileSync(f, 'utf8');
-    for (const m of src.matchAll(/\bt\(\s*(['"])((?:\\.|(?!\1).)*)\1/g)) need(m[2].replace(/\\(['"\\])/g, '$1'), f);
+    for (const m of src.matchAll(/\b(?:t|msg)\(\s*(['"])((?:\\.|(?!\1).)*)\1/g)) need(m[2].replace(/\\(['"\\])/g, '$1'), f);
   }
 }
 
@@ -44,8 +46,12 @@ const tables = {
     'ABSENCE_RESPONSE',
     'REPORT_REASONS',
     'CANDIDATE_APPEAL_KINDS',
+    'JOB_SEARCH',
+    'FACT_TYPES',
+    'FACT_STATUS',
   ],
   'lib/job-form.ts': ['CATEGORY_LABELS'],
+  'lib/internships.ts': ['APPLICATION_STATUS', 'PLACEMENT_STATUS', 'STIPEND_STATUS'],
 };
 for (const [file, names] of Object.entries(tables)) {
   const src = readFileSync(join(web, file), 'utf8');

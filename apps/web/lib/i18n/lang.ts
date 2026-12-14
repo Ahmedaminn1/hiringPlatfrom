@@ -16,3 +16,6 @@ export type Translate = (ar: string, vars?: Record<string, string | number>) => 
 export function translator(lang: Lang, en: Record<string, string>): Translate {
   return (ar, vars) => fill(lang === 'en' ? (en[ar] ?? ar) : ar, vars);
 }
+
+/** Marks a text kept in a module-level constant (no language there yet): `const NETWORK = msg('…')`, then `t(NETWORK)` where it is shown. */
+export const msg = (ar: string): string => ar;

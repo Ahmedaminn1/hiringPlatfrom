@@ -5,18 +5,25 @@ import { dateLabel, numberLabel } from '../../../lib/labels';
 import { requireAccessToken } from '../../../lib/session';
 import { logout, withdraw } from './actions';
 import { Progress } from './progress';
+import { msg } from '../../../lib/i18n/lang';
+import { getLangAndT } from '../../../lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'طلباتي — وظفني' };
+export async function generateMetadata() {
+  const { t } = await getLangAndT();
+  return { title: t('طلباتي — وظفني') };
+}
 
 type Params = Record<string, string | string[] | undefined>;
 const PROBLEMS: Record<string, string> = {
-  not_withdrawable: 'الطلب ده مينفعش يتسحب في حالته الحالية.',
-  failed: 'مقدرناش نسحب الطلب. جرّب تاني.',
-  bad_request: 'الطلب مش صح.',
+  not_withdrawable: msg('الطلب ده مينفعش يتسحب في حالته الحالية.'),
+  failed: msg('مقدرناش نسحب الطلب. جرّب تاني.'),
+  bad_request: msg('الطلب مش صح.'),
 };
 
 export default async function MyApplications({ searchParams }: { searchParams: Promise<Params> }) {
+  const loc = await getLangAndT();
+  const { t } = loc;
   const sp = await searchParams;
   const here = '/me/applications';
   const token = await requireAccessToken(here);
@@ -32,33 +39,34 @@ export default async function MyApplications({ searchParams }: { searchParams: P
     console.error(JSON.stringify({ event: 'applications_load_failed', reason: e.message, status: e.status }));
   }
 
-  const problem = typeof sp.problem === 'string' ? PROBLEMS[sp.problem] : undefined;
+  const problemKey = typeof sp.problem === 'string' ? PROBLEMS[sp.problem] : undefined;
+  const problem = problemKey ? t(problemKey) : undefined;
   const show = sp.show === 'open' || sp.show === 'ended' ? sp.show : 'all';
   const ended = (a: MyApplication) => ['hired', 'rejected', 'offer_declined', 'withdrawn', 'job_closed'].includes(a.status);
   const shown = items?.filter((a) => show === 'all' || ended(a) === (show === 'ended')) ?? [];
   const tabs = [
-    { key: 'all', label: 'الكل', count: items?.length ?? 0 },
-    { key: 'open', label: 'شغّالة', count: items?.filter((a) => !ended(a)).length ?? 0 },
-    { key: 'ended', label: 'منتهية', count: items?.filter(ended).length ?? 0 },
+    { key: 'all', label: t('الكل'), count: items?.length ?? 0 },
+    { key: 'open', label: t('شغّالة'), count: items?.filter((a) => !ended(a)).length ?? 0 },
+    { key: 'ended', label: t('منتهية'), count: items?.filter(ended).length ?? 0 },
   ];
   return (
     <main>
-      <h1>طلباتي</h1>
-      <nav className="me-nav" aria-label="حسابي">
-        <Link href="/me/profile">ملفي</Link>
-        <Link href="/me/internships">تدريبي</Link>
-        <Link href="/me/onboarding">استلامي</Link>
-        <Link href="/me/account?reset=1">الباسورد</Link>
-        <Link href="/me/privacy">بياناتي وخصوصيتي</Link>
+      <h1>{t('طلباتي')}</h1>
+      <nav className="me-nav" aria-label={t('حسابي')}>
+        <Link href="/me/profile">{t('ملفي')}</Link>
+        <Link href="/me/internships">{t('تدريبي')}</Link>
+        <Link href="/me/onboarding">{t('استلامي')}</Link>
+        <Link href="/me/account?reset=1">{t('الباسورد')}</Link>
+        <Link href="/me/privacy">{t('بياناتي وخصوصيتي')}</Link>
       </nav>
       {sp.applied ? (
         <p className="notice" role="status">
-          الطلب اتبعت. هتلاقيه هنا وتتابع حالته.
+          {t('الطلب اتبعت. هتلاقيه هنا وتتابع حالته.')}
         </p>
       ) : null}
       {sp.withdrawn ? (
         <p className="notice" role="status">
-          سحبنا الطلب.
+          {t('سحبنا الطلب.')}
         </p>
       ) : null}
       {problem ? (
@@ -68,66 +76,66 @@ export default async function MyApplications({ searchParams }: { searchParams: P
       ) : null}
       {quota ? (
         <p className="quota">
-          حصتك الأسبوعية: {numberLabel(quota.used)} من {numberLabel(quota.weekly_limit)}
-          {dateLabel(quota.resets_at) ? ` — بتتجدد ${dateLabel(quota.resets_at)}` : ''}
+          {t('حصتك الأسبوعية: {used} من {limit}', { used: numberLabel(quota.used, loc), limit: numberLabel(quota.weekly_limit, loc) })}
+          {dateLabel(quota.resets_at, loc) ? ` — ${t('بتتجدد {date}', { date: dateLabel(quota.resets_at, loc) ?? '' })}` : ''}
         </p>
       ) : null}
 
       {!items ? (
         <section className="state" role="alert">
-          <p>مقدرناش نحمّل طلباتك دلوقتي. جرّب تاني.</p>
+          <p>{t('مقدرناش نحمّل طلباتك دلوقتي. جرّب تاني.')}</p>
           <Link className="button" href={here}>
-            حاول تاني
+            {t('حاول تاني')}
           </Link>
         </section>
       ) : items.length === 0 ? (
         <section className="state" aria-live="polite">
-          <p>لسه ما قدّمتش على أي وظيفة.</p>
+          <p>{t('لسه ما قدّمتش على أي وظيفة.')}</p>
           <Link className="button" href="/jobs">
-            شوف الوظايف
+            {t('شوف الوظايف')}
           </Link>
         </section>
       ) : (
         <>
-          <nav className="filters" aria-label="حالة الطلبات">
+          <nav className="filters" aria-label={t('حالة الطلبات')}>
             {tabs.map((t) => (
               <Link key={t.key} href={t.key === 'all' ? here : `${here}?show=${t.key}`} aria-current={show === t.key ? 'page' : undefined}>
-                {t.label} ({numberLabel(t.count)})
+                {t.label} ({numberLabel(t.count, loc)})
               </Link>
             ))}
           </nav>
-          {shown.length === 0 ? <p className="hint">مفيش طلبات هنا.</p> : null}
-          <ul className="plain" aria-label="طلباتك">
+          {shown.length === 0 ? <p className="hint">{t('مفيش طلبات هنا.')}</p> : null}
+          <ul className="plain" aria-label={t('طلباتك')}>
             {shown.map((a) => (
               <li key={a.id} className="job">
                 <h2>
                   <Link href={`/jobs/${encodeURIComponent(a.job.slug)}`}>{a.job.title}</Link>
                 </h2>
-                <p className="company">{a.job.company_name ?? 'شركة غير معلنة'}</p>
+                <p className="company">{a.job.company_name ?? t('شركة غير معلنة')}</p>
                 <p className="status">{a.status_label_ar}</p>
                 <Progress status={a.status} />
                 {a.status === 'offer' ? (
                   <Link className="button secondary" href="/me/profile#offers">
-                    شوف العرض واردّ عليه
+                    {t('شوف العرض واردّ عليه')}
                   </Link>
                 ) : null}
                 {a.status === 'interview_scheduled' ? (
                   <Link className="button secondary" href="/me/profile#interviews">
-                    شوف المقابلات
+                    {t('شوف المقابلات')}
                   </Link>
                 ) : null}
-                {a.submitted_at ? <p className="facts">اتبعت {dateLabel(a.submitted_at)}</p> : null}
+                {a.submitted_at ? <p className="facts">{t('اتبعت {date}', { date: dateLabel(a.submitted_at, loc) ?? '' })}</p> : null}
                 <p className="crumb">
-                  <Link href={`/me/applications/${a.id}/talent-pool`}>بنك مواهب الشركة</Link>
+                  <Link href={`/me/applications/${a.id}/talent-pool`}>{t('بنك مواهب الشركة')}</Link>
                 </p>
                 {a.can_withdraw ? (
                   <details className="withdraw">
-                    <summary>سحب الطلب</summary>
-                    <p>لو سحبت الطلب، الحصة مش هترجع. متأكد؟</p>
+                    <summary>{t('سحب الطلب')}</summary>
+                    <p>{t('لو سحبت الطلب، الحصة مش هترجع. متأكد؟')}</p>
                     <form action={withdraw}>
                       <input type="hidden" name="id" value={a.id} />
                       <button className="button secondary" type="submit">
-                        أيوه، اسحب الطلب
+                        {t('أيوه، اسحب الطلب')}
                       </button>
                     </form>
                   </details>
@@ -139,7 +147,7 @@ export default async function MyApplications({ searchParams }: { searchParams: P
       )}
       <form action={logout}>
         <button className="button secondary" type="submit">
-          خروج
+          {t('خروج')}
         </button>
       </form>
     </main>
