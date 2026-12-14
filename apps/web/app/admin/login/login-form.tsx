@@ -4,14 +4,16 @@ import { useActionState } from 'react';
 import { keepFields } from '../../../lib/keep-fields';
 import { signInAdmin, type AdminLoginState } from './actions';
 import { PasswordInput } from '../../password-input';
+import { useT } from '../../../lib/i18n/client';
 
 export function AdminLoginForm({ next }: { next: string }) {
+  const t = useT();
   const [state, action, pending] = useActionState<AdminLoginState, FormData>(signInAdmin, {});
   const invalid = state.error ? true : undefined;
   return (
     <form action={action} onSubmit={keepFields(action)} className="form" noValidate>
       <input type="hidden" name="next" value={next} />
-      <label htmlFor="email">الإيميل</label>
+      <label htmlFor="email">{t('الإيميل')}</label>
       <input
         id="email"
         name="email"
@@ -22,9 +24,9 @@ export function AdminLoginForm({ next }: { next: string }) {
         defaultValue={state.email}
         aria-invalid={invalid}
       />
-      <label htmlFor="password">الباسورد</label>
+      <label htmlFor="password">{t('الباسورد')}</label>
       <PasswordInput id="password" name="password" autoComplete="current-password" dir="ltr" required aria-invalid={invalid} />
-      <label htmlFor="totp">كود تطبيق التحقق</label>
+      <label htmlFor="totp">{t('كود تطبيق التحقق')}</label>
       <input
         id="totp"
         name="totp"
@@ -43,7 +45,7 @@ export function AdminLoginForm({ next }: { next: string }) {
         </p>
       ) : null}
       <button className="button" type="submit" disabled={pending}>
-        {pending ? 'بندخّلك…' : 'دخول'}
+        {pending ? t('بندخّلك…') : t('دخول')}
       </button>
     </form>
   );

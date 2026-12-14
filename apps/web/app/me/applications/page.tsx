@@ -112,7 +112,7 @@ export default async function MyApplications({ searchParams }: { searchParams: P
                   <Link href={`/jobs/${encodeURIComponent(a.job.slug)}`}>{a.job.title}</Link>
                 </h2>
                 <p className="company">{a.job.company_name ?? t('شركة غير معلنة')}</p>
-                <p className="status">{a.status_label_ar}</p>
+                <p className="status">{t(a.status_label_ar)}</p>
                 <Progress status={a.status} />
                 {a.status === 'offer' ? (
                   <Link className="button secondary" href="/me/profile#offers">

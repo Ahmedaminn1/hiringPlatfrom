@@ -3,42 +3,49 @@ import { loadForAdmin } from '../../../lib/admin-page';
 import { appealKindLabel, dateLabel } from '../../../lib/labels';
 import { Outcome } from '../outcome';
 import { resolveAppealAction } from './actions';
+import { getLangAndT } from '../../../lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'الاعتراضات — وظفني', robots: { index: false, follow: false } };
+export async function generateMetadata() {
+  const { t } = await getLangAndT();
+  return { title: t('الاعتراضات — وظفني'), robots: { index: false, follow: false } };
+}
 
 export default async function Appeals({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const loc = await getLangAndT();
+  const { t } = loc;
   const sp = await searchParams;
   const all = await loadForAdmin('/admin/appeals', getAppeals);
   const open = all?.filter((a) => a.status === 'submitted' || a.status === 'in_review') ?? [];
   return (
     <main>
-      <h1>الاعتراضات</h1>
-      <Outcome sp={sp} done="الرد اتسجّل." />
+      <h1>{t('الاعتراضات')}</h1>
+      <Outcome sp={sp} done={t('الرد اتسجّل.')} />
       {!all ? (
         <p className="error" role="alert">
-          مقدرناش نحمّل الاعتراضات دلوقتي. جرّب تاني.
+          {t('مقدرناش نحمّل الاعتراضات دلوقتي. جرّب تاني.')}
         </p>
       ) : open.length === 0 ? (
-        <p className="hint">مفيش اعتراضات مفتوحة.</p>
+        <p className="hint">{t('مفيش اعتراضات مفتوحة.')}</p>
       ) : (
         <ul className="plain">
           {open.map((a) => (
             <li key={a.id} className="job">
-              <h2>{appealKindLabel(a.kind)}</h2>
+              <h2>{t(appealKindLabel(a.kind))}</h2>
               <p>
-                {a.overdue ? 'متأخر — ' : ''}آخر ميعاد للرد {dateLabel(a.due_at)}
+                {a.overdue ? `${t('متأخر')} — ` : ''}
+                {t('آخر ميعاد للرد {date}', { date: dateLabel(a.due_at, loc) ?? '' })}
               </p>
               <p>{a.body}</p>
               <form action={resolveAppealAction} className="form">
                 <input type="hidden" name="id" value={a.id} />
-                <label htmlFor={`n-${a.id}`}>الرد اللي هيتسجل</label>
+                <label htmlFor={`n-${a.id}`}>{t('الرد اللي هيتسجل')}</label>
                 <textarea id={`n-${a.id}`} name="note" rows={3} required minLength={10} maxLength={2000} />
                 <button className="button" type="submit" name="decision" value="accepted">
-                  اقبل الاعتراض
+                  {t('اقبل الاعتراض')}
                 </button>
                 <button className="button secondary" type="submit" name="decision" value="rejected">
-                  ارفضه
+                  {t('ارفضه')}
                 </button>
               </form>
             </li>

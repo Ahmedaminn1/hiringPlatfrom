@@ -3,13 +3,15 @@
 import { useActionState } from 'react';
 import { login, type StaffLoginState } from './actions';
 import { PasswordInput } from '../../password-input';
+import { useT } from '../../../lib/i18n/client';
 
 export function StaffLoginForm({ next }: { next: string }) {
+  const t = useT();
   const [state, action, pending] = useActionState<StaffLoginState, FormData>(login, {});
   return (
     <form action={action} className="form" noValidate>
       <input type="hidden" name="next" value={next} />
-      <label htmlFor="email">الإيميل</label>
+      <label htmlFor="email">{t('الإيميل')}</label>
       <input
         id="email"
         name="email"
@@ -20,7 +22,7 @@ export function StaffLoginForm({ next }: { next: string }) {
         required
         aria-invalid={state.error ? true : undefined}
       />
-      <label htmlFor="password">الباسورد</label>
+      <label htmlFor="password">{t('الباسورد')}</label>
       <PasswordInput
         id="password"
         name="password"
@@ -37,7 +39,7 @@ export function StaffLoginForm({ next }: { next: string }) {
         </p>
       ) : null}
       <button className="button" type="submit" disabled={pending}>
-        {pending ? 'بندخّلك…' : 'دخول'}
+        {pending ? t('بندخّلك…') : t('دخول')}
       </button>
     </form>
   );

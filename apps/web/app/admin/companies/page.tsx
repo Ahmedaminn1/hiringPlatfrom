@@ -5,13 +5,19 @@ import { requireAdminToken } from '../../../lib/admin-session';
 import { ApiError } from '../../../lib/api';
 import { dateLabel } from '../../../lib/labels';
 import { CompanyForm } from './company-form';
+import { getLangAndT } from '../../../lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'الشركات — وظفني', robots: { index: false, follow: false } };
+export async function generateMetadata() {
+  const { t } = await getLangAndT();
+  return { title: t('الشركات — وظفني'), robots: { index: false, follow: false } };
+}
 
 const HERE = '/admin/companies';
 
 export default async function AdminCompanies({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const loc = await getLangAndT();
+  const { t } = loc;
   const sp = await searchParams;
   const token = await requireAdminToken(HERE);
   let leads: CompanyLead[] | null = null;
@@ -28,20 +34,20 @@ export default async function AdminCompanies({ searchParams }: { searchParams: P
 
   return (
     <main>
-      <h1>شركة جديدة</h1>
+      <h1>{t('شركة جديدة')}</h1>
       <CompanyForm
         key={lead?.id ?? 'new'}
         prefill={lead ? { lead_id: lead.id, name: lead.company_name, owner_name: lead.contact_name, owner_email: lead.email ?? '' } : {}}
       />
-      <h2>طلبات الشركات</h2>
+      <h2>{t('طلبات الشركات')}</h2>
       {!leads ? (
         <p className="error" role="alert">
-          مقدرناش نحمّل الطلبات دلوقتي. حدّث الصفحة وجرّب تاني.
+          {t('مقدرناش نحمّل الطلبات دلوقتي. حدّث الصفحة وجرّب تاني.')}
         </p>
       ) : open.length === 0 ? (
-        <p className="hint">مفيش طلبات مستنية.</p>
+        <p className="hint">{t('مفيش طلبات مستنية.')}</p>
       ) : (
-        <ul className="plain" aria-label="طلبات الشركات">
+        <ul className="plain" aria-label={t('طلبات الشركات')}>
           {open.map((l) => (
             <li key={l.id} className="job">
               <h3>{l.company_name}</h3>
@@ -50,9 +56,9 @@ export default async function AdminCompanies({ searchParams }: { searchParams: P
               </p>
               {l.email ? <p dir="ltr">{l.email}</p> : null}
               <p>{l.need}</p>
-              <p className="hint">{dateLabel(l.created_at)}</p>
+              <p className="hint">{dateLabel(l.created_at, loc)}</p>
               <Link className="button secondary" href={`${HERE}?lead=${encodeURIComponent(l.id)}`}>
-                املا النموذج من الطلب ده
+                {t('املا النموذج من الطلب ده')}
               </Link>
             </li>
           ))}

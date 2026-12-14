@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 import { ApiError } from '../../../../../lib/api';
 import { createOffer, sendOffer, updateOffer, withdrawOffer, type OfferInput } from '../../../../../lib/post-hire';
 import { requireStaffToken } from '../../../../../lib/staff-session';
+import { getT } from '../../../../../lib/i18n/server';
 
 export interface OfferState {
   error?: string;
@@ -13,9 +14,10 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /** Saves the draft; with "send" it then sends it. One form, so nothing typed is lost between the two. */
 export async function offerAction(_prev: OfferState, form: FormData): Promise<OfferState> {
+  const t = await getT();
   const text = (k: string) => String(form.get(k) ?? '').trim();
   const applicationId = text('application_id');
-  if (!UUID.test(applicationId)) return { error: 'الطلب مش صح.' };
+  if (!UUID.test(applicationId)) return { error: t('الطلب مش صح.') };
   const here = `/employer/applications/${applicationId}/offer`;
   const token = await requireStaffToken(here);
 
@@ -23,10 +25,10 @@ export async function offerAction(_prev: OfferState, form: FormData): Promise<Of
   const start_date = text('start_date');
   const salary = Number(text('salary_amount'));
   const schedule_text = text('schedule_text');
-  if (!title) return { error: 'اكتب المسمى.' };
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(start_date)) return { error: 'اختار تاريخ البداية.' };
-  if (!(salary > 0)) return { error: 'اكتب المرتب بالأرقام.' };
-  if (!schedule_text) return { error: 'اكتب المواعيد.' };
+  if (!title) return { error: t('اكتب المسمى.') };
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(start_date)) return { error: t('اختار تاريخ البداية.') };
+  if (!(salary > 0)) return { error: t('اكتب المرتب بالأرقام.') };
+  if (!schedule_text) return { error: t('اكتب المواعيد.') };
   const optional = Object.fromEntries(
     ['commission_text', 'benefits_text', 'targets_text'].map((k) => [k, text(k)] as const).filter(([, v]) => v),
   );
@@ -54,7 +56,7 @@ export async function offerAction(_prev: OfferState, form: FormData): Promise<Of
       outcome = sent.data.sms === 'failed' ? 'sent=nosms' : 'sent=1';
     }
   } catch (e) {
-    if (e instanceof ApiError) return { error: 'مقدرناش نوصّل للخدمة دلوقتي. جرّب تاني.' };
+    if (e instanceof ApiError) return { error: t('مقدرناش نوصّل للخدمة دلوقتي. جرّب تاني.') };
     throw e;
   }
   redirect(`${here}?${outcome}`);

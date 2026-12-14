@@ -1,3 +1,4 @@
+import { msg } from '../../../../lib/i18n/lang';
 import Link from 'next/link';
 import {
   getAdminCompanies,
@@ -14,9 +15,13 @@ import { dateLabel, SUBSCRIPTION_LABELS, VERIFICATION_LABELS, VERIFICATION_REASO
 import { Outcome } from '../../outcome';
 import { callAction, paymentAction, trialAction, verificationAction } from './actions';
 import { SetupLinkForm } from './setup-link';
+import { getLangAndT } from '../../../../lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'كل الشركات — وظفني', robots: { index: false, follow: false } };
+export async function generateMetadata() {
+  const { t } = await getLangAndT();
+  return { title: t('كل الشركات — وظفني'), robots: { index: false, follow: false } };
+}
 
 async function plansOrNone(): Promise<Plan[]> {
   try {
@@ -38,7 +43,7 @@ async function documentsOf(companies: AdminCompany[]): Promise<Map<string, Compa
 function PlanSelect({ id, plans }: { id: string; plans: Plan[] }) {
   return (
     <>
-      <label htmlFor={id}>الباقة</label>
+      <label htmlFor={id}>{msg('الباقة')}</label>
       <select id={id} name="plan" defaultValue="growth">
         {plans.map((p) => (
           <option key={p.code} value={p.code}>
@@ -50,51 +55,57 @@ function PlanSelect({ id, plans }: { id: string; plans: Plan[] }) {
   );
 }
 
-function Verification({ c, documents }: { c: AdminCompany; documents: CompanyDocument[] }) {
+async function Verification({ c, documents }: { c: AdminCompany; documents: CompanyDocument[] }) {
+  const loc = await getLangAndT();
+  const { t } = loc;
   return (
     <details className="withdraw">
-      <summary>مراجعة التوثيق</summary>
-      {documents.length === 0 ? <p className="hint">مفيش مستندات.</p> : null}
+      <summary>{msg('مراجعة التوثيق')}</summary>
+      {documents.length === 0 ? <p className="hint">{msg('مفيش مستندات.')}</p> : null}
       {documents.map((d) => (
         <form key={d.id} action={`/admin/companies/documents/${d.id}`} method="post" className="form">
           <button className="button secondary" type="submit">
-            نزّل {DOCUMENT_TYPES[d.doc_type] ?? d.doc_type} — {DOCUMENT_STATUS[d.status] ?? d.status} — {dateLabel(d.created_at)}
+            {t('نزّل {type} — {status} — {date}', {
+              type: t(DOCUMENT_TYPES[d.doc_type] ?? d.doc_type),
+              status: t(DOCUMENT_STATUS[d.status] ?? d.status),
+              date: dateLabel(d.created_at, loc) ?? '',
+            })}
           </button>
         </form>
       ))}
       <form action={callAction} className="form">
         <input type="hidden" name="id" value={c.id} />
-        <label htmlFor={`ph-${c.id}`}>الرقم اللي اتصلت بيه</label>
+        <label htmlFor={`ph-${c.id}`}>{msg('الرقم اللي اتصلت بيه')}</label>
         <input id={`ph-${c.id}`} name="phone" type="tel" dir="ltr" required />
-        <label htmlFor={`res-${c.id}`}>نتيجة المكالمة</label>
+        <label htmlFor={`res-${c.id}`}>{msg('نتيجة المكالمة')}</label>
         <select id={`res-${c.id}`} name="result" defaultValue="passed">
-          <option value="passed">نجحت</option>
-          <option value="failed">فشلت</option>
-          <option value="no_answer">محدش رد</option>
+          <option value="passed">{msg('نجحت')}</option>
+          <option value="failed">{msg('فشلت')}</option>
+          <option value="no_answer">{msg('محدش رد')}</option>
         </select>
         <button className="button secondary" type="submit">
-          سجّل المكالمة
+          {msg('سجّل المكالمة')}
         </button>
       </form>
       <form action={verificationAction} className="form">
         <input type="hidden" name="id" value={c.id} />
-        <label htmlFor={`why-${c.id}`}>السبب (لو مش هتوثّقها)</label>
+        <label htmlFor={`why-${c.id}`}>{msg('السبب (لو مش هتوثّقها)')}</label>
         <select id={`why-${c.id}`} name="reason_code" defaultValue="">
-          <option value="">اختار السبب</option>
+          <option value="">{msg('اختار السبب')}</option>
           {Object.entries(VERIFICATION_REASONS).map(([code, label]) => (
             <option key={code} value={code}>
-              {label}
+              {t(label)}
             </option>
           ))}
         </select>
         <button className="button" type="submit" name="decision" value="verified">
-          وثّق الشركة
+          {msg('وثّق الشركة')}
         </button>
         <button className="button secondary" type="submit" name="decision" value="needs_correction">
-          اطلب تصحيح
+          {msg('اطلب تصحيح')}
         </button>
         <button className="button secondary" type="submit" name="decision" value="rejected">
-          ارفض
+          {msg('ارفض')}
         </button>
       </form>
     </details>
@@ -104,30 +115,30 @@ function Verification({ c, documents }: { c: AdminCompany; documents: CompanyDoc
 function Subscription({ c, plans }: { c: AdminCompany; plans: Plan[] }) {
   return (
     <details className="withdraw">
-      <summary>الاشتراك</summary>
+      <summary>{msg('الاشتراك')}</summary>
       {c.plan_code ? null : (
         <form action={trialAction} className="form">
           <input type="hidden" name="id" value={c.id} />
           <PlanSelect id={`tp-${c.id}`} plans={plans} />
           <label className="choice">
-            <input type="checkbox" name="founding" /> شريك مؤسس
+            <input type="checkbox" name="founding" /> {msg('شريك مؤسس')}
           </label>
           <button className="button" type="submit">
-            ابدأ الفترة التجريبية
+            {msg('ابدأ الفترة التجريبية')}
           </button>
         </form>
       )}
       <form action={paymentAction} className="form">
         <input type="hidden" name="id" value={c.id} />
         <PlanSelect id={`pp-${c.id}`} plans={plans} />
-        <label htmlFor={`am-${c.id}`}>المبلغ بالجنيه</label>
+        <label htmlFor={`am-${c.id}`}>{msg('المبلغ بالجنيه')}</label>
         <input id={`am-${c.id}`} name="amount" type="text" inputMode="decimal" dir="ltr" required />
-        <label htmlFor={`rf-${c.id}`}>رقم العملية (فوري أو محفظة)</label>
+        <label htmlFor={`rf-${c.id}`}>{msg('رقم العملية (فوري أو محفظة)')}</label>
         <input id={`rf-${c.id}`} name="ref" type="text" dir="ltr" required minLength={3} maxLength={100} />
-        <label htmlFor={`dy-${c.id}`}>عدد الأيام</label>
+        <label htmlFor={`dy-${c.id}`}>{msg('عدد الأيام')}</label>
         <input id={`dy-${c.id}`} name="days" type="text" inputMode="numeric" dir="ltr" defaultValue="30" required />
         <button className="button secondary" type="submit">
-          سجّل الدفعة
+          {msg('سجّل الدفعة')}
         </button>
       </form>
     </details>
@@ -135,6 +146,8 @@ function Subscription({ c, plans }: { c: AdminCompany; plans: Plan[] }) {
 }
 
 export default async function AllCompanies({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const loc = await getLangAndT();
+  const { t } = loc;
   const sp = await searchParams;
   const all = await loadForAdmin('/admin/companies/all', getAdminCompanies);
   const q = typeof sp.q === 'string' ? sp.q.trim().toLowerCase() : '';
@@ -148,37 +161,37 @@ export default async function AllCompanies({ searchParams }: { searchParams: Pro
   const documents = companies ? await documentsOf(companies) : new Map<string, CompanyDocument[]>();
   return (
     <main>
-      <h1>كل الشركات</h1>
+      <h1>{t('كل الشركات')}</h1>
       <p className="crumb">
-        <Link href="/admin/companies">شركة جديدة وطلبات الشركات</Link>
+        <Link href="/admin/companies">{t('شركة جديدة وطلبات الشركات')}</Link>
       </p>
-      <Outcome sp={sp} done="اتسجّل." />
+      <Outcome sp={sp} done={t('اتسجّل.')} />
       <form action="/admin/companies/all" method="get" className="search" role="search">
-        <label htmlFor="q">دوّر باسم الشركة أو صاحبها</label>
+        <label htmlFor="q">{t('دوّر باسم الشركة أو صاحبها')}</label>
         <div className="search-row">
           <input id="q" name="q" type="search" defaultValue={q} maxLength={100} autoComplete="off" />
           {show ? <input type="hidden" name="show" value={show} /> : null}
           <button type="submit" className="button">
-            بحث
+            {t('بحث')}
           </button>
         </div>
       </form>
-      <nav className="filters" aria-label="حالة التوثيق">
+      <nav className="filters" aria-label={t('حالة التوثيق')}>
         <Link href="/admin/companies/all" aria-current={show ? undefined : 'page'}>
-          الكل
+          {t('الكل')}
         </Link>
         {['pending', 'verified', 'not_submitted'].map((s) => (
           <Link key={s} href={`/admin/companies/all?show=${s}`} aria-current={show === s ? 'page' : undefined}>
-            {VERIFICATION_LABELS[s]}
+            {t(VERIFICATION_LABELS[s] ?? s)}
           </Link>
         ))}
       </nav>
       {!companies ? (
         <p className="error" role="alert">
-          مقدرناش نحمّل الشركات دلوقتي. جرّب تاني.
+          {t('مقدرناش نحمّل الشركات دلوقتي. جرّب تاني.')}
         </p>
       ) : companies.length === 0 ? (
-        <p className="hint">{q || show ? 'مفيش شركات بالبحث ده.' : 'لسه مفيش شركات.'}</p>
+        <p className="hint">{q || show ? t('مفيش شركات بالبحث ده.') : t('لسه مفيش شركات.')}</p>
       ) : (
         <ul className="plain">
           {companies.map((c) => (
@@ -189,11 +202,11 @@ export default async function AllCompanies({ searchParams }: { searchParams: Pro
                   {c.owner_name} — <span dir="ltr">{c.owner_email}</span>
                 </p>
               ) : null}
-              <p className="status">{VERIFICATION_LABELS[c.verification] ?? c.verification}</p>
+              <p className="status">{t(VERIFICATION_LABELS[c.verification] ?? c.verification)}</p>
               <p>
                 {c.subscription_status
-                  ? `الاشتراك: ${SUBSCRIPTION_LABELS[c.subscription_status] ?? c.subscription_status}${c.current_period_end ? ` لحد ${dateLabel(c.current_period_end)}` : ''}`
-                  : 'مفيش اشتراك'}
+                  ? `${t('الاشتراك: {status}', { status: t(SUBSCRIPTION_LABELS[c.subscription_status] ?? c.subscription_status) })}${c.current_period_end ? ` ${t('لحد {date}', { date: dateLabel(c.current_period_end, loc) ?? '' })}` : ''}`
+                  : t('مفيش اشتراك')}
               </p>
               {c.verification === 'pending' ? <Verification c={c} documents={documents.get(c.id) ?? []} /> : null}
               <Subscription c={c} plans={plans} />

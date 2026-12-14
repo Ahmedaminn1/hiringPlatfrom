@@ -5,45 +5,54 @@ import { Flash, Unavailable } from '../../../lib/page-state';
 import { requireStaffToken } from '../../../lib/staff-session';
 import { requestVerificationAction } from '../account-actions';
 import { UploadForm } from './upload-form';
+import { getLangAndT } from '../../../lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'التوثيق — وظفني' };
+export async function generateMetadata() {
+  const { t } = await getLangAndT();
+  return { title: t('التوثيق — وظفني') };
+}
 
 const REQUIRED = ['commercial_register', 'tax_card'];
 
 export default async function VerificationPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const loc = await getLangAndT();
+  const { t } = loc;
   const here = '/employer/verification';
   const token = await requireStaffToken(here);
   const { data: v, forbidden } = await loadForPage(getVerification(token), here);
   const sp = await searchParams;
   return (
     <main>
-      <h1>توثيق الشركة</h1>
-      <Flash sp={sp} done={{ requested: 'بعتنا طلب التوثيق للمراجعة.' }} />
+      <h1>{t('توثيق الشركة')}</h1>
+      <Flash sp={sp} done={{ requested: t('بعتنا طلب التوثيق للمراجعة.') }} />
       {!v ? (
-        <Unavailable here={here} forbidden={forbidden} what="حالة التوثيق" />
+        <Unavailable here={here} forbidden={forbidden} what={t('حالة التوثيق')} />
       ) : (
         <>
-          <p className="status">{verificationLabel(v.verification)}</p>
-          {v.expires_at ? <p>التوثيق ساري لحد {dateLabel(v.expires_at)}.</p> : null}
-          <h2>المستندات</h2>
+          <p className="status">{t(verificationLabel(v.verification))}</p>
+          {v.expires_at ? <p>{t('التوثيق ساري لحد {date}.', { date: dateLabel(v.expires_at, loc) ?? '' })}</p> : null}
+          <h2>{t('المستندات')}</h2>
           {v.documents.length === 0 ? (
-            <p>لسه مفيش مستندات مرفوعة. ارفع السجل التجاري والبطاقة الضريبية وبعدها اطلب التوثيق.</p>
+            <p>{t('لسه مفيش مستندات مرفوعة. ارفع السجل التجاري والبطاقة الضريبية وبعدها اطلب التوثيق.')}</p>
           ) : (
             <ul>
               {v.documents.map((d) => (
                 <li key={d.doc_type}>
-                  {DOCUMENT_TYPES[d.doc_type] ?? d.doc_type}: {DOCUMENT_STATUS[d.status] ?? d.status} — {dateLabel(d.uploaded_at)}
+                  {t(DOCUMENT_TYPES[d.doc_type] ?? d.doc_type)}: {t(DOCUMENT_STATUS[d.status] ?? d.status)} —{' '}
+                  {dateLabel(d.uploaded_at, loc)}
                   {d.note ? ` — ${d.note}` : ''}
                 </li>
               ))}
             </ul>
           )}
-          {v.verification === 'pending' ? null : REQUIRED.map((t) => <UploadForm key={t} docType={t} label={DOCUMENT_TYPES[t]!} />)}
+          {v.verification === 'pending'
+            ? null
+            : REQUIRED.map((doc) => <UploadForm key={doc} docType={doc} label={t(DOCUMENT_TYPES[doc] ?? doc)} />)}
           {['not_submitted', 'needs_correction', 'rejected'].includes(v.verification) ? (
             <form action={requestVerificationAction}>
               <button className="button" type="submit">
-                اطلب التوثيق
+                {t('اطلب التوثيق')}
               </button>
             </form>
           ) : null}

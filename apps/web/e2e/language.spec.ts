@@ -25,3 +25,11 @@ test('an unknown language cookie falls back to Arabic', async ({ page, context }
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
 });
+
+test('the employer and admin sign-in pages are English too', async ({ page, context }) => {
+  await context.addCookies([{ name: 'lang', value: 'en', url: 'http://127.0.0.1:3100' }]);
+  await page.goto('/employer/login');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Employer sign-in');
+  await page.goto('/admin/login');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Admin sign-in');
+});

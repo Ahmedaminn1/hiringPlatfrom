@@ -1,3 +1,4 @@
+import { msg } from '../../../../lib/i18n/lang';
 import Link from 'next/link';
 import { unwrapForCompanyPage } from '../../../../lib/company';
 import {
@@ -13,16 +14,20 @@ import { RATINGS } from '../../../../lib/post-hire';
 import { requireStaffToken } from '../../../../lib/staff-session';
 import { EmployeeFlash } from '../../employees/flash';
 import { endAction, mentorAction, paidAction, workReviewAction } from './actions';
+import { getLangAndT } from '../../../../lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'متابعة المتدربين — وظفني' };
+export async function generateMetadata() {
+  const { t } = await getLangAndT();
+  return { title: t('متابعة المتدربين — وظفني') };
+}
 
 const HERE = '/employer/internships/tracker';
 const TABS = [
-  { key: 'work', label: 'الخطة والتسليمات' },
-  { key: 'mentor', label: 'تقييمات المدرب' },
-  { key: 'pay', label: 'المكافآت' },
-  { key: 'end', label: 'النهاية' },
+  { key: 'work', label: msg('الخطة والتسليمات') },
+  { key: 'mentor', label: msg('تقييمات المدرب') },
+  { key: 'pay', label: msg('المكافآت') },
+  { key: 'end', label: msg('النهاية') },
 ] as const;
 
 const WEEK = 7 * 24 * 3600 * 1000;
@@ -37,14 +42,16 @@ function weeks(p: Placement, today: number) {
 
 /** One line under the intern's name: the thing that needs the company, or how they are doing. */
 function headline(p: Placement): string {
-  if (p.status !== 'active') return PLACEMENT_STATUS[p.status];
-  if (p.deliverables.some((d) => d.accepted === null)) return 'تسليم محتاج مراجعة';
-  if (p.stipends.some((s) => s.status === 'disputed')) return 'بلاغ على مكافأة';
+  if (p.status !== 'active') return PLACEMENT_STATUS[p.status] ?? '';
+  if (p.deliverables.some((d) => d.accepted === null)) return msg('تسليم محتاج مراجعة');
+  if (p.stipends.some((s) => s.status === 'disputed')) return msg('بلاغ على مكافأة');
   const last = [...p.mentor_reviews].reverse().find((r) => r.rating);
-  return last?.rating ? (RATINGS[last.rating] ?? last.rating) : 'شغال';
+  return last?.rating ? (RATINGS[last.rating] ?? last.rating) : msg('شغال');
 }
 
 export default async function Tracker({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const loc = await getLangAndT();
+  const { t } = loc;
   const sp = await searchParams;
   const token = await requireStaffToken(HERE);
   const list = unwrapForCompanyPage(await companyPlacements(token), HERE);
@@ -54,7 +61,7 @@ export default async function Tracker({ searchParams }: { searchParams: Promise<
     list.findIndex((x) => x.id === sp.intern),
   );
   const p = list[index];
-  const tab = TABS.find((t) => t.key === sp.tab)?.key ?? 'work';
+  const tab = TABS.find((tb) => tb.key === sp.tab)?.key ?? 'work';
   const plan = (internships?.ok ? internships.data.find((i) => i.id === p?.internship_id)?.learning_plan : undefined) ?? [];
   const link = (intern: string, key: string) => `${HERE}?intern=${encodeURIComponent(intern)}&tab=${key}`;
   const progress = p ? weeks(p, Date.now()) : null;
@@ -63,80 +70,81 @@ export default async function Tracker({ searchParams }: { searchParams: Promise<
   return (
     <main className="wide">
       <p className="crumb">
-        <Link href="/employer/internships">← التدريب المدفوع</Link>
+        <Link href="/employer/internships">{t('← التدريب المدفوع')}</Link>
       </p>
       <div className="page-head">
-        <h1>متابعة المتدربين</h1>
+        <h1>{t('متابعة المتدربين')}</h1>
         <Link className="button secondary" href="/employer/internships/new">
-          + تدريب جديد
+          {t('+ تدريب جديد')}
         </Link>
       </div>
-      <EmployeeFlash sp={sp} done="اتسجّل." />
+      <EmployeeFlash sp={sp} done={t('اتسجّل.')} />
       {!p || !progress ? (
         <section className="state">
-          <p>لسه مفيش متدربين. لما تقبل متقدم هيظهر هنا.</p>
+          <p>{t('لسه مفيش متدربين. لما تقبل متقدم هيظهر هنا.')}</p>
         </section>
       ) : (
         <>
-          <nav className="intern-picker" aria-label="المتدربين">
+          <nav className="intern-picker" aria-label={t('المتدربين')}>
             {list.map((x, n) => (
               <Link key={x.id} href={link(x.id, tab)} aria-current={x.id === p.id ? 'page' : undefined}>
-                <strong>متدرب {numberLabel(n + 1)}</strong>
-                <span>{headline(x)}</span>
+                <strong>{t('متدرب {n}', { n: numberLabel(n + 1, loc) })}</strong>
+                <span>{t(headline(x))}</span>
               </Link>
             ))}
           </nav>
 
           <section className="panel intern-head">
             <span className="avatar round" aria-hidden="true">
-              {numberLabel(index + 1)}
+              {numberLabel(index + 1, loc)}
             </span>
             <div>
               <h2>
-                متدرب {numberLabel(index + 1)} · {p.title}
+                {t('متدرب {n}', { n: numberLabel(index + 1, loc) })} · {p.title}
               </h2>
               <p className="hint">
-                من {dateLabel(p.starts_on)} لـ {dateLabel(p.ends_on)} · {PLACEMENT_STATUS[p.status]}
+                {t('من {a} لـ {b}', { a: dateLabel(p.starts_on, loc) ?? '', b: dateLabel(p.ends_on, loc) ?? '' })} ·{' '}
+                {t(PLACEMENT_STATUS[p.status])}
               </p>
             </div>
             <div className="weeks">
               <p>
                 {progress.now
-                  ? `أسبوع ${numberLabel(progress.now)} من ${numberLabel(progress.total)}`
-                  : `لسه ما بدأش · ${numberLabel(progress.total)} أسابيع`}
+                  ? t('أسبوع {a} من {b}', { a: numberLabel(progress.now, loc), b: numberLabel(progress.total, loc) })
+                  : t('لسه ما بدأش · {n} أسابيع', { n: numberLabel(progress.total, loc) })}
               </p>
-              <progress value={progress.now} max={progress.total} aria-label="تقدم التدريب" />
+              <progress value={progress.now} max={progress.total} aria-label={t('تقدم التدريب')} />
             </div>
           </section>
 
-          <nav className="filters" aria-label="أقسام المتابعة">
-            {TABS.map((t) => (
-              <Link key={t.key} href={link(p.id, t.key)} aria-current={tab === t.key ? 'page' : undefined}>
-                {t.label}
+          <nav className="filters" aria-label={t('أقسام المتابعة')}>
+            {TABS.map((tb) => (
+              <Link key={tb.key} href={link(p.id, tb.key)} aria-current={tab === tb.key ? 'page' : undefined}>
+                {t(tb.label)}
               </Link>
             ))}
           </nav>
 
           {tab === 'work' ? (
-            <section className="panel" aria-label="الخطة والتسليمات">
+            <section className="panel" aria-label={t('الخطة والتسليمات')}>
               {plan.length ? (
                 <ul className="rows plan">
                   {plan.map((o) => (
                     <li key={`${o.week_from}-${o.title}`}>
                       <span className="plan-weeks">
-                        أسبوع {numberLabel(o.week_from)}–{numberLabel(o.week_to)}
+                        {t('أسبوع {a}–{b}', { a: numberLabel(o.week_from, loc), b: numberLabel(o.week_to, loc) })}
                       </span>
                       <strong>{o.title}</strong>
                       <span className="hint">{o.deliverable}</span>
                       <span className="pill off">
-                        {progress.now < o.week_from ? 'لسه' : progress.now > o.week_to ? 'خلصت مدته' : 'شغال عليه'}
+                        {progress.now < o.week_from ? t('لسه') : progress.now > o.week_to ? t('خلصت مدته') : t('شغال عليه')}
                       </span>
                     </li>
                   ))}
                 </ul>
               ) : null}
-              <h3>التسليمات</h3>
-              {p.deliverables.length === 0 ? <p className="hint">لسه مفيش تسليمات.</p> : null}
+              <h3>{t('التسليمات')}</h3>
+              {p.deliverables.length === 0 ? <p className="hint">{t('لسه مفيش تسليمات.')}</p> : null}
               <ul className="rows">
                 {p.deliverables.map((d) => (
                   <li key={d.id}>
@@ -145,24 +153,24 @@ export default async function Tracker({ searchParams }: { searchParams: Promise<
                         {d.title}
                       </a>
                       <span className={`pill ${d.accepted ? 'on' : 'off'}`}>
-                        {d.accepted === null ? 'محتاج مراجعة' : d.accepted ? 'اتقبل' : 'محتاج تعديل'}
+                        {d.accepted === null ? t('محتاج مراجعة') : d.accepted ? t('اتقبل') : t('محتاج تعديل')}
                       </span>
                     </div>
                     {d.accepted === null ? (
                       <form action={workReviewAction} className="form review-box">
                         {back}
                         <input type="hidden" name="id" value={d.id} />
-                        <label htmlFor={`f-${d.id}`}>ملاحظتك على التسليم</label>
+                        <label htmlFor={`f-${d.id}`}>{t('ملاحظتك على التسليم')}</label>
                         <textarea id={`f-${d.id}`} name="feedback" rows={2} maxLength={1000} />
                         <label className="check">
                           <input type="checkbox" name="portfolio" />
-                          <span>يظهر في بورتفوليو المتدرب</span>
+                          <span>{t('يظهر في بورتفوليو المتدرب')}</span>
                         </label>
                         <button className="button" type="submit" name="accepted" value="yes">
-                          اقبل
+                          {t('اقبل')}
                         </button>
                         <button className="button secondary" type="submit" name="accepted" value="no">
-                          محتاج تعديل
+                          {t('محتاج تعديل')}
                         </button>
                       </form>
                     ) : null}
@@ -173,32 +181,34 @@ export default async function Tracker({ searchParams }: { searchParams: Promise<
           ) : null}
 
           {tab === 'mentor' ? (
-            <section className="panel" aria-label="تقييمات المدرب">
-              {p.mentor_reviews.length === 0 ? <p className="hint">مفيش تقييمات مجدولة.</p> : null}
+            <section className="panel" aria-label={t('تقييمات المدرب')}>
+              {p.mentor_reviews.length === 0 ? <p className="hint">{t('مفيش تقييمات مجدولة.')}</p> : null}
               <ul className="rows">
                 {p.mentor_reviews.map((r) => (
                   <li key={r.id}>
                     <p>
-                      أسبوع {numberLabel(r.week_no)} —{' '}
-                      {r.rating ? `${RATINGS[r.rating]}: ${r.note ?? ''}` : `ميعاده ${dateLabel(r.due_on)}`}
+                      {t('أسبوع {n}', { n: numberLabel(r.week_no, loc) })} —{' '}
+                      {r.rating
+                        ? `${t(RATINGS[r.rating] ?? '')}: ${r.note ?? ''}`
+                        : t('ميعاده {date}', { date: dateLabel(r.due_on, loc) ?? '' })}
                     </p>
                     {r.rating || p.status !== 'active' ? null : (
                       <form action={mentorAction} className="form review-box">
                         {back}
                         <input type="hidden" name="id" value={r.id} />
-                        <label htmlFor={`r-${r.id}`}>ماشي إزاي؟</label>
+                        <label htmlFor={`r-${r.id}`}>{t('ماشي إزاي؟')}</label>
                         <select id={`r-${r.id}`} name="rating" defaultValue="">
-                          <option value="">اختار</option>
+                          <option value="">{t('اختار')}</option>
                           {Object.entries(RATINGS).map(([code, label]) => (
                             <option key={code} value={code}>
-                              {label}
+                              {t(label)}
                             </option>
                           ))}
                         </select>
-                        <label htmlFor={`n-${r.id}`}>ملاحظة (10 حروف على الأقل)</label>
+                        <label htmlFor={`n-${r.id}`}>{t('ملاحظة (10 حروف على الأقل)')}</label>
                         <textarea id={`n-${r.id}`} name="note" rows={2} maxLength={1000} />
                         <button className="button secondary" type="submit">
-                          سجّل التقييم
+                          {t('سجّل التقييم')}
                         </button>
                       </form>
                     )}
@@ -209,20 +219,24 @@ export default async function Tracker({ searchParams }: { searchParams: Promise<
           ) : null}
 
           {tab === 'pay' ? (
-            <section className="panel" aria-label="المكافآت">
+            <section className="panel" aria-label={t('المكافآت')}>
               <ul className="rows">
                 {p.stipends.map((s) => (
                   <li key={s.id} className="row-head">
                     <p>
-                      دفعة {numberLabel(s.period_no)}: {numberLabel(s.amount)} جنيه يوم {dateLabel(s.due_on)}
+                      {t('دفعة {no}: {amount} جنيه يوم {date}', {
+                        no: numberLabel(s.period_no, loc),
+                        amount: numberLabel(s.amount, loc),
+                        date: dateLabel(s.due_on, loc) ?? '',
+                      })}
                     </p>
-                    <span className={`pill ${s.status === 'confirmed' ? 'on' : 'off'}`}>{STIPEND_STATUS[s.status] ?? s.status}</span>
+                    <span className={`pill ${s.status === 'confirmed' ? 'on' : 'off'}`}>{t(STIPEND_STATUS[s.status] ?? s.status)}</span>
                     {s.status === 'due' || s.status === 'disputed' ? (
                       <form action={paidAction}>
                         {back}
                         <input type="hidden" name="id" value={s.id} />
                         <button className="button secondary" type="submit">
-                          دفعتها
+                          {t('دفعتها')}
                         </button>
                       </form>
                     ) : null}
@@ -233,26 +247,26 @@ export default async function Tracker({ searchParams }: { searchParams: Promise<
           ) : null}
 
           {tab === 'end' ? (
-            <section className="panel" aria-label="النهاية">
+            <section className="panel" aria-label={t('النهاية')}>
               {p.status !== 'active' ? (
-                <p>{p.status === 'pending_terms' ? 'المتدرب لسه ما وافقش على الشروط.' : 'التدريب ده خلص.'}</p>
+                <p>{p.status === 'pending_terms' ? t('المتدرب لسه ما وافقش على الشروط.') : t('التدريب ده خلص.')}</p>
               ) : (
                 <form action={endAction} className="form review-box">
                   {back}
                   <input type="hidden" name="id" value={p.id} />
-                  <label htmlFor="outcome">النتيجة</label>
+                  <label htmlFor="outcome">{t('النتيجة')}</label>
                   <select id="outcome" name="outcome" defaultValue="">
-                    <option value="">اختار</option>
+                    <option value="">{t('اختار')}</option>
                     {Object.entries(END_OUTCOMES).map(([code, label]) => (
                       <option key={code} value={code}>
-                        {label}
+                        {t(label)}
                       </option>
                     ))}
                   </select>
-                  <label htmlFor="recommendation">التوصية (30 حرف على الأقل، لو اخترت توصية)</label>
+                  <label htmlFor="recommendation">{t('التوصية (30 حرف على الأقل، لو اخترت توصية)')}</label>
                   <textarea id="recommendation" name="recommendation" rows={3} maxLength={2000} />
                   <button className="button secondary" type="submit">
-                    أنهِ التدريب
+                    {t('أنهِ التدريب')}
                   </button>
                 </form>
               )}

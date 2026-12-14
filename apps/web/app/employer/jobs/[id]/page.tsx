@@ -1,3 +1,4 @@
+import { msg } from '../../../../lib/i18n/lang';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ApiError } from '../../../../lib/api';
@@ -6,12 +7,16 @@ import { EMPLOYER_PROBLEMS } from '../../../../lib/employer-problems';
 import { appStatusLabel, dateLabel, employmentLabel, jobReturnReasonLabel, jobStatusLabel, workplaceLabel } from '../../../../lib/labels';
 import { requireStaffToken } from '../../../../lib/staff-session';
 import { bulkMoveAction, jobAction, undoBulkAction } from '../../actions';
+import { getLangAndT } from '../../../../lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'وظيفة — وظفني' };
+export async function generateMetadata() {
+  const { t } = await getLangAndT();
+  return { title: t('وظيفة — وظفني') };
+}
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const RETURN_REASON = 'الأدمن رجّع الوظيفة للشركة';
+const RETURN_REASON = msg('الأدمن رجّع الوظيفة للشركة');
 
 export default async function EmployerJob({
   params,
@@ -20,6 +25,8 @@ export default async function EmployerJob({
   params: Promise<{ id: string }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  const loc = await getLangAndT();
+  const { t } = loc;
   const { id } = await params;
   if (!UUID.test(id)) notFound();
   const sp = await searchParams;
@@ -37,40 +44,41 @@ export default async function EmployerJob({
   const reasonsResult = await listRejectionReasons(token).catch(() => null);
   const reasons = reasonsResult?.ok ? reasonsResult.data : [];
   const undo = typeof sp.undo === 'string' ? sp.undo : undefined;
-  const problem = typeof sp.problem === 'string' ? EMPLOYER_PROBLEMS[sp.problem] : undefined;
+  const problemKey = typeof sp.problem === 'string' ? EMPLOYER_PROBLEMS[sp.problem] : undefined;
+  const problem = problemKey ? t(problemKey) : undefined;
 
   return (
     <main className="wide">
       <p className="crumb">
-        <Link href="/employer">← كل الوظايف</Link>
+        <Link href="/employer">{t('← كل الوظايف')}</Link>
       </p>
       <h1>{job.title}</h1>
-      <p className="status">{jobStatusLabel(job.status)}</p>
+      <p className="status">{t(jobStatusLabel(job.status))}</p>
       <p className="facts">
-        {job.city} · {employmentLabel(job.employment_type)} · {workplaceLabel(job.workplace)}
+        {job.city} · {t(employmentLabel(job.employment_type))} · {t(workplaceLabel(job.workplace))}
       </p>
       {sp.created ? (
         <p className="notice" role="status">
-          حفظنا الوظيفة كمسودة.
+          {t('حفظنا الوظيفة كمسودة.')}
         </p>
       ) : null}
       {sp.saved ? (
         <p className="notice" role="status">
-          حفظنا التعديل.
+          {t('حفظنا التعديل.')}
         </p>
       ) : null}
       {sp.bulk_moved !== undefined ? (
         <section className="notice" role="status">
           <p>
-            اتنقل {String(sp.bulk_moved)} طلب
-            {Number(sp.bulk_refused) > 0 ? ` ومقدرناش ننقل ${String(sp.bulk_refused)} (حالتهم مش بتسمح)` : ''}.
+            {t('اتنقل {n} طلب', { n: String(sp.bulk_moved) })}
+            {Number(sp.bulk_refused) > 0 ? ` ${t('ومقدرناش ننقل {n} (حالتهم مش بتسمح)', { n: String(sp.bulk_refused) })}` : ''}.
           </p>
           {undo ? (
             <form action={undoBulkAction}>
               <input type="hidden" name="job_id" value={job.id} />
               <input type="hidden" name="undo" value={undo} />
               <button className="button secondary" type="submit">
-                تراجع (متاح 30 ثانية)
+                {t('تراجع (متاح 30 ثانية)')}
               </button>
             </form>
           ) : null}
@@ -78,17 +86,17 @@ export default async function EmployerJob({
       ) : null}
       {sp.undone !== undefined ? (
         <p className="notice" role="status">
-          رجّعنا {String(sp.undone)} طلب لحالته.
+          {t('رجّعنا {n} طلب لحالته.', { n: String(sp.undone) })}
         </p>
       ) : null}
       {sp.submitted ? (
         <p className="notice" role="status">
-          بعتنا الوظيفة للمراجعة.
+          {t('بعتنا الوظيفة للمراجعة.')}
         </p>
       ) : null}
       {sp.closed ? (
         <p className="notice" role="status">
-          قفلنا الوظيفة والطلبات المفتوحة اتردّ عليها.
+          {t('قفلنا الوظيفة والطلبات المفتوحة اتردّ عليها.')}
         </p>
       ) : null}
       {problem ? (
@@ -97,10 +105,10 @@ export default async function EmployerJob({
         </p>
       ) : null}
       {job.review?.decision === 'return_to_company' ? (
-        <section className="notice" aria-label={RETURN_REASON}>
+        <section className="notice" aria-label={t(RETURN_REASON)}>
           <p>
-            {RETURN_REASON}
-            {job.review.reason_code ? `: ${jobReturnReasonLabel(job.review.reason_code)}` : ''}.
+            {t(RETURN_REASON)}
+            {job.review.reason_code ? `: ${t(jobReturnReasonLabel(job.review.reason_code))}` : ''}.
           </p>
           {job.review.note ? <p>{job.review.note}</p> : null}
         </section>
@@ -109,7 +117,7 @@ export default async function EmployerJob({
       {['draft', 'pending_review', 'published', 'paused'].includes(job.status) ? (
         <p>
           <Link className="button secondary" href={`/employer/jobs/${job.id}/edit`}>
-            تعديل الوظيفة
+            {t('تعديل الوظيفة')}
           </Link>
         </p>
       ) : null}
@@ -118,19 +126,19 @@ export default async function EmployerJob({
           <input type="hidden" name="id" value={job.id} />
           <input type="hidden" name="op" value="submit" />
           <button className="button" type="submit">
-            ابعت للمراجعة
+            {t('ابعت للمراجعة')}
           </button>
         </form>
       ) : null}
       {job.status === 'published' || job.status === 'paused' ? (
         <details className="withdraw">
-          <summary>قفل الوظيفة</summary>
-          <p>كل الطلبات المفتوحة هتتردّ عليها إن الوظيفة اتقفلت. متأكد؟</p>
+          <summary>{t('قفل الوظيفة')}</summary>
+          <p>{t('كل الطلبات المفتوحة هتتردّ عليها إن الوظيفة اتقفلت. متأكد؟')}</p>
           <form action={jobAction}>
             <input type="hidden" name="id" value={job.id} />
             <input type="hidden" name="op" value="close" />
             <button className="button secondary" type="submit">
-              أيوه، اقفل الوظيفة
+              {t('أيوه، اقفل الوظيفة')}
             </button>
           </form>
         </details>
@@ -138,27 +146,27 @@ export default async function EmployerJob({
 
       <p>
         <Link className="button secondary" href={`${here}/shortlist`}>
-          القايمة المختصرة
+          {t('القايمة المختصرة')}
         </Link>
       </p>
-      <h2>المتقدمين</h2>
+      <h2>{t('المتقدمين')}</h2>
       {!rows ? (
         <section className="state" role="alert">
-          <p>مقدرناش نحمّل المتقدمين دلوقتي. جرّب تاني.</p>
+          <p>{t('مقدرناش نحمّل المتقدمين دلوقتي. جرّب تاني.')}</p>
           <Link className="button" href={here}>
-            حاول تاني
+            {t('حاول تاني')}
           </Link>
         </section>
       ) : rows.items.length === 0 && !cursor ? (
         <section className="state" aria-live="polite">
-          <p>لسه محدش قدّم على الوظيفة دي.</p>
+          <p>{t('لسه محدش قدّم على الوظيفة دي.')}</p>
         </section>
       ) : (
         <>
-          <p className="hint">الدرجات لسه مش محسوبة، فالترتيب بالأحدث.</p>
+          <p className="hint">{t('الدرجات لسه مش محسوبة، فالترتيب بالأحدث.')}</p>
           <form action={bulkMoveAction} className="form split-form">
             <input type="hidden" name="job_id" value={job.id} />
-            <ul className="jobs" aria-label="المتقدمين">
+            <ul className="jobs" aria-label={t('المتقدمين')}>
               {rows.items.map((a) => (
                 <li key={a.application_id} className="job applicant">
                   <span className="avatar" aria-hidden="true">
@@ -166,45 +174,45 @@ export default async function EmployerJob({
                   </span>
                   <label className="check">
                     <input type="checkbox" name="ids" value={a.application_id} />
-                    <span>علّم {a.candidate_display_name}</span>
+                    <span>{t('علّم {name}', { name: a.candidate_display_name })}</span>
                   </label>
                   <h3>
                     <Link href={`/employer/applications/${a.application_id}`}>{a.candidate_display_name}</Link>
                   </h3>
-                  <p className="status">{appStatusLabel(a.status)}</p>
+                  <p className="status">{t(appStatusLabel(a.status))}</p>
                   <p className="facts">
-                    {a.city ?? 'مدينة غير محددة'} · إجابات الأسئلة: {a.answered} · قدّم {dateLabel(a.applied_at)}
+                    {a.city ?? t('مدينة غير محددة')} · إجابات الأسئلة: {a.answered} · قدّم {dateLabel(a.applied_at, loc)}
                   </p>
                 </li>
               ))}
             </ul>
             <fieldset>
-              <legend>نقل المعلَّمين</legend>
-              <label htmlFor="bulk_to">انقلهم لـ</label>
+              <legend>{t('نقل المعلَّمين')}</legend>
+              <label htmlFor="bulk_to">{t('انقلهم لـ')}</label>
               <select id="bulk_to" name="to" defaultValue="under_review">
-                <option value="under_review">المراجعة</option>
-                <option value="shortlisted">القايمة المختصرة</option>
-                <option value="rejected">استبعاد</option>
+                <option value="under_review">{t('المراجعة')}</option>
+                <option value="shortlisted">{t('القايمة المختصرة')}</option>
+                <option value="rejected">{t('استبعاد')}</option>
               </select>
-              <label htmlFor="bulk_reason">سبب الاستبعاد (للاستبعاد بس)</label>
+              <label htmlFor="bulk_reason">{t('سبب الاستبعاد (للاستبعاد بس)')}</label>
               <select id="bulk_reason" name="reason_code" defaultValue="">
-                <option value="">اختار السبب</option>
+                <option value="">{t('اختار السبب')}</option>
                 {reasons.map((r) => (
                   <option key={r.code} value={r.code}>
-                    {r.label_ar}
+                    {t(r.label_ar)}
                   </option>
                 ))}
               </select>
-              <label htmlFor="bulk_note">ملاحظة (اختياري)</label>
+              <label htmlFor="bulk_note">{t('ملاحظة (اختياري)')}</label>
               <textarea id="bulk_note" name="note" maxLength={1000} rows={2} />
               <button className="button" type="submit">
-                انقل المعلَّمين
+                {t('انقل المعلَّمين')}
               </button>
             </fieldset>
           </form>
           {rows.next_cursor ? (
             <Link className="button secondary" href={`${here}?cursor=${encodeURIComponent(rows.next_cursor)}`}>
-              اعرض أكتر
+              {t('اعرض أكتر')}
             </Link>
           ) : null}
         </>

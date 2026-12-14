@@ -1,28 +1,33 @@
 import Link from 'next/link';
 import { safeEmployerNext } from '../../../lib/safe-path';
 import { StaffLoginForm } from './login-form';
+import { getLangAndT } from '../../../lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'دخول الشركات — وظفني' };
+export async function generateMetadata() {
+  const { t } = await getLangAndT();
+  return { title: t('دخول الشركات — وظفني') };
+}
 
 export default async function EmployerLogin({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const { t } = await getLangAndT();
   const sp = await searchParams;
   const next = safeEmployerNext(sp.next);
   return (
     <main className="auth">
-      <h1>دخول الشركات</h1>
+      <h1>{t('دخول الشركات')}</h1>
       {sp.setup === '1' ? (
         <p className="notice" role="status">
-          الباسورد اتعمل. ادخل بيه دلوقتي.
+          {t('الباسورد اتعمل. ادخل بيه دلوقتي.')}
         </p>
       ) : null}
-      <p>ادخل بالإيميل والباسورد بتوعك عشان تتابع وظايفك والمتقدمين.</p>
+      <p>{t('ادخل بالإيميل والباسورد بتوعك عشان تتابع وظايفك والمتقدمين.')}</p>
       <StaffLoginForm next={next} />
       <p className="crumb">
-        <Link href="/employer/forgot">نسيت الباسورد؟</Link>
+        <Link href="/employer/forgot">{t('نسيت الباسورد؟')}</Link>
       </p>
       <p className="crumb">
-        لسه مالكش حساب؟ <Link href="/companies/join">سجّل شركتك</Link>
+        {t('لسه مالكش حساب؟')} <Link href="/companies/join">{t('سجّل شركتك')}</Link>
       </p>
     </main>
   );

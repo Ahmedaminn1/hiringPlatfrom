@@ -22,7 +22,7 @@ function* files(dir) {
 
 const missing = new Map();
 const need = (text, where) => {
-  if (!/[\u0600-\u06FF]/.test(text)) return;
+  if (!/[\u0621-\u064A]/.test(text)) return;
   if (!have.has(text)) missing.set(text, where);
 };
 
@@ -33,36 +33,13 @@ for (const dir of ['app', 'lib']) {
   }
 }
 
-// Label tables whose values pages pass through t(): every Arabic value must have an English entry.
-const tables = {
-  'lib/labels.ts': [
-    'EMPLOYMENT',
-    'WORKPLACE',
-    'BASIS',
-    'DAYS',
-    'SHIFT',
-    'APP_STATUS',
-    'CANDIDATE_INTERVIEW_STATUS',
-    'ABSENCE_RESPONSE',
-    'REPORT_REASONS',
-    'CANDIDATE_APPEAL_KINDS',
-    'JOB_SEARCH',
-    'FACT_TYPES',
-    'FACT_STATUS',
-  ],
-  'lib/job-form.ts': ['CATEGORY_LABELS'],
-  'lib/internships.ts': ['APPLICATION_STATUS', 'PLACEMENT_STATUS', 'STIPEND_STATUS'],
-};
-for (const [file, names] of Object.entries(tables)) {
-  const src = readFileSync(join(web, file), 'utf8');
-  for (const n of names) {
-    const m = new RegExp(`const ${n}\\b[^=]*=\\s*(\\[[\\s\\S]*?\\]|\\{[\\s\\S]*?\\})\\s*;`).exec(src);
-    if (!m) {
-      console.error(`check-i18n: table ${n} not found in ${file}`);
-      process.exit(1);
-    }
-    for (const v of m[1].matchAll(/(['"])((?:\\.|(?!\1).)*)\1/g)) need(v[2], `${file} (${n})`);
-  }
+// Every Arabic text in lib/*.ts is a label or a message that pages pass through t(): each needs an English entry.
+for (const f of files(join(web, 'lib'))) {
+  const src = readFileSync(f, 'utf8')
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/^\s*\/\/.*$/gm, '');
+  for (const v of src.matchAll(/(['"])((?:\\.|(?!\1)[^\n])*)\1/g))
+    need(v[2].replace(/\\(['"\\])/g, '$1'), f.replace(web + '\\', '').replace(web + '/', ''));
 }
 
 if (missing.size) {

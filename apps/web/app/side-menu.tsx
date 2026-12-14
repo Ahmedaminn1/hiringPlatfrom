@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { getLangAndT } from '../lib/i18n/server';
 import { Icon, type IconName } from './icons';
 import { NavLink } from './nav-link';
 
@@ -11,7 +12,7 @@ export interface MenuGroup {
  * The signed-in menu of the company and the admin: a dark column beside the page on a wide screen, one row that scrolls
  * sideways on a phone (docs/product/source/1-Core/screens).
  */
-export function SideMenu({
+export async function SideMenu({
   label,
   tone,
   groups,
@@ -24,16 +25,17 @@ export function SideMenu({
   footer?: ReactNode;
   children: ReactNode;
 }) {
+  const { t } = await getLangAndT();
   return (
     <div className="shell">
-      <nav className={`side ${tone}`} aria-label={label}>
+      <nav className={`side ${tone}`} aria-label={t(label)}>
         {groups.map((g) => (
           <div key={g.title} className="side-group">
-            <p aria-hidden="true">{g.title}</p>
+            <p aria-hidden="true">{t(g.title)}</p>
             {g.links.map((l) => (
               <NavLink key={l.href} href={l.href} exact={l.exact}>
                 {l.icon ? <Icon name={l.icon} /> : null}
-                <span>{l.label}</span>
+                <span>{t(l.label)}</span>
               </NavLink>
             ))}
           </div>

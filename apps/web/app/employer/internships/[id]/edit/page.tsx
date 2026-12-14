@@ -5,11 +5,16 @@ import { listInternships, listMentors, listOpenPrograms } from '../../../../../l
 import { requireStaffToken } from '../../../../../lib/staff-session';
 import { UUID } from '../../../employees/staff-act';
 import { SetupForm } from '../../new/setup-form';
+import { getLangAndT } from '../../../../../lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'تعديل التدريب — وظفني' };
+export async function generateMetadata() {
+  const { t } = await getLangAndT();
+  return { title: t('تعديل التدريب — وظفني') };
+}
 
 export default async function EditInternship({ params }: { params: Promise<{ id: string }> }) {
+  const { t } = await getLangAndT();
   const { id } = await params;
   if (!UUID.test(id)) notFound();
   const here = `/employer/internships/${id}/edit`;
@@ -26,8 +31,8 @@ export default async function EditInternship({ params }: { params: Promise<{ id:
       <p className="crumb">
         <Link href={`/employer/internships/${id}`}>← {item.title}</Link>
       </p>
-      <h1>تعديل التدريب</h1>
-      <p>ده لسه مسودة، فتقدر تعدّل أي حاجة. بعد النشر الشروط بتتثبّت.</p>
+      <h1>{t('تعديل التدريب')}</h1>
+      <p>{t('ده لسه مسودة، فتقدر تعدّل أي حاجة. بعد النشر الشروط بتتثبّت.')}</p>
       <SetupForm programs={programs} mentors={mentors} initial={item} />
     </main>
   );

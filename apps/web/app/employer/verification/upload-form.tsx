@@ -3,14 +3,16 @@
 import { useActionState, useState } from 'react';
 import { MAX_DOCUMENT_BYTES } from '../../../lib/documents';
 import { uploadDocumentAction, type UploadState } from './actions';
+import { useT } from '../../../lib/i18n/client';
 
 export function UploadForm({ docType, label }: { docType: string; label: string }) {
+  const t = useT();
   const [state, action, pending] = useActionState<UploadState, FormData>(uploadDocumentAction, {});
   const [tooBig, setTooBig] = useState(false);
   return (
-    <form action={action} className="form" aria-label={`رفع ${label}`}>
+    <form action={action} className="form" aria-label={t('رفع {label}', { label })}>
       <input type="hidden" name="doc_type" value={docType} />
-      <label htmlFor={`file-${docType}`}>{label} (PDF أو صورة، لحد 5 ميجا)</label>
+      <label htmlFor={`file-${docType}`}>{t('{label} (PDF أو صورة، لحد 5 ميجا)', { label })}</label>
       <input
         id={`file-${docType}`}
         className="link-box"
@@ -22,12 +24,12 @@ export function UploadForm({ docType, label }: { docType: string; label: string 
       />
       {tooBig ? (
         <p className="error" role="alert">
-          الملف أكبر من 5 ميجا.
+          {t('الملف أكبر من 5 ميجا.')}
         </p>
       ) : null}
       {state.done ? (
         <p className="notice" role="status">
-          الملف اترفع.
+          {t('الملف اترفع.')}
         </p>
       ) : null}
       {state.error ? (
@@ -36,7 +38,7 @@ export function UploadForm({ docType, label }: { docType: string; label: string 
         </p>
       ) : null}
       <button className="button secondary" type="submit" disabled={pending || tooBig}>
-        {pending ? 'بنرفع…' : `ارفع ${label}`}
+        {pending ? t('بنرفع…') : `ارفع ${label}`}
       </button>
     </form>
   );

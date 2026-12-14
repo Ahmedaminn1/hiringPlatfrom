@@ -12,18 +12,23 @@ import {
 import { loadForAdmin } from '../../lib/admin-page';
 import { auditActionLabel } from '../../lib/audit-labels';
 import { dateTimeLabel, numberLabel } from '../../lib/labels';
+import { getLangAndT } from '../../lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'نظرة عامة — وظفني', robots: { index: false, follow: false } };
+export async function generateMetadata() {
+  const { t } = await getLangAndT();
+  return { title: t('نظرة عامة — وظفني'), robots: { index: false, follow: false } };
+}
 
 const HERE = '/admin';
 
 /** A number to act on. null: its list could not be loaded, which is not the same as zero. */
-function Card({ href, label, count, urgent }: { href: string; label: string; count: number | null; urgent?: boolean }) {
+async function Card({ href, label, count, urgent }: { href: string; label: string; count: number | null; urgent?: boolean }) {
+  const loc = await getLangAndT();
   return (
     <li>
       <Link href={href} className={urgent && count ? 'stat urgent' : 'stat'}>
-        <span className="stat-number">{count === null ? '—' : numberLabel(count)}</span>
+        <span className="stat-number">{count === null ? '—' : numberLabel(count, loc)}</span>
         <span className="stat-label">{label}</span>
       </Link>
     </li>
@@ -31,6 +36,8 @@ function Card({ href, label, count, urgent }: { href: string; label: string; cou
 }
 
 export default async function AdminHome() {
+  const loc = await getLangAndT();
+  const { t } = loc;
   const [jobs, reports, appeals, deletions, leads, companies, runs, audit] = await Promise.all([
     loadForAdmin(HERE, getReviewQueue),
     loadForAdmin(HERE, getReports),
@@ -46,37 +53,37 @@ export default async function AdminHome() {
 
   return (
     <main>
-      <h1>نظرة عامة</h1>
+      <h1>{t('نظرة عامة')}</h1>
 
-      <h2>مستني قرارك</h2>
-      <ul className="stats" aria-label="مستني قرارك">
-        <Card href="/admin/jobs" label="وظايف للمراجعة" count={count(jobs)} />
+      <h2>{t('مستني قرارك')}</h2>
+      <ul className="stats" aria-label={t('مستني قرارك')}>
+        <Card href="/admin/jobs" label={t('وظايف للمراجعة')} count={count(jobs)} />
         <Card
           href="/admin/companies/all?show=pending"
-          label="شركات مستنية توثيق"
+          label={t('شركات مستنية توثيق')}
           count={count(companies, (c) => c.verification === 'pending')}
         />
         <Card
           href="/admin/companies"
-          label="طلبات شركات جديدة"
+          label={t('طلبات شركات جديدة')}
           count={count(leads, (l) => l.status === 'new' || l.status === 'contacted')}
         />
-        <Card href="/admin/reports" label="بلاغات مفتوحة" count={count(reports, (r) => r.status !== 'decided')} urgent />
+        <Card href="/admin/reports" label={t('بلاغات مفتوحة')} count={count(reports, (r) => r.status !== 'decided')} urgent />
         <Card
           href="/admin/appeals"
-          label="اعتراضات مفتوحة"
+          label={t('اعتراضات مفتوحة')}
           count={count(appeals, (a) => a.status === 'submitted' || a.status === 'in_review')}
         />
         <Card
           href="/admin/deletions"
-          label="طلبات مسح بيانات"
+          label={t('طلبات مسح بيانات')}
           count={count(deletions, (d) => d.status === 'open' || d.status === 'in_progress')}
         />
       </ul>
 
       {waiting.length > 0 ? (
         <section className="panel" aria-labelledby="to-verify">
-          <h2 id="to-verify">محتاجة تحقق قبل التفعيل</h2>
+          <h2 id="to-verify">{t('محتاجة تحقق قبل التفعيل')}</h2>
           <ul className="rows">
             {waiting.map((c) => (
               <li key={c.id} className="row-head">
@@ -85,7 +92,7 @@ export default async function AdminHome() {
                   <p className="hint">{c.owner_name}</p>
                 </div>
                 <Link className="button secondary" href="/admin/companies/all?show=pending">
-                  راجع
+                  {t('راجع')}
                 </Link>
               </li>
             ))}
@@ -95,28 +102,28 @@ export default async function AdminHome() {
 
       {audit?.length ? (
         <section className="panel" aria-labelledby="last">
-          <h2 id="last">آخر العمليات</h2>
+          <h2 id="last">{t('آخر العمليات')}</h2>
           <ul className="rows table">
             {audit.slice(0, 5).map((r) => (
               <li key={r.id}>
-                <strong>{r.actor_kind === 'admin' ? r.actor_name : 'النظام'}</strong>
-                <span>{auditActionLabel(r.action)}</span>
-                <span className="hint">{dateTimeLabel(r.at)}</span>
+                <strong>{r.actor_kind === 'admin' ? r.actor_name : t('النظام')}</strong>
+                <span>{t(auditActionLabel(r.action))}</span>
+                <span className="hint">{dateTimeLabel(r.at, loc)}</span>
               </li>
             ))}
           </ul>
         </section>
       ) : null}
 
-      <h2>المنصة</h2>
-      <ul className="stats" aria-label="المنصة">
-        <Card href="/admin/companies/all" label="الشركات" count={count(companies)} />
+      <h2>{t('المنصة')}</h2>
+      <ul className="stats" aria-label={t('المنصة')}>
+        <Card href="/admin/companies/all" label={t('الشركات')} count={count(companies)} />
         <Card
           href="/admin/companies/all?show=verified"
-          label="شركات موثّقة"
+          label={t('شركات موثّقة')}
           count={count(companies, (c) => c.verification === 'verified')}
         />
-        <Card href="/admin/runs" label="مهام فشلت (آخر 50)" count={count(runs, (r) => r.ok === false)} urgent />
+        <Card href="/admin/runs" label={t('مهام فشلت (آخر 50)')} count={count(runs, (r) => r.ok === false)} urgent />
       </ul>
     </main>
   );

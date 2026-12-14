@@ -78,7 +78,7 @@ export default async function Privacy({ searchParams }: { searchParams: Promise<
                 <li key={c.id}>
                   <div className="row-head">
                     <div>
-                      <h3>{c.purpose_label_ar}</h3>
+                      <h3>{t(c.purpose_label_ar)}</h3>
                       <p className="hint">
                         {t('من {date}', { date: dateLabel(c.granted_at, loc) ?? '' })}
                         {c.withdrawn_at ? ` — ${t('اتسحبت {date}', { date: dateLabel(c.withdrawn_at, loc) ?? '' })}` : ''}
