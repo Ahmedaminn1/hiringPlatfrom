@@ -861,4 +861,48 @@ html body .market a {
   align-items: center;
   min-block-size: 44px;
   min-inline-size: 44px;
+
+/* ---------- dark-mode contrast fixes found by the page scan ---------- */
+html body .inbox-banner {
+  background: var(--danger-soft);
+  color: var(--ink);
+  border-color: var(--danger);
+}
+html body .inbox-banner a {
+  color: var(--ink);
+}
+html body .acct-dot,
+html body .acct-count {
+  background: var(--danger);
+  color: #fff;
+}
+html:root[data-theme='dark'] body .acct-dot,
+html:root[data-theme='dark'] body .acct-count {
+  color: #1a0505;
+}
+html body .acct > summary span {
+  color: inherit;
+}
+html body .button.secondary.danger,
+html body .danger-zone .button.secondary,
+html body .danger-zone h2 {
+  color: var(--danger);
+  background: var(--surface);
+}
+html body .danger-zone h2 {
+  background: transparent;
+}
+html body .danger-zone,
+html body .button.secondary.danger {
+  border-color: var(--danger);
+}
+html body .stat-label {
+  color: var(--muted);
+}
+html body main a.stat.urgent {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+}
+html body main a.stat.urgent .stat-number {
+  color: var(--danger);
 }
