@@ -1,10 +1,40 @@
 import Link from 'next/link';
+import { Applicants } from './applicants';
 import { ApiError, listPublicJobs, type PublicJob } from '../lib/api';
 import { CATEGORY_LABELS } from '../lib/job-form';
+import { msg } from '../lib/i18n/lang';
 import { getLangAndT } from '../lib/i18n/server';
 import { employmentLabel, workplaceLabel } from '../lib/labels';
 
 export const dynamic = 'force-dynamic';
+
+/** Reference salaries from public pages, by month, in EGP. Estimates only: each row names its source. Reviewed December 2026. */
+const MARKET_SALARIES = [
+  {
+    field: msg('خدمة عملاء (مبتدئ)'),
+    range: msg('٧٬٠٠٠ – ١٠٬٠٠٠'),
+    source: 'Wuzzuf Careers',
+    href: 'https://wuzzuf.net/careers/call-center-agent-salary-in-egypt/',
+  },
+  {
+    field: msg('مبيعات (مسؤول حسابات)'),
+    range: msg('٨٬٠٠٠ – ١٥٬٠٠٠'),
+    source: 'Glassdoor',
+    href: 'https://www.glassdoor.com/Salary/WUZZUF-Egypt-Salaries-EI_IE1110405.0,6_IL.7,12_IN69.htm',
+  },
+  {
+    field: msg('تصميم (UX)'),
+    range: msg('١١٬٠٠٠ – ١٣٬٠٠٠'),
+    source: 'Glassdoor',
+    href: 'https://www.glassdoor.com/Salary/WUZZUF-Egypt-Salaries-EI_IE1110405.0,6_IL.7,12_IN69.htm',
+  },
+  {
+    field: msg('محاسبة (محاسب أول)'),
+    range: msg('متوسط ≈ ٢٨٬٥٠٠'),
+    source: 'Bayt',
+    href: 'https://www.bayt.com/en/egypt/salaries/companies/wuzzuf/',
+  },
+];
 
 const POPULAR = ['social_media', 'content', 'design', 'sales', 'accounting', 'customer_service'];
 
@@ -73,11 +103,43 @@ export default async function Home() {
                     <span key={i}>{x}</span>
                   ))}
                 </p>
+                <Applicants n={job.applicants} />
               </li>
             ))}
           </ul>
         </section>
       ) : null}
+
+      <section aria-labelledby="market" className="market">
+        <h2 id="market">{t('رواتب السوق في مصر (تقريبية)')}</h2>
+        <p className="hint">
+          {t('أرقام شهرية بالجنيه من صفحات عامة على النت، مختلفة من مصدر للتاني. للاسترشاد بس، مش عروض شغل. آخر مراجعة: ديسمبر ٢٠٢٦.')}
+        </p>
+        <div className="market-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{t('المجال')}</th>
+                <th scope="col">{t('المرتب الشهري (جنيه)')}</th>
+                <th scope="col">{t('المصدر')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {MARKET_SALARIES.map((r) => (
+                <tr key={r.field}>
+                  <th scope="row">{t(r.field)}</th>
+                  <td>{t(r.range)}</td>
+                  <td>
+                    <a href={r.href} target="_blank" rel="noopener noreferrer">
+                      {r.source}
+                    </a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       <ol className="features">
         <li>

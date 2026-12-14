@@ -74,6 +74,16 @@ export class PublicJobRepository extends BaseRepository {
     );
   }
 
+  /** How many applications each listed job has (a number only, no names). Jobs that are not listed are left out. */
+  async applicantCounts(ids: string[]): Promise<Map<string, number>> {
+    if (ids.length === 0) return new Map();
+    const rows = await this.many<{ job_id: string; applicants: number }>(
+      'SELECT job_id, applicants FROM app.public_job_applicant_counts($1::uuid[])',
+      [ids],
+    );
+    return new Map(rows.map((r) => [r.job_id, r.applicants]));
+  }
+
   /** True when a job with this slug was published once and is no longer listed (410), false when it never was (404). */
   async gone(slug: string): Promise<boolean> {
     return this.scalar<boolean>('SELECT app.public_job_gone($1) AS v', [slug]);

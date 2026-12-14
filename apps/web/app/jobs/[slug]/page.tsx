@@ -96,6 +96,14 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
                   <dd>{salary}</dd>
                 </>
               ) : null}
+              {job.applicants !== undefined ? (
+                <>
+                  <dt>{t('المتقدمين')}</dt>
+                  <dd>
+                    {job.applicants === 0 ? t('كن أول المتقدمين') : t('{n} قدّموا على الوظيفة دي', { n: numberLabel(job.applicants, loc) })}
+                  </dd>
+                </>
+              ) : null}
               {job.typical_response_days != null ? (
                 <>
                   <dt>{t('الرد')}</dt>

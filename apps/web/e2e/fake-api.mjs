@@ -27,10 +27,16 @@ const job = (n, extra) => ({
   published_at: '2026-12-01T10:00:00.000Z',
   expires_at: null,
   typical_response_days: null,
+  applicants: 0,
   ...extra,
 });
 const JOBS = {
-  'synthetic-1': job(1, { title: 'مندوب مبيعات تجريبي', salary: { min: 8000, max: 10000, basis: 'net' }, typical_response_days: 3 }),
+  'synthetic-1': job(1, {
+    title: 'مندوب مبيعات تجريبي',
+    salary: { min: 8000, max: 10000, basis: 'net' },
+    typical_response_days: 3,
+    applicants: 12,
+  }),
   'synthetic-2': job(2, { title: 'مصمم تجريبي', company_name: null, workplace: 'remote', employment_type: 'part_time' }),
 };
 const byId = (id) => Object.values(JOBS).find((j) => j.id === id);

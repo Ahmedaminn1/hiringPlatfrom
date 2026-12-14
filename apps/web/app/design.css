@@ -827,6 +827,41 @@ html body select option {
   background: var(--surface);
   color: var(--ink);
 }
+html body .applicants {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+html body .market-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+html body .market table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+html body .market th,
+html body .market td {
+  padding: 0.75rem 1rem;
+  text-align: start;
+  border-block-end: 1px solid var(--line);
+}
+html body .market thead th {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+html body .market tbody tr:last-child > * {
+  border-block-end: 0;
+}
+html body .market a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+}
 
 /* ---------- dark-mode contrast fixes found by the page scan ---------- */
 html body .inbox-banner {
