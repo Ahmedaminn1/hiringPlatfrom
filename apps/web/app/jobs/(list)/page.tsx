@@ -4,7 +4,7 @@ import { CATEGORIES, CATEGORY_LABELS } from '../../../lib/job-form';
 import { employmentLabel, salaryLabel, workplaceLabel } from '../../../lib/labels';
 import { getLangAndT } from '../../../lib/i18n/server';
 
-const TYPES = ['full_time', 'part_time', 'freelance', 'internship'];
+const TYPES = ['full_time', 'part_time', 'freelance'];
 const PLACES = ['onsite', 'remote', 'hybrid'];
 
 // Read on every request: a job can close at any minute, so nothing here is cached.

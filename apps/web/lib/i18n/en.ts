@@ -1623,4 +1623,6 @@ export const EN: Record<string, string> = {
   'الوظيفة اتملت': 'The position was filled',
   'لازم قبل آخر يوم في التجربة: {date}': 'Must be done before the last day of the trial: {date}',
   'شغل محتاج متابعة': 'Work that needs follow-up',
+  'الوضع الفاتح': 'Light mode',
+  'الوضع الداكن': 'Dark mode',
 };
