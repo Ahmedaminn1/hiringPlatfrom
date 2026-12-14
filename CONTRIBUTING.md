@@ -4,6 +4,7 @@
 
 - `main` stays releasable. Work on a branch: `phase-<n>/<topic>`, `feature/<module>-<topic>`, `fix/<topic>`, `security/<topic>`.
 - Merge through a reviewed pull request. Never force push or rewrite shared history.
+- `main` is protected: no direct pushes, every change goes through a pull request that passes CI and is approved by the owner (see `.github/CODEOWNERS`). Force pushes and deleting `main` are blocked.
 
 ## Commits
 
