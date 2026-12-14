@@ -4,9 +4,13 @@ import { unwrapForPage } from '../../../../../lib/candidate';
 import { requireAccessToken } from '../../../../../lib/session';
 import { getPoolOffer } from '../../../../../lib/talent';
 import { joinPoolAction } from './actions';
+import { getLangAndT } from '../../../../../lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'بنك المواهب — وظفني', robots: { index: false, follow: false } };
+export async function generateMetadata() {
+  const { t } = await getLangAndT();
+  return { title: t('بنك المواهب — وظفني'), robots: { index: false, follow: false } };
+}
 
 export default async function JoinPool({
   params,
@@ -15,6 +19,7 @@ export default async function JoinPool({
   params: Promise<{ id: string }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  const { t } = await getLangAndT();
   const { id } = await params;
   const sp = await searchParams;
   const here = `/me/applications/${encodeURIComponent(id)}/talent-pool`;
@@ -28,25 +33,25 @@ export default async function JoinPool({
   return (
     <main className="card-page">
       <p className="crumb">
-        <Link href="/me/applications">← طلباتي</Link>
+        <Link href="/me/applications">{t('← طلباتي')}</Link>
       </p>
-      <h1>بنك مواهب الشركة</h1>
+      <h1>{t('بنك مواهب الشركة')}</h1>
       {sp.problem ? (
         <p className="error" role="alert">
-          {sp.problem === 'agree' ? 'علّم على الموافقة الأول.' : 'مقدرناش نسجّل موافقتك. جرّب تاني.'}
+          {sp.problem === 'agree' ? t('علّم على الموافقة الأول.') : t('مقدرناش نسجّل موافقتك. جرّب تاني.')}
         </p>
       ) : null}
       {!offer || (!offer.granted && !offer.text_version) ? (
         <p className="error" role="alert">
-          الموافقة دي مش متاحة دلوقتي.
+          {t('الموافقة دي مش متاحة دلوقتي.')}
         </p>
       ) : offer.granted ? (
         <>
           <p className="notice" role="status">
-            إنت موافق إن الشركة دي تحتفظ بملفك.
+            {t('إنت موافق إن الشركة دي تحتفظ بملفك.')}
           </p>
           <p className="crumb">
-            <Link href="/me/privacy">اسحب الموافقة من «موافقاتي»</Link>
+            <Link href="/me/privacy">{t('اسحب الموافقة من «موافقاتي»')}</Link>
           </p>
         </>
       ) : (
@@ -56,11 +61,11 @@ export default async function JoinPool({
           <p className="prose">{offer.body_ar}</p>
           <label className="check">
             <input type="checkbox" name="agree" />
-            <span>أيوه، موافق</span>
+            <span>{t('أيوه، موافق')}</span>
           </label>
-          <p className="hint">دي موافقة اختيارية، ورفضها ما بيأثرش على طلبك.</p>
+          <p className="hint">{t('دي موافقة اختيارية، ورفضها ما بيأثرش على طلبك.')}</p>
           <button className="button" type="submit">
-            سجّل موافقتي
+            {t('سجّل موافقتي')}
           </button>
         </form>
       )}

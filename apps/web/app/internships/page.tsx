@@ -2,11 +2,17 @@ import Link from 'next/link';
 import { ApiError } from '../../lib/api';
 import { getPublicInternships, getPublicPrograms, type Program, type PublicInternship } from '../../lib/internships';
 import { dateLabel, numberLabel, workplaceLabel } from '../../lib/labels';
+import { getLangAndT } from '../../lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'التدريب المدفوع — وظفني' };
+export async function generateMetadata() {
+  const { t } = await getLangAndT();
+  return { title: t('التدريب المدفوع — وظفني') };
+}
 
 export default async function PublicInternships() {
+  const loc = await getLangAndT();
+  const { t } = loc;
   let programs: Program[] = [];
   let places: PublicInternship[] = [];
   let failed = false;
@@ -26,11 +32,11 @@ export default async function PublicInternships() {
   if (soon) {
     return (
       <main>
-        <h1>التدريب المدفوع</h1>
+        <h1>{t('التدريب المدفوع')}</h1>
         <section className="state">
-          <p>التدريب المدفوع هيتفتح قريبًا. هنظهر هنا أول ما يتفتح التقديم.</p>
+          <p>{t('التدريب المدفوع هيتفتح قريبًا. هنظهر هنا أول ما يتفتح التقديم.')}</p>
           <Link className="button" href="/jobs">
-            شوف الوظايف دلوقتي
+            {t('شوف الوظايف دلوقتي')}
           </Link>
         </section>
       </main>
@@ -40,11 +46,11 @@ export default async function PublicInternships() {
   if (failed) {
     return (
       <main>
-        <h1>التدريب المدفوع</h1>
+        <h1>{t('التدريب المدفوع')}</h1>
         <section className="state" role="alert">
-          <p>مقدرناش نحمّل التدريبات دلوقتي. جرّب تاني.</p>
+          <p>{t('مقدرناش نحمّل التدريبات دلوقتي. جرّب تاني.')}</p>
           <Link className="button" href="/internships">
-            حاول تاني
+            {t('حاول تاني')}
           </Link>
         </section>
       </main>
@@ -55,50 +61,51 @@ export default async function PublicInternships() {
   return (
     <main className="home">
       <section className="hero">
-        <p className="kicker amber">تدريب مدفوع</p>
-        <h1>{program?.title ?? 'التدريب المدفوع'}</h1>
-        <p>تدريب بمكافأة شهرية في شركة حقيقية، مع مدرب شغال في المجال. مش محتاج خبرة سابقة.</p>
+        <p className="kicker amber">{t('تدريب مدفوع')}</p>
+        <h1>{program?.title ?? t('التدريب المدفوع')}</h1>
+        <p>{t('تدريب بمكافأة شهرية في شركة حقيقية، مع مدرب شغال في المجال. مش محتاج خبرة سابقة.')}</p>
         {program ? (
           <p>
-            {numberLabel(program.weeks)} أسابيع · تبدأ {dateLabel(program.starts_on)}
+            {t('{n} أسابيع', { n: numberLabel(program.weeks, loc) })} ·{' '}
+            {t('تبدأ {date}', { date: dateLabel(program.starts_on, loc) ?? '' })}
             {program.shared_session ? ` · ${program.shared_session}` : ''}
           </p>
         ) : null}
       </section>
 
-      <h2>الشركات المشاركة</h2>
+      <h2>{t('الشركات المشاركة')}</h2>
       {places.length === 0 ? (
         <section className="state">
-          <p>لسه مفيش أماكن منشورة. ارجع تاني قريب.</p>
+          <p>{t('لسه مفيش أماكن منشورة. ارجع تاني قريب.')}</p>
         </section>
       ) : (
-        <ul className="latest" aria-label="أماكن التدريب">
+        <ul className="latest" aria-label={t('أماكن التدريب')}>
           {places.map((i) => (
             <li key={i.id} className="job">
               <div className="row-head">
                 <h3>{i.company_name}</h3>
-                <span className="pill off">{numberLabel(i.seats_left)} أماكن</span>
+                <span className="pill off">{t('{n} أماكن', { n: numberLabel(i.seats_left, loc) })}</span>
               </div>
               <p>{i.title}</p>
               <p className="facts chips">
-                <span>{numberLabel(i.stipend_monthly)} جنيه/شهر</span>
-                <span>{numberLabel(i.hours_per_week)} ساعة/أسبوع</span>
-                <span>{workplaceLabel(i.workplace)}</span>
+                <span>{t('{n} جنيه/شهر', { n: numberLabel(i.stipend_monthly, loc) })}</span>
+                <span>{t('{n} ساعة/أسبوع', { n: numberLabel(i.hours_per_week, loc) })}</span>
+                <span>{t(workplaceLabel(i.workplace))}</span>
               </p>
-              <p className="hint">الإجمالي طول التدريب: {numberLabel(i.stipend_total)} جنيه</p>
+              <p className="hint">{t('الإجمالي طول التدريب: {n} جنيه', { n: numberLabel(i.stipend_total, loc) })}</p>
               <Link className="button" href={`/internships/${i.id}/apply`}>
-                قدّم
+                {t('قدّم')}
               </Link>
             </li>
           ))}
         </ul>
       )}
       <section className="panel">
-        <h2>إزاي بنحمي مكافأتك</h2>
+        <h2>{t('إزاي بنحمي مكافأتك')}</h2>
         <ul>
-          <li>المكافأة ومواعيدها مكتوبين، وبتوافق عليهم قبل ما تبدأ.</li>
-          <li>الشركة بتدفعلك مباشرة، ولو ما وصلتش بنراجع البلاغ.</li>
-          <li>التدريب بيقوّي فرصتك، بس مش وعد بشغل.</li>
+          <li>{t('المكافأة ومواعيدها مكتوبين، وبتوافق عليهم قبل ما تبدأ.')}</li>
+          <li>{t('الشركة بتدفعلك مباشرة، ولو ما وصلتش بنراجع البلاغ.')}</li>
+          <li>{t('التدريب بيقوّي فرصتك، بس مش وعد بشغل.')}</li>
         </ul>
       </section>
     </main>

@@ -7,6 +7,7 @@ import { deleteMyCv, uploadMyCv } from '../../../lib/cv';
 import { MAX_DOCUMENT_BYTES } from '../../../lib/documents';
 import { safeNext } from '../../../lib/safe-path';
 import { requireAccessToken } from '../../../lib/session';
+import { getT } from '../../../lib/i18n/server';
 
 export interface CvActionState {
   done?: boolean;
@@ -15,10 +16,11 @@ export interface CvActionState {
 const HERE = '/me/profile';
 
 export async function uploadCvAction(_prev: CvActionState, form: FormData): Promise<CvActionState> {
+  const t = await getT();
   const token = await requireAccessToken(HERE);
   const file = form.get('file');
-  if (!(file instanceof File) || file.size === 0) return { error: 'اختار الملف الأول.' };
-  if (file.size > MAX_DOCUMENT_BYTES) return { error: 'الملف أكبر من 5 ميجا.' };
+  if (!(file instanceof File) || file.size === 0) return { error: t('اختار الملف الأول.') };
+  if (file.size > MAX_DOCUMENT_BYTES) return { error: t('الملف أكبر من 5 ميجا.') };
   const body = new FormData();
   body.set('file', file, file.name);
   try {
@@ -28,7 +30,7 @@ export async function uploadCvAction(_prev: CvActionState, form: FormData): Prom
       return { error: r.problem.message_ar };
     }
   } catch (e) {
-    if (e instanceof ApiError) return { error: 'مقدرناش نرفع الملف دلوقتي. جرّب تاني بعد شوية.' };
+    if (e instanceof ApiError) return { error: t('مقدرناش نرفع الملف دلوقتي. جرّب تاني بعد شوية.') };
     throw e;
   }
   revalidatePath(HERE);

@@ -4,11 +4,16 @@ import { getMyAccount } from '../../../lib/candidate';
 import { safeNext } from '../../../lib/safe-path';
 import { requireAccessToken } from '../../../lib/session';
 import { AccountForm } from './account-form';
+import { getLangAndT } from '../../../lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'حسابي — وظفني' };
+export async function generateMetadata() {
+  const { t } = await getLangAndT();
+  return { title: t('حسابي — وظفني') };
+}
 
 export default async function Account({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const { t } = await getLangAndT();
   const sp = await searchParams;
   const next = safeNext(sp.next);
   const here = `/me/account?${sp.reset === '1' ? 'reset=1&' : ''}next=${encodeURIComponent(next)}`;
@@ -26,11 +31,11 @@ export default async function Account({ searchParams }: { searchParams: Promise<
   if (reset && sp.reset !== '1') redirect(next);
   return (
     <main className="auth">
-      <h1>{reset ? 'باسورد جديد' : 'اعمل حسابك'}</h1>
+      <h1>{reset ? t('باسورد جديد') : t('اعمل حسابك')}</h1>
       <p>
         {reset
-          ? 'اكتب باسورد جديد. بعد كده تدخل بيه مع الإيميل أو الموبايل.'
-          : 'تأكدنا من رقمك. كمّل بياناتك مرة واحدة، وبعد كده تدخل بالإيميل أو الموبايل والباسورد.'}
+          ? t('اكتب باسورد جديد. بعد كده تدخل بيه مع الإيميل أو الموبايل.')
+          : t('تأكدنا من رقمك. كمّل بياناتك مرة واحدة، وبعد كده تدخل بالإيميل أو الموبايل والباسورد.')}
       </p>
       <AccountForm next={next} name={account.full_name ?? ''} email={account.email ?? ''} reset={reset} />
     </main>

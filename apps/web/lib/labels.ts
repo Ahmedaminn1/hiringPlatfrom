@@ -1,3 +1,5 @@
+import { fill, type Lang, type Translate } from './i18n/lang';
+
 // Arabic labels for the codes the API sends. A code we do not know is shown as it is rather than hidden.
 const EMPLOYMENT: Record<string, string> = { full_time: 'دوام كامل', part_time: 'دوام جزئي', freelance: 'عمل حر', internship: 'تدريب' };
 const WORKPLACE: Record<string, string> = { onsite: 'من مقر الشركة', remote: 'عن بُعد', hybrid: 'هجين' };
@@ -6,31 +8,55 @@ const BASIS: Record<string, string> = { net: 'صافي', gross: 'إجمالي' }
 export const employmentLabel = (code: string): string => EMPLOYMENT[code] ?? code;
 export const workplaceLabel = (code: string): string => WORKPLACE[code] ?? code;
 
-const money = new Intl.NumberFormat('ar-EG', { maximumFractionDigits: 0 });
+/** The visitor's language and its translator, as `getLangAndT()` returns them. Left out, a label is Arabic. */
+export interface Loc {
+  lang: Lang;
+  t: Translate;
+}
+const ARABIC: Loc = { lang: 'ar', t: (s, v) => fill(s, v) };
+const localeOf = (l: Loc): string => (l.lang === 'en' ? 'en-GB' : 'ar-EG');
+const formats = new Map<string, Intl.DateTimeFormat | Intl.NumberFormat>();
+/** One formatter per language and shape, made once. */
+function fmt<T extends Intl.DateTimeFormat | Intl.NumberFormat>(l: Loc, shape: string, make: (locale: string) => T): T {
+  const key = `${l.lang}|${shape}`;
+  let f = formats.get(key);
+  if (!f) {
+    f = make(localeOf(l));
+    formats.set(key, f);
+  }
+  return f as T;
+}
+const moneyFmt = (l: Loc) => fmt(l, 'money', (loc) => new Intl.NumberFormat(loc, { maximumFractionDigits: 0 }));
 
-export function salaryLabel(s: { min: number; max: number; basis: string } | null | undefined): string | null {
+export function salaryLabel(s: { min: number; max: number; basis: string } | null | undefined, l: Loc = ARABIC): string | null {
   if (!s) return null;
-  const range = s.min === s.max ? money.format(s.min) : `من ${money.format(s.min)} إلى ${money.format(s.max)}`;
-  return `${range} جنيه (${BASIS[s.basis] ?? s.basis})`;
+  const m = moneyFmt(l);
+  const range = s.min === s.max ? m.format(s.min) : l.t('من {a} إلى {b}', { a: m.format(s.min), b: m.format(s.max) });
+  return l.t('{range} جنيه ({basis})', { range, basis: l.t(BASIS[s.basis] ?? s.basis) });
 }
 
 const DAYS = ['الأحد', 'الإثنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة', 'السبت'];
 const SHIFT: Record<string, string> = { morning_evening: 'صباحي ومسائي', rotating: 'ورديات متغيرة' };
 
 /** "الأحد، الإثنين ..." from the API's 0 = Sunday ... 6 = Saturday. */
-export const workDaysLabel = (days: number[]): string =>
+export const workDaysLabel = (days: number[], l: Loc = ARABIC): string =>
   [...days]
     .sort((a, b) => a - b)
-    .map((d) => DAYS[d] ?? String(d))
-    .join('، ');
-export const shiftLabel = (code: string | undefined): string | null => (code ? (SHIFT[code] ?? null) : null);
+    .map((d) => l.t(DAYS[d] ?? String(d)))
+    .join(l.lang === 'en' ? ', ' : '، ');
+export const shiftLabel = (code: string | undefined, l: Loc = ARABIC): string | null => (code && SHIFT[code] ? l.t(SHIFT[code]) : null);
 
-const dateFormat = new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Cairo' });
-export const dateLabel = (iso: string | null | undefined): string | null => (iso ? dateFormat.format(new Date(iso)) : null);
+export const dateLabel = (iso: string | null | undefined, l: Loc = ARABIC): string | null =>
+  iso
+    ? fmt(
+        l,
+        'date',
+        (loc) => new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Cairo' }),
+      ).format(new Date(iso))
+    : null;
 
-const count = new Intl.NumberFormat('ar-EG', { maximumFractionDigits: 0 });
-/** A whole number in the digits the rest of the page uses (٣, not 3). */
-export const numberLabel = (n: number): string => count.format(n);
+/** A whole number in the digits the rest of the page uses (٣ in Arabic, 3 in English). */
+export const numberLabel = (n: number, l: Loc = ARABIC): string => moneyFmt(l).format(n);
 
 const JOB_STATUS: Record<string, string> = {
   draft: 'مسودة',
@@ -63,20 +89,26 @@ export const moveLabel = (c: string): string => MOVE[c] ?? c;
 export const checkLabel = (c: string): string => CHECK[c] ?? c;
 
 // ---- the SMS-link pages: times are always Cairo time, in Arabic digits ----
-const dayFormat = new Intl.DateTimeFormat('ar-EG', {
-  weekday: 'long',
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-  timeZone: 'Africa/Cairo',
-});
-const clockFormat = new Intl.DateTimeFormat('ar-EG', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Africa/Cairo' });
+const dayFormat = (l: Loc) =>
+  fmt(
+    l,
+    'day',
+    (loc) => new Intl.DateTimeFormat(loc, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Cairo' }),
+  );
+const clockFormat = (l: Loc) =>
+  fmt(l, 'clock', (loc) => new Intl.DateTimeFormat(loc, { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Africa/Cairo' }));
+/** The separator between items of a list: a comma in the language's own form. */
+export const commaSep = (l: Loc): string => (l.lang === 'en' ? ', ' : '، ');
+const comma = commaSep;
 /** "الأحد ١٣ ديسمبر ٢٠٢٦، ٥:٠٠ م". */
-export const candidateDateTimeLabel = (iso: string | null | undefined): string | null =>
-  iso ? `${dayFormat.format(new Date(iso))}، ${clockFormat.format(new Date(iso))}` : null;
+export const candidateDateTimeLabel = (iso: string | null | undefined, l: Loc = ARABIC): string | null =>
+  iso ? `${dayFormat(l).format(new Date(iso))}${comma(l)}${clockFormat(l).format(new Date(iso))}` : null;
 /** A proposed time: the day, then from and to. */
-export const slotLabel = (s: { start: string; end: string }): string =>
-  `${dayFormat.format(new Date(s.start))}، من ${clockFormat.format(new Date(s.start))} إلى ${clockFormat.format(new Date(s.end))}`;
+export const slotLabel = (s: { start: string; end: string }, l: Loc = ARABIC): string =>
+  `${dayFormat(l).format(new Date(s.start))}${comma(l)}${l.t('من {a} إلى {b}', {
+    a: clockFormat(l).format(new Date(s.start)),
+    b: clockFormat(l).format(new Date(s.end)),
+  })}`;
 
 const CANDIDATE_INTERVIEW_STATUS: Record<string, string> = {
   proposed: 'مستني تأكيدك',
@@ -107,8 +139,14 @@ const INTERVIEW: Record<string, string> = {
 };
 export const interviewStatusLabel = (c: string): string => INTERVIEW[c] ?? c;
 
-const dateTime = new Intl.DateTimeFormat('ar-EG', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Africa/Cairo' });
-export const dateTimeLabel = (iso: string | null | undefined): string | null => (iso ? dateTime.format(new Date(iso)) : null);
+export const dateTimeLabel = (iso: string | null | undefined, l: Loc = ARABIC): string | null =>
+  iso
+    ? fmt(
+        l,
+        'datetime',
+        (loc) => new Intl.DateTimeFormat(loc, { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Africa/Cairo' }),
+      ).format(new Date(iso))
+    : null;
 
 /** "2026-12-20T14:30" typed as Cairo time (datetime-local has no zone) as an exact moment. null when it is not a date. */
 export function cairoLocalToIso(local: string): string | null {

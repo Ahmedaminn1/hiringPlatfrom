@@ -6,6 +6,7 @@ import { candidateLogin, getMyAccount, requestOtp, verifyOtp } from '../../lib/c
 import { toE164, toOtpCode } from '../../lib/phone';
 import { safeNext } from '../../lib/safe-path';
 import { setSession } from '../../lib/session';
+import { getT } from '../../lib/i18n/server';
 
 export interface LoginState {
   step: 'phone' | 'code';
@@ -16,21 +17,20 @@ export interface LoginState {
   typed?: string;
 }
 
-const NETWORK = 'مقدرناش نوصّل للخدمة دلوقتي. جرّب تاني.';
-
 export async function login(_prev: LoginState, form: FormData): Promise<LoginState> {
+  const t = await getT();
   const intent = String(form.get('intent') ?? '');
   if (intent === 'back') return { step: 'phone' };
 
   if (intent === 'send') {
     const typed = String(form.get('phone') ?? '');
     const phone = toE164(typed);
-    if (!phone) return { step: 'phone', error: 'اكتب رقم موبايل مصري صح، زي 01012345678.', typed };
+    if (!phone) return { step: 'phone', error: t('اكتب رقم موبايل مصري صح، زي 01012345678.'), typed };
     try {
       const r = await requestOtp(phone);
       if (!r.ok) return { step: 'phone', error: r.problem.message_ar, typed };
     } catch (e) {
-      if (e instanceof ApiError) return { step: 'phone', error: NETWORK, typed };
+      if (e instanceof ApiError) return { step: 'phone', error: t('مقدرناش نوصّل للخدمة دلوقتي. جرّب تاني.'), typed };
       throw e;
     }
     return { step: 'code', phone };
@@ -38,17 +38,17 @@ export async function login(_prev: LoginState, form: FormData): Promise<LoginSta
 
   // intent === 'verify'
   const phone = toE164(String(form.get('phone') ?? ''));
-  if (!phone) return { step: 'phone', error: 'اكتب رقم الموبايل من الأول.' };
+  if (!phone) return { step: 'phone', error: t('اكتب رقم الموبايل من الأول.') };
   const code = toOtpCode(String(form.get('code') ?? ''));
-  if (!code) return { step: 'code', phone, error: 'الكود 6 أرقام.' };
+  if (!code) return { step: 'code', phone, error: t('الكود 6 أرقام.') };
   let tokens;
   try {
     const r = await verifyOtp(phone, code);
     if (!r.ok)
-      return { step: 'code', phone, error: r.problem.status === 401 ? 'الكود مش صح أو انتهى. اطلب كود جديد.' : r.problem.message_ar };
+      return { step: 'code', phone, error: r.problem.status === 401 ? t('الكود مش صح أو انتهى. اطلب كود جديد.') : r.problem.message_ar };
     tokens = r.data;
   } catch (e) {
-    if (e instanceof ApiError) return { step: 'code', phone, error: NETWORK };
+    if (e instanceof ApiError) return { step: 'code', phone, error: t('مقدرناش نوصّل للخدمة دلوقتي. جرّب تاني.') };
     throw e;
   }
   await setSession(tokens);
@@ -73,18 +73,19 @@ export interface PasswordLoginState {
 
 /** Sign-in of a candidate who made an account: email or phone, and the password. */
 export async function loginWithPassword(_prev: PasswordLoginState, form: FormData): Promise<PasswordLoginState> {
+  const t = await getT();
   const typed = String(form.get('identifier') ?? '').trim();
   const password = String(form.get('password') ?? '');
   const identifier = typed.includes('@') ? typed.toLowerCase() : toE164(typed);
-  if (!identifier) return { error: 'اكتب الإيميل أو رقم موبايل مصري صح.', typed };
-  if (!password) return { error: 'اكتب الباسورد.', typed };
+  if (!identifier) return { error: t('اكتب الإيميل أو رقم موبايل مصري صح.'), typed };
+  if (!password) return { error: t('اكتب الباسورد.'), typed };
   let tokens;
   try {
     const r = await candidateLogin(identifier, password);
     if (!r.ok) return { error: r.problem.message_ar, typed };
     tokens = r.data;
   } catch (e) {
-    if (e instanceof ApiError) return { error: NETWORK, typed };
+    if (e instanceof ApiError) return { error: t('مقدرناش نوصّل للخدمة دلوقتي. جرّب تاني.'), typed };
     throw e;
   }
   await setSession(tokens);

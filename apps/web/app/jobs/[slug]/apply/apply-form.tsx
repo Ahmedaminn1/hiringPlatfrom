@@ -5,8 +5,11 @@ import type { ApplyForm } from '../../../../lib/candidate';
 import { keepFields } from '../../../../lib/keep-fields';
 import { numberLabel } from '../../../../lib/labels';
 import { submitApplication, type ApplyState } from './actions';
+import { useLoc } from '../../../../lib/i18n/client';
 
 export function ApplyFormView({ slug, form, idempotencyKey }: { slug: string; form: ApplyForm; idempotencyKey: string }) {
+  const loc = useLoc();
+  const { t } = loc;
   const [state, action, pending] = useActionState<ApplyState, FormData>(submitApplication, {});
   const bad = new Set(state.fieldIds ?? []);
   const invalid = (id: string) => (bad.has(id) ? true : undefined);
@@ -20,8 +23,8 @@ export function ApplyFormView({ slug, form, idempotencyKey }: { slug: string; fo
 
       {form.confirm_requirements.length > 0 ? (
         <fieldset>
-          <legend>أكّد الشروط دي</legend>
-          <p className="hint">لو إجابتك «لأ» تقدر تقدّم برضه. الشركة هي اللي هتقرر.</p>
+          <legend>{t('أكّد الشروط دي')}</legend>
+          <p className="hint">{t('لو إجابتك «لأ» تقدر تقدّم برضه. الشركة هي اللي هتقرر.')}</p>
           {form.confirm_requirements.map((r) => (
             <div key={r.id} className="field" role="group" aria-labelledby={`r-${r.id}`} aria-invalid={invalid(r.id)}>
               <p id={`r-${r.id}`} className="q">
@@ -29,10 +32,10 @@ export function ApplyFormView({ slug, form, idempotencyKey }: { slug: string; fo
               </p>
               <div className="choices">
                 <label className="choice">
-                  <input type="radio" name={`r_${r.id}`} value="yes" /> أيوه
+                  <input type="radio" name={`r_${r.id}`} value="yes" /> {t('أيوه')}
                 </label>
                 <label className="choice">
-                  <input type="radio" name={`r_${r.id}`} value="no" /> لأ
+                  <input type="radio" name={`r_${r.id}`} value="no" /> {t('لأ')}
                 </label>
               </div>
             </div>
@@ -42,21 +45,21 @@ export function ApplyFormView({ slug, form, idempotencyKey }: { slug: string; fo
 
       {form.questions.length > 0 ? (
         <fieldset>
-          <legend>أسئلة الشركة</legend>
+          <legend>{t('أسئلة الشركة')}</legend>
           {form.questions.map((q) => (
             <div key={q.id} className="field">
               {q.qtype === 'yes_no' ? (
                 <div role="group" aria-labelledby={`q-${q.id}`} aria-invalid={invalid(q.id)}>
                   <p id={`q-${q.id}`} className="q">
                     {q.prompt}
-                    {q.required ? '' : ' (اختياري)'}
+                    {q.required ? '' : ` ${t('(اختياري)')}`}
                   </p>
                   <div className="choices">
                     <label className="choice">
-                      <input type="radio" name={`q_${q.id}`} value="yes" /> أيوه
+                      <input type="radio" name={`q_${q.id}`} value="yes" /> {t('أيوه')}
                     </label>
                     <label className="choice">
-                      <input type="radio" name={`q_${q.id}`} value="no" /> لأ
+                      <input type="radio" name={`q_${q.id}`} value="no" /> {t('لأ')}
                     </label>
                   </div>
                 </div>
@@ -64,10 +67,10 @@ export function ApplyFormView({ slug, form, idempotencyKey }: { slug: string; fo
                 <>
                   <label htmlFor={`q-${q.id}`}>
                     {q.prompt}
-                    {q.required ? '' : ' (اختياري)'}
+                    {q.required ? '' : ` ${t('(اختياري)')}`}
                   </label>
                   <select id={`q-${q.id}`} name={`q_${q.id}`} defaultValue="" aria-invalid={invalid(q.id)}>
-                    <option value="">اختار</option>
+                    <option value="">{t('اختار')}</option>
                     {(q.options ?? []).map((o) => (
                       <option key={o} value={o}>
                         {o}
@@ -79,7 +82,7 @@ export function ApplyFormView({ slug, form, idempotencyKey }: { slug: string; fo
                 <>
                   <label htmlFor={`q-${q.id}`}>
                     {q.prompt}
-                    {q.required ? '' : ' (اختياري)'}
+                    {q.required ? '' : ` ${t('(اختياري)')}`}
                   </label>
                   <textarea id={`q-${q.id}`} name={`q_${q.id}`} rows={3} maxLength={2000} aria-invalid={invalid(q.id)} />
                 </>
@@ -90,18 +93,18 @@ export function ApplyFormView({ slug, form, idempotencyKey }: { slug: string; fo
       ) : null}
 
       <fieldset>
-        <legend>الموافقة على معالجة بياناتك</legend>
+        <legend>{t('الموافقة على معالجة بياناتك')}</legend>
         <p className="prose">{form.consent.body_ar}</p>
         {form.consent.policy_url ? (
           <p className="hint">
             <a href={form.consent.policy_url} target="_blank" rel="noopener noreferrer">
-              سياسة الخصوصية
+              {t('سياسة الخصوصية')}
             </a>
           </p>
         ) : null}
         <label className="check" htmlFor="consent">
-          <input id="consent" name="consent" type="checkbox" aria-invalid={invalid('consent')} /> أنا موافق على معالجة بياناتي لتقديم الطلب
-          ده
+          <input id="consent" name="consent" type="checkbox" aria-invalid={invalid('consent')} />{' '}
+          {t('أنا موافق على معالجة بياناتي لتقديم الطلب ده')}
         </label>
       </fieldset>
 
@@ -111,10 +114,13 @@ export function ApplyFormView({ slug, form, idempotencyKey }: { slug: string; fo
         </p>
       ) : null}
       <button className="button" type="submit" disabled={pending}>
-        {pending ? 'بنبعت الطلب…' : 'ابعت الطلب'}
+        {pending ? t('بنبعت الطلب…') : t('ابعت الطلب')}
       </button>
       <p className="hint">
-        الطلب بيتحسب من حصتك الأسبوعية ({numberLabel(form.quota.used)} من {numberLabel(form.quota.weekly_limit)}).
+        {t('الطلب بيتحسب من حصتك الأسبوعية ({used} من {limit}).', {
+          used: numberLabel(form.quota.used, loc),
+          limit: numberLabel(form.quota.weekly_limit, loc),
+        })}
       </p>
     </form>
   );

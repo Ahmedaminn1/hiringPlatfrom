@@ -7,10 +7,13 @@ import { getMyCv } from '../../../../lib/cv';
 import { requireAccessToken } from '../../../../lib/session';
 import { CvBox } from '../../../me/profile/cv-box';
 import { ApplyFormView } from './apply-form';
+import { getLangAndT } from '../../../../lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
 
 export default async function Apply({ params }: { params: Promise<{ slug: string }> }) {
+  const loc = await getLangAndT();
+  const { t } = loc;
   const { slug } = await params;
   const here = `/jobs/${encodeURIComponent(slug)}/apply`;
   const token = await requireAccessToken(here);
@@ -52,11 +55,11 @@ export default async function Apply({ params }: { params: Promise<{ slug: string
   if (gone || failed || !form) {
     return (
       <main>
-        <h1>التقديم</h1>
+        <h1>{t('التقديم')}</h1>
         <section className="state" role={failed ? 'alert' : undefined} aria-live="polite">
-          <p>{gone ? 'الوظيفة دي مش متاحة للتقديم دلوقتي.' : 'مقدرناش نحمّل صفحة التقديم دلوقتي. جرّب تاني.'}</p>
+          <p>{gone ? t('الوظيفة دي مش متاحة للتقديم دلوقتي.') : t('مقدرناش نحمّل صفحة التقديم دلوقتي. جرّب تاني.')}</p>
           <Link className="button" href={gone ? '/jobs' : here}>
-            {gone ? 'شوف وظايف تانية' : 'حاول تاني'}
+            {gone ? t('شوف وظايف تانية') : t('حاول تاني')}
           </Link>
         </section>
       </main>
@@ -67,11 +70,11 @@ export default async function Apply({ params }: { params: Promise<{ slug: string
     return (
       <main>
         <p className="crumb">
-          <Link href={`/jobs/${encodeURIComponent(slug)}`}>← الوظيفة</Link>
+          <Link href={`/jobs/${encodeURIComponent(slug)}`}>{t('← الوظيفة')}</Link>
         </p>
-        <h1>قبل ما تقدّم: ارفع سيرتك الذاتية</h1>
+        <h1>{t('قبل ما تقدّم: ارفع سيرتك الذاتية')}</h1>
         <p className="notice" role="status">
-          عشان تقدّم على «{title}» لازم يكون عندك سيرة ذاتية (CV) مرفوعة. بعد الرفع هترجع لصفحة التقديم على طول.
+          {t('عشان تقدّم على «{title}» لازم يكون عندك سيرة ذاتية (CV) مرفوعة. بعد الرفع هترجع لصفحة التقديم على طول.', { title })}
         </p>
         <CvBox has={false} next={here} />
       </main>
@@ -83,9 +86,9 @@ export default async function Apply({ params }: { params: Promise<{ slug: string
       <main>
         <h1>{title}</h1>
         <section className="state" aria-live="polite">
-          <p>إنت قدّمت على الوظيفة دي قبل كده.</p>
+          <p>{t('إنت قدّمت على الوظيفة دي قبل كده.')}</p>
           <Link className="button" href="/me/applications">
-            طلباتي
+            {t('طلباتي')}
           </Link>
         </section>
       </main>
@@ -93,17 +96,17 @@ export default async function Apply({ params }: { params: Promise<{ slug: string
   }
 
   if (form.quota.used >= form.quota.weekly_limit) {
-    const resets = dateLabel(form.quota.resets_at);
+    const resets = dateLabel(form.quota.resets_at, loc);
     return (
       <main>
         <h1>{title}</h1>
         <section className="state" aria-live="polite">
           <p>
-            خلّصت حصتك الأسبوعية ({numberLabel(form.quota.weekly_limit)} طلبات).{resets ? ` بتتجدد ${resets}.` : ''} تقدر تسحب طلب مفتوح، بس
-            السحب مابيرجّعش الحصة.
+            {t('خلّصت حصتك الأسبوعية ({n} طلبات).', { n: numberLabel(form.quota.weekly_limit, loc) })}
+            {resets ? ` ${t('بتتجدد {date}.', { date: resets })}` : ''} {t('تقدر تسحب طلب مفتوح، بس السحب مابيرجّعش الحصة.')}
           </p>
           <Link className="button secondary" href="/me/applications">
-            طلباتي
+            {t('طلباتي')}
           </Link>
         </section>
       </main>
@@ -113,9 +116,9 @@ export default async function Apply({ params }: { params: Promise<{ slug: string
   return (
     <main>
       <p className="crumb">
-        <Link href={`/jobs/${encodeURIComponent(slug)}`}>← الوظيفة</Link>
+        <Link href={`/jobs/${encodeURIComponent(slug)}`}>{t('← الوظيفة')}</Link>
       </p>
-      <h1>التقديم على: {title}</h1>
+      <h1>{t('التقديم على: {title}', { title })}</h1>
       <ApplyFormView slug={slug} form={form} idempotencyKey={crypto.randomUUID()} />
     </main>
   );

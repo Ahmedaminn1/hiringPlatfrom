@@ -5,6 +5,7 @@ import { ApiError } from '../../../lib/api';
 import type { Result } from '../../../lib/candidate';
 import { actOnFact, updateProfile } from '../../../lib/profile';
 import { requireAccessToken } from '../../../lib/session';
+import { getT } from '../../../lib/i18n/server';
 
 const HERE = '/me/profile';
 
@@ -14,6 +15,7 @@ export interface ProfileState {
 }
 
 export async function saveProfileAction(_prev: ProfileState, form: FormData): Promise<ProfileState> {
+  const t = await getT();
   const token = await requireAccessToken(HERE);
   // The API takes only the fields given, and none of them can be emptied.
   const body: Record<string, string> = {};
@@ -21,15 +23,15 @@ export async function saveProfileAction(_prev: ProfileState, form: FormData): Pr
     const v = String(form.get(k) ?? '').trim();
     if (v) body[k] = v;
   }
-  if (Object.keys(body).length === 0) return { error: 'اكتب حاجة الأول.' };
-  if (body.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email)) return { error: 'اكتب إيميل صح أو سيبه فاضي.' };
+  if (Object.keys(body).length === 0) return { error: t('اكتب حاجة الأول.') };
+  if (body.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email)) return { error: t('اكتب إيميل صح أو سيبه فاضي.') };
   try {
     const r = await updateProfile(body, token);
     if (r.ok) return { done: true };
     if (r.problem.status === 401) redirect(`/session/refresh?next=${encodeURIComponent(HERE)}`);
     return { error: r.problem.message_ar };
   } catch (e) {
-    if (e instanceof ApiError) return { error: 'مقدرناش نوصّل للخدمة دلوقتي. جرّب تاني.' };
+    if (e instanceof ApiError) return { error: t('مقدرناش نوصّل للخدمة دلوقتي. جرّب تاني.') };
     throw e;
   }
 }

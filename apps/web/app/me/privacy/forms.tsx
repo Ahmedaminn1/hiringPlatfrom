@@ -4,6 +4,7 @@ import { useActionState } from 'react';
 import { keepFields } from '../../../lib/keep-fields';
 import { CANDIDATE_APPEAL_KINDS } from '../../../lib/labels';
 import { appealAction, deletionAction, type PrivacyState } from './actions';
+import { useT } from '../../../lib/i18n/client';
 
 function Answer({ state }: { state: PrivacyState }) {
   if (state.done)
@@ -20,19 +21,20 @@ function Answer({ state }: { state: PrivacyState }) {
 }
 
 export function AppealForm({ applications }: { applications: { id: string; title: string }[] }) {
+  const t = useT();
   const [state, action, pending] = useActionState<PrivacyState, FormData>(appealAction, {});
   return (
     <form action={action} onSubmit={keepFields(action)} className="form" noValidate>
-      <label htmlFor="application_id">أنهي طلب؟</label>
+      <label htmlFor="application_id">{t('أنهي طلب؟')}</label>
       <select id="application_id" name="application_id" defaultValue="">
-        <option value="">اختار الطلب</option>
+        <option value="">{t('اختار الطلب')}</option>
         {applications.map((a) => (
           <option key={a.id} value={a.id}>
             {a.title}
           </option>
         ))}
       </select>
-      <label htmlFor="kind">نوع الاعتراض</label>
+      <label htmlFor="kind">{t('نوع الاعتراض')}</label>
       <select id="kind" name="kind" defaultValue="human_review">
         {Object.entries(CANDIDATE_APPEAL_KINDS).map(([code, label]) => (
           <option key={code} value={code}>
@@ -40,26 +42,27 @@ export function AppealForm({ applications }: { applications: { id: string; title
           </option>
         ))}
       </select>
-      <label htmlFor="body">اشرح</label>
+      <label htmlFor="body">{t('اشرح')}</label>
       <textarea id="body" name="body" rows={4} maxLength={2000} />
       <Answer state={state} />
       <button className="button" type="submit" disabled={pending}>
-        ابعت الاعتراض
+        {t('ابعت الاعتراض')}
       </button>
     </form>
   );
 }
 
 export function DeletionForm() {
+  const t = useT();
   const [state, action, pending] = useActionState<PrivacyState, FormData>(deletionAction, {});
   return (
     <form action={action} onSubmit={keepFields(action)} className="form" noValidate>
       <label className="choice">
-        <input type="checkbox" name="confirm" /> فاهم إن بياناتي هتتمسح وطلباتي المفتوحة هتتسحب
+        <input type="checkbox" name="confirm" /> {t('فاهم إن بياناتي هتتمسح وطلباتي المفتوحة هتتسحب')}
       </label>
       <Answer state={state} />
       <button className="button secondary" type="submit" disabled={pending}>
-        اطلب مسح بياناتي
+        {t('اطلب مسح بياناتي')}
       </button>
     </form>
   );

@@ -3,19 +3,23 @@
 import { useActionState } from 'react';
 import { MAX_DOCUMENT_BYTES } from '../../../lib/documents';
 import { deleteCvAction, uploadCvAction, type CvActionState } from './cv-actions';
+import { useLoc } from '../../../lib/i18n/client';
+import { dateLabel } from '../../../lib/labels';
 
 export function CvBox({ has, uploadedAt, next }: { has: boolean; uploadedAt?: string; next?: string }) {
+  const loc = useLoc();
+  const { t } = loc;
   const [state, action, pending] = useActionState<CvActionState, FormData>(uploadCvAction, {});
   return (
     <section className="panel" aria-labelledby="cv">
-      <h2 id="cv">السيرة الذاتية (CV)</h2>
+      <h2 id="cv">{t('السيرة الذاتية (CV)')}</h2>
       <p className="hint">
-        {has ? `مرفوعة${uploadedAt ? ` من ${new Date(uploadedAt).toLocaleDateString('ar-EG')}` : ''}.` : 'لسه ما رفعتش.'} الشركة بتشوفها بعد
-        ما تضمك للقايمة المختصرة، وكل مرة بتفتحها بتظهرلك في «مين شاف بياناتي».
+        {has ? (uploadedAt ? t('مرفوعة من {date}.', { date: dateLabel(uploadedAt, loc) ?? '' }) : t('مرفوعة.')) : t('لسه ما رفعتش.')}{' '}
+        {t('الشركة بتشوفها بعد ما تضمك للقايمة المختصرة، وكل مرة بتفتحها بتظهرلك في «مين شاف بياناتي».')}
       </p>
-      <form action={action} className="form" aria-label="رفع السيرة الذاتية">
+      <form action={action} className="form" aria-label={t('رفع السيرة الذاتية')}>
         {next ? <input type="hidden" name="next" value={next} /> : null}
-        <label htmlFor="cv-file">{has ? 'استبدلها' : 'ارفعها'} (PDF أو صورة، لحد 5 ميجا)</label>
+        <label htmlFor="cv-file">{t('{action} (PDF أو صورة، لحد 5 ميجا)', { action: has ? t('استبدلها') : t('ارفعها') })}</label>
         <input
           id="cv-file"
           className="link-box"
@@ -23,11 +27,13 @@ export function CvBox({ has, uploadedAt, next }: { has: boolean; uploadedAt?: st
           name="file"
           accept="application/pdf,image/jpeg,image/png"
           required
-          onChange={(e) => e.target.setCustomValidity((e.target.files?.[0]?.size ?? 0) > MAX_DOCUMENT_BYTES ? 'الملف أكبر من 5 ميجا.' : '')}
+          onChange={(e) =>
+            e.target.setCustomValidity((e.target.files?.[0]?.size ?? 0) > MAX_DOCUMENT_BYTES ? t('الملف أكبر من 5 ميجا.') : '')
+          }
         />
         {state.done ? (
           <p className="notice" role="status">
-            السيرة اترفعت.
+            {t('السيرة اترفعت.')}
           </p>
         ) : null}
         {state.error ? (
@@ -36,13 +42,13 @@ export function CvBox({ has, uploadedAt, next }: { has: boolean; uploadedAt?: st
           </p>
         ) : null}
         <button className="button secondary" type="submit" disabled={pending}>
-          {pending ? 'بنرفع…' : 'ارفع'}
+          {pending ? t('بنرفع…') : t('ارفع')}
         </button>
       </form>
       {has ? (
         <form action={deleteCvAction}>
           <button className="button secondary" type="submit">
-            امسح السيرة
+            {t('امسح السيرة')}
           </button>
         </form>
       ) : null}
