@@ -3814,3 +3814,27 @@ html body .acct-panel .acct-row {
   align-items: center;
   min-block-size: 44px;
 }
+
+/* Language switch in the header, and the English look (left-to-right) */
+.lang-switch {
+  margin: 0;
+}
+.lang-switch button {
+  min-height: 2.25rem;
+  padding: 0 0.75rem;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+html[lang='en'] body {
+  letter-spacing: 0;
+}
+html[lang='en'] h1,
+html[lang='en'] h2 {
+  line-height: 1.15;
+}

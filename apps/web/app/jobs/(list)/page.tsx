@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ApiError, listPublicJobs, type JobsPage, type JobsQuery } from '../../../lib/api';
 import { CATEGORIES, CATEGORY_LABELS } from '../../../lib/job-form';
 import { employmentLabel, salaryLabel, workplaceLabel } from '../../../lib/labels';
+import { getLangAndT } from '../../../lib/i18n/server';
 
 const TYPES = ['full_time', 'part_time', 'freelance', 'internship'];
 const PLACES = ['onsite', 'remote', 'hybrid'];
@@ -13,6 +14,8 @@ type Params = Record<string, string | string[] | undefined>;
 const first = (v: string | string[] | undefined): string | undefined => (Array.isArray(v) ? v[0] : v) || undefined;
 
 export default async function Jobs({ searchParams }: { searchParams: Promise<Params> }) {
+  const loc = await getLangAndT();
+  const { t } = loc;
   const params = await searchParams;
   const query: JobsQuery = {};
   for (const key of ['q', 'category', 'city', 'employment_type', 'workplace', 'cursor'] as const) query[key] = first(params[key]);
@@ -44,20 +47,20 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
   };
   const here = href({});
   const groups = [
-    { key: 'employment_type' as const, title: 'نوع الدوام', values: TYPES, label: employmentLabel },
-    { key: 'workplace' as const, title: 'مكان العمل', values: PLACES, label: workplaceLabel },
-    { key: 'category' as const, title: 'التخصص', values: CATEGORIES, label: (c: string) => CATEGORY_LABELS[c] ?? c },
+    { key: 'employment_type' as const, title: t('نوع الدوام'), values: TYPES, label: employmentLabel },
+    { key: 'workplace' as const, title: t('مكان العمل'), values: PLACES, label: workplaceLabel },
+    { key: 'category' as const, title: t('التخصص'), values: CATEGORIES, label: (c: string) => CATEGORY_LABELS[c] ?? c },
   ];
   const filtered = Object.keys(chosen).length > 0;
 
   return (
     <main className="jobs-page">
-      <h1>الوظايف</h1>
+      <h1>{t('الوظايف')}</h1>
       <p className="hint">
-        بتدوّر على تدريب مدفوع؟ <Link href="/internships">شوف التدريب المدفوع</Link>
+        {t('بتدوّر على تدريب مدفوع؟')} <Link href="/internships">{t('شوف التدريب المدفوع')}</Link>
       </p>
       <form action="/jobs" method="get" className="search" role="search">
-        <label htmlFor="q">دوّر على وظيفة</label>
+        <label htmlFor="q">{t('دوّر على وظيفة')}</label>
         {Object.entries(chosen)
           .filter(([k]) => k !== 'q')
           .map(([k, v]) => (
@@ -66,16 +69,16 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
         <div className="search-row">
           <input id="q" name="q" type="search" defaultValue={q ?? ''} maxLength={100} autoComplete="off" />
           <button type="submit" className="button">
-            بحث
+            {t('بحث')}
           </button>
         </div>
       </form>
 
       <div className="browse">
-        <nav className="browse-filters" aria-label="نوع الشغل">
+        <nav className="browse-filters" aria-label={t('نوع الشغل')}>
           <div className="filter-head">
-            <strong>فلترة</strong>
-            {filtered ? <Link href="/jobs">مسح الكل</Link> : null}
+            <strong>{t('فلترة')}</strong>
+            {filtered ? <Link href="/jobs">{t('مسح الكل')}</Link> : null}
           </div>
           {groups.map((g) => (
             <div key={g.key} className="filter-group">
@@ -85,7 +88,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
                   const on = query[g.key] === v;
                   return (
                     <Link key={v} href={href({ [g.key]: on ? undefined : v })} aria-current={on ? 'true' : undefined}>
-                      {g.label(v)}
+                      {t(g.label(v))}
                     </Link>
                   );
                 })}
@@ -96,28 +99,28 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
         <div className="results">
           {failed ? (
             <section className="state" role="alert">
-              <p>مقدرناش نحمّل الوظايف دلوقتي. جرّب تاني.</p>
+              <p>{t('مقدرناش نحمّل الوظايف دلوقتي. جرّب تاني.')}</p>
               <Link className="button" href={here}>
-                حاول تاني
+                {t('حاول تاني')}
               </Link>
             </section>
           ) : page && page.items.length > 0 ? (
             <>
-              <ul className="jobs" aria-label="نتايج البحث">
+              <ul className="jobs" aria-label={t('نتايج البحث')}>
                 {page.items.map((job) => {
-                  const salary = salaryLabel(job.salary);
+                  const salary = salaryLabel(job.salary, loc);
                   return (
                     <li key={job.id} className="job card-job">
                       <span className="avatar" aria-hidden="true">
-                        {(job.company_name ?? 'ش').trim().charAt(0)}
+                        {(job.company_name ?? t('شركة غير معلنة')).trim().charAt(0)}
                       </span>
                       <h2>
                         <Link href={`/jobs/${encodeURIComponent(job.slug)}`}>{job.title}</Link>
                       </h2>
-                      <p className="company">{job.company_name ?? 'شركة غير معلنة'}</p>
+                      <p className="company">{job.company_name ?? t('شركة غير معلنة')}</p>
                       <p className="facts chips">
-                        {[job.city, employmentLabel(job.employment_type), workplaceLabel(job.workplace)].map((t, i) => (
-                          <span key={i}>{t}</span>
+                        {[job.city, t(employmentLabel(job.employment_type)), t(workplaceLabel(job.workplace))].map((x, i) => (
+                          <span key={i}>{x}</span>
                         ))}
                       </p>
                       {salary ? <p className="salary">{salary}</p> : null}
@@ -127,15 +130,15 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
               </ul>
               {page.next_cursor ? (
                 <Link className="button secondary" href={href({ cursor: page.next_cursor })}>
-                  شوف وظايف أكتر
+                  {t('شوف وظايف أكتر')}
                 </Link>
               ) : null}
             </>
           ) : (
             <section className="state" aria-live="polite">
-              <p>{filtered ? 'مفيش وظايف بتطابق بحثك. جرّب كلمة تانية.' : 'مفيش وظايف متاحة دلوقتي. ارجع تاني قريب.'}</p>
+              <p>{filtered ? t('مفيش وظايف بتطابق بحثك. جرّب كلمة تانية.') : t('مفيش وظايف متاحة دلوقتي. ارجع تاني قريب.')}</p>
               <Link className="button secondary" href={filtered ? '/jobs' : '/'}>
-                {filtered ? 'شوف كل الوظايف' : 'الرئيسية'}
+                {filtered ? t('شوف كل الوظايف') : t('الرئيسية')}
               </Link>
             </section>
           )}

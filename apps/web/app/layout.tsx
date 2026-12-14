@@ -11,63 +11,71 @@ import Link from 'next/link';
 import './globals.css';
 import { hasSession } from '../lib/session';
 import { myInbox } from '../lib/inbox';
+import { dirOf } from '../lib/i18n/lang';
+import { LangProvider } from '../lib/i18n/client';
+import { getLangAndT } from '../lib/i18n/server';
 import { AccountMenu } from './account-menu';
+import { LangSwitch } from './lang-switch';
 import { LogoMark, Wordmark } from './logo';
 import { NavLink } from './nav-link';
 
-export const metadata: Metadata = {
-  title: 'وظفني',
-  description: 'دوّر على وظيفة وقدّم من موبايلك.',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getLangAndT();
+  return { title: t('وظفني'), description: t('دوّر على وظيفة وقدّم من موبايلك.') };
+}
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
+  const { lang, t } = await getLangAndT();
   const signedIn = await hasSession();
   const inbox = signedIn ? await myInbox() : { offers: 0, interviews: 0, absences: 0, total: 0 };
   return (
-    <html lang="ar" dir="rtl">
+    <html lang={lang} dir={dirOf(lang)}>
       <body>
-        <div className="masthead" aria-hidden="true">
-          <span>العدد الأول · القاهرة</span>
-          <span>ملحق الوظايف</span>
-          <span>الطبعة: حديثة على الويب</span>
-        </div>
-        <header className="site">
-          <nav aria-label="التنقل">
-            <Link href="/" className="brand" aria-label="الرئيسية">
-              <Wordmark />
-              <LogoMark />
-            </Link>
-            <NavLink href="/jobs">الوظايف</NavLink>
-            <NavLink href="/internships">التدريب</NavLink>
-            <NavLink href="/me/applications">طلباتي</NavLink>
-            <NavLink href="/employer">للشركات</NavLink>
-            {signedIn ? (
-              <AccountMenu offers={inbox.offers} interviews={inbox.interviews + inbox.absences} />
-            ) : (
-              <NavLink href="/login" exact>
-                دخول
-              </NavLink>
-            )}
-          </nav>
-        </header>
-        {children}
-        <footer className="foot">
-          <nav aria-label="روابط تانية">
-            <Link href="/jobs">كل الوظايف</Link>
-            <Link href="/internships">التدريب المدفوع</Link>
-            <Link href="/me/privacy">خصوصيتي</Link>
-            <Link href="/companies/join">سجّل شركتك</Link>
-            <Link href="/employer/login">دخول الشركات</Link>
-            <Link href="/privacy">سياسة الخصوصية</Link>
-            <Link href="/terms">الشروط</Link>
-          </nav>
-          <p className="foot-brand">
-            <LogoMark size={22} />
-            <span>وظفني — وظايف متراجعة قبل النشر</span>
-          </p>
-        </footer>
+        <LangProvider lang={lang}>
+          <div className="masthead" aria-hidden="true">
+            <span>{t('العدد الأول · القاهرة')}</span>
+            <span>{t('ملحق الوظايف')}</span>
+            <span>{t('الطبعة: حديثة على الويب')}</span>
+          </div>
+          <header className="site">
+            <nav aria-label={t('التنقل')}>
+              <Link href="/" className="brand" aria-label={t('الرئيسية')}>
+                <Wordmark />
+                <LogoMark />
+              </Link>
+              <NavLink href="/jobs">{t('الوظايف')}</NavLink>
+              <NavLink href="/internships">{t('التدريب')}</NavLink>
+              <NavLink href="/me/applications">{t('طلباتي')}</NavLink>
+              <NavLink href="/employer">{t('للشركات')}</NavLink>
+              {signedIn ? (
+                <AccountMenu offers={inbox.offers} interviews={inbox.interviews + inbox.absences} />
+              ) : (
+                <NavLink href="/login" exact>
+                  {t('دخول')}
+                </NavLink>
+              )}
+              <LangSwitch lang={lang} />
+            </nav>
+          </header>
+          {children}
+          <footer className="foot">
+            <nav aria-label={t('روابط تانية')}>
+              <Link href="/jobs">{t('كل الوظايف')}</Link>
+              <Link href="/internships">{t('التدريب المدفوع')}</Link>
+              <Link href="/me/privacy">{t('خصوصيتي')}</Link>
+              <Link href="/companies/join">{t('سجّل شركتك')}</Link>
+              <Link href="/employer/login">{t('دخول الشركات')}</Link>
+              <Link href="/privacy">{t('سياسة الخصوصية')}</Link>
+              <Link href="/terms">{t('الشروط')}</Link>
+            </nav>
+            <p className="foot-brand">
+              <LogoMark size={22} />
+              <span>{t('وظفني — وظايف متراجعة قبل النشر')}</span>
+            </p>
+          </footer>
+        </LangProvider>
       </body>
     </html>
   );

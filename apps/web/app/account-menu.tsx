@@ -4,10 +4,12 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 import { Icon } from './icons';
+import { useT } from '../lib/i18n/client';
 import { logout } from './me/applications/actions';
 
 /** The signed-in candidate's menu in the header: the profile (CV and details) first, then the rest of their account. */
 export function AccountMenu({ offers = 0, interviews = 0 }: { offers?: number; interviews?: number }) {
+  const t = useT();
   const total = offers + interviews;
   const ref = useRef<HTMLDetailsElement>(null);
   const path = usePathname();
@@ -24,32 +26,32 @@ export function AccountMenu({ offers = 0, interviews = 0 }: { offers?: number; i
   }, []);
   return (
     <details className="acct" ref={ref}>
-      <summary aria-label="ملفي">
+      <summary aria-label={t('ملفي')}>
         <Icon name="user" />
-        <span>ملفي</span>
+        <span>{t('ملفي')}</span>
         {total > 0 ? (
-          <span className="acct-dot" aria-label={`${total} مستنيين ردك`}>
+          <span className="acct-dot" aria-label={t('{n} مستنيين ردك', { n: total })}>
             {total}
           </span>
         ) : null}
       </summary>
       <div className="acct-panel">
-        <Link href="/me/profile">ملفي: السيرة الذاتية والمعلومات</Link>
+        <Link href="/me/profile">{t('ملفي: السيرة الذاتية والمعلومات')}</Link>
         <Link href="/me/profile#offers" className="acct-row">
-          عروض الشغل
+          {t('عروض الشغل')}
           {offers > 0 ? <span className="acct-count">{offers}</span> : null}
         </Link>
         <Link href="/me/profile#interviews" className="acct-row">
-          المقابلات
+          {t('المقابلات')}
           {interviews > 0 ? <span className="acct-count">{interviews}</span> : null}
         </Link>
-        <Link href="/me/applications">طلباتي</Link>
-        <Link href="/me/internships">تدريبي</Link>
-        <Link href="/me/onboarding">استلامي</Link>
-        <Link href="/me/account?reset=1">تغيير الباسورد</Link>
-        <Link href="/me/privacy">بياناتي وخصوصيتي</Link>
+        <Link href="/me/applications">{t('طلباتي')}</Link>
+        <Link href="/me/internships">{t('تدريبي')}</Link>
+        <Link href="/me/onboarding">{t('استلامي')}</Link>
+        <Link href="/me/account?reset=1">{t('تغيير الباسورد')}</Link>
+        <Link href="/me/privacy">{t('بياناتي وخصوصيتي')}</Link>
         <form action={logout}>
-          <button type="submit">خروج</button>
+          <button type="submit">{t('خروج')}</button>
         </form>
       </div>
     </details>

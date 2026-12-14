@@ -2,19 +2,24 @@ import Link from 'next/link';
 import { safeNext } from '../../lib/safe-path';
 import { LoginForm } from './login-form';
 import { PasswordForm } from './password-form';
+import { getLangAndT } from '../../lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'دخول — وظفني' };
+export async function generateMetadata() {
+  const { t } = await getLangAndT();
+  return { title: t('دخول — وظفني') };
+}
 
 export default async function Login({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const { t } = await getLangAndT();
   const sp = await searchParams;
   const next = safeNext(sp.next);
   const reset = sp.reset === '1';
   if (reset) {
     return (
       <main className="auth">
-        <h1>نسيت الباسورد</h1>
-        <p>اكتب رقم موبايلك، هنبعتلك كود، وبعدها تحط باسورد جديد.</p>
+        <h1>{t('نسيت الباسورد')}</h1>
+        <p>{t('اكتب رقم موبايلك، هنبعتلك كود، وبعدها تحط باسورد جديد.')}</p>
         <LoginForm next={next} reset />
       </main>
     );
@@ -23,22 +28,22 @@ export default async function Login({ searchParams }: { searchParams: Promise<Re
   if (sp.new === '1') {
     return (
       <main className="auth">
-        <h1>أول مرة هنا؟</h1>
-        <p>اكتب رقم موبايلك مرة واحدة، هنبعتلك كود، وبعدها تعمل حسابك بالإيميل والباسورد.</p>
+        <h1>{t('أول مرة هنا؟')}</h1>
+        <p>{t('اكتب رقم موبايلك مرة واحدة، هنبعتلك كود، وبعدها تعمل حسابك بالإيميل والباسورد.')}</p>
         <LoginForm next={next} />
         <p className="hint">
-          عندك حساب؟ <Link href={`/login?${q}`}>ادخل بالإيميل والباسورد</Link>
+          {t('عندك حساب؟')} <Link href={`/login?${q}`}>{t('ادخل بالإيميل والباسورد')}</Link>
         </p>
       </main>
     );
   }
   return (
     <main className="auth">
-      <h1>دخول</h1>
-      <p>ادخل بالإيميل أو الموبايل والباسورد.</p>
+      <h1>{t('دخول')}</h1>
+      <p>{t('ادخل بالإيميل أو الموبايل والباسورد.')}</p>
       <PasswordForm next={next} />
       <p className="hint">
-        لسه معندكش حساب؟ <Link href={`/login?new=1&${q}`}>سجّل برقم موبايلك</Link>
+        {t('لسه معندكش حساب؟')} <Link href={`/login?new=1&${q}`}>{t('سجّل برقم موبايلك')}</Link>
       </p>
     </main>
   );

@@ -5,6 +5,7 @@ import { ApiError } from '../../../../lib/api';
 import { createApplication, getApplyForm, grantProcessingConsent, type ApplyBody } from '../../../../lib/candidate';
 import { ACCESS_COOKIE } from '../../../../lib/session';
 import { cookies } from 'next/headers';
+import { getT } from '../../../../lib/i18n/server';
 
 export interface ApplyState {
   error?: string;
@@ -13,9 +14,9 @@ export interface ApplyState {
 }
 
 const KEY = /^[A-Za-z0-9_-]{8,100}$/;
-const NETWORK = 'مقدرناش نوصّل للخدمة دلوقتي. اضغط «ابعت» تاني وهيتبعت مرة واحدة بس.';
 
 export async function submitApplication(_prev: ApplyState, form: FormData): Promise<ApplyState> {
+  const t = await getT();
   const slug = String(form.get('slug') ?? '');
   const jobId = String(form.get('job_id') ?? '');
   const key = String(form.get('idempotency_key') ?? '');
@@ -24,9 +25,9 @@ export async function submitApplication(_prev: ApplyState, form: FormData): Prom
   const back = `/jobs/${encodeURIComponent(slug)}/apply`;
   const token = (await cookies()).get(ACCESS_COOKIE)?.value;
   if (!token) redirect(`/session/refresh?next=${encodeURIComponent(back)}`);
-  if (!KEY.test(key) || !jobId) return { error: 'الصفحة قديمة. حدّثها وحاول تاني.' };
-  if (form.get('consent') !== 'on') return { error: 'لازم توافق على معالجة بياناتك عشان تقدّم.', fieldIds: ['consent'] };
-  if (!textVersion || !policyVersion) return { error: 'الصفحة قديمة. حدّثها وحاول تاني.' };
+  if (!KEY.test(key) || !jobId) return { error: t('الصفحة قديمة. حدّثها وحاول تاني.') };
+  if (form.get('consent') !== 'on') return { error: t('لازم توافق على معالجة بياناتك عشان تقدّم.'), fieldIds: ['consent'] };
+  if (!textVersion || !policyVersion) return { error: t('الصفحة قديمة. حدّثها وحاول تاني.') };
 
   let outcome: 'created' | { error: string; fieldIds?: string[] };
   try {
@@ -53,7 +54,7 @@ export async function submitApplication(_prev: ApplyState, form: FormData): Prom
       if (raw !== 'yes' && raw !== 'no') missing.push(r.id);
       else requirement_answers.push({ requirement_id: r.id, answer: raw === 'yes' });
     }
-    if (missing.length) return { error: 'في أسئلة لسه ما جاوبتش عليها.', fieldIds: missing };
+    if (missing.length) return { error: t('في أسئلة لسه ما جاوبتش عليها.'), fieldIds: missing };
 
     // The consent is the candidate's tick on this form, for the version they saw. Granting it again while one is active is harmless.
     const g = await grantProcessingConsent(textVersion, token);
@@ -72,7 +73,7 @@ export async function submitApplication(_prev: ApplyState, form: FormData): Prom
     else if (r.problem.status === 401) redirect(`/session/refresh?next=${encodeURIComponent(back)}`);
     else outcome = { error: r.problem.message_ar, fieldIds: r.problem.problem_ids.length ? r.problem.problem_ids : undefined };
   } catch (e) {
-    if (e instanceof ApiError) return { error: NETWORK };
+    if (e instanceof ApiError) return { error: t('مقدرناش نوصّل للخدمة دلوقتي. اضغط «ابعت» تاني وهيتبعت مرة واحدة بس.') };
     throw e;
   }
   if (outcome === 'created') redirect('/me/applications?applied=1');
