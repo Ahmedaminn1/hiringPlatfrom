@@ -55,10 +55,6 @@ export class InterviewService {
     return { response_due_at: row ? new Date(row.response_due_at).toISOString() : null, sms };
   }
 
-  recordSms(notificationId: string, sent: boolean, provider: string | null): Promise<void> {
-    return this.repo.recordSmsResult(notificationId, sent, provider);
-  }
-
   // ----- the candidate's links: no login, the token is the only credential -----
 
   async linkView(tokenHash: string) {

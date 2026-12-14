@@ -54,10 +54,6 @@ export class InterviewRepository extends BaseRepository {
     );
   }
 
-  recordSmsResult(notificationId: string, sent: boolean, provider: string | null): Promise<void> {
-    return this.exec('SELECT app.record_sms_result($1, $2, $3)', [notificationId, sent, provider]);
-  }
-
   /** Visible under RLS only to the application's company (and a department manager's assigned jobs). */
   async applicationVisible(applicationId: string): Promise<boolean> {
     return (await this.maybeOne("SELECT 1 FROM app.applications WHERE id = $1 AND status <> 'draft'", [applicationId])) !== null;

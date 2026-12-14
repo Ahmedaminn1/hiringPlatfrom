@@ -245,13 +245,6 @@ h2 {
   white-space: pre-line;
 }
 
-.button.sticky {
-  display: flex;
-  position: sticky;
-  inset-block-end: 0.75rem;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
-}
-
 .form {
   display: grid;
   gap: 1rem;
@@ -421,41 +414,8 @@ main dd {
   block-size: 2.75rem;
   min-inline-size: 2.75rem;
 }
-
-.subnav {
-  display: flex;
-  flex-wrap: wrap;
-  /* Without this the links stretch to the height of the opened "More" list and slide down to its middle. */
-  align-items: flex-start;
-  gap: 0.25rem 1rem;
-  padding: 0 1rem;
-  border-block-end: 1px solid var(--line);
-}
-.subnav a,
-.subnav summary {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: var(--tap);
-}
 /* The less-used links sit behind "المزيد" so the menu stays on one line at 360 px. */
-.subnav .more summary {
-  cursor: pointer;
-  color: var(--brand);
-}
 /* The arrow that says it opens (the browser's own is lost with inline-flex). Drawn, so it is not read out as text. */
-.subnav .more summary::after {
-  content: '';
-  margin-inline-start: 0.4rem;
-  border-inline: 0.3rem solid transparent;
-  border-block-start: 0.35rem solid currentColor;
-}
-.subnav .more[open] summary::after {
-  transform: rotate(180deg);
-}
-.subnav .more div {
-  display: flex;
-  flex-direction: column;
-}
 
 /* ==== Look: a light page with white cards. Layout rules above stay; this layer is colour, depth and type. ==== */
 :root {
@@ -535,11 +495,6 @@ h2 {
   font-weight: 700;
 }
 
-.brand-name {
-  font-size: 1.125rem;
-  font-weight: 700;
-}
-
 .foot {
   padding: 1.5rem 1rem;
   border-block-start: 1px solid var(--line);
@@ -547,26 +502,6 @@ h2 {
   color: var(--muted);
   font-size: 0.875rem;
   text-align: center;
-}
-
-.subnav {
-  justify-content: center;
-  gap: 0.125rem;
-  padding: 0.25rem 0.5rem;
-  background: var(--surface);
-}
-
-.subnav a,
-.subnav summary {
-  padding-inline: 0.5rem;
-  border-radius: 999px;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.subnav a:hover,
-.subnav summary:hover {
-  background: var(--brand-soft);
 }
 
 .button {
@@ -809,11 +744,6 @@ main .hero a.button.secondary {
 .site a[aria-current='page'] {
   background: var(--brand-soft);
   color: var(--brand-dark);
-}
-
-.subnav a[aria-current='page'] {
-  background: var(--brand);
-  color: #fff;
 }
 
 .filters a[aria-current='true'] {
@@ -1250,10 +1180,6 @@ body {
 
 .site a.brand {
   font-weight: 700;
-}
-
-.brand-name {
-  font-size: 1.375rem;
 }
 
 .button,
@@ -2257,13 +2183,6 @@ h2 {
   transform: rotate(-6deg) scale(1.05);
 }
 
-.brand-name {
-  color: var(--brand-dark);
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
 .site a {
   border-radius: 999px;
 }
@@ -2670,9 +2589,6 @@ a.stat:focus-visible::after {
   .site a {
     padding-inline: 0.5rem;
     font-size: 0.9375rem;
-  }
-  .site a.brand .brand-name {
-    display: none;
   }
   .site nav a[href='/login'] {
     padding-inline: 0.75rem;
