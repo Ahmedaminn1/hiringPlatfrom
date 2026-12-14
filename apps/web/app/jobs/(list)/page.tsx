@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Applicants } from '../../applicants';
 import { ApiError, listPublicJobs, type JobsPage, type JobsQuery } from '../../../lib/api';
 import { CATEGORIES, CATEGORY_LABELS } from '../../../lib/job-form';
 import { employmentLabel, salaryLabel, workplaceLabel } from '../../../lib/labels';
@@ -124,6 +125,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
                         ))}
                       </p>
                       {salary ? <p className="salary">{salary}</p> : null}
+                      <Applicants n={job.applicants} />
                     </li>
                   );
                 })}

@@ -25,7 +25,13 @@ export function registerPublicJobRoutes(app: Router, { db, webBaseUrl }: ModuleD
         const repo = new PublicJobRepository(tx);
         const row = await repo.bySlug(slug);
         if (row === null) throw fail((await repo.gone(slug)) ? 'job_gone' : 'not_found');
-        return { ...presentPublicJob(row.id, row), job_posting_jsonld: jobPosting(row, `${webBaseUrl}/jobs/${row.slug}`), fit_hint: null };
+        const applicants = (await repo.applicantCounts([row.id])).get(row.id) ?? 0;
+        return {
+          ...presentPublicJob(row.id, row),
+          applicants,
+          job_posting_jsonld: jobPosting(row, `${webBaseUrl}/jobs/${row.slug}`),
+          fit_hint: null,
+        };
       }),
     );
   });
@@ -41,9 +47,10 @@ export function registerPublicJobRoutes(app: Router, { db, webBaseUrl }: ModuleD
         const rows = await repo.page(filters, after, q.limit + 1);
         const facets = await repo.facets(filters);
         const page = rows.slice(0, q.limit);
+        const counts = await repo.applicantCounts(page.map((r) => r.id));
         const last = page[page.length - 1];
         return {
-          items: page.map((r) => presentPublicJob(r.id, r)),
+          items: page.map((r) => ({ ...presentPublicJob(r.id, r), applicants: counts.get(r.id) ?? 0 })),
           facets,
           next_cursor: rows.length > q.limit && last ? encodeCursor(last.cursor_ts, last.id) : null,
         };

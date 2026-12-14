@@ -64,6 +64,8 @@ export interface PublicJob {
   salary?: { min: number; max: number; basis: string } | null;
   company_name?: string | null;
   industry?: string | null;
+  /** How many applications were sent (a number only). */
+  applicants?: number;
 }
 
 export interface JobsPage {
