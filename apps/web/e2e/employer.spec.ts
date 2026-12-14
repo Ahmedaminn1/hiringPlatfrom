@@ -362,15 +362,26 @@ test.describe('E21-E25 interviews and decisions', () => {
     await expect(page.getByText('المكان: مكتب الشركة، المعادي')).toBeVisible();
     await expect(page.getByText('اقترح مواعيد مقابلة')).toHaveCount(0); // one open interview at a time
   });
-  test('E22 bad slots are explained before sending: past, too long, no place', async ({ page }) => {
+  test('E22 bad slots are explained before sending: past, over a day, no place', async ({ page }) => {
     await signIn(page);
     await page.goto(`/employer/applications/${app(9)}`);
     await page.getByText('اقترح مواعيد مقابلة').click();
     await page.getByLabel('بداية الميعاد 1').fill('2027-06-01T10:00');
-    await page.getByLabel('نهاية الميعاد 1').fill('2027-06-01T16:00');
+    await page.getByLabel(/^نهاية الميعاد 1/).fill('2027-06-02T16:00');
     await page.getByLabel('مكان المقابلة').fill('مكتب');
     await page.getByRole('button', { name: 'ابعت المواعيد' }).click();
-    await expect(page.locator('p.error')).toContainText('4 ساعات بالكتير');
+    await expect(page.locator('p.error')).toContainText('24 ساعة بالكتير');
+  });
+  test('E22b the company picks its own times: a long slot, and a slot with only a start', async ({ page }, info) => {
+    await signIn(page);
+    await page.goto(`/employer/applications/${app(info.project.name === 'desktop' ? 20 : 19)}`);
+    await page.getByText('اقترح مواعيد مقابلة').click();
+    await page.getByLabel('بداية الميعاد 1').fill('2027-06-01T10:00');
+    await page.getByLabel(/^نهاية الميعاد 1/).fill('2027-06-01T18:00');
+    await page.getByLabel('بداية الميعاد 2').fill('2027-06-02T10:00');
+    await page.getByLabel('مكان المقابلة').fill('مكتب الشركة');
+    await page.getByRole('button', { name: 'ابعت المواعيد' }).click();
+    await expect(page.getByRole('status')).toContainText('المواعيد ظهرت في ملف المرشح');
   });
   test('E23 cancelling an open interview, and the SMS that did not arrive is explained', async ({ page }, info) => {
     await signIn(page);

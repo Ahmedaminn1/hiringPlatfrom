@@ -207,7 +207,7 @@ const CAPPS = new Map([
   [A2, mkc(A2, 'سارة ع.', 'withdrawn')],
 ]);
 // One spare application per test and project, so the two browser projects never move the same one.
-for (const n of [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]) {
+for (const n of [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]) {
   const id = `c0000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
   CAPPS.set(id, mkc(id, `متقدم ${n}`, n >= 9 ? 'shortlisted' : 'submitted'));
 }

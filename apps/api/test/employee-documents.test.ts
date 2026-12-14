@@ -167,7 +167,9 @@ test('CV1 the candidate keeps one CV; the company reads it only from the shortli
   const r = await call('POST', `/company/applications/${APP}/cv`, 'ownerA');
   assert.equal(r.status, 200);
   assert.deepEqual(new Uint8Array(await r.arrayBuffer()), PDF);
-  const seen = await raw.query<{ n: number }>(`SELECT count(*)::int AS n FROM app.audit_log WHERE action = 'candidate.view' AND entity_id = '${CAND}'`);
+  const seen = await raw.query<{ n: number }>(
+    `SELECT count(*)::int AS n FROM app.audit_log WHERE action = 'candidate.view' AND entity_id = '${CAND}'`,
+  );
   assert.equal(seen.rows[0]!.n, 1);
 
   assert.equal((await call('DELETE', '/me/cv', 'employee')).status, 204);

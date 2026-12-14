@@ -27,7 +27,11 @@ export const CAND = 'c0000000-0000-0000-0000-000000000010';
 /** داتابيز اختبار حقيقية (PGlite = Postgres) عليها كل الـ migrations بالترتيب، والطلبات بتشتغل بدور app_user مش بصاحب الجداول */
 export async function makeTestDb(): Promise<{ db: Db; raw: PGlite }> {
   const raw = new PGlite({ extensions: { citext, pgcrypto } });
-  for (const f of fs.readdirSync(dir).filter((f) => f.endsWith('.sql')).sort()) await raw.exec(fs.readFileSync(path.join(dir, f), 'utf8'));
+  for (const f of fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith('.sql'))
+    .sort())
+    await raw.exec(fs.readFileSync(path.join(dir, f), 'utf8'));
   await raw.exec(`
     CREATE ROLE tester LOGIN; GRANT app_user TO tester;
     INSERT INTO app.environment_marker(env) VALUES ('local');
@@ -78,18 +82,32 @@ export const staffToken = (sub: string, company_id: string) => token({ actor_kin
 /** Tests choose the caller's IP with this header; production runtimes read the socket or a trusted proxy header instead. */
 export const testClientIp = (c: Ctx): string => c.req.header('x-test-ip') ?? '127.0.0.1';
 
-export interface InjectOptions { method: string; url: string; headers?: Record<string, string>; payload?: unknown; remoteAddress?: string; rawBody?: string }
+export interface InjectOptions {
+  method: string;
+  url: string;
+  headers?: Record<string, string>;
+  payload?: unknown;
+  remoteAddress?: string;
+  rawBody?: string;
+}
 // Test responses are untyped on purpose: each test asserts the fields it cares about.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export interface Injected { statusCode: number; body: string; headers: Record<string, string>; json(): any }
+export interface Injected {
+  statusCode: number;
+  body: string;
+  headers: Record<string, string>;
+  json(): any;
+}
 
 /** Sends one request through the app in-process, with no network. */
 export async function inject(app: Router, o: InjectOptions): Promise<Injected> {
   const headers: Record<string, string> = { ...(o.headers ?? {}) };
   if (o.remoteAddress) headers['x-test-ip'] = o.remoteAddress;
   let body: string | undefined = o.rawBody;
-  if (o.payload !== undefined) { body = JSON.stringify(o.payload); headers['content-type'] = 'application/json'; }
-  else if (o.rawBody !== undefined) headers['content-type'] = 'application/json';
+  if (o.payload !== undefined) {
+    body = JSON.stringify(o.payload);
+    headers['content-type'] = 'application/json';
+  } else if (o.rawBody !== undefined) headers['content-type'] = 'application/json';
   const res = await app.request(o.url, { method: o.method, headers, body });
   const text = await res.text();
   return { statusCode: res.status, body: text, headers: Object.fromEntries(res.headers.entries()), json: () => JSON.parse(text) };

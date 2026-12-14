@@ -161,7 +161,7 @@ export async function undoBulkAction(form: FormData): Promise<void> {
   redirect(`${back}?${f}`);
 }
 
-const SLOTS = 3;
+const SLOTS = 6;
 const HOUR = 3600_000;
 
 export async function proposeInterviewAction(form: FormData): Promise<void> {
@@ -174,12 +174,13 @@ export async function proposeInterviewAction(form: FormData): Promise<void> {
     const b = String(form.get(`end_${i}`) ?? '').trim();
     if (!a && !b) continue;
     const start = cairoLocalToIso(a);
-    const end = cairoLocalToIso(b);
+    // The end is optional: a slot with only a start lasts an hour.
+    const end = b ? cairoLocalToIso(b) : start ? new Date(Date.parse(start) + HOUR).toISOString() : null;
     if (
       !start ||
       !end ||
       Date.parse(end) <= Date.parse(start) ||
-      Date.parse(end) - Date.parse(start) > 4 * HOUR ||
+      Date.parse(end) - Date.parse(start) > 24 * HOUR ||
       Date.parse(start) <= Date.now()
     )
       redirect(`${back}?problem=slot_bad`);

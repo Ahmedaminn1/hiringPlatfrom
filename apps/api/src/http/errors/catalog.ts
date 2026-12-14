@@ -138,7 +138,7 @@ export const ERRORS = {
   interview_not_found: { status: 404, message_ar: NOT_FOUND },
   interview_needs_shortlist: { status: 409, message_ar: 'المقابلة بتتحدد للي في القايمة المختصرة بس.' },
   interview_already_active: { status: 409, message_ar: 'فيه مقابلة مفتوحة للطلب ده. الغيها الأول لو عايز مواعيد جديدة.' },
-  invalid_slots: { status: 400, message_ar: 'المواعيد مش صح: من 1 لـ 6 مواعيد جاية، كل واحد 4 ساعات بالكتير ومن غير تكرار.' },
+  invalid_slots: { status: 400, message_ar: 'المواعيد مش صح: من 1 لـ 6 مواعيد جاية، كل واحد 24 ساعة بالكتير ومن غير تكرار.' },
   invalid_location: { status: 400, message_ar: 'اكتب مكان المقابلة.' },
   invalid_confirm_deadline: { status: 400, message_ar: 'آخر ميعاد للتأكيد لازم يكون جاي وقبل أول ميعاد.' },
   interview_not_open: { status: 409, message_ar: 'المقابلة دي مابقتش مفتوحة للتعديل.' },

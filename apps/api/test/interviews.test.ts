@@ -105,6 +105,7 @@ test('I2 slots are checked: future, end after start, at most 6, a place is requi
     { slots: [], location: 'x' },
     { slots: Array.from({ length: 7 }, (_, i) => slot(24 + i * 2)), location: 'x' },
     { slots: [slot(48)], location: '' },
+    { slots: [{ start: hoursFromNow(30), end: hoursFromNow(56) }], location: 'x' }, // over 24 hours
     { slots: [slot(48)], location: 'x', phone: '+20' },
   ];
   for (const b of bad) assert.equal((await propose('ownerA', APP1, b)).statusCode, 400, JSON.stringify(b));
@@ -114,7 +115,10 @@ test('I2 slots are checked: future, end after start, at most 6, a place is requi
 });
 
 test('I3 a proposal saves the interview and sends nothing: no SMS, no WhatsApp', async () => {
-  const r = await propose('recruiterA');
+  const r = await propose('recruiterA', APP1, {
+    slots: [slot(48), { start: hoursFromNow(72), end: hoursFromNow(79) }],
+    location: 'Office, 3rd floor',
+  }); // a 7-hour slot: the company chooses its own times
   assert.equal(r.statusCode, 201, r.body);
   conforms('proposeInterview', r);
   assert.equal(r.json().sms, 'in_app');

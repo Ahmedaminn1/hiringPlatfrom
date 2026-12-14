@@ -1140,7 +1140,7 @@ paths:
               required: [slots, location]
               additionalProperties: false
               properties:
-                slots: { type: array, minItems: 1, maxItems: 6, description: 'مواعيد جاية، كل واحد 4 ساعات بالكتير، من غير تكرار', items: { type: object, required: [start, end], properties: { start: { type: string, format: date-time }, end: { type: string, format: date-time } } } }
+                slots: { type: array, minItems: 1, maxItems: 6, description: 'مواعيد جاية، كل واحد 24 ساعة بالكتير، من غير تكرار', items: { type: object, required: [start, end], properties: { start: { type: string, format: date-time }, end: { type: string, format: date-time } } } }
                 location: { type: string, minLength: 1, maxLength: 300 }
                 confirm_deadline: { type: string, format: date-time, description: قبل أول ميعاد }
       responses:
