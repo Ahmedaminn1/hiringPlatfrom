@@ -137,10 +137,97 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
             </section>
           </div>
           <div className="split-main">
+            {openOffers.length + openInterviews.length + openAbsences.length > 0 ? (
+              <div className="inbox-banner">
+                <span>مستنيّك ردّك:</span>
+                {openOffers.length > 0 ? <a href="#offers">{numberLabel(openOffers.length)} عرض شغل ←</a> : null}
+                {openInterviews.length > 0 ? <a href="#interviews">{numberLabel(openInterviews.length)} مقابلة ←</a> : null}
+                {openAbsences.length > 0 ? <a href="#interviews">رد على مقابلة ماحضرتهاش ←</a> : null}
+              </div>
+            ) : null}
+            {typeof sp.offer === 'string' ? (
+              <p className={sp.offer === 'problem' ? 'error' : 'notice'} role={sp.offer === 'problem' ? 'alert' : 'status'}>
+                {OFFER_ANSWER[sp.offer] ?? OFFER_ANSWER.problem}
+              </p>
+            ) : null}
+            <h2 id="offers" className="inbox-h">
+              عروض الشغل
+              {openOffers.length > 0 ? <span className="acct-count">{openOffers.length}</span> : null}
+            </h2>
+            {openOffers.length === 0 ? (
+              <p className="inbox-empty">لسه مفيش عروض مستنية ردّك. لما شركة تبعتلك عرض هيظهر هنا وتقبله أو تعتذر عنه.</p>
+            ) : null}
+            {openOffers.map((o) => (
+              <section key={o.id} className="panel decision" aria-labelledby={`offer-${o.id}`}>
+                <p className="kicker">عرض شغل{o.expires_at ? ` · ينتهي ${dateLabel(o.expires_at)}` : ''}</p>
+                <h2 id={`offer-${o.id}`}>{o.title}</h2>
+                <ul className="terms">
+                  <li>{o.company_name}</li>
+                  <li>البداية: {dateLabel(o.start_date)}</li>
+                  <li>
+                    المرتب: {numberLabel(o.salary_amount)} جنيه ({BASIS[o.salary_basis] ?? ''})
+                    {o.commission_text ? ` + ${o.commission_text}` : ''}
+                  </li>
+                  <li>{o.schedule_text}</li>
+                  <li>{o.probation_months ? `فترة تجربة ${numberLabel(o.probation_months)} شهور` : 'من غير فترة تجربة'}</li>
+                  {o.benefits_text ? <li>{o.benefits_text}</li> : null}
+                </ul>
+                <p className="hint">خطاب العرض مش عقد عمل. العقد الرسمي بيتعمل مع الشركة.</p>
+                <form action={myOfferAction} className="form">
+                  <input type="hidden" name="offer" value={o.id} />
+                  <input type="hidden" name="answer" value="accept" />
+                  <button className="button" type="submit">
+                    أقبل العرض
+                  </button>
+                </form>
+                <details className="withdraw">
+                  <summary>أعتذر عن العرض</summary>
+                  <form action={myOfferAction} className="form">
+                    <input type="hidden" name="offer" value={o.id} />
+                    <input type="hidden" name="answer" value="decline" />
+                    <label htmlFor={`reason-${o.id}`}>السبب (اختياري)</label>
+                    <select id={`reason-${o.id}`} name="reason" defaultValue="">
+                      <option value="">من غير سبب</option>
+                      {Object.entries(DECLINE_REASONS).map(([code, label]) => (
+                        <option key={code} value={code}>
+                          {label}
+                        </option>
+                      ))}
+                    </select>
+                    <button className="button secondary" type="submit">
+                      أيوه، أعتذر
+                    </button>
+                  </form>
+                </details>
+              </section>
+            ))}
+            {pastOffers.length > 0 ? (
+              <section className="panel" aria-labelledby="past-offers">
+                <h2 id="past-offers">عروض سابقة</h2>
+                <ul className="rows">
+                  {pastOffers.map((o) => (
+                    <li key={o.id}>
+                      <h3>{o.title}</h3>
+                      <p className="hint">{o.company_name}</p>
+                      <p className="status">{OFFER_STATUS[o.status] ?? o.status}</p>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
             {typeof sp.iv === 'string' ? (
               <p className={IV_OK.has(sp.iv) ? 'notice' : 'error'} role={IV_OK.has(sp.iv) ? 'status' : 'alert'}>
                 {IV_ANSWER[sp.iv] ?? IV_ANSWER.problem}
               </p>
+            ) : null}
+            <h2 id="interviews" className="inbox-h">
+              المقابلات
+              {openInterviews.length + openAbsences.length > 0 ? (
+                <span className="acct-count">{openInterviews.length + openAbsences.length}</span>
+              ) : null}
+            </h2>
+            {openInterviews.length + openAbsences.length === 0 ? (
+              <p className="inbox-empty">لسه مفيش مقابلات مستنية ردّك. لما شركة تقترح مواعيد هتظهر هنا وتختار منها.</p>
             ) : null}
             {openInterviews.map((iv) => {
               const choosing = iv.status === 'proposed' || iv.status === 'reschedule_requested';
@@ -266,69 +353,6 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
                 </ul>
               </section>
             ) : null}
-            {typeof sp.offer === 'string' ? (
-              <p className={sp.offer === 'problem' ? 'error' : 'notice'} role={sp.offer === 'problem' ? 'alert' : 'status'}>
-                {OFFER_ANSWER[sp.offer] ?? OFFER_ANSWER.problem}
-              </p>
-            ) : null}
-            {openOffers.map((o) => (
-              <section key={o.id} className="panel decision" aria-labelledby={`offer-${o.id}`}>
-                <p className="kicker">عرض شغل{o.expires_at ? ` · ينتهي ${dateLabel(o.expires_at)}` : ''}</p>
-                <h2 id={`offer-${o.id}`}>{o.title}</h2>
-                <ul className="terms">
-                  <li>{o.company_name}</li>
-                  <li>البداية: {dateLabel(o.start_date)}</li>
-                  <li>
-                    المرتب: {numberLabel(o.salary_amount)} جنيه ({BASIS[o.salary_basis] ?? ''})
-                    {o.commission_text ? ` + ${o.commission_text}` : ''}
-                  </li>
-                  <li>{o.schedule_text}</li>
-                  <li>{o.probation_months ? `فترة تجربة ${numberLabel(o.probation_months)} شهور` : 'من غير فترة تجربة'}</li>
-                  {o.benefits_text ? <li>{o.benefits_text}</li> : null}
-                </ul>
-                <p className="hint">خطاب العرض مش عقد عمل. العقد الرسمي بيتعمل مع الشركة.</p>
-                <form action={myOfferAction} className="form">
-                  <input type="hidden" name="offer" value={o.id} />
-                  <input type="hidden" name="answer" value="accept" />
-                  <button className="button" type="submit">
-                    أقبل العرض
-                  </button>
-                </form>
-                <details className="withdraw">
-                  <summary>أعتذر عن العرض</summary>
-                  <form action={myOfferAction} className="form">
-                    <input type="hidden" name="offer" value={o.id} />
-                    <input type="hidden" name="answer" value="decline" />
-                    <label htmlFor={`reason-${o.id}`}>السبب (اختياري)</label>
-                    <select id={`reason-${o.id}`} name="reason" defaultValue="">
-                      <option value="">من غير سبب</option>
-                      {Object.entries(DECLINE_REASONS).map(([code, label]) => (
-                        <option key={code} value={code}>
-                          {label}
-                        </option>
-                      ))}
-                    </select>
-                    <button className="button secondary" type="submit">
-                      أيوه، أعتذر
-                    </button>
-                  </form>
-                </details>
-              </section>
-            ))}
-            {pastOffers.length > 0 ? (
-              <section className="panel" aria-labelledby="past-offers">
-                <h2 id="past-offers">عروض سابقة</h2>
-                <ul className="rows">
-                  {pastOffers.map((o) => (
-                    <li key={o.id}>
-                      <h3>{o.title}</h3>
-                      <p className="hint">{o.company_name}</p>
-                      <p className="status">{OFFER_STATUS[o.status] ?? o.status}</p>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ) : null}
             {profile.needs_refresh ? <p className="notice">بياناتك بقالها أكتر من 6 شهور. راجعها واحفظها.</p> : null}
             <section className="panel">
               <h2>البيانات الأساسية</h2>
@@ -357,6 +381,20 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
                         </p>
                         <p className="status">{a.status_label_ar}</p>
                         <Progress status={a.status} />
+                        {a.status === 'offer' ? (
+                          <p>
+                            <a className="button secondary" href="#offers">
+                              شوف العرض
+                            </a>
+                          </p>
+                        ) : null}
+                        {a.status === 'interview_scheduled' ? (
+                          <p>
+                            <a className="button secondary" href="#interviews">
+                              شوف المقابلة
+                            </a>
+                          </p>
+                        ) : null}
                       </li>
                     ))}
                   </ul>

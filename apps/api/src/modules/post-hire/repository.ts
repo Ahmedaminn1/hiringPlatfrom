@@ -134,6 +134,17 @@ export class PostHireRepository extends BaseRepository {
     );
   }
 
+  /** How many things wait for the signed-in candidate's answer: open offers, interview proposals, missed-interview replies. */
+  async inbox(): Promise<{ offers: number; interviews: number; absences: number }> {
+    return this.one<{ offers: number; interviews: number; absences: number }>(
+      `SELECT (SELECT count(*)::int FROM app.my_offers() o WHERE o.status = 'sent') AS offers,
+              (SELECT count(*)::int FROM app.my_interviews() i WHERE (i->>'open')::boolean AND i->>'status' IN ('proposed','reschedule_requested')) AS interviews,
+              (SELECT count(*)::int FROM app.my_absences() a WHERE (a->>'open')::boolean) AS absences`,
+      [],
+      'internal_error',
+    );
+  }
+
   /** The signed-in candidate's own offers (sent or answered, never drafts), newest first. */
   myOffers() {
     return this.many<

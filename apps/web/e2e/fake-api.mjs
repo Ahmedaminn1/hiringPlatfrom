@@ -686,6 +686,14 @@ createServer(async (req, res) => {
       JSON.stringify({ has_account: hasAccount(phone), full_name: a?.full_name ?? null, email: a?.email ?? null, phone_e164: phone }),
     );
   }
+  if (path === '/v1/me/inbox') {
+    const phone = /^Bearer at-(\+\d+)$/.exec(req.headers.authorization ?? '')?.[1];
+    if (!phone) return problem(res, 401, 'unauthorized', 'سجّل دخول الأول.');
+    const offers = offersOfPhone(phone).filter((o) => o.status === 'sent').length;
+    const interviews = interviewsOfPhone(phone).filter((i) => i.open && ['proposed', 'reschedule_requested'].includes(i.status)).length;
+    const absences = absencesOfPhone(phone).filter((a) => a.open).length;
+    return res.end(JSON.stringify({ offers, interviews, absences, total: offers + interviews + absences }));
+  }
   const myIvRoute = /^\/v1\/me\/(interviews|absences)(?:\/([^/]+)\/(actions|response))?$/.exec(path);
   if (myIvRoute) {
     const phone = /^Bearer at-(\+\d+)$/.exec(req.headers.authorization ?? '')?.[1];

@@ -110,6 +110,13 @@ export function registerPostHireRoutes(app: Router, { db }: ModuleDeps): void {
     return c.body(null, 204);
   });
 
+  /** What waits for the candidate's answer, for the badge in the header menu. */
+  app.get('/me/inbox', async (c) => {
+    const claims = requireActor(c, 'candidate');
+    const n = await withSession(db, claims, (tx) => new PostHireRepository(tx).inbox());
+    return c.json({ ...n, total: n.offers + n.interviews + n.absences });
+  });
+
   /** The candidate's own offers, in their profile. */
   app.get('/me/offers', async (c) => {
     const claims = requireActor(c, 'candidate');

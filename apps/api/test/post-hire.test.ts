@@ -103,6 +103,10 @@ test('OF1 an offer is drafted, edited and sent; another company never sees it', 
 test('OF2 the candidate sees the offer in their profile, and accepting makes the employee once', async () => {
   tokens.cand = await candidateToken();
   assert.equal((await call('GET', '/me/offers', 'ownerA')).statusCode, 403, "a company cannot read a candidate's offers");
+  const inbox = await call('GET', '/me/inbox', 'cand', undefined, 'getMyInbox');
+  assert.equal(inbox.statusCode, 200, inbox.body);
+  assert.deepEqual(inbox.json(), { offers: 1, interviews: 0, absences: 0, total: 1 });
+  assert.equal((await call('GET', '/me/inbox', 'ownerA')).statusCode, 403);
   const mine = await call('GET', '/me/offers', 'cand', undefined, 'listMyOffers');
   assert.equal(mine.statusCode, 200, mine.body);
   assert.equal(mine.json().length, 1);
@@ -121,6 +125,7 @@ test('OF2 the candidate sees the offer in their profile, and accepting makes the
   assert.equal(hired.rows[0]!.status, 'hired');
   const after = await call('GET', '/me/offers', 'cand');
   assert.equal(after.json()[0].status, 'accepted');
+  assert.equal((await call('GET', '/me/inbox', 'cand')).json().total, 0, 'an answered offer no longer waits');
 });
 
 test('OF3 the new employee is listed; an outside one is added; another company sees neither', async () => {
