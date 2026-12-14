@@ -4,7 +4,7 @@
 
 **Hiring platform for Egypt.** Arabic first (RTL), mobile first, multi-tenant.
 
-[![CI](https://github.com/Best-Trade/hiringPlatfrom/actions/workflows/ci.yml/badge.svg)](https://github.com/Best-Trade/hiringPlatfrom/actions/workflows/ci.yml)
+[![CI](https://github.com/Ahmedaminn1/hiringPlatfrom/actions/workflows/ci.yml/badge.svg)](https://github.com/Ahmedaminn1/hiringPlatfrom/actions/workflows/ci.yml)
 ![Node](https://img.shields.io/badge/node-%E2%89%A5%2022.13-339933)
 ![pnpm](https://img.shields.io/badge/pnpm-11-F69220)
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000)
