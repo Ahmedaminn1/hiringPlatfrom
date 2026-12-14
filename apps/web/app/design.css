@@ -669,3 +669,161 @@ html body .shell-main .error {
     row-gap: 0.25rem;
   }
 }
+
+/* Side menu: a light card in light mode, a dark card in dark mode; the company and the admin differ by the colour of the top edge. */
+html body .side.company,
+html body .side.admin {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-block-start: 4px solid var(--brand);
+}
+html body .side.admin {
+  border-block-start-color: var(--ink);
+}
+html body .side a,
+html body main .side a,
+html body .side a:hover {
+  color: var(--ink);
+}
+html body .side a:hover {
+  background: var(--surface-2);
+}
+html body .side a[aria-current='page'],
+html body .side a[aria-current='page']:hover {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+html body .side a .icon {
+  color: var(--muted);
+}
+html body .side a[aria-current='page'] .icon,
+html body .side a:hover .icon {
+  color: var(--brand);
+}
+html body .side p,
+html body .side-group > p {
+  color: var(--muted);
+}
+html body .side .button.secondary {
+  background: var(--surface);
+  border-color: var(--field);
+  color: var(--brand);
+}
+html body .side-group + .side-group {
+  border-block-start-color: var(--line);
+}
+html:root[data-theme='dark'] body .actions-list .tone-0 {
+  background: #123a30;
+}
+html:root[data-theme='dark'] body .actions-list .tone-1 {
+  background: #3a2f12;
+}
+html:root[data-theme='dark'] body .actions-list .tone-2 {
+  background: #15294a;
+}
+html:root[data-theme='dark'] body main .actions-list a {
+  color: var(--ink);
+}
+
+/* ---------- notification bell ---------- */
+.bell {
+  position: relative;
+}
+.bell > summary {
+  list-style: none;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    transform 0.1s ease;
+}
+.bell > summary::-webkit-details-marker {
+  display: none;
+}
+.bell > summary:hover {
+  background: var(--surface-2);
+}
+.bell > summary:active {
+  transform: scale(0.94);
+}
+.bell-count {
+  position: absolute;
+  inset-block-start: -0.35rem;
+  inset-inline-end: -0.35rem;
+  min-inline-size: 1.25rem;
+  block-size: 1.25rem;
+  padding-inline: 0.3rem;
+  border-radius: 999px;
+  background: var(--danger);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+  text-align: center;
+}
+html:root[data-theme='dark'] .bell-count {
+  color: #1a0505;
+}
+.bell-panel {
+  position: absolute;
+  inset-block-start: calc(100% + 0.5rem);
+  inset-inline-end: 0;
+  z-index: 60;
+  inline-size: min(18rem, 86vw);
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow-up);
+}
+.bell-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-block-size: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.bell-row:hover {
+  background: var(--surface-2);
+}
+.bell-mute {
+  min-block-size: 2.75rem;
+  border: 0;
+  border-block-start: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+.bell-panel .hint {
+  padding: 0.5rem 0.75rem;
+  margin: 0;
+}
+
+/* ---------- selects: the open list follows the theme ---------- */
+html body .form select,
+html body select {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--field);
+}
+html body select option {
+  background: var(--surface);
+  color: var(--ink);
+}

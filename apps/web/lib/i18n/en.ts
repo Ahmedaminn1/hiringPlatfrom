@@ -1625,4 +1625,12 @@ export const EN: Record<string, string> = {
   'شغل محتاج متابعة': 'Work that needs follow-up',
   'الوضع الفاتح': 'Light mode',
   'الوضع الداكن': 'Dark mode',
+  'عروض شغل مستنياك': 'Job offers waiting for you',
+  'مقابلات مستنية ردك': 'Interviews waiting for your answer',
+  'مقابلات فاتتك محتاجة رد': 'Missed interviews that need a reply',
+  '{n} إشعارات جديدة': '{n} new notifications',
+  الإشعارات: 'Notifications',
+  'مفيش إشعارات جديدة.': 'No new notifications.',
+  'تشغيل الصوت': 'Turn sound on',
+  'كتم الصوت': 'Mute sound',
 };
