@@ -29,9 +29,9 @@ Known gap: there is no endpoint to list approved job titles (S6), so the form ke
 
 ## Interviews and the final decision
 
-- **E21 Propose.** From the shortlist on, up to 3 time slots (Cairo time, each 4 hours at most, in the future) and a place. The candidate
+- **E21 Propose.** From the shortlist on, up to 3 time slots (Cairo time, each 24 hours at most, the end optional (one hour by default), in the future) and a place. The candidate
   chooses by SMS link. The page then shows the interview as waiting for the candidate, and offers no second proposal while one is open.
-- **E22 Slot checks.** Slots in the past, longer than 4 hours, or with no place are explained before sending.
+- **E22 Slot checks.** Slots in the past, longer than 24 hours, or with no place are explained before sending.
 - **E23 Cancel.** An open interview can be cancelled; "the SMS did not arrive" tells the person to cancel and propose again.
 - **E24 Attendance.** A confirmed interview is marked attended or no-show; refusals ("not confirmed", "not started") are explained.
 - **E25 Decision.** Hired (start date required), offer declined, rejected (reason from the fixed list). After the shortlist only.

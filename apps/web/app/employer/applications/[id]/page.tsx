@@ -222,17 +222,28 @@ export default async function EmployerApplication({
                   <form action={proposeInterviewAction} className="form">
                     <input type="hidden" name="id" value={a.application_id} />
                     <p className="hint">
-                      اقترح لحد 3 مواعيد (بتوقيت القاهرة، كل ميعاد 4 ساعات بالكتير). المرشح بيختار ويأكد من ملفه على وظفني (مفيش رسالة
-                      بتتبعت).
+                      حدّد المواعيد اللي تناسبك (لحد 6 بتوقيت القاهرة، والميعاد لحد 24 ساعة). لو ما كتبتش النهاية الميعاد بيبقى ساعة. المرشح
+                      بيختار ويأكد من ملفه على وظفني (مفيش رسالة بتتبعت).
                     </p>
                     {[1, 2, 3].map((n) => (
                       <div key={n}>
                         <label htmlFor={`start_${n}`}>بداية الميعاد {n}</label>
                         <input id={`start_${n}`} name={`start_${n}`} type="datetime-local" dir="ltr" />
-                        <label htmlFor={`end_${n}`}>نهاية الميعاد {n}</label>
+                        <label htmlFor={`end_${n}`}>نهاية الميعاد {n} (اختياري)</label>
                         <input id={`end_${n}`} name={`end_${n}`} type="datetime-local" dir="ltr" />
                       </div>
                     ))}
+                    <details>
+                      <summary>مواعيد زيادة</summary>
+                      {[4, 5, 6].map((n) => (
+                        <div key={n}>
+                          <label htmlFor={`start_${n}`}>بداية الميعاد {n}</label>
+                          <input id={`start_${n}`} name={`start_${n}`} type="datetime-local" dir="ltr" />
+                          <label htmlFor={`end_${n}`}>نهاية الميعاد {n} (اختياري)</label>
+                          <input id={`end_${n}`} name={`end_${n}`} type="datetime-local" dir="ltr" />
+                        </div>
+                      ))}
+                    </details>
                     <label htmlFor="location">مكان المقابلة</label>
                     <input id="location" name="location" type="text" maxLength={300} />
                     <button className="button" type="submit">

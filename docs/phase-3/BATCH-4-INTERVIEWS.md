@@ -42,7 +42,7 @@ The plain token exists only in the SMS, so it cannot be re-sent: the company can
 - **I1 Access.** Only the owner or a recruiter proposes, cancels or marks attendance; a department manager reads only. Candidates
   and admins get 403. Another company's application or interview is 404. Only a shortlisted (or already interview-scheduled)
   application can be invited. (IL1-IL3, I1, I10, I12, I13)
-- **I2 Slots.** 1 to 6 slots, each in the future, at most 4 hours long, end after start, no repeats; a place is required (300
+- **I2 Slots.** 1 to 6 slots, each in the future, at most 24 hours long, end after start, no repeats; a place is required (300
   characters at most); an answer deadline must be in the future and before the first slot. Unknown fields are refused. (IL4-IL5b, I2)
 - **I3 Link token.** Random, 256 bits, only its SHA-256 is stored, the URL carries nothing else, and it expires a day after the last
   slot (AB-2). The SMS has no personal data. (IL6, I3)

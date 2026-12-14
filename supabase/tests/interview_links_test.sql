@@ -4,7 +4,7 @@
 -- Any failure stops the file with an EXCEPTION; every success prints PASS.
 -- Rules under test:
 --   * only owner or recruiter proposes, only to a shortlisted applicant of their company, one open interview at a time
---   * slots: 1 to 6, in the future, at most 4 hours, no repeats; a deadline before the first slot
+--   * slots: 1 to 6, in the future, at most 24 hours, no repeats; a deadline before the first slot
 --   * the link shows the interview with no personal data; unknown or expired links show nothing
 --   * picking a slot confirms and moves the application to interview_scheduled; asking for another time; declining;
 --     after confirming, "cancel" is the 012 apology with its cutoff
@@ -77,8 +77,8 @@ SELECT app.expect_error($$SELECT * FROM app.propose_interview('a4000000-0000-000
   'interview_needs_shortlist', 'IL3 only a shortlisted applicant is invited');
 SELECT app.expect_error($$SELECT * FROM app.propose_interview('a4000000-0000-0000-0000-000000000001', ARRAY[app.slot(-1)], 'Office', NULL, app.th('t1'))$$,
   'invalid_slots', 'IL4 a slot in the past is refused');
-SELECT app.expect_error($$SELECT * FROM app.propose_interview('a4000000-0000-0000-0000-000000000001', ARRAY[tstzrange(now() + interval '1 day', now() + interval '1 day 5 hours')], 'Office', NULL, app.th('t1'))$$,
-  'invalid_slots', 'IL4b a slot over 4 hours is refused');
+SELECT app.expect_error($$SELECT * FROM app.propose_interview('a4000000-0000-0000-0000-000000000001', ARRAY[tstzrange(now() + interval '1 day', now() + interval '2 days 1 hour')], 'Office', NULL, app.th('t1'))$$,
+  'invalid_slots', 'IL4b a slot over 24 hours is refused');
 SELECT app.expect_error($$SELECT * FROM app.propose_interview('a4000000-0000-0000-0000-000000000001', ARRAY[app.slot(24), app.slot(24)], 'Office', NULL, app.th('t1'))$$,
   'invalid_slots', 'IL4c a repeated slot is refused');
 SELECT app.expect_error($$SELECT * FROM app.propose_interview('a4000000-0000-0000-0000-000000000001', ARRAY[app.slot(24),app.slot(25),app.slot(26),app.slot(27),app.slot(28),app.slot(29),app.slot(30)], 'Office', NULL, app.th('t1'))$$,
