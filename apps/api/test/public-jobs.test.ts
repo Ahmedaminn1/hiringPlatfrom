@@ -44,7 +44,7 @@ test('P2 hides what the company chose to hide: salary and a confidential name', 
 test('P3 shows only what the spec says a visitor may see (no internal fields)', async () => {
   const { body } = await get();
   const keys = Object.keys(body.items[0]!).sort();
-  assert.deepEqual(keys, ['area', 'category', 'city', 'company_name', 'description', 'employment_type', 'expires_at', 'id', 'industry', 'published_at', 'salary', 'schedule', 'slug', 'title', 'typical_response_days', 'workplace']);
+  assert.deepEqual(keys, ['applicants', 'area', 'category', 'city', 'company_name', 'description', 'employment_type', 'expires_at', 'id', 'industry', 'published_at', 'salary', 'schedule', 'slug', 'title', 'typical_response_days', 'workplace']);
   assert.deepEqual(body.items[0]!.schedule, { work_days: [0, 1, 2, 3, 4], shift: 'none', start_time: '09:00', end_time: '17:00', weekly_hours: 40 });
 });
 
