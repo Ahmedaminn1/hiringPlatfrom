@@ -24,15 +24,10 @@ before(async () => {
 
 type Kind = 'candidate' | 'staff' | 'admin';
 const ownerOf = (path: string): Kind | null =>
-  path.startsWith('/v1/me/')
-    ? 'candidate'
-    : path.startsWith('/v1/company/') || path.startsWith('/v1/employer/')
-      ? 'staff'
-      : path.startsWith('/v1/admin/')
-        ? 'admin'
-        : null;
+  path.startsWith('/v1/me/') ? 'candidate' : path.startsWith('/v1/company/') || path.startsWith('/v1/employer/') ? 'staff' : path.startsWith('/v1/admin/') ? 'admin' : null;
 
-const publicKeys = (): RegExp[] => [...PUBLIC_ROUTES].map((r) => new RegExp(`^${r.replace(/:[a-z_]+/g, '[^/]+')}$`));
+const publicKeys = (): RegExp[] =>
+  [...PUBLIC_ROUTES].map((r) => new RegExp(`^${r.replace(/:[a-z_]+/g, '[^/]+')}$`));
 
 function protectedRoutes(): { method: string; path: string; owner: Kind }[] {
   const pub = publicKeys();
@@ -60,11 +55,7 @@ async function hit(r: { method: string; path: string }, bearer?: string) {
   return inject(app, {
     method: r.method as 'GET',
     url,
-    headers: {
-      ...(bearer ? { authorization: `Bearer ${bearer}` } : {}),
-      ...(hasBody ? { 'content-type': 'application/json' } : {}),
-      'x-test-ip': '10.99.0.1',
-    },
+    headers: { ...(bearer ? { authorization: `Bearer ${bearer}` } : {}), ...(hasBody ? { 'content-type': 'application/json' } : {}), 'x-test-ip': '10.99.0.1' },
     ...(hasBody ? { payload: {} } : {}),
   });
 }

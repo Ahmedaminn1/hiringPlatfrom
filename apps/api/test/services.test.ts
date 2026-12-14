@@ -31,36 +31,11 @@ const input = JobInput.parse({
 
 function row(over: Partial<JobRow> = {}): JobRow {
   return {
-    id: ID,
-    slug: 'j-x',
-    status: 'draft',
-    category: 'sales',
-    job_title_id: null,
-    title: 'Sales rep',
-    description: 'Sell things',
-    city: 'Cairo',
-    area: null,
-    employment_type: 'full_time',
-    workplace: 'onsite',
-    work_days: [0, 1, 2, 3, 4],
-    start_time: null,
-    end_time: null,
-    shift: 'none',
-    weekly_hours: 40,
-    schedule_is_must: false,
-    salary_min: 8000,
-    salary_max: 10000,
-    salary_basis: 'net',
-    salary_structure: 'fixed',
-    show_salary: false,
-    confidential: false,
-    track: 'standard',
-    shortlist_size: 5,
-    published_at: null,
-    requirements: [{ kind: 'must', text: 'Arabic', weight: 1, is_uncertain: false }],
-    screening_questions: [],
-    counts: {},
-    review: null,
+    id: ID, slug: 'j-x', status: 'draft', category: 'sales', job_title_id: null, title: 'Sales rep', description: 'Sell things',
+    city: 'Cairo', area: null, employment_type: 'full_time', workplace: 'onsite', work_days: [0, 1, 2, 3, 4], start_time: null,
+    end_time: null, shift: 'none', weekly_hours: 40, schedule_is_must: false, salary_min: 8000, salary_max: 10000, salary_basis: 'net',
+    salary_structure: 'fixed', show_salary: false, confidential: false, track: 'standard', shortlist_size: 5, published_at: null,
+    requirements: [{ kind: 'must', text: 'Arabic', weight: 1, is_uncertain: false }], screening_questions: [], counts: {}, review: null,
     ...over,
   };
 }
@@ -73,36 +48,17 @@ function fakeJobs(start: JobRow, lock: { status: string; salary_at_interview?: b
     get: async () => current,
     list: async () => [current],
     lockForUpdate: async () => ({ salary_at_interview: false, ...lock }),
-    insert: async () => {
-      calls.push('insert');
-      return ID;
-    },
-    update: async (_id: string, j: typeof input) => {
-      calls.push('update');
-      current = { ...current, title: j.title };
-    },
-    replaceChildren: async () => {
-      calls.push('replaceChildren');
-    },
-    sendToReview: async () => {
-      calls.push('sendToReview');
-      current = { ...current, status: 'pending_review' };
-    },
+    insert: async () => { calls.push('insert'); return ID; },
+    update: async (_id: string, j: typeof input) => { calls.push('update'); current = { ...current, title: j.title }; },
+    replaceChildren: async () => { calls.push('replaceChildren'); },
+    sendToReview: async () => { calls.push('sendToReview'); current = { ...current, status: 'pending_review' }; },
     close: async () => 3,
   } as unknown as JobRepository;
-  const audit = {
-    staffAction: async (a: string) => {
-      calls.push(`audit:${a}`);
-    },
-  } as unknown as AuditLog;
+  const audit = { staffAction: async (a: string) => { calls.push(`audit:${a}`); } } as unknown as AuditLog;
   return { repo, audit, calls };
 }
 const writer = { require: async () => undefined } as unknown as StaffAccess;
-const notWriter = {
-  require: async () => {
-    throw new HttpError(403, 'forbidden', '');
-  },
-} as unknown as StaffAccess;
+const notWriter = { require: async () => { throw new HttpError(403, 'forbidden', ''); } } as unknown as StaffAccess;
 
 const code = (e: unknown) => (e instanceof HttpError ? e.code : String(e));
 
@@ -143,10 +99,7 @@ test('S6 only a draft goes to review, and never with salary to be set at the int
   const pub = fakeJobs(row({ status: 'published' }), { status: 'published' });
   await assert.rejects(new CompanyJobService(pub.repo, writer, pub.audit).submitForReview(ID), (e) => code(e) === 'job_not_draft');
   const sal = fakeJobs(row(), { status: 'draft', salary_at_interview: true });
-  await assert.rejects(
-    new CompanyJobService(sal.repo, writer, sal.audit).submitForReview(ID),
-    (e) => code(e) === 'salary_exception_required',
-  );
+  await assert.rejects(new CompanyJobService(sal.repo, writer, sal.audit).submitForReview(ID), (e) => code(e) === 'salary_exception_required');
   const ok = fakeJobs(row(), { status: 'draft' });
   assert.equal((await new CompanyJobService(ok.repo, writer, ok.audit).submitForReview(ID)).status, 'pending_review');
   assert.deepEqual(ok.calls, ['sendToReview', 'audit:job.submit']);
@@ -154,34 +107,18 @@ test('S6 only a draft goes to review, and never with salary to be set at the int
 
 test('S7 returning a job to the company needs a reason, checked before the database', async () => {
   let reviewed = false;
-  const repo = {
-    review: async () => {
-      reviewed = true;
-    },
-    statusOf: async () => null,
-  } as unknown as AdminJobRepository;
+  const repo = { review: async () => { reviewed = true; }, statusOf: async () => null } as unknown as AdminJobRepository;
   await assert.rejects(new JobReviewService(repo).review(ID, { decision: 'return_to_company' }), (e) => code(e) === 'reason_required');
   assert.equal(reviewed, false);
 });
 
 test('S8 consent: only the processing purpose, only the current text, and granting twice returns the active one', async () => {
-  const active = {
-    id: ID,
-    purpose: 'application_processing',
-    text_version: 'v2',
-    company_id: null,
-    job_id: null,
-    granted_at: 'x',
-    withdrawn_at: null,
-  };
+  const active = { id: ID, purpose: 'application_processing', text_version: 'v2', company_id: null, job_id: null, granted_at: 'x', withdrawn_at: null };
   let granted = 0;
   const repo = {
     currentTextVersion: async () => 'v2',
     activePlatformWide: async () => active,
-    grant: async () => {
-      granted++;
-      return active;
-    },
+    grant: async () => { granted++; return active; },
   } as unknown as ConsentRepository;
   const s = new ConsentService(repo);
   await assert.rejects(s.grant('job_alerts', 'v2'), (e) => code(e) === 'consent_purpose_not_available');
@@ -192,12 +129,9 @@ test('S8 consent: only the processing purpose, only the current text, and granti
 
 test('S9 an unreadable JSON body is a 400 on every write route, before any database work', async () => {
   const db: Db = { transaction: () => Promise.reject(new Error('the database must not be reached')) };
-  const app = buildApp({ db, jwt: JWT_CFG, clientIp: testClientIp, otpPepper: PEPPER, sms: { async sendOtp() {}, async sendText() {} } });
+  const app = buildApp({ db, jwt: JWT_CFG, clientIp: testClientIp, otpPepper: PEPPER, sms: { async sendOtp() {} , async sendText() {} } });
   const auth = { authorization: `Bearer ${await staffToken(OWNER_A, A)}` };
-  for (const [method, url] of [
-    ['POST', '/v1/company/jobs'],
-    ['PATCH', `/v1/company/jobs/${ID}`],
-  ]) {
+  for (const [method, url] of [['POST', '/v1/company/jobs'], ['PATCH', `/v1/company/jobs/${ID}`]]) {
     const r = await inject(app, { method: method!, url: url!, headers: auth, rawBody: '{not json' });
     assert.equal(r.statusCode, 400, `${method} ${url}`);
     assert.equal(r.json().code, 'bad_request');

@@ -293,3 +293,4 @@ test('PO-H hire results: pending until the 90-day check is filled; the result co
   assert.equal((await call('PUT', `/company/hire-outcomes/${id}`, 'ownerA', gone)).statusCode, 200);
   assert.deepEqual((await call('GET', '/company/hire-results?result=not_retained', 'ownerA')).json().items.length, 1);
 });
+

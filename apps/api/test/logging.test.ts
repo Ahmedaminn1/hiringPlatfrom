@@ -16,17 +16,13 @@ function capture(): { lines: Line[]; raw: string[]; log: ReturnType<typeof creat
   });
   return { lines, raw, log };
 }
-const noSms = { async sendOtp() {}, async sendText() {} };
+const noSms = { async sendOtp() {} , async sendText() {} };
 const brokenDb = (message: string): Db => ({ transaction: async () => Promise.reject(new Error(message)) });
 const appWith = (db: Db, log: ReturnType<typeof createLogger>) =>
   buildApp({ db, jwt: JWT_CFG, clientIp: testClientIp, otpPepper: PEPPER, sms: noSms, log });
 
 test('L1 sensitive field names are removed at any depth', () => {
-  const out = redact({
-    phone_e164: '+201000000001',
-    nested: { Authorization: 'Bearer abc', list: [{ otp: '123456' }] },
-    route: '/v1/plans',
-  }) as Line;
+  const out = redact({ phone_e164: '+201000000001', nested: { Authorization: 'Bearer abc', list: [{ otp: '123456' }] }, route: '/v1/plans' }) as Line;
   assert.equal(out.phone_e164, '[redacted]');
   assert.equal((out.nested as Line).Authorization, '[redacted]');
   assert.equal((((out.nested as Line).list as Line[])[0] as Line).otp, '[redacted]');
@@ -47,11 +43,7 @@ test('L3 ordinary numbers, ids and short values survive', () => {
   assert.equal(scrub('company e0000000-0000-0000-0000-00000000000a'), 'company e0000000-0000-0000-0000-00000000000a');
 });
 test('L4 an error is reduced to name, scrubbed message, SQLSTATE and a short stack, without database detail', () => {
-  const e = Object.assign(new Error('connect to postgres://u:pw@h/db failed'), {
-    code: '57P01',
-    detail: 'Key (phone_e164)=(+201000000001) exists',
-    hint: 'x',
-  });
+  const e = Object.assign(new Error('connect to postgres://u:pw@h/db failed'), { code: '57P01', detail: 'Key (phone_e164)=(+201000000001) exists', hint: 'x' });
   const s = serializeError(e);
   assert.equal(s.code, '57P01');
   assert.ok(!JSON.stringify(s).includes('pw@h'));
@@ -104,10 +96,7 @@ test('L8 an unhandled error is logged with the request id and a scrubbed reason,
 test('L9 a rejected token is logged by reason only', async () => {
   const { lines, log } = capture();
   const app = appWith(brokenDb('unused'), log);
-  const bad = await token(
-    { actor_kind: 'admin', sub: 'a0000000-0000-0000-0000-000000000001' },
-    { secret: 'another-secret-another-secret-123456' },
-  );
+  const bad = await token({ actor_kind: 'admin', sub: 'a0000000-0000-0000-0000-000000000001' }, { secret: 'another-secret-another-secret-123456' });
   const r = await inject(app, { method: 'GET', url: '/v1/me/application-quota', headers: { authorization: `Bearer ${bad}` } });
   assert.equal(r.statusCode, 401);
   const w = lines.find((l) => l.event === 'token_rejected')!;
@@ -117,10 +106,7 @@ test('L9 a rejected token is logged by reason only', async () => {
 });
 test('L10 readiness failure is logged for the operator and still reveals nothing to the caller', async () => {
   const { lines, log } = capture();
-  const r = await inject(appWith(brokenDb('password authentication failed for user app_api'), log), {
-    method: 'GET',
-    url: '/health/ready',
-  });
+  const r = await inject(appWith(brokenDb('password authentication failed for user app_api'), log), { method: 'GET', url: '/health/ready' });
   assert.equal(r.statusCode, 503);
   assert.deepEqual(r.json(), { status: 'unavailable' });
   assert.match(JSON.stringify(lines.find((l) => l.event === 'readiness_failed')), /password authentication failed/);

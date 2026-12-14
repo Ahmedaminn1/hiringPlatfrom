@@ -5,20 +5,7 @@ import assert from 'node:assert/strict';
 import type { PGlite } from '@electric-sql/pglite';
 import { checkResponse, loadSpec } from '@hiring/contracts';
 import { buildApp } from '../src/app.js';
-import {
-  candidateToken,
-  inject,
-  makeTestDb,
-  staffToken,
-  testClientIp,
-  JWT_CFG,
-  PEPPER,
-  A,
-  B,
-  OWNER_A,
-  RECRUITER_A,
-  OWNER_B,
-} from './helpers.js';
+import { candidateToken, inject, makeTestDb, staffToken, testClientIp, JWT_CFG, PEPPER, A, B, OWNER_A, RECRUITER_A, OWNER_B } from './helpers.js';
 import type { Router } from '../src/types.js';
 
 const MANAGER_A = 'a1000000-0000-0000-0000-000000000003';
@@ -40,8 +27,7 @@ const conforms = (operationId: string, r: { statusCode: number; headers: Record<
   const v = checkResponse(o, r.statusCode, r.headers['content-type'] ?? '', r.json());
   assert.ok(v.ok, `${operationId} ${r.statusCode}: ${v.errors.join('; ')}`);
 };
-const status = async (id: string) =>
-  (await raw.query<{ s: string }>(`SELECT status::text AS s FROM app.applications WHERE id = '${id}'`)).rows[0]!.s;
+const status = async (id: string) => (await raw.query<{ s: string }>(`SELECT status::text AS s FROM app.applications WHERE id = '${id}'`)).rows[0]!.s;
 const bulk = (who: string, body: unknown) => call('POST', '/company/applications/bulk-stage', who, body);
 
 before(async () => {
@@ -94,10 +80,7 @@ test('BM2 the batch is 1 to 100 distinct ids, with a move the bulk action allows
 
 test('BM3 a bulk rejection needs one reason from the fixed list (T5)', async () => {
   assert.equal((await bulk('ownerA', { application_ids: [ids[0]], to_status: 'rejected' })).json().code, 'reason_required');
-  assert.equal(
-    (await bulk('ownerA', { application_ids: [ids[0]], to_status: 'rejected', reason_code: 'bored_now' })).json().code,
-    'invalid_reason',
-  );
+  assert.equal((await bulk('ownerA', { application_ids: [ids[0]], to_status: 'rejected', reason_code: 'bored_now' })).json().code, 'invalid_reason');
 });
 
 let undo = '';
@@ -113,12 +96,7 @@ test('BM4 each application stands alone: allowed ones move, others are refused w
   const body = r.json();
   undo = body.undo_token;
   assert.equal(body.moved, 3);
-  const by = Object.fromEntries(
-    body.results.map((x: { application_id: string; outcome: string; reason: string | null }) => [
-      x.application_id,
-      `${x.outcome}${x.reason ? `:${x.reason}` : ''}`,
-    ]),
-  );
+  const by = Object.fromEntries(body.results.map((x: { application_id: string; outcome: string; reason: string | null }) => [x.application_id, `${x.outcome}${x.reason ? `:${x.reason}` : ''}`]));
   assert.deepEqual(by, {
     [ids[0]!]: 'moved',
     [ids[1]!]: 'moved',

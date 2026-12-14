@@ -3,22 +3,7 @@ import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 import type { PGlite } from '@electric-sql/pglite';
 import { buildApp } from '../src/app.js';
-import {
-  candidateToken,
-  inject,
-  makeTestDb,
-  staffToken,
-  testClientIp,
-  token,
-  JWT_CFG,
-  PEPPER,
-  A,
-  B,
-  OWNER_A,
-  RECRUITER_A,
-  OWNER_B,
-  CAND,
-} from './helpers.js';
+import { candidateToken, inject, makeTestDb, staffToken, testClientIp, token, JWT_CFG, PEPPER, A, B, OWNER_A, RECRUITER_A, OWNER_B, CAND } from './helpers.js';
 import type { Router } from '../src/types.js';
 
 const MANAGER_A = 'a1000000-0000-0000-0000-000000000003';
@@ -35,7 +20,7 @@ const tokens: Record<string, string> = {};
 before(async () => {
   ({ raw } = await (async () => {
     const t = await makeTestDb();
-    app = buildApp({ db: t.db, jwt: JWT_CFG, clientIp: testClientIp, otpPepper: PEPPER, sms: { async sendOtp() {}, async sendText() {} } });
+    app = buildApp({ db: t.db, jwt: JWT_CFG, clientIp: testClientIp, otpPepper: PEPPER, sms: { async sendOtp() {} , async sendText() {} } });
     return t;
   })());
   await raw.exec(`
@@ -85,8 +70,7 @@ const create = async (who = 'ownerA', over: Record<string, unknown> = {}) => {
 };
 const publicSlugs = async () => ((await call('GET', '/public/jobs', null)).json().items as Array<{ slug: string }>).map((j) => j.slug);
 const auditCount = async (action: string, id: string) =>
-  (await raw.query<{ n: number }>('SELECT count(*)::int AS n FROM app.audit_log WHERE action = $1 AND entity_id = $2', [action, id]))
-    .rows[0]!.n;
+  ((await raw.query<{ n: number }>('SELECT count(*)::int AS n FROM app.audit_log WHERE action = $1 AND entity_id = $2', [action, id])).rows[0]!.n);
 const publishAsAdmin = async (id: string) => {
   assert.equal((await call('POST', `/company/jobs/${id}/submit-for-review`, 'ownerA')).statusCode, 200);
   const r = await call('POST', `/admin/jobs/${id}/review`, 'admin', { decision: 'publish' });
@@ -109,12 +93,7 @@ test('J1 the company comes from the token: a company_id in the body is ignored',
 });
 
 test('J2 another company job answers 404 everywhere, and never shows in the list', async () => {
-  for (const [m, u] of [
-    ['GET', ''],
-    ['PATCH', ''],
-    ['POST', '/submit-for-review'],
-    ['POST', '/close'],
-  ] as const) {
+  for (const [m, u] of [['GET', ''], ['PATCH', ''], ['POST', '/submit-for-review'], ['POST', '/close']] as const) {
     const r = await call(m, `/company/jobs/${B_JOB}${u}`, 'ownerA', m === 'PATCH' ? input() : undefined);
     assert.equal(r.statusCode, 404, `${m} ${u}: ${r.body}`);
   }
@@ -138,14 +117,7 @@ test('J3 create makes a draft with a generated slug, the caller as author, and c
     { qtype: 'choice', prompt: 'المنطقة الأقرب ليك', required: false, options: ['شرق', 'غرب'] },
   ]);
   assert.deepEqual(job.salary, { min: 8000, max: 12000, basis: 'net', structure: 'fixed', show_in_ad: true });
-  assert.deepEqual(job.schedule, {
-    work_days: [0, 1, 2, 3, 4],
-    shift: 'none',
-    is_must: false,
-    start_time: '09:00',
-    end_time: '17:00',
-    weekly_hours: 40,
-  });
+  assert.deepEqual(job.schedule, { work_days: [0, 1, 2, 3, 4], shift: 'none', is_must: false, start_time: '09:00', end_time: '17:00', weekly_hours: 40 });
   const row = (await raw.query<{ created_by: string }>('SELECT created_by FROM app.jobs WHERE id = $1', [job.id])).rows[0]!;
   assert.equal(row.created_by, OWNER_A);
   assert.ok(!(await publicSlugs()).includes(job.slug), 'a draft is not public');
@@ -184,21 +156,13 @@ test('J5 the list is newest first, filters by status, counts applications; a man
   assert.deepEqual((await call('GET', '/company/jobs', 'managerA')).json(), []);
   assert.equal((await call('GET', `/company/jobs/${two.id}`, 'managerA')).statusCode, 404);
   await raw.query('INSERT INTO app.staff_job_access(staff_id, job_id, company_id) VALUES ($1, $2, $3)', [MANAGER_A, two.id, A]);
-  assert.deepEqual(
-    ((await call('GET', '/company/jobs', 'managerA')).json() as Array<{ id: string }>).map((j) => j.id),
-    [two.id],
-  );
+  assert.deepEqual(((await call('GET', '/company/jobs', 'managerA')).json() as Array<{ id: string }>).map((j) => j.id), [two.id]);
   assert.equal((await call('GET', `/company/jobs/${two.id}`, 'managerA')).statusCode, 200);
 });
 
 test('J6 edit replaces content and children, keeps the slug and a draft status; the same body changes nothing', async () => {
   const job = await create();
-  const r = await call(
-    'PATCH',
-    `/company/jobs/${job.id}`,
-    'recruiterA',
-    input({ title: 'مندوب مبيعات أول', requirements: [{ kind: 'must', text: 'خبرة سنتين' }], screening_questions: [] }),
-  );
+  const r = await call('PATCH', `/company/jobs/${job.id}`, 'recruiterA', input({ title: 'مندوب مبيعات أول', requirements: [{ kind: 'must', text: 'خبرة سنتين' }], screening_questions: [] }));
   assert.equal(r.statusCode, 200, r.body);
   const edited = r.json();
   assert.equal(edited.slug, job.slug);
@@ -207,12 +171,7 @@ test('J6 edit replaces content and children, keeps the slug and a draft status; 
   assert.deepEqual(edited.requirements, [{ kind: 'must', text: 'خبرة سنتين', weight: 1, is_uncertain: false }]);
   assert.deepEqual(edited.screening_questions, []);
   assert.equal(await auditCount('job.update', job.id), 1);
-  const again = await call(
-    'PATCH',
-    `/company/jobs/${job.id}`,
-    'recruiterA',
-    input({ title: 'مندوب مبيعات أول', requirements: [{ kind: 'must', text: 'خبرة سنتين' }], screening_questions: [] }),
-  );
+  const again = await call('PATCH', `/company/jobs/${job.id}`, 'recruiterA', input({ title: 'مندوب مبيعات أول', requirements: [{ kind: 'must', text: 'خبرة سنتين' }], screening_questions: [] }));
   assert.equal(again.statusCode, 200);
   assert.equal(await auditCount('job.update', job.id), 1, 'no change, no audit row');
   assert.equal((await call('PATCH', `/company/jobs/${job.id}`, 'managerA', input())).statusCode, 403);
@@ -263,10 +222,7 @@ test('J7 only a draft goes to review; a salary-at-interview job goes through its
   assert.equal(again.json().code, 'job_not_draft');
 
   const other = await create();
-  await raw.query(
-    'UPDATE app.jobs SET salary_at_interview = true, salary_min = NULL, salary_max = NULL, show_salary = false WHERE id = $1',
-    [other.id],
-  );
+  await raw.query('UPDATE app.jobs SET salary_at_interview = true, salary_min = NULL, salary_max = NULL, show_salary = false WHERE id = $1', [other.id]);
   const s = await call('POST', `/company/jobs/${other.id}/submit-for-review`, 'ownerA');
   assert.equal(s.statusCode, 409);
   assert.equal(s.json().code, 'salary_exception_required');
@@ -293,12 +249,7 @@ test('J8 closing answers the open applications and says how many; closing twice 
 });
 
 test('J9 the queue shows every company in review, oldest first, with flags', async () => {
-  const first = await create('ownerA', {
-    title: 'قديمة',
-    schedule: { work_days: [0, 1], weekly_hours: 16 },
-    requirements: [],
-    salary: { min: 5000, max: 6000, basis: 'gross' },
-  });
+  const first = await create('ownerA', { title: 'قديمة', schedule: { work_days: [0, 1], weekly_hours: 16 }, requirements: [], salary: { min: 5000, max: 6000, basis: 'gross' } });
   await call('POST', `/company/jobs/${first.id}/submit-for-review`, 'ownerA');
   const fromD = await create('ownerD');
   await call('POST', `/company/jobs/${fromD.id}/submit-for-review`, 'ownerD');
@@ -311,10 +262,7 @@ test('J9 the queue shows every company in review, oldest first, with flags', asy
   assert.deepEqual(queue[iFirst]!.flags, ['no_working_hours_times', 'no_must_requirements', 'salary_hidden_from_ad']);
   assert.equal(queue[iD]!.company_name, 'D');
   assert.deepEqual(queue[iD]!.flags, ['company_not_verified']);
-  assert.ok(
-    queue.every((j) => j.id !== B_JOB),
-    'published jobs are not in the queue',
-  );
+  assert.ok(queue.every((j) => j.id !== B_JOB), 'published jobs are not in the queue');
 });
 
 test('J10 publish puts a job on the public list; return needs a reason the company reads; rules still hold', async () => {
@@ -322,11 +270,7 @@ test('J10 publish puts a job on the public list; return needs a reason the compa
   await call('POST', `/company/jobs/${job.id}/submit-for-review`, 'ownerA');
   const noReason = await call('POST', `/admin/jobs/${job.id}/review`, 'admin', { decision: 'return_to_company' });
   assert.equal(noReason.statusCode, 400);
-  const back = await call('POST', `/admin/jobs/${job.id}/review`, 'admin', {
-    decision: 'return_to_company',
-    reason_code: 'missing_hours',
-    note: 'حدد مواعيد العمل',
-  });
+  const back = await call('POST', `/admin/jobs/${job.id}/review`, 'admin', { decision: 'return_to_company', reason_code: 'missing_hours', note: 'حدد مواعيد العمل' });
   assert.equal(back.statusCode, 200, back.body);
   assert.equal(back.json().status, 'draft');
   const seen = (await call('GET', `/company/jobs/${job.id}`, 'ownerA')).json();
@@ -344,10 +288,7 @@ test('J10 publish puts a job on the public list; return needs a reason the compa
   assert.ok((await publicSlugs()).includes(job.slug));
   assert.equal(await auditCount('job.review', job.id), 2);
   assert.equal((await call('POST', `/admin/jobs/${job.id}/review`, 'ownerA', { decision: 'publish' })).statusCode, 403);
-  assert.equal(
-    (await call('POST', '/admin/jobs/00000000-0000-0000-0000-000000000000/review', 'admin', { decision: 'publish' })).statusCode,
-    404,
-  );
+  assert.equal((await call('POST', '/admin/jobs/00000000-0000-0000-0000-000000000000/review', 'admin', { decision: 'publish' })).statusCode, 404);
 
   const fromD = await create('ownerD');
   await call('POST', `/company/jobs/${fromD.id}/submit-for-review`, 'ownerD');
@@ -358,9 +299,7 @@ test('J10 publish puts a job on the public list; return needs a reason the compa
 
 test('J10 a full plan cannot get one more published job', async () => {
   await raw.exec(`UPDATE app.company_subscriptions SET plan_code = 'basic' WHERE company_id = '${A}'`); // two open jobs
-  const open = (
-    await raw.query<{ n: number }>(`SELECT count(*)::int AS n FROM app.jobs WHERE company_id = '${A}' AND status = 'published'`)
-  ).rows[0]!.n;
+  const open = (await raw.query<{ n: number }>(`SELECT count(*)::int AS n FROM app.jobs WHERE company_id = '${A}' AND status = 'published'`)).rows[0]!.n;
   for (let i = open; i < 2; i++) await publishAsAdmin((await create()).id);
   const job = await create();
   await call('POST', `/company/jobs/${job.id}/submit-for-review`, 'ownerA');
@@ -372,28 +311,16 @@ test('J10 a full plan cannot get one more published job', async () => {
 
 test('J11 every write leaves an audit row naming the actor', async () => {
   const job = await create('recruiterA');
-  const rows = (
-    await raw.query<{ actor_kind: string; actor_id: string; company_id: string }>(
-      `SELECT actor_kind, actor_id, company_id FROM app.audit_log WHERE action = 'job.create' AND entity_id = $1`,
-      [job.id],
-    )
-  ).rows;
+  const rows = (await raw.query<{ actor_kind: string; actor_id: string; company_id: string }>(
+    `SELECT actor_kind, actor_id, company_id FROM app.audit_log WHERE action = 'job.create' AND entity_id = $1`, [job.id])).rows;
   assert.deepEqual(rows, [{ actor_kind: 'staff', actor_id: RECRUITER_A, company_id: A }]);
 });
 
 test('J3 C6 a requirement can be marked uncertain; it is kept and read back, and plain requirements default to false', async () => {
-  const body = input({
-    requirements: [
-      { kind: 'must', text: 'رخصة قيادة', is_uncertain: true },
-      { kind: 'nice', text: 'إنجليزي' },
-    ],
-  });
+  const body = input({ requirements: [{ kind: 'must', text: 'رخصة قيادة', is_uncertain: true }, { kind: 'nice', text: 'إنجليزي' }] });
   const r = await call('POST', '/company/jobs', 'ownerA', body);
   assert.equal(r.statusCode, 201, r.body);
-  assert.deepEqual(
-    r.json().requirements.map((x: { is_uncertain: boolean }) => x.is_uncertain),
-    [true, false],
-  );
+  assert.deepEqual(r.json().requirements.map((x: { is_uncertain: boolean }) => x.is_uncertain), [true, false]);
   const again = await call('PATCH', `/company/jobs/${r.json().id}`, 'ownerA', body);
   assert.equal(again.statusCode, 200);
   assert.equal(again.json().status, 'draft');
