@@ -16,6 +16,3 @@ export function hashFromPath(token: string | undefined): string {
   if (!token || !TOKEN_SHAPE.test(token)) throw fail('link_invalid');
   return hashLinkToken(token);
 }
-
-export const interviewLink = (base: string, token: string): string => `${base}/i/${token}`;
-export const absenceLink = (base: string, token: string): string => `${base}/a/${token}`;
