@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { getLangAndT } from '../lib/i18n/server';
 import { Icon, type IconName } from './icons';
 import { NavLink } from './nav-link';
+import { SideToggle } from './side-toggle';
 
 export interface MenuGroup {
   title: string;
@@ -29,6 +30,7 @@ export async function SideMenu({
   return (
     <div className="shell">
       <nav className={`side ${tone}`} aria-label={t(label)}>
+        <SideToggle openLabel={t('افتح القايمة')} closeLabel={t('اقفل القايمة')} />
         {groups.map((g) => (
           <div key={g.title} className="side-group">
             <p aria-hidden="true">{t(g.title)}</p>

@@ -907,3 +907,598 @@ html body main a.stat.urgent {
 html body main a.stat.urgent .stat-number {
   color: var(--danger);
 }
+
+/* =====================================================================
+   Polish: colour, shapes and motion for the company screens and the whole site.
+   Motion is interaction-led and always off for people who asked for less motion.
+   ===================================================================== */
+:root:root {
+  --c1: #0a7c5a; /* green */
+  --c2: #2563eb; /* blue */
+  --c3: #7c3aed; /* violet */
+  --c4: #f59e0b; /* amber */
+  --c5: #e11d48; /* rose */
+  --c6: #0891b2; /* teal */
+  --grad-brand: linear-gradient(135deg, #0a7c5a 0%, #0891b2 100%);
+  --grad-warm: linear-gradient(135deg, #f59e0b 0%, #e11d48 100%);
+  --grad-cool: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+}
+html:root[data-theme='dark'] {
+  --c1: #3ddc9f;
+  --c2: #7aa7ff;
+  --c3: #b196ff;
+  --c4: #fbbf24;
+  --c5: #ff8fa3;
+  --c6: #5fd4ea;
+  --grad-brand: linear-gradient(135deg, #0f5c49 0%, #0e6b80 100%);
+  --grad-warm: linear-gradient(135deg, #8a5a0a 0%, #8e1d3b 100%);
+  --grad-cool: linear-gradient(135deg, #1e3a8a 0%, #5b21b6 100%);
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes shine {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--c1) 45%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 12px transparent;
+  }
+}
+
+/* ---------- page titles with a colour accent and floating shapes ---------- */
+html body main > h1 {
+  position: relative;
+  display: inline-block;
+  padding-block-end: 0.35rem;
+}
+html body main > h1::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-end: 0;
+  inline-size: 3.2rem;
+  block-size: 4px;
+  border-radius: 4px;
+  background: var(--grad-brand);
+  transition: inline-size 0.3s ease;
+}
+html body main:hover > h1::after {
+  inline-size: 5.4rem;
+}
+/* ---------- panels: a coloured top edge that changes by position, lift on hover ---------- */
+html body .panel {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+html body .panel::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  block-size: 3px;
+  background: var(--grad-brand);
+}
+html body .pair > .panel:nth-child(2)::before,
+html body .panel:nth-of-type(2n)::before {
+  background: var(--grad-cool);
+}
+html body .panel:nth-of-type(3n)::before {
+  background: var(--grad-warm);
+}
+html body .panel:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-up);
+}
+
+/* ---------- team: avatars in colour, role chips, permission ticks ---------- */
+html body .rows.team li {
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+  border-radius: 12px;
+}
+html body .rows.team li:hover {
+  background: var(--surface-2);
+  transform: translateX(-3px);
+}
+html body .avatar.round {
+  background: var(--grad-brand);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 0 0 3px var(--brand-soft);
+}
+html body .rows.team li:nth-child(3n + 2) .avatar.round {
+  background: var(--grad-cool);
+}
+html body .rows.team li:nth-child(3n) .avatar.round {
+  background: var(--grad-warm);
+}
+html body table.perms {
+  border-collapse: separate;
+  border-spacing: 0 4px;
+  inline-size: 100%;
+}
+html body table.perms thead th {
+  font-size: 0.8rem;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+html body table.perms tbody tr {
+  transition: background 0.2s ease;
+}
+html body table.perms tbody tr:hover {
+  background: var(--surface-2);
+}
+html body table.perms td,
+html body table.perms th[scope='row'] {
+  padding: 0.55rem 0.5rem;
+}
+html body .perm {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.7rem;
+  block-size: 1.7rem;
+  border-radius: 50%;
+  font-weight: 700;
+  line-height: 1;
+}
+html body .perm.yes {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+html body .perm.no {
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+/* ---------- audit log as a timeline ---------- */
+html body ol.timeline {
+  list-style: none;
+  margin: 1rem 0;
+  padding: 0;
+  position: relative;
+}
+html body ol.timeline::before {
+  content: '';
+  position: absolute;
+  inset-block: 0.4rem;
+  inset-inline-start: 0.52rem;
+  inline-size: 2px;
+  background: linear-gradient(var(--c1), var(--c2), var(--c3), var(--line));
+  border-radius: 2px;
+}
+html body ol.timeline li {
+  position: relative;
+  padding: 0.55rem 2rem 0.55rem 0;
+  padding-inline: 2rem 0.6rem;
+  margin-block: 0.35rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  animation: pop-in 0.4s ease both;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+html body ol.timeline li:nth-child(n + 2) {
+  animation-delay: 0.04s;
+}
+html body ol.timeline li:nth-child(n + 4) {
+  animation-delay: 0.08s;
+}
+html body ol.timeline li:hover {
+  transform: translateX(-3px);
+  border-color: var(--c1);
+}
+html body ol.timeline li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0.2rem;
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  inline-size: 0.7rem;
+  block-size: 0.7rem;
+  border-radius: 50%;
+  background: var(--c1);
+  box-shadow: 0 0 0 3px var(--surface);
+}
+html body ol.timeline li[data-kind='contact']::before {
+  background: var(--c4);
+}
+html body ol.timeline li[data-kind='application']::before {
+  background: var(--c2);
+}
+html body ol.timeline li[data-kind='interview']::before {
+  background: var(--c3);
+}
+html body ol.timeline li[data-kind='admin']::before,
+html body ol.timeline li[data-kind='job']::before {
+  background: var(--c5);
+}
+
+/* ---------- subscription: plan banner and limit cards ---------- */
+html body .plan-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1.1rem;
+  border-radius: 999px;
+  background: var(--grad-brand);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: var(--shadow);
+  background-size: 200% 100%;
+}
+html body .plan-banner::before {
+  content: '★';
+  color: var(--c4);
+}
+html body .plan-banner:hover {
+  animation: shine 2.5s linear infinite;
+}
+html body ul.limits {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.9rem;
+}
+html body ul.limits li {
+  position: relative;
+  padding: 1rem 1.1rem 1rem 1rem;
+  padding-inline-start: 3.4rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  font-weight: 600;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+html body ul.limits li:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-up);
+}
+html body ul.limits li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0.9rem;
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  inline-size: 1.8rem;
+  block-size: 1.8rem;
+  border-radius: 10px;
+  background: var(--grad-brand);
+}
+html body ul.limits li:nth-child(4n + 2)::before {
+  background: var(--grad-cool);
+}
+html body ul.limits li:nth-child(4n + 3)::before {
+  background: var(--grad-warm);
+}
+html body ul.limits li:nth-child(4n)::before {
+  background: linear-gradient(135deg, var(--c3), var(--c5));
+}
+
+/* ---------- interview card ---------- */
+html body .interview-card {
+  position: relative;
+  padding: 1rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-inline-start: 5px solid var(--c2);
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 0.35rem;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+html body .interview-card[data-status='confirmed'] {
+  border-inline-start-color: var(--c1);
+}
+html body .interview-card[data-status='proposed'] {
+  border-inline-start-color: var(--c4);
+}
+html body .interview-card[data-status='cancelled'],
+html body .interview-card[data-status='no_show'] {
+  border-inline-start-color: var(--c5);
+}
+html body .interview-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-up);
+}
+html body .interview-card .status {
+  justify-self: start;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+html body .interview-card[data-status='confirmed'] .status::before {
+  content: '';
+  display: inline-block;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  margin-inline-end: 0.4rem;
+  border-radius: 50%;
+  background: var(--c1);
+  animation: pulse-ring 1.6s ease-out infinite;
+}
+html body .interview-card form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-start: 0.4rem;
+}
+html body .interview-card form .button {
+  flex: 1 1 auto;
+  min-inline-size: 6.5rem;
+  text-align: center;
+}
+
+/* ---------- buttons and links: press and glide ---------- */
+html body .button {
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+html body .button:not([disabled]):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--brand) 28%, transparent);
+}
+html body .button:not([disabled]):active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* ---------- lists: a soft staggered entrance when a list is opened ---------- */
+html body .rows li,
+html body ul.jobs > li,
+html body .card-job {
+  animation: pop-in 0.45s ease both;
+}
+html body .rows li:nth-child(2),
+html body ul.jobs > li:nth-child(2),
+html body .card-job:nth-child(2) {
+  animation-delay: 0.05s;
+}
+html body .rows li:nth-child(3),
+html body ul.jobs > li:nth-child(3),
+html body .card-job:nth-child(3) {
+  animation-delay: 0.1s;
+}
+html body .rows li:nth-child(n + 4),
+html body ul.jobs > li:nth-child(n + 4),
+html body .card-job:nth-child(n + 4) {
+  animation-delay: 0.15s;
+}
+
+/* ---------- side menu: a coloured marker on the active item ---------- */
+html body .side a {
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+html body .side a:hover {
+  transform: translateX(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body *,
+  html body *::before,
+  html body *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- the side menu opens and closes ---------- */
+html body .side-toggle {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.15s ease;
+}
+html body .side-toggle:hover {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+html body .side-toggle:active {
+  transform: scale(0.94);
+}
+html body .shell[data-collapsed='true'] .side > .side-group,
+html body .shell[data-collapsed='true'] .side > :not(.side-toggle):not(.side-group) {
+  display: none;
+}
+@media (min-width: 64rem) {
+  html body .side {
+    transition: flex-basis 0.25s ease;
+  }
+  html body .shell[data-collapsed='true'] .side {
+    flex-basis: 4.25rem;
+    align-items: center;
+  }
+  html body .shell[data-collapsed='true'] .side > .side-group {
+    display: block;
+  }
+  html body .shell[data-collapsed='true'] .side-group > p,
+  html body .shell[data-collapsed='true'] .side a > span {
+    display: none;
+  }
+  html body .shell[data-collapsed='true'] .side a {
+    justify-content: center;
+    padding-inline: 0;
+    inline-size: 2.75rem;
+  }
+  html body .shell[data-collapsed='true'] .side > :not(.side-toggle):not(.side-group) {
+    display: none;
+  }
+}
+
+/* ---------- company sign-up page ---------- */
+html body main.join {
+  max-inline-size: 60rem;
+}
+html body .join-hero {
+  padding: 2rem 1.5rem;
+  border-radius: calc(var(--radius) + 6px);
+  background: var(--grad-brand);
+  color: #fff;
+  box-shadow: var(--shadow-up);
+  position: relative;
+  overflow: hidden;
+}
+html body .join-hero::after {
+  content: '';
+  position: absolute;
+  inset-block-end: -2.5rem;
+  inset-inline-end: -2.5rem;
+  inline-size: 11rem;
+  block-size: 11rem;
+  border-radius: 28% 72% 60% 40%;
+  background: rgb(255 255 255 / 0.12);
+}
+html body .join-hero h1,
+html body .join-hero p {
+  color: #fff;
+}
+html body .join-hero h1::after {
+  display: none;
+}
+html body .join-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-block-start: 1rem;
+}
+html body .join-hero .button {
+  background: #fff;
+  color: #086348;
+}
+html body .join-login,
+html body .join-login a {
+  color: #fff;
+}
+html body .join-login a {
+  text-decoration: underline;
+}
+html body ol.join-steps,
+html body ul.join-benefits {
+  list-style: none;
+  padding: 0;
+  margin-block: 1.5rem;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+}
+html body .join-steps li,
+html body .join-benefits li {
+  position: relative;
+  padding: 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+html body .join-steps li:hover,
+html body .join-benefits li:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-up);
+}
+html body .join-steps li:nth-child(2) .step {
+  background: var(--grad-cool);
+}
+html body .join-steps li:nth-child(3) .step {
+  background: var(--grad-warm);
+}
+html body .join-icon {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.6rem;
+  block-size: 2.6rem;
+  border-radius: 12px;
+  background: var(--grad-brand);
+  color: #fff;
+}
+html body .join-benefits li:nth-child(4n + 2) .join-icon {
+  background: var(--grad-cool);
+}
+html body .join-benefits li:nth-child(4n + 3) .join-icon {
+  background: var(--grad-warm);
+}
+html body .join-benefits li:nth-child(4n) .join-icon {
+  background: linear-gradient(135deg, var(--c3), var(--c5));
+}
+html body .join-form-panel {
+  scroll-margin-block-start: 5rem;
+}
+html body .join-form-panel .notice {
+  font-size: 1.1rem;
+  text-align: center;
+  padding: 1.5rem 1rem;
+}
+
+/* ---------- home: the line for companies under the hero ---------- */
+html body .hero-company {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-block-start: 1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: var(--warn-soft);
+  border: 1px solid color-mix(in srgb, var(--c4) 45%, transparent);
+  color: var(--ink);
+  font-weight: 600;
+}
+html body .hero-company a {
+  color: var(--brand);
+  font-weight: 700;
+  min-block-size: 44px;
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.2s ease;
+}
+html body .hero-company a:hover {
+  transform: translateX(-4px);
+}

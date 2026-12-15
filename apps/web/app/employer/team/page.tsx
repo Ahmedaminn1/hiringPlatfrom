@@ -21,7 +21,7 @@ const PERMISSIONS: [string, boolean, boolean, boolean][] = [
   [msg('مشاهدة المتقدمين على وظايفه'), true, true, true],
   [msg('دعوة أعضاء وإدارة الاشتراك'), true, false, false],
 ];
-const mark = (yes: boolean) => (yes ? '✓' : '—');
+const mark = (yes: boolean) => <span className={yes ? 'perm yes' : 'perm no'}>{yes ? '✓' : '—'}</span>;
 
 export default async function Team() {
   const loc = await getLangAndT();

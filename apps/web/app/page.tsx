@@ -83,6 +83,9 @@ export default async function Home() {
           <li>{t('دخول من غير باسورد')}</li>
           <li>{t('حالة طلبك قدامك')}</li>
         </ul>
+        <p className="hero-company">
+          {t('بتوظّف؟')} <Link href="/companies/join">{t('سجّل شركتك')} ←</Link>
+        </p>
       </section>
 
       {jobs.length > 0 ? (
