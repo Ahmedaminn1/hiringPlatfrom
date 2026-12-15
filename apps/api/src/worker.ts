@@ -3,7 +3,9 @@ import { appOptionsFromEnv } from './bootstrap.js';
 import { EnvError, loadEnv, type Env } from './config/env.js';
 import { createClientDb } from './db/pg-client.js';
 import { runTasks, SCHEDULES } from './jobs/schedule.js';
+import { sendJobAlerts } from './jobs/job-alerts.js';
 import { drainStorageDeletions } from './jobs/storage.js';
+import { createMailer, type MailEnv } from './shared/mailer.js';
 import { createLogger } from './logging.js';
 import { workersClientIp } from './runtime/workers.js';
 import type { Hono } from 'hono';
@@ -32,6 +34,26 @@ export function buildWorkerApp(bindings: WorkerBindings): Hono<AppEnv> {
 }
 
 let cached: Hono<AppEnv> | undefined;
+
+/** Once a day (the 05:00 UTC schedule) the job-alert digests that are due are emailed. Nothing is sent while EMAIL_PROVIDER is disabled. */
+async function alertDigests(db: ReturnType<typeof createClientDb>, cron: string, bindings: WorkerBindings): Promise<void> {
+  if (cron !== '0 5 * * *') return;
+  const str = (k: string) => (typeof bindings[k] === 'string' ? (bindings[k] as string) : undefined);
+  const provider = str('EMAIL_PROVIDER') ?? 'disabled';
+  const secret = str('JWT_SECRET');
+  if (provider === 'disabled' || !secret) return;
+  try {
+    const mailer = createMailer({
+      EMAIL_PROVIDER: provider as MailEnv['EMAIL_PROVIDER'],
+      RESEND_API_KEY: str('RESEND_API_KEY'),
+      EMAIL_FROM: str('EMAIL_FROM'),
+    });
+    const r = await sendJobAlerts(db, mailer, logger, { webBaseUrl: str('WEB_BASE_URL') ?? '', secret });
+    logger.info('job_alerts_run', r);
+  } catch (e) {
+    logger.error('job_alerts_failed', { error: e instanceof Error ? e.message.slice(0, 120) : 'unknown' });
+  }
+}
 
 export default {
   async fetch(request: Request, bindings: WorkerBindings): Promise<Response> {
@@ -64,6 +86,7 @@ export default {
     // After the tasks, so that what the purge just forgot is deleted in the same run.
     ctx.waitUntil(
       runTasks(db, tasks, logger).then(async () => {
+        await alertDigests(db, controller.cron, bindings);
         if (!files) return;
         try {
           await drainStorageDeletions(db, files, logger);

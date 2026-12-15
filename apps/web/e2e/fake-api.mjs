@@ -30,6 +30,7 @@ const job = (n, extra) => ({
   applicants: 0,
   ...extra,
 });
+const jobAlerts = {};
 const JOBS = {
   'synthetic-1': job(1, {
     title: 'مندوب مبيعات تجريبي',
@@ -493,6 +494,13 @@ createServer(async (req, res) => {
     }
     return res.end(JSON.stringify(list));
   }
+  if (path === '/v1/me/consents/c0000000-0000-4000-8000-0000000000aa/withdraw') {
+    const phone = /^Bearer at-(\+\d+)$/.exec(req.headers.authorization ?? '')?.[1];
+    if (phone) (jobAlerts[phone] ??= { enabled: false, categories: [] }).enabled = false;
+    return res.end(
+      JSON.stringify({ id: 'c0000000-0000-4000-8000-0000000000aa', purpose: 'job_alerts', withdrawn_at: '2026-12-15T10:00:00.000Z' }),
+    );
+  }
   if (
     /^\/v1\/me\/(profile|facts\/[^/]+|consents(\/[^/]+\/withdraw)?)$/.test(path) &&
     !(path === '/v1/me/consents' && req.method === 'POST')
@@ -691,6 +699,30 @@ createServer(async (req, res) => {
     return res.end(
       JSON.stringify({ has_account: hasAccount(phone), full_name: a?.full_name ?? null, email: a?.email ?? null, phone_e164: phone }),
     );
+  }
+  if (path === '/v1/me/job-alerts') {
+    const phone = /^Bearer at-(\+\d+)$/.exec(req.headers.authorization ?? '')?.[1];
+    if (!phone) return problem(res, 401, 'unauthorized', 'سجّل دخول الأول.');
+    const a = (jobAlerts[phone] ??= { enabled: false, categories: [] });
+    if (req.method === 'PUT') {
+      const b = await readBody(req);
+      a.categories = b.categories ?? [];
+    }
+    return res.end(
+      JSON.stringify({
+        enabled: a.enabled,
+        consent_id: a.enabled ? 'c0000000-0000-4000-8000-0000000000aa' : null,
+        has_email: !phone.endsWith('8888'),
+        categories: a.categories,
+        text_version: 'v1',
+        text_ar: 'أوافق إن وظفني يبعتلي ملخص بالوظايف الجديدة بحد أقصى مرتين في الأسبوع.',
+      }),
+    );
+  }
+  if (path === '/v1/public/job-alerts/unsubscribe' && req.method === 'POST') {
+    const b = await readBody(req);
+    if (b.s !== 'a'.repeat(64)) return problem(res, 404, 'not_found', 'مش موجود.');
+    return res.end(JSON.stringify({ unsubscribed: true }));
   }
   if (path === '/v1/me/inbox') {
     const phone = /^Bearer at-(\+\d+)$/.exec(req.headers.authorization ?? '')?.[1];
@@ -1180,7 +1212,9 @@ createServer(async (req, res) => {
       );
     }
     if (path === '/v1/me/consents' && req.method === 'POST') {
-      consents.add(phone);
+      const cb = await readBody(req);
+      if (cb.purpose === 'job_alerts') (jobAlerts[phone] ??= { enabled: false, categories: [] }).enabled = true;
+      else consents.add(phone);
       res.statusCode = 201;
       return res.end('{}');
     }

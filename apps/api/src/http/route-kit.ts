@@ -14,6 +14,8 @@ export interface ModuleDeps {
   sms: SmsSender;
   /** The web app's origin, for links sent by SMS. */
   webBaseUrl: string;
+  /** Key for the unsubscribe links in job-alert emails (derived from the JWT secret); absent means the link answers 404. */
+  alertsSecret?: string;
   /** Uploaded files; absent where there is no bucket. */
   files?: FileStore;
 }

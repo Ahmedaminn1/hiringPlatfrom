@@ -12,6 +12,8 @@
     "JWT_ISSUER": "https://hiring-api-preview.invalid",
     "JWT_AUDIENCE": "hiring-api-preview",
     "SMS_PROVIDER": "whatsapp",
+    // Job-alert emails stay off until a Resend account exists: then RESEND_API_KEY (secret) and EMAIL_FROM are set and this becomes "resend".
+    "EMAIL_PROVIDER": "disabled",
     // The sign-in template on the "wuzzafny" WhatsApp account, and the language it was approved in (docs/phase-4/WHATSAPP.md).
     // Without these the API asks Meta for `login_code` in `ar`, which does not exist: every code fails with Meta error 132001.
     "WHATSAPP_LANGUAGE": "ar_EG",

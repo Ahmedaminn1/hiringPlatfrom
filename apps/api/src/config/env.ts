@@ -68,6 +68,10 @@ const EnvSchema = z
       .string()
       .regex(/^MG[0-9a-f]{32}$/, 'must be a Twilio messaging service SID (MG + 32 hex)')
       .optional(),
+    // Email for job alerts. 'disabled' sends nothing (no account yet); 'resend' needs RESEND_API_KEY and EMAIL_FROM.
+    EMAIL_PROVIDER: z.enum(['console', 'disabled', 'resend']).default('disabled'),
+    RESEND_API_KEY: z.string().min(16, 'must be at least 16 characters').optional(),
+    EMAIL_FROM: z.string().min(3).max(200).optional(),
     // Encrypts admin TOTP secrets at rest: 32 random bytes, base64url. Needed for admin login; required in production.
     TOTP_ENC_KEY: z
       .string()
@@ -106,6 +110,14 @@ const EnvSchema = z
           path: ['TWILIO_FROM'],
           message: 'TWILIO_FROM or TWILIO_MESSAGING_SERVICE_SID is required when SMS_PROVIDER=twilio',
         });
+      }
+    }
+    if (env.EMAIL_PROVIDER === 'console' && env.APP_ENV !== 'local') {
+      ctx.addIssue({ code: 'custom', path: ['EMAIL_PROVIDER'], message: 'the console mailer is allowed only when APP_ENV=local' });
+    }
+    if (env.EMAIL_PROVIDER === 'resend') {
+      for (const name of ['RESEND_API_KEY', 'EMAIL_FROM'] as const) {
+        if (!env[name]) ctx.addIssue({ code: 'custom', path: [name], message: 'is required when EMAIL_PROVIDER=resend' });
       }
     }
     if (env.APP_ENV === 'production' && !env.WEB_BASE_URL) {

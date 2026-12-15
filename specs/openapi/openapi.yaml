@@ -524,6 +524,64 @@ paths:
       parameters: [ $ref: '#/components/parameters/Id' ]
       responses:
         '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Consent' } } } }
+  /me/job-alerts:
+    get:
+      tags: [candidate]
+      operationId: getMyJobAlerts
+      summary: تنبيهات الوظايف بالإيميل — شغالة؟ وإيه المجالات؟
+      x-roles: [candidate]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, consent_id, has_email, categories, text_version, text_ar]
+                properties:
+                  enabled: { type: boolean, description: 'موافقة job_alerts سارية' }
+                  consent_id: { type: [string, 'null'], format: uuid, description: 'للسحب من /me/consents/{id}/withdraw' }
+                  text_version: { type: [string, 'null'], description: 'نسخة نص الموافقة الحالية' }
+                  text_ar: { type: [string, 'null'], description: 'نص الموافقة الحالي' }
+                  has_email: { type: boolean, description: 'مفيش تنبيهات من غير إيميل على الحساب' }
+                  categories: { type: array, items: { type: string }, description: 'فاضية = كل المجالات' }
+    put:
+      tags: [candidate]
+      operationId: setMyJobAlerts
+      summary: اختيار المجالات (الموافقة نفسها من /me/consents بغرض job_alerts)
+      x-roles: [candidate]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [categories]
+              properties:
+                categories: { type: array, maxItems: 12, items: { type: string } }
+      responses:
+        '200': { description: OK }
+        '422': { description: مجال مش معروف }
+  /public/job-alerts/unsubscribe:
+    post:
+      tags: [public]
+      operationId: unsubscribeJobAlerts
+      summary: إلغاء التنبيهات من لينك الإيميل (من غير تسجيل دخول؛ اللينك موقّع)
+      security: []
+      x-roles: [anonymous]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [c, s]
+              properties:
+                c: { type: string, format: uuid }
+                s: { type: string, description: 'التوقيع (64 حرف hex)' }
+      responses:
+        '200': { description: اتلغت }
+        '404': { description: لينك غلط }
   /me/data-access:
     get:
       tags: [candidate]

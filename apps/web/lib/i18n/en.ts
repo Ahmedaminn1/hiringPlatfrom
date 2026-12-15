@@ -1648,4 +1648,22 @@ export const EN: Record<string, string> = {
     'Monthly figures in EGP from public web pages; they differ between sources. For guidance only, not job offers. Last reviewed: December 2026.',
   المصدر: 'Source',
   المجال: 'Field',
+  'فعّلنا التنبيهات. هيوصلك ملخص بالوظايف الجديدة بحد أقصى مرتين في الأسبوع.':
+    'Alerts are on. You will get a summary of new jobs at most twice a week.',
+  'حفظنا المجالات.': 'Fields saved.',
+  'وقّفنا التنبيهات.': 'Alerts stopped.',
+  'معرفناش نكمّل. جرّب تاني.': 'We could not finish. Please try again.',
+  'تنبيهات الوظايف على الإيميل': 'Job alerts by email',
+  'ضيف إيميل لحسابك الأول عشان توصلك التنبيهات.': 'Add an email to your account first so the alerts can reach you.',
+  'شغّالة. ملخص بالوظايف الجديدة بحد أقصى مرتين في الأسبوع.': 'On. A summary of new jobs at most twice a week.',
+  'المجالات (من غير اختيار = كل المجالات)': 'Fields (none chosen = all fields)',
+  'احفظ المجالات': 'Save fields',
+  'وقّف التنبيهات': 'Stop the alerts',
+  موافق: 'I agree',
+  'فعّل التنبيهات': 'Turn the alerts on',
+  'وقّفنا التنبيهات. مش هيوصلك إيميلات وظايف تاني.': 'Alerts stopped. You will not get job emails again.',
+  'اللينك مش صالح. افتح ملفك على وظفني ووقّف التنبيهات من هناك.':
+    'This link is not valid. Open your profile on Wuzzafny and stop the alerts there.',
+  'عايز توقّف تنبيهات الوظايف على الإيميل؟': 'Do you want to stop job alerts by email?',
+  'أيوه، وقّفها': 'Yes, stop them',
 };
