@@ -1,10 +1,10 @@
 # Job alerts by email
 
 A candidate who agrees (consent `job_alerts`, text shown in the profile) and has an email on the account gets a digest of new jobs in
-their chosen fields (none chosen = all), at most twice a week (3 days since the last digest), only when there is something new.
+their chosen fields (none chosen = all) soon after it is posted: at most one email an hour (v2 consent text, migration 040). Candidates who agreed to the v1 text (twice a week) stay on 3 days.
 
 - **Who is due:** `app.job_alert_pending()` (migration 039). It reads only jobs from `app.public_job_list()`.
-- **When:** the 05:00 UTC cron runs `sendJobAlerts` after the other tasks. A candidate is marked done only after the provider accepted
+- **When:** the 15-minute cron runs `sendJobAlerts` after the other tasks. A candidate is marked done only after the provider accepted
   their email, so a failure is retried on the next run.
 - **Stop:** the profile (withdraws the consent) or the signed link in every email (`/alerts/unsubscribe`, one click on a page, never on
   opening the link). The email also carries the `List-Unsubscribe` one-click headers.

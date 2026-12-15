@@ -35,9 +35,9 @@ export function buildWorkerApp(bindings: WorkerBindings): Hono<AppEnv> {
 
 let cached: Hono<AppEnv> | undefined;
 
-/** Once a day (the 05:00 UTC schedule) the job-alert digests that are due are emailed. Nothing is sent while EMAIL_PROVIDER is disabled. */
+/** Every 15 minutes the job alerts that are due are emailed (at most one an hour per candidate). Nothing is sent while EMAIL_PROVIDER is disabled. */
 async function alertDigests(db: ReturnType<typeof createClientDb>, cron: string, bindings: WorkerBindings): Promise<void> {
-  if (cron !== '0 5 * * *') return;
+  if (cron !== '*/15 * * * *') return;
   const str = (k: string) => (typeof bindings[k] === 'string' ? (bindings[k] as string) : undefined);
   const provider = str('EMAIL_PROVIDER') ?? 'disabled';
   const secret = str('JWT_SECRET');

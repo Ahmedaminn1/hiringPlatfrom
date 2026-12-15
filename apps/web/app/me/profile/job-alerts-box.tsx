@@ -5,7 +5,7 @@ import { getLangAndT } from '../../../lib/i18n/server';
 import { disableJobAlerts, enableJobAlerts, saveJobAlertFields } from './alert-actions';
 
 const RESULT: Record<string, string> = {
-  on: 'فعّلنا التنبيهات. هيوصلك ملخص بالوظايف الجديدة بحد أقصى مرتين في الأسبوع.',
+  on: 'فعّلنا التنبيهات. هيوصلك إيميل لما تنزل وظايف جديدة مناسبة، بحد أقصى إيميل في الساعة.',
   saved: 'حفظنا المجالات.',
   off: 'وقّفنا التنبيهات.',
   problem: 'معرفناش نكمّل. جرّب تاني.',
@@ -30,7 +30,7 @@ export async function JobAlertsBox({ alerts, result }: { alerts: JobAlerts | nul
         </p>
       ) : alerts.enabled ? (
         <>
-          <p className="hint">{t('شغّالة. ملخص بالوظايف الجديدة بحد أقصى مرتين في الأسبوع.')}</p>
+          <p className="hint">{t('شغّالة. هيوصلك إيميل لما تنزل وظايف جديدة، بحد أقصى إيميل في الساعة.')}</p>
           <form action={saveJobAlertFields} className="form">
             <fieldset className="choices">
               <legend>{t('المجالات (من غير اختيار = كل المجالات)')}</legend>

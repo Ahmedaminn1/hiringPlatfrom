@@ -18,7 +18,7 @@ test('JA1 nothing is on until the candidate agrees; then the fields are chosen; 
   await page.goto('/me/profile');
   const box = page.getByRole('region', { name: 'تنبيهات الوظايف على الإيميل' });
   await expect(box.getByRole('button', { name: 'فعّل التنبيهات' })).toBeVisible();
-  await expect(box.getByText('بحد أقصى مرتين في الأسبوع')).toBeVisible();
+  await expect(box.getByText('بحد أقصى إيميل في الساعة')).toBeVisible();
   // not agreeing sends nothing: the browser refuses the form
   await box.getByRole('button', { name: 'فعّل التنبيهات' }).click();
   await expect(box.getByRole('button', { name: 'فعّل التنبيهات' })).toBeVisible();
