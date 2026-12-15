@@ -27,6 +27,8 @@ export interface AppOptions {
   expectedEnv?: string;
   /** The web app's origin, for the links sent by SMS (WEB_BASE_URL). */
   webBaseUrl?: string;
+  /** Key for the signed unsubscribe links (the JWT secret). */
+  alertsSecret?: string;
   /** Where uploaded files go (R2 on Workers). Without it uploads answer files_unavailable. */
   files?: FileStore;
 }
@@ -38,6 +40,7 @@ export interface AppOptions {
 export const PUBLIC_ROUTES: ReadonlySet<string> = new Set([
   'GET /v1/plans',
   'GET /v1/public/jobs',
+  'POST /v1/public/job-alerts/unsubscribe',
   'POST /v1/auth/otp/request',
   'POST /v1/auth/otp/verify',
   'POST /v1/auth/candidate/login',
@@ -146,7 +149,14 @@ export function buildApp(opts: AppOptions): Hono<AppEnv> {
   registerHealthRoutes(app, opts.db, log, opts.expectedEnv);
 
   const v1 = new Hono<AppEnv>();
-  const deps = { db: opts.db, log, sms: opts.sms, webBaseUrl: opts.webBaseUrl ?? 'http://localhost:3001', files: opts.files };
+  const deps = {
+    db: opts.db,
+    log,
+    sms: opts.sms,
+    webBaseUrl: opts.webBaseUrl ?? 'http://localhost:3001',
+    files: opts.files,
+    alertsSecret: opts.alertsSecret,
+  };
   registerModuleRoutes(v1, deps);
   registerAuthRoutes(v1, {
     ...deps,

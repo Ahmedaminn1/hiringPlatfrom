@@ -19,8 +19,8 @@ export class ConsentService {
 
   /** Granting again while one is active returns the active one (one active consent per purpose and scope). */
   async grant(purpose: string, textVersion: string) {
-    // Only the processing consent is needed to apply; the others come with their features (talent pool, alerts, voice).
-    if (purpose !== 'application_processing') throw fail('consent_purpose_not_available');
+    // The processing consent (to apply) and job alerts; the others come with their features (talent pool, voice).
+    if (purpose !== 'application_processing' && purpose !== 'job_alerts') throw fail('consent_purpose_not_available');
     const current = await this.consents.currentTextVersion(purpose);
     if (!current || textVersion !== current) throw fail('consent_text_not_current');
     const row = (await this.consents.activePlatformWide(purpose)) ?? (await this.consents.grant(purpose, current));

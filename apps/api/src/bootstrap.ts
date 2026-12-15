@@ -12,6 +12,7 @@ export function appOptionsFromEnv(env: Env, runtime: Pick<AppOptions, 'db' | 'cl
     ...runtime,
     jwt: { keys: { [env.JWT_KID]: env.JWT_SECRET }, activeKid: env.JWT_KID, issuer: env.JWT_ISSUER, audience: env.JWT_AUDIENCE },
     otpPepper: env.OTP_PEPPER,
+    alertsSecret: env.JWT_SECRET,
     // loadEnv refuses the console sender outside APP_ENV=local and needs a real provider in production
     sms: createSmsSender(env),
     totpKey: env.TOTP_ENC_KEY ? parseTotpKey(env.TOTP_ENC_KEY) : undefined,

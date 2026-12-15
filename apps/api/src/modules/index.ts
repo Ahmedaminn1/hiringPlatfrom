@@ -4,6 +4,7 @@ import { registerApplicationRoutes, registerCompanyApplicationRoutes } from './a
 import {
   registerAccountRoutes,
   registerConsentRoutes,
+  registerJobAlertRoutes,
   registerCvRoutes,
   registerPrivacyRoutes,
   registerProfileRoutes,
@@ -27,6 +28,7 @@ export function registerModuleRoutes(app: Router, deps: ModuleDeps): void {
   registerApplicationRoutes(app, deps);
   registerCompanyApplicationRoutes(app, deps);
   registerConsentRoutes(app, deps);
+  registerJobAlertRoutes(app, deps);
   registerProfileRoutes(app, deps);
   registerCvRoutes(app, deps);
   registerAccountRoutes(app, deps);

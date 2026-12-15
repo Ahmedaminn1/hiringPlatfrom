@@ -15,6 +15,8 @@ import { getProfile, type Fact } from '../../../lib/profile';
 import { requireAccessToken } from '../../../lib/session';
 import { factAction } from './actions';
 import { CvBox } from './cv-box';
+import { JobAlertsBox } from './job-alerts-box';
+import { getJobAlerts } from '../../../lib/job-alerts';
 import { ProfileForm } from './profile-form';
 import { msg } from '../../../lib/i18n/lang';
 import { getLangAndT } from '../../../lib/i18n/server';
@@ -80,6 +82,7 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
   const token = await requireAccessToken(HERE);
   const profile = await load(token);
   const cv = await getMyCv(token).catch(() => null);
+  const alerts = await getJobAlerts(token).catch(() => null);
   // Offers the companies sent to this candidate. A failed load only hides the section.
   const offersResult = await listMyOffers(token).catch(() => null);
   const offers: MyOffer[] = offersResult?.ok ? offersResult.data : [];
@@ -378,6 +381,7 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
               <h2>{t('البيانات الأساسية')}</h2>
               <ProfileForm profile={profile} />
             </section>
+            <JobAlertsBox alerts={alerts?.ok ? alerts.data : null} result={typeof sp.alerts === 'string' ? sp.alerts : undefined} />
             <CvBox has={cv?.ok ? cv.data.has_cv : false} uploadedAt={cv?.ok ? cv.data.uploaded_at : undefined} />
             <section className="panel" aria-labelledby="my-applications">
               <h2 id="my-applications">{t('الوظايف اللي قدّمت عليها')}</h2>

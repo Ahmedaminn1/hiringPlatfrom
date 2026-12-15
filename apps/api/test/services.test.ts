@@ -121,7 +121,7 @@ test('S8 consent: only the processing purpose, only the current text, and granti
     grant: async () => { granted++; return active; },
   } as unknown as ConsentRepository;
   const s = new ConsentService(repo);
-  await assert.rejects(s.grant('job_alerts', 'v2'), (e) => code(e) === 'consent_purpose_not_available');
+  await assert.rejects(s.grant('telegram_channel', 'v2'), (e) => code(e) === 'consent_purpose_not_available');
   await assert.rejects(s.grant('application_processing', 'v1'), (e) => code(e) === 'consent_text_not_current');
   assert.equal((await s.grant('application_processing', 'v2')).purpose_label_ar, 'معالجة طلبات التقديم');
   assert.equal(granted, 0);

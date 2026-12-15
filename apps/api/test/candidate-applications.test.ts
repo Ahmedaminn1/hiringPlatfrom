@@ -152,7 +152,7 @@ test('A3 the processing consent is granted with the version in force; again retu
   assert.equal(r.json().withdrawn_at, null);
   const again = await call('POST', '/me/consents', 'cand', { purpose: 'application_processing', text_version: 'v2' });
   assert.equal(again.json().id, consentId);
-  const other = await call('POST', '/me/consents', 'cand', { purpose: 'job_alerts', text_version: 'v2' });
+  const other = await call('POST', '/me/consents', 'cand', { purpose: 'telegram_channel', text_version: 'v2' });
   assert.equal(other.statusCode, 422);
   assert.equal(other.json().code, 'consent_purpose_not_available');
   const list = (await call('GET', '/me/consents', 'cand')).json();
