@@ -8,7 +8,7 @@ their chosen fields (none chosen = all), at most twice a week (3 days since the 
   their email, so a failure is retried on the next run.
 - **Stop:** the profile (withdraws the consent) or the signed link in every email (`/alerts/unsubscribe`, one click on a page, never on
   opening the link). The email also carries the `List-Unsubscribe` one-click headers.
-- **Provider:** Resend. `EMAIL_PROVIDER=disabled` (the default, and what `apps/api/wrangler.jsonc` sets) sends nothing.
+- **Provider:** Resend. `EMAIL_PROVIDER=disabled` (the default) sends nothing; `apps/api/wrangler.jsonc` sets `resend` with `EMAIL_FROM` no-reply@wuzzafny.com.
 
 ## Turning it on (Preview)
 
