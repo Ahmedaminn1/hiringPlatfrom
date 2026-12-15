@@ -52,7 +52,7 @@ export function digestEmail(rows: PendingRow['jobs'], webBaseUrl: string, unsubs
 }
 
 /**
- * Sends the job-alert digests that are due (migration 039 decides who: consent, email, 3 days since the last one, new jobs in their
+ * Sends the job-alert digests that are due (migration 039 decides who: consent, email, an hour since the last one (3 days for v1 consents), new jobs in their
  * fields). A candidate is marked done only after their email was accepted, so a failure is tried again on the next run.
  * Runs through the cron login; the addresses are never logged.
  */

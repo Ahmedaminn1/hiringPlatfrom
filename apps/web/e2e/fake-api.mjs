@@ -715,7 +715,7 @@ createServer(async (req, res) => {
         has_email: !phone.endsWith('8888'),
         categories: a.categories,
         text_version: 'v1',
-        text_ar: 'أوافق إن وظفني يبعتلي ملخص بالوظايف الجديدة بحد أقصى مرتين في الأسبوع.',
+        text_ar: 'أوافق إن وظفني يبعتلي إيميل لما تنزل وظايف جديدة، بحد أقصى إيميل في الساعة.',
       }),
     );
   }
