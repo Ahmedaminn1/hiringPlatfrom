@@ -433,11 +433,11 @@ createServer(async (req, res) => {
   if (path === '/v1/public/jobs') {
     const q = url.searchParams.get('q');
     if (q === 'boom') return problem(res, 500, 'internal_error', 'خطأ');
-    const facets = { category: {}, city: {}, employment_type: {}, workplace: {} };
+    const facets = { category: {}, city: { القاهرة: 2, الجيزة: 1 }, employment_type: {}, workplace: {} };
     if (q === 'none') return res.end(JSON.stringify({ items: [], facets, next_cursor: null }));
     if (url.searchParams.get('cursor'))
       return res.end(JSON.stringify({ items: [job(3, { title: 'محاسب تجريبي' })], facets, next_cursor: null }));
-    return res.end(JSON.stringify({ items: [JOBS['synthetic-1'], JOBS['synthetic-2']], facets, next_cursor: 'page-2' }));
+    return res.end(JSON.stringify({ items: [JOBS['synthetic-1'], JOBS['synthetic-2']], facets, total: 7, next_cursor: 'page-2' }));
   }
 
   const slug = /^\/v1\/public\/jobs\/([^/]+)$/.exec(path)?.[1];

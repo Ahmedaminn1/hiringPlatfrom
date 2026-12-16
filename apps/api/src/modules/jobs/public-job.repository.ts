@@ -7,8 +7,8 @@ export interface PublicJobRow extends PublicJobColumns {
   cursor_ts: string;
 }
 
-/** q, category, city, employment_type, workplace: each null when not filtered. */
-export type PublicJobFilters = [string | null, string | null, string | null, string | null, string | null];
+/** q, category, city, employment_type, workplace, posted days, minimum salary: each null when not filtered. */
+export type PublicJobFilters = [string | null, string | null, string | null, string | null, string | null, number | null, number | null];
 
 /**
  * Reads only through app.public_job_list(), which already hides unpublished, expired and inactive-company jobs, the salary when
@@ -31,9 +31,11 @@ export class PublicJobRepository extends BaseRepository {
           AND ($3::text IS NULL OR city = $3)
           AND ($4::text IS NULL OR employment_type::text = $4)
           AND ($5::text IS NULL OR workplace::text = $5)
-          AND ($6::text IS NULL OR (published_at, id) < ($6::timestamptz, $7::uuid))
+          AND ($6::int IS NULL OR published_at > now() - make_interval(days => $6::int))
+          AND ($7::numeric IS NULL OR coalesce(salary_max, salary_min) >= $7::numeric)
+          AND ($8::text IS NULL OR (published_at, id) < ($8::timestamptz, $9::uuid))
         ORDER BY published_at DESC, id DESC
-        LIMIT $8`,
+        LIMIT $10`,
       [...filters, after?.ts ?? null, after?.id ?? null, limit],
     );
   }
@@ -47,7 +49,9 @@ export class PublicJobRepository extends BaseRepository {
                         AND ($2::text IS NULL OR category::text = $2)
                         AND ($3::text IS NULL OR city = $3)
                         AND ($4::text IS NULL OR employment_type::text = $4)
-                        AND ($5::text IS NULL OR workplace::text = $5))
+                        AND ($5::text IS NULL OR workplace::text = $5)
+                        AND ($6::int IS NULL OR published_at > now() - make_interval(days => $6::int))
+                        AND ($7::numeric IS NULL OR coalesce(salary_max, salary_min) >= $7::numeric))
        SELECT 'category' AS facet, category AS value, count(*)::int AS n FROM base GROUP BY category
        UNION ALL SELECT 'city', city, count(*)::int FROM base GROUP BY city
        UNION ALL SELECT 'employment_type', employment_type, count(*)::int FROM base GROUP BY employment_type

@@ -73,10 +73,14 @@ export interface PublicJob {
 export interface JobsPage {
   items: PublicJob[];
   next_cursor: string | null;
+  /** How many jobs match the filters (all pages). */
+  total?: number;
+  /** Counts next to each filter value: facets.city['القاهرة'] is how many jobs are in Cairo under the other filters. */
+  facets?: Record<string, Record<string, number>>;
 }
 
 /** Only these filters are passed on, whatever the address of the page contains. */
-const FILTERS = ['q', 'category', 'city', 'employment_type', 'workplace', 'cursor'] as const;
+const FILTERS = ['q', 'category', 'city', 'employment_type', 'workplace', 'posted', 'min_salary', 'cursor'] as const;
 export type JobsQuery = Partial<Record<(typeof FILTERS)[number], string>>;
 
 export async function listPublicJobs(query: JobsQuery): Promise<JobsPage> {
@@ -94,5 +98,10 @@ export async function listPublicJobs(query: JobsQuery): Promise<JobsPage> {
   if (!res.ok) throw new ApiError('api_error', res.status);
   const body = (await res.json().catch(() => null)) as Partial<JobsPage> | null;
   if (!body || !Array.isArray(body.items)) throw new ApiError('api_bad_response', res.status);
-  return { items: body.items, next_cursor: body.next_cursor ?? null };
+  return {
+    items: body.items,
+    next_cursor: body.next_cursor ?? null,
+    total: typeof body.total === 'number' ? body.total : undefined,
+    facets: body.facets,
+  };
 }
