@@ -1983,3 +1983,94 @@ html body .split-form > fieldset > legend {
   font-weight: 700;
   background: var(--surface);
 }
+
+/* ---------- apply form: tidy groups, yes/no as pills, one clear consent row ---------- */
+html body form.form fieldset {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.1rem 1.1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+html body form.form fieldset > legend {
+  padding-inline: 0.5rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--surface);
+  border-radius: 8px;
+}
+html body form.form fieldset > p,
+html body form.form fieldset .field {
+  margin: 0;
+  text-align: start;
+}
+html body form.form fieldset .q {
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+}
+html body form.form fieldset .hint a {
+  text-align: start;
+}
+html body form.form .field .choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+html body form.form .field .choices .choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 44px;
+  padding: 0 1.1rem;
+  border: 1px solid var(--field);
+  border-radius: 999px;
+  background: var(--surface);
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+html body form.form .field .choices .choice:hover {
+  border-color: var(--brand);
+}
+html body form.form .field .choices .choice:has(input:checked) {
+  background: color-mix(in srgb, var(--brand) 14%, var(--surface));
+  border-color: var(--brand);
+  color: var(--ink);
+  font-weight: 700;
+}
+html body form.form .field .choices .choice input {
+  accent-color: var(--brand);
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  margin: 0;
+}
+html body form.form fieldset label.check[for='consent'] {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--field);
+  border-radius: 12px;
+  background: var(--surface);
+  cursor: pointer;
+}
+html body form.form fieldset label.check[for='consent'] input {
+  flex: none;
+  inline-size: 1.3rem;
+  block-size: 1.3rem;
+  margin: 0.1rem 0 0;
+  accent-color: var(--brand);
+}
+html body form.form fieldset {
+  padding-block-start: 0.4rem;
+}
+html body form.form fieldset .hint,
+html body form.form fieldset .hint a {
+  display: inline;
+  text-align: start;
+}
+html body form.form fieldset > p.hint {
+  display: block;
+}
