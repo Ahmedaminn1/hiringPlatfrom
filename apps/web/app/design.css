@@ -1791,3 +1791,9 @@ html body .card-job .posted {
   color: var(--muted, #6b7280);
   font-size: 0.8rem;
 }
+html body .job-head .company a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+}

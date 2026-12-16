@@ -5,7 +5,7 @@ import { ShareButtons } from '../../share-buttons';
 import { savedAmong } from '../../../lib/saved-jobs';
 import { accessTokenOrNull } from '../../../lib/session';
 import { notFound } from 'next/navigation';
-import { ApiError } from '../../../lib/api';
+import { ApiError, listPublicJobs } from '../../../lib/api';
 import { getPublicJob, type JobDetail } from '../../../lib/candidate';
 import { commaSep, employmentLabel, numberLabel, salaryLabel, shiftLabel, workDaysLabel, workplaceLabel } from '../../../lib/labels';
 import { getLangAndT } from '../../../lib/i18n/server';
@@ -58,6 +58,10 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
     );
   }
 
+  // Similar jobs: same field, newest first, never this one. A failure here only hides the section.
+  const similar = await listPublicJobs({ category: job.category })
+    .then((p) => p.items.filter((j) => j.id !== job.id).slice(0, 4))
+    .catch(() => []);
   const saved = (await savedAmong([job.id], await accessTokenOrNull())).has(job.id);
   const jobPath = `/jobs/${encodeURIComponent(job.slug)}`;
   const salary = salaryLabel(job.salary, loc);
@@ -76,7 +80,13 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
               <CompanyAvatar jobId={job.id} name={job.company_name ?? t('شركة غير معلنة')} hasLogo={job.has_logo} />
               <div>
                 <h1>{job.title}</h1>
-                <p className="company">{job.company_name ?? t('شركة غير معلنة')}</p>
+                <p className="company">
+                  {job.company_name ? (
+                    <Link href={`/jobs/${encodeURIComponent(job.slug)}/company`}>{job.company_name}</Link>
+                  ) : (
+                    t('شركة غير معلنة')
+                  )}
+                </p>
               </div>
             </div>
             <dl className="facts-list">
@@ -123,6 +133,27 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
             <section className="panel" aria-labelledby="desc">
               <h2 id="desc">{t('عن الوظيفة')}</h2>
               <p className="prose">{job.description}</p>
+            </section>
+          ) : null}
+          {similar.length > 0 ? (
+            <section className="panel" aria-labelledby="similar">
+              <h2 id="similar">{t('وظايف مشابهة')}</h2>
+              <ul className="jobs" aria-label={t('وظايف مشابهة')}>
+                {similar.map((j) => (
+                  <li key={j.id} className="job card-job">
+                    <CompanyAvatar jobId={j.id} name={j.company_name ?? t('شركة غير معلنة')} hasLogo={j.has_logo} />
+                    <h3>
+                      <Link href={`/jobs/${encodeURIComponent(j.slug)}`}>{j.title}</Link>
+                    </h3>
+                    <p className="company">{j.company_name ?? t('شركة غير معلنة')}</p>
+                    <p className="facts chips">
+                      {[j.city, t(employmentLabel(j.employment_type)), t(workplaceLabel(j.workplace))].map((x, i) => (
+                        <span key={i}>{x}</span>
+                      ))}
+                    </p>
+                  </li>
+                ))}
+              </ul>
             </section>
           ) : null}
         </div>

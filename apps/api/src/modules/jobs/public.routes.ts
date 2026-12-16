@@ -38,6 +38,31 @@ export function registerPublicJobRoutes(app: Router, { db, webBaseUrl }: ModuleD
     );
   });
 
+  /** GET /v1/public/jobs/:id/company: the company page, reached from a listed job (the company's own id is never shown). */
+  app.get('/public/jobs/:id/company', async (c) => {
+    const id = c.req.param('id');
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id)) throw fail('not_found');
+    return c.json(
+      await withSession(db, null, async (tx) => {
+        const repo = new PublicJobRepository(tx);
+        const company = await repo.companyOfJob(id);
+        if (company === null) throw fail('not_found');
+        const rows = await repo.companyJobs(id);
+        const counts = await repo.applicantCounts(rows.map((r) => r.id));
+        const logos = await repo.logoJobs(rows.map((r) => r.id));
+        return {
+          name: company.company_name,
+          industry: company.industry,
+          verified: company.verified,
+          typical_response_days: company.avg_response_days,
+          open_jobs: company.open_jobs,
+          has_logo: logos.has(id),
+          jobs: rows.map((r) => ({ ...presentPublicJob(r.id, r), applicants: counts.get(r.id) ?? 0, has_logo: logos.has(r.id) })),
+        };
+      }),
+    );
+  });
+
   app.get('/public/jobs', async (c) => {
     const q = readQuery(c, PublicJobsQuery);
     const after = q.cursor ? decodeCursor(q.cursor) : null;
