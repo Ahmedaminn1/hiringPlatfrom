@@ -302,3 +302,10 @@ export const VERIFICATION_REASONS: Record<string, string> = {
   docs_unclear: 'المستندات مش واضحة',
   other: 'سبب تاني',
 };
+
+/** Days since a job was published (0 = today); null when there is no valid date. */
+export function daysSince(iso: string | null | undefined, now: number = Date.now()): number | null {
+  if (!iso) return null;
+  const ms = now - new Date(iso).getTime();
+  return Number.isFinite(ms) ? Math.max(0, Math.floor(ms / 86_400_000)) : null;
+}

@@ -3,7 +3,7 @@ import { CompanyAvatar } from '../../company-avatar';
 import { Applicants } from '../../applicants';
 import { ApiError, listPublicJobs, type JobsPage, type JobsQuery } from '../../../lib/api';
 import { CATEGORIES, CATEGORY_LABELS } from '../../../lib/job-form';
-import { employmentLabel, numberLabel, salaryLabel, workplaceLabel } from '../../../lib/labels';
+import { daysSince, employmentLabel, numberLabel, salaryLabel, workplaceLabel } from '../../../lib/labels';
 import { getLangAndT } from '../../../lib/i18n/server';
 import { msg } from '../../../lib/i18n/lang';
 import { SaveButton } from '../../save-button';
@@ -166,6 +166,17 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
               <ul className="jobs" aria-label={t('نتايج البحث')}>
                 {page.items.map((job) => {
                   const salary = salaryLabel(job.salary, loc);
+                  const days = daysSince(job.published_at);
+                  const posted =
+                    days === null
+                      ? null
+                      : days === 0
+                        ? t('اتنشرت النهارده')
+                        : days === 1
+                          ? t('اتنشرت امبارح')
+                          : days < 30
+                            ? t('اتنشرت من {n} يوم', { n: numberLabel(days, loc) })
+                            : t('اتنشرت من أكتر من شهر');
                   return (
                     <li key={job.id} className="job card-job">
                       <CompanyAvatar jobId={job.id} name={job.company_name ?? t('شركة غير معلنة')} hasLogo={job.has_logo} />
@@ -173,12 +184,14 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
                         <Link href={`/jobs/${encodeURIComponent(job.slug)}`}>{job.title}</Link>
                       </h2>
                       <p className="company">{job.company_name ?? t('شركة غير معلنة')}</p>
+                      {days !== null && days <= 2 ? <span className="badge-new">{t('جديدة')}</span> : null}
                       <p className="facts chips">
                         {[job.city, t(employmentLabel(job.employment_type)), t(workplaceLabel(job.workplace))].map((x, i) => (
                           <span key={i}>{x}</span>
                         ))}
                       </p>
                       {salary ? <p className="salary">{salary}</p> : null}
+                      {posted ? <p className="posted">{posted}</p> : null}
                       <Applicants n={job.applicants} />
                       <SaveButton jobId={job.id} saved={saved.has(job.id)} next={here} />
                     </li>

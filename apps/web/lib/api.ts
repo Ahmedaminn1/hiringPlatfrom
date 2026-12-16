@@ -62,6 +62,8 @@ export interface PublicJob {
   employment_type: string;
   workplace: string;
   salary?: { min: number; max: number; basis: string } | null;
+  /** When the job went live (ISO time). */
+  published_at?: string | null;
   company_name?: string | null;
   industry?: string | null;
   /** How many applications were sent (a number only). */
