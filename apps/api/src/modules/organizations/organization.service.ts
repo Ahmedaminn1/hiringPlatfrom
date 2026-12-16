@@ -52,7 +52,8 @@ export class OrganizationService {
   async newSetupLink(staffId: string, webBaseUrl: string) {
     const t = newRandomToken();
     const expires = await this.repo.issueSetupToken(staffId, t.hash);
-    return { setup_link: setupLink(webBaseUrl, t.token), setup_link_expires_at: iso(expires) };
+    const contact = await this.repo.staffContact(staffId);
+    return { setup_link: setupLink(webBaseUrl, t.token), setup_link_expires_at: iso(expires), contact };
   }
 
   async dashboard() {

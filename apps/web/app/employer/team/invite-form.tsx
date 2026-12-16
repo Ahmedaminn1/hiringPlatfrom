@@ -1,5 +1,6 @@
 'use client';
 
+import { SetupLinkResult } from '../../setup-link-result';
 import { useActionState } from 'react';
 import { keepFields } from '../../../lib/keep-fields';
 import { inviteTeamAction, type InviteState } from './actions';
@@ -38,9 +39,14 @@ export function InviteForm({ jobs }: { jobs: { id: string; title: string }[] }) 
       {state.invited ? (
         <div className="notice">
           <p role="status">{t('عملنا الدعوة.')}</p>
-          <label htmlFor="invite-link">{t('لينك عمل الباسورد — ابعته لـ {email} بس', { email: state.invited.email })}</label>
-          <input id="invite-link" className="link-box" type="text" readOnly dir="ltr" value={state.invited.link} />
-          <p>{t('انسخه دلوقتي: مش هيظهر تاني. بيشتغل مرة واحدة لمدة 72 ساعة.')}</p>
+          <SetupLinkResult id="invite-link" email={state.invited.email} link={state.invited.link} emailed={state.invited.emailed} />
+          <p className="hint">
+            {t(
+              state.invited.emailed
+                ? 'اللينك بيشتغل مرة واحدة لمدة 72 ساعة.'
+                : 'انسخه دلوقتي: مش هيظهر تاني. بيشتغل مرة واحدة لمدة 72 ساعة.',
+            )}
+          </p>
         </div>
       ) : null}
       <button className="button" type="submit" disabled={pending}>

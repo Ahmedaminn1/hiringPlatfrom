@@ -4,6 +4,7 @@ import { withSession } from '../../db/session.js';
 import { idParam, readBody, requireActor, type ModuleDeps } from '../../http/route-kit.js';
 import { newRandomToken } from '../../shared/random-token.js';
 import { StaffAccess } from '../../shared/staff-access.js';
+import { sendSetupEmail } from '../../shared/setup-email.js';
 import type { Router } from '../../types.js';
 import { setupLink } from './organization.service.js';
 
@@ -40,7 +41,7 @@ class TeamRepository extends BaseRepository {
 }
 
 /** /v1/company/team: the owner's people. */
-export function registerTeamRoutes(app: Router, { db, webBaseUrl }: ModuleDeps): void {
+export function registerTeamRoutes(app: Router, { db, webBaseUrl, mailer, log }: ModuleDeps): void {
   app.get('/company/team', async (c) => {
     const claims = requireActor(c, 'staff');
     const rows = await withSession(db, claims, async (tx) => {
@@ -66,8 +67,9 @@ export function registerTeamRoutes(app: Router, { db, webBaseUrl }: ModuleDeps):
       await new StaffAccess(tx).require('company_owner');
       return new TeamRepository(tx).invite(body.email, body.role, body.job_ids ?? [], t.hash);
     });
-    // There is no email service yet: the owner gets the one-time link (72 hours) and passes it on.
-    return c.json({ id, setup_link: setupLink(webBaseUrl, t.token) }, 201);
+    // The one-time link (72 hours) is emailed to the invited person; the owner also gets it, in case the email does not arrive.
+    const link = setupLink(webBaseUrl, t.token);
+    return c.json({ id, setup_link: link, emailed: await sendSetupEmail(mailer, log, body.email, { link }) }, 201);
   });
 
   // A forgotten password: a new one-time link for a member (never for an owner).
@@ -75,10 +77,14 @@ export function registerTeamRoutes(app: Router, { db, webBaseUrl }: ModuleDeps):
     const claims = requireActor(c, 'staff');
     const id = idParam(c);
     const t = newRandomToken();
-    await withSession(db, claims, async (tx) => {
+    const member = await withSession(db, claims, async (tx) => {
       await new StaffAccess(tx).require('company_owner');
-      await new TeamRepository(tx).passwordLink(id, t.hash);
+      const team = new TeamRepository(tx);
+      await team.passwordLink(id, t.hash);
+      return (await team.members()).find((m) => m.id === id);
     });
-    return c.json({ setup_link: setupLink(webBaseUrl, t.token) }, 201);
+    const link = setupLink(webBaseUrl, t.token);
+    const emailed = member ? await sendSetupEmail(mailer, log, member.email, { name: member.full_name, link }) : false;
+    return c.json({ setup_link: link, emailed }, 201);
   });
 }
