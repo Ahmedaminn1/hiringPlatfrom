@@ -78,6 +78,11 @@ test('L3 a verified company shows its logo on a listed job, never on a confident
   assert.equal(img.status, 200);
   assert.equal(img.headers.get('content-type'), 'image/png');
   assert.equal(img.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(img.headers.get('cache-control'), 'public, no-cache'); // a replaced logo shows at once
+  const etag = img.headers.get('etag') as string;
+  assert.ok(etag);
+  const again = await app.request(`/v1/public/jobs/${OPEN}/logo`, { headers: { 'if-none-match': etag } });
+  assert.equal(again.status, 304);
   assert.equal((await getAs(`/public/jobs/${CONF}/logo`)).status, 404);
   assert.equal((await getAs('/employer/company/logo/file', 'recruiterA')).status, 200);
 });

@@ -111,8 +111,11 @@ export function registerLogoRoutes(app: Router, { db, files }: ModuleDeps): void
     const id = idParam(c);
     const row = await withSession(db, null, (tx) => new LogoRepository(tx).forJob(id));
     if (!row) throw fail('not_found');
+    // A new upload gets a new key, so the key names the picture: the browser asks every time and gets 304 until it changes.
+    const etag = `"${row.storage_key.slice(row.storage_key.lastIndexOf('/') + 1)}"`;
+    if (c.req.header('if-none-match') === etag) return c.body(null, 304, { etag, 'cache-control': 'public, no-cache' });
     const file = await store().get(row.storage_key);
     if (!file) throw fail('not_found');
-    return c.body(file.bytes, 200, imageHeaders(file.contentType, 'public, max-age=3600'));
+    return c.body(file.bytes, 200, { ...imageHeaders(file.contentType, 'public, no-cache'), etag });
   });
 }
