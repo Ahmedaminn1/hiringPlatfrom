@@ -66,6 +66,8 @@ export interface PublicJob {
   industry?: string | null;
   /** How many applications were sent (a number only). */
   applicants?: number;
+  /** True when the company is verified and added a logo: the picture is at /logo/{id}. */
+  has_logo?: boolean;
 }
 
 export interface JobsPage {

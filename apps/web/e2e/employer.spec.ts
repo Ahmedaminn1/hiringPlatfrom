@@ -522,6 +522,21 @@ test.describe('E26-E32 the rest of the company screens', () => {
     await page.getByRole('link', { name: 'اعرض الأقدم' }).click();
     await expect(page.getByText('مفيش سجلات أقدم')).toBeVisible();
   });
+  test('E31b the owner adds a company logo, sees it, and removes it; a wrong file is refused', async ({ page }, info) => {
+    await signIn(page, info.project.name === 'desktop' ? 'owner3@example.test' : 'owner@example.test');
+    await page.goto('/employer/logo');
+    await expect(page.getByText('لسه مفيش شعار')).toBeVisible();
+    const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==', 'base64');
+    await page.getByLabel(/الشعار \(PNG/).setInputFiles({ name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('hello') });
+    await page.getByRole('button', { name: 'ارفع الشعار' }).click();
+    await expect(page.locator('p.error')).toContainText('PNG');
+    await page.getByLabel(/الشعار \(PNG/).setInputFiles({ name: 'logo.png', mimeType: 'image/png', buffer: png });
+    await page.getByRole('button', { name: 'ارفع الشعار' }).click();
+    await expect(page.getByRole('status')).toContainText('الشعار اترفع');
+    await expect(page.getByRole('img', { name: 'شعار الشركة' })).toBeVisible();
+    await page.getByRole('button', { name: 'شيل الشعار' }).click();
+    await expect(page.getByText('لسه مفيش شعار')).toBeVisible();
+  });
   test('E32 the company menu is there when signed in and absent on the sign-in page', async ({ page }) => {
     await page.goto('/employer/login');
     await expect(page.getByRole('navigation', { name: 'قايمة الشركة' })).toHaveCount(0);

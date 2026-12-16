@@ -1,6 +1,6 @@
 'use client';
 
-import { useActionState } from 'react';
+import { useActionState, useState } from 'react';
 import { MAX_DOCUMENT_BYTES } from '../../../lib/documents';
 import { deleteCvAction, uploadCvAction, type CvActionState } from './cv-actions';
 import { useLoc } from '../../../lib/i18n/client';
@@ -10,9 +10,14 @@ export function CvBox({ has, uploadedAt, next }: { has: boolean; uploadedAt?: st
   const loc = useLoc();
   const { t } = loc;
   const [state, action, pending] = useActionState<CvActionState, FormData>(uploadCvAction, {});
+  const [chosen, setChosen] = useState('');
+  const uploaded = has || state.done;
   return (
     <section className="panel" aria-labelledby="cv">
-      <h2 id="cv">{t('السيرة الذاتية (CV)')}</h2>
+      <h2 id="cv">
+        {t('السيرة الذاتية (CV)')}
+        {uploaded ? <span className="done-pill">✓ {t('مرفوعة')}</span> : null}
+      </h2>
       <p className="hint">
         {has ? (uploadedAt ? t('مرفوعة من {date}.', { date: dateLabel(uploadedAt, loc) ?? '' }) : t('مرفوعة.')) : t('لسه ما رفعتش.')}{' '}
         {t('الشركة بتشوفها بعد ما تضمك للقايمة المختصرة، وكل مرة بتفتحها بتظهرلك في «مين شاف بياناتي».')}
@@ -27,13 +32,21 @@ export function CvBox({ has, uploadedAt, next }: { has: boolean; uploadedAt?: st
           name="file"
           accept="application/pdf,image/jpeg,image/png"
           required
-          onChange={(e) =>
-            e.target.setCustomValidity((e.target.files?.[0]?.size ?? 0) > MAX_DOCUMENT_BYTES ? t('الملف أكبر من 5 ميجا.') : '')
-          }
+          onChange={(e) => {
+            e.target.setCustomValidity((e.target.files?.[0]?.size ?? 0) > MAX_DOCUMENT_BYTES ? t('الملف أكبر من 5 ميجا.') : '');
+            setChosen(e.target.files?.[0]?.name ?? '');
+          }}
         />
+        {chosen && !state.done ? <p className="chosen-file">📎 {chosen}</p> : null}
         {state.done ? (
-          <p className="notice" role="status">
-            {t('السيرة اترفعت.')}
+          <p className="notice upload-done" role="status">
+            <span className="check" aria-hidden="true">
+              ✓
+            </span>
+            <span>
+              {t('السيرة اترفعت.')}
+              {state.fileName ? <bdi className="file-name"> {state.fileName}</bdi> : null}
+            </span>
           </p>
         ) : null}
         {state.error ? (

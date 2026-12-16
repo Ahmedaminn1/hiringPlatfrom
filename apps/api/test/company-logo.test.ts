@@ -1,0 +1,97 @@
+// Company logo: the owner uploads one picture, it shows to the public only for a verified company's listed, non-confidential job.
+import assert from 'node:assert/strict';
+import test, { before } from 'node:test';
+import { buildApp } from '../src/app.js';
+import { sniffLogo, type FileStore, type StoredFile } from '../src/shared/file-store.js';
+import type { Router } from '../src/types.js';
+import { makeTestDb, staffToken, testClientIp, JWT_CFG, PEPPER, A, OWNER_A, RECRUITER_A } from './helpers.js';
+
+const stored = new Map<string, StoredFile>();
+const files: FileStore = {
+  put: async (key, bytes, contentType) => void stored.set(key, { bytes, contentType }),
+  get: async (key) => stored.get(key) ?? null,
+  delete: async (key) => void stored.delete(key),
+};
+let app: Router;
+let noStore: Router;
+let raw: Awaited<ReturnType<typeof makeTestDb>>['raw'];
+const auth: Record<string, string> = {};
+const OPEN = 'c0ffee00-0000-4000-8000-0000000000a1';
+const CONF = 'c0ffee00-0000-4000-8000-0000000000a2';
+
+before(async () => {
+  const made = await makeTestDb();
+  raw = made.raw;
+  const base = { db: made.db, jwt: JWT_CFG, clientIp: testClientIp, otpPepper: PEPPER, sms: { async sendOtp() {}, async sendText() {} } };
+  app = buildApp({ ...base, files });
+  noStore = buildApp(base);
+  auth.ownerA = await staffToken(OWNER_A, A);
+  auth.recruiterA = await staffToken(RECRUITER_A, A);
+  for (const [id, slug, conf] of [
+    [OPEN, 'logo-open', false],
+    [CONF, 'logo-conf', true],
+  ] as const) {
+    await raw.exec(`INSERT INTO app.jobs(id,company_id,slug,category,title,description,city,employment_type,workplace,work_days,start_time,end_time,weekly_hours,salary_min,salary_max,salary_basis,show_salary,confidential,status,published_at,created_by)
+      VALUES ('${id}','${A}','${slug}','sales','وظيفة','وصف','القاهرة','full_time','onsite','{0,1,2}','09:00','17:00',40,8000,10000,'net',true,${conf},'published','2026-12-01T10:00:00Z','${OWNER_A}')`);
+  }
+});
+
+const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 1, 2, 3, 4]);
+const put = (who: string, bytes: Uint8Array<ArrayBuffer>, target: Router = app) => {
+  const f = new FormData();
+  f.set('file', new Blob([bytes], { type: 'image/png' }), 'logo.png');
+  return target.request('/v1/employer/company/logo', { method: 'PUT', body: f, headers: { authorization: `Bearer ${auth[who]}` } });
+};
+const getAs = (path: string, who?: string) =>
+  app.request(`/v1${path}`, { headers: who ? { authorization: `Bearer ${auth[who]}` } : {} });
+
+test('L1 the type is read from the bytes: PNG, JPEG and WebP pass, SVG and text do not', () => {
+  assert.equal(sniffLogo(PNG)?.extension, 'png');
+  assert.equal(sniffLogo(new Uint8Array([0xff, 0xd8, 0xff, 0xe0]))?.extension, 'jpg');
+  const webp = new TextEncoder().encode('RIFF....WEBPVP8 ');
+  assert.equal(sniffLogo(webp)?.extension, 'webp');
+  assert.equal(sniffLogo(new TextEncoder().encode('<svg onload=alert(1)>')), null);
+});
+
+test('L2 only the owner uploads; a wrong type, a big file and a missing store are refused', async () => {
+  assert.equal((await put('recruiterA', PNG)).status, 403);
+  assert.equal((await put('ownerA', new TextEncoder().encode('<svg onload=alert(1)>'))).status, 422);
+  const big = new Uint8Array(1024 * 1024 + 1);
+  big.set(PNG);
+  assert.equal((await put('ownerA', big)).status, 413);
+  assert.equal((await put('ownerA', PNG, noStore)).status, 503);
+  assert.equal(stored.size, 0);
+});
+
+test('L3 a verified company shows its logo on a listed job, never on a confidential one, and the file is served safely', async () => {
+  assert.equal((await getAs(`/public/jobs/${OPEN}/logo`)).status, 404); // no logo yet
+  assert.equal((await put('ownerA', PNG)).status, 200);
+  assert.equal(stored.size, 1);
+  const mine = (await (await getAs('/employer/company/logo', 'recruiterA')).json()) as { has_logo: boolean; verified: boolean };
+  assert.deepEqual(mine, { has_logo: true, verified: true });
+  const list = (await (await getAs('/public/jobs')).json()) as { items: Array<{ id: string; has_logo: boolean }> };
+  assert.equal(list.items.find((j) => j.id === OPEN)?.has_logo, true);
+  assert.equal(list.items.find((j) => j.id === CONF)?.has_logo, false);
+  const img = await getAs(`/public/jobs/${OPEN}/logo`);
+  assert.equal(img.status, 200);
+  assert.equal(img.headers.get('content-type'), 'image/png');
+  assert.equal(img.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal((await getAs(`/public/jobs/${CONF}/logo`)).status, 404);
+  assert.equal((await getAs('/employer/company/logo/file', 'recruiterA')).status, 200);
+});
+
+test('L4 an unverified company has no public logo, and replacing or removing the logo queues the old object for deletion', async () => {
+  await raw.exec(`UPDATE app.companies SET verification = 'pending' WHERE id = '${A}'`);
+  assert.equal((await getAs(`/public/jobs/${OPEN}/logo`)).status, 404);
+  const list = (await (await getAs('/public/jobs')).json()) as { items: Array<{ id: string; has_logo: boolean }> };
+  assert.equal(list.items.find((j) => j.id === OPEN)?.has_logo, false);
+  assert.equal(((await (await getAs('/employer/company/logo', 'ownerA')).json()) as { verified: boolean }).verified, false);
+  await raw.exec(`UPDATE app.companies SET verification = 'verified' WHERE id = '${A}'`);
+  const first = [...stored.keys()][0]!;
+  assert.equal((await put('ownerA', PNG)).status, 200); // replaces
+  const queued = (await raw.query<{ storage_key: string }>('SELECT storage_key FROM app.storage_deletions')).rows.map((r) => r.storage_key);
+  assert.ok(queued.includes(first));
+  const gone = await app.request('/v1/employer/company/logo', { method: 'DELETE', headers: { authorization: `Bearer ${auth.ownerA}` } });
+  assert.equal(gone.status, 200);
+  assert.equal((await getAs(`/public/jobs/${OPEN}/logo`)).status, 404);
+});

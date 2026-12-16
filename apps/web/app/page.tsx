@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { CompanyAvatar } from './company-avatar';
 import { Applicants } from './applicants';
 import { ApiError, listPublicJobs, type PublicJob } from '../lib/api';
 import { CATEGORY_LABELS } from '../lib/job-form';
@@ -94,9 +95,7 @@ export default async function Home() {
           <ul className="latest">
             {jobs.map((job) => (
               <li key={job.id} className="job card-job">
-                <span className="avatar" aria-hidden="true">
-                  {(job.company_name ?? t('شركة غير معلنة')).trim().charAt(0)}
-                </span>
+                <CompanyAvatar jobId={job.id} name={job.company_name ?? t('شركة غير معلنة')} hasLogo={job.has_logo} />
                 <h3>
                   <Link href={`/jobs/${encodeURIComponent(job.slug)}`}>{job.title}</Link>
                 </h3>

@@ -1502,3 +1502,144 @@ html body .hero-company a {
 html body .hero-company a:hover {
   transform: translateX(-4px);
 }
+
+/* ---------- company logo ---------- */
+html body .avatar.has-logo {
+  background: #fff;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  padding: 0;
+}
+html body .avatar.has-logo img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  display: block;
+}
+html body .logo-preview {
+  inline-size: 6rem;
+  block-size: 6rem;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.4rem;
+  box-shadow: var(--shadow);
+}
+
+/* ---------- upload feedback (CV and logo) ---------- */
+@keyframes check-pop {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+html body .done-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-inline-start: 0.6rem;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 0.8rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+html body .chosen-file {
+  margin: 0;
+  padding: 0.4rem 0.8rem;
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+html body .upload-done {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  border: 1px solid var(--brand);
+  background: var(--brand-soft);
+  color: var(--ink);
+}
+html body .upload-done .check {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: 700;
+  animation: check-pop 0.4s ease both;
+}
+html body .upload-done .file-name {
+  font-weight: 700;
+}
+
+/* ---------- pick-many lists as chips (alert fields, team jobs) ---------- */
+html body fieldset.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+html body fieldset.choices legend {
+  padding-inline: 0.4rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+html body fieldset.choices .check {
+  position: relative;
+  min-block-size: 44px;
+  padding: 0 1rem;
+  border: 1px solid var(--field);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.15s ease,
+    color 0.15s ease;
+}
+html body fieldset.choices .check:hover {
+  border-color: var(--brand);
+  transform: translateY(-1px);
+}
+html body fieldset.choices .check input {
+  position: absolute;
+  opacity: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+html body fieldset.choices .check:has(input:checked) {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
+  font-weight: 700;
+}
+html body fieldset.choices .check:has(input:checked)::before {
+  content: '✓';
+  margin-inline-end: 0.4rem;
+}
+html body fieldset.choices .check:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}

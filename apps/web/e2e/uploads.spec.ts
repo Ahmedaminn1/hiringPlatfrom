@@ -23,7 +23,8 @@ test('E95 a candidate uploads, replaces and deletes their CV', async ({ page }, 
   await expect(page.getByText('لسه ما رفعتش')).toBeVisible();
   await page.getByLabel(/ارفعها/).setInputFiles({ name: 'cv.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4') });
   await page.getByRole('button', { name: 'ارفع', exact: true }).click();
-  await expect(page.getByText('مرفوعة')).toBeVisible();
+  await expect(page.getByText('✓ مرفوعة')).toBeVisible();
+  await expect(page.getByRole('status')).toContainText('السيرة اترفعت');
   await page.getByRole('button', { name: 'امسح السيرة' }).click();
   await expect(page.getByText('لسه ما رفعتش')).toBeVisible();
 });

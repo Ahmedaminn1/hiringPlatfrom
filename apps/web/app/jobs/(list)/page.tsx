@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { CompanyAvatar } from '../../company-avatar';
 import { Applicants } from '../../applicants';
 import { ApiError, listPublicJobs, type JobsPage, type JobsQuery } from '../../../lib/api';
 import { CATEGORIES, CATEGORY_LABELS } from '../../../lib/job-form';
@@ -112,9 +113,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
                   const salary = salaryLabel(job.salary, loc);
                   return (
                     <li key={job.id} className="job card-job">
-                      <span className="avatar" aria-hidden="true">
-                        {(job.company_name ?? t('شركة غير معلنة')).trim().charAt(0)}
-                      </span>
+                      <CompanyAvatar jobId={job.id} name={job.company_name ?? t('شركة غير معلنة')} hasLogo={job.has_logo} />
                       <h2>
                         <Link href={`/jobs/${encodeURIComponent(job.slug)}`}>{job.title}</Link>
                       </h2>

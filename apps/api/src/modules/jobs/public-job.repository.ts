@@ -84,6 +84,13 @@ export class PublicJobRepository extends BaseRepository {
     return new Map(rows.map((r) => [r.job_id, r.applicants]));
   }
 
+  /** Which of these listed jobs show a company logo (verified company, not confidential). */
+  async logoJobs(ids: string[]): Promise<Set<string>> {
+    if (ids.length === 0) return new Set();
+    const rows = await this.many<{ job_id: string }>('SELECT job_id FROM app.public_job_logos($1::uuid[])', [ids]);
+    return new Set(rows.map((r) => r.job_id));
+  }
+
   /** True when a job with this slug was published once and is no longer listed (410), false when it never was (404). */
   async gone(slug: string): Promise<boolean> {
     return this.scalar<boolean>('SELECT app.public_job_gone($1) AS v', [slug]);

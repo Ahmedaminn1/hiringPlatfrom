@@ -21,7 +21,7 @@ export function InviteForm({ jobs }: { jobs: { id: string; title: string }[] }) 
         <option value="dept_manager">{t('مدير قسم')}</option>
       </select>
       {jobs.length > 0 ? (
-        <fieldset>
+        <fieldset className="choices">
           <legend>{t('الوظايف اللي يشوفها مدير القسم')}</legend>
           {jobs.map((j) => (
             <label key={j.id} className="check">

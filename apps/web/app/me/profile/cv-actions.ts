@@ -11,6 +11,7 @@ import { getT } from '../../../lib/i18n/server';
 
 export interface CvActionState {
   done?: boolean;
+  fileName?: string;
   error?: string;
 }
 const HERE = '/me/profile';
@@ -37,7 +38,7 @@ export async function uploadCvAction(_prev: CvActionState, form: FormData): Prom
   // From the apply page the candidate goes straight back to it; only a path on this site is accepted.
   const next = form.get('next');
   if (typeof next === 'string' && next) redirect(safeNext(next, HERE));
-  return { done: true };
+  return { done: true, fileName: file.name.slice(0, 120) };
 }
 
 export async function deleteCvAction(): Promise<void> {
