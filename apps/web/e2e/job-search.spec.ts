@@ -21,3 +21,8 @@ test('JS2 chosen filters show as chips that each remove one filter, and the city
   await expect(page).toHaveURL(/city=%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9/);
   await expect(page).toHaveURL(/min_salary=8000/);
 });
+
+test('JS3 each job card says how long ago the job was posted', async ({ page }) => {
+  await page.goto('/jobs');
+  await expect(page.locator('li.card-job p.posted').first()).toContainText('اتنشرت');
+});
