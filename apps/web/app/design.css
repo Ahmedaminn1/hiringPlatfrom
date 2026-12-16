@@ -1848,3 +1848,56 @@ html body .apply-box .share {
 html body .job-page .jobs {
   align-items: stretch;
 }
+
+/* ---------- home hero: the picture and the search card never overlap ---------- */
+html body .hero > * {
+  max-inline-size: min(100%, 30rem);
+}
+html body .hero h1,
+html body .hero .search,
+html body .hero .popular {
+  max-inline-size: min(100%, 30rem);
+}
+html body .hero::before {
+  inline-size: min(36%, 26rem);
+  inset-block: 1.5rem;
+}
+@media (max-width: 62rem) {
+  html body .hero::before {
+    display: none;
+  }
+  html body .hero > * {
+    max-inline-size: 100%;
+  }
+}
+html body .hero .trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- sign-in: heading and card on one centre line ---------- */
+html body main.auth {
+  text-align: center;
+}
+html body main.auth form.form,
+html body main.auth > .form {
+  text-align: start;
+  box-shadow: var(--shadow);
+}
+html body main.auth > p {
+  color: var(--muted);
+}
+html body main.auth .button {
+  min-block-size: 48px;
+}
+html body main.auth > h1 {
+  display: block;
+}
+html body main.auth > h1::after {
+  position: static;
+  display: block;
+  margin: 0.35rem auto 0;
+}
