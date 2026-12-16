@@ -2138,3 +2138,61 @@ html body input[type='file']::file-selector-button {
 html body input[type='file']::file-selector-button:hover {
   border-color: var(--brand);
 }
+
+/* ---------- company forms: tick rows, day chips, numbered section titles ---------- */
+html body form.form > label.check,
+html body form.form fieldset > label.check:not([for='consent']) {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.7rem;
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--field);
+  border-radius: 12px;
+  background: var(--surface);
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+html body form.form > label.check:hover,
+html body form.form fieldset > label.check:not([for='consent']):hover {
+  border-color: var(--brand);
+}
+html body form.form > label.check:has(input:checked),
+html body form.form fieldset > label.check:not([for='consent']):has(input:checked) {
+  border-color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 10%, var(--surface));
+}
+html body form.form label.check > input[type='checkbox'] {
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin: 0;
+  accent-color: var(--brand);
+}
+/* Work days: seven chips in a row that wraps. */
+html body form.form fieldset.days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+html body form.form fieldset.days > label.check {
+  inline-size: auto;
+  border-radius: 999px;
+  padding-inline: 1rem;
+}
+html body form.form fieldset.days > legend {
+  inline-size: auto;
+}
+html body form.form h2.step-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-block: 1.6rem 0.4rem;
+  padding-block-end: 0.5rem;
+  border-block-end: 2px solid var(--line);
+  color: var(--ink);
+}
