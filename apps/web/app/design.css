@@ -1709,8 +1709,24 @@ html body .save-button.is-saved {
   background: var(--warn-soft);
   border-color: var(--c4);
 }
-html body .save-button.is-saved span {
-  color: var(--c4);
+html body .save-star {
+  inline-size: 1.35rem;
+  block-size: 1.35rem;
+  flex: none;
+  fill: transparent;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  transition:
+    fill 0.2s ease,
+    transform 0.2s ease;
+}
+html body .save-button:hover .save-star {
+  transform: rotate(72deg) scale(1.1);
+}
+html body .save-button.is-saved .save-star {
+  fill: #f5b301;
+  stroke: #d99a00;
   animation: check-pop 0.35s ease both;
 }
 html body .share {
@@ -1727,8 +1743,29 @@ html body .apply-box {
   display: grid;
   gap: 0.6rem;
 }
-html body .card-job .save-form {
-  margin-block-start: 0.5rem;
+html body .card-job {
+  position: relative;
+}
+html body .card-job h2 {
+  padding-inline-end: 3.25rem;
+}
+html body .card-job .save-form.corner {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-end: 0.75rem;
+  z-index: 1;
+}
+html body .save-form.corner .save-button {
+  inline-size: 46px;
+  block-size: 46px;
+  padding: 0;
+  border-color: var(--line);
+  color: var(--muted);
+  box-shadow: var(--shadow);
+}
+html body .save-form.corner .save-button:hover {
+  color: #d99a00;
+  border-color: #f5b301;
 }
 html body .saved-list .soon {
   background: var(--warn-soft);
