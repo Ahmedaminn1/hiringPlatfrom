@@ -109,6 +109,17 @@ export class PublicJobRepository extends BaseRepository {
     );
   }
 
+  /** The company's contact details and map point for a listed, non-confidential job (null when there are none). */
+  contactOfJob(jobId: string): Promise<{
+    phone: string | null;
+    email: string | null;
+    address: string | null;
+    lat: number | null;
+    lng: number | null;
+  } | null> {
+    return this.maybeOne('SELECT phone, email, address, lat, lng FROM app.public_job_contact($1::uuid)', [jobId]);
+  }
+
   /** How many applications each listed job has (a number only, no names). Jobs that are not listed are left out. */
   async applicantCounts(ids: string[]): Promise<Map<string, number>> {
     if (ids.length === 0) return new Map();

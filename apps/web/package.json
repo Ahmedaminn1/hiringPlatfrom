@@ -18,6 +18,7 @@
     "@fontsource/aref-ruqaa-ink": "^5.3.1",
     "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
     "@fontsource/lalezar": "^5.3.1",
+    "leaflet": "^1.9.4",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
@@ -26,6 +27,7 @@
     "@hiring/config": "workspace:*",
     "@opennextjs/cloudflare": "1.20.20",
     "@playwright/test": "1.65.2",
+    "@types/leaflet": "^1.9.23",
     "@types/node": "^22.0.0",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",

@@ -77,6 +77,13 @@ export const logoutApi = (refresh_token: string) => call<unknown>('/v1/auth/logo
 
 // ---- job ----
 export interface JobDetail {
+  company_contact?: {
+    phone?: string | null;
+    email?: string | null;
+    address?: string | null;
+    lat?: number | null;
+    lng?: number | null;
+  } | null;
   id: string;
   slug: string;
   title: string;
@@ -96,6 +103,7 @@ export interface JobDetail {
   // fit_hint is deliberately not typed: the candidate screens never show a match percentage (rule C1).
 }
 export interface CompanyPage {
+  contact?: { phone?: string | null; email?: string | null; address?: string | null; lat?: number | null; lng?: number | null } | null;
   name: string;
   industry: string | null;
   verified: boolean;

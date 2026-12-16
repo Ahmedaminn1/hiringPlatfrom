@@ -1,0 +1,61 @@
+import { getMyContact, loadForPage } from '../../../lib/company';
+import { Unavailable } from '../../../lib/page-state';
+import { requireStaffToken } from '../../../lib/staff-session';
+import { getLangAndT } from '../../../lib/i18n/server';
+import { ContactForm } from './contact-form';
+
+export const dynamic = 'force-dynamic';
+export async function generateMetadata() {
+  const { t } = await getLangAndT();
+  return { title: t('بيانات الشركة والموقع — وظفني') };
+}
+
+export default async function ContactPage() {
+  const { t } = await getLangAndT();
+  const here = '/employer/contact';
+  const token = await requireStaffToken(here);
+  const { data: c, forbidden } = await loadForPage(getMyContact(token), here);
+  return (
+    <main>
+      <h1>{t('بيانات الشركة والموقع')}</h1>
+      {!c ? (
+        <Unavailable here={here} forbidden={forbidden} what={t('بيانات الشركة')} />
+      ) : (
+        <>
+          <p className="hint">
+            {t('الموبايل والإيميل والعنوان والخريطة بيظهروا للناس على إعلانات وظايفك وصفحة شركتك. الوظايف السرية مابتظهرش فيها أي بيانات.')}
+          </p>
+          {c.can_edit ? (
+            <section className="panel">
+              <ContactForm phone={c.phone} email={c.email} address={c.address} lat={c.lat} lng={c.lng} />
+            </section>
+          ) : (
+            <section className="panel">
+              <dl className="facts-list">
+                {c.phone ? (
+                  <div>
+                    <dt>{t('موبايل الشركة')}</dt>
+                    <dd dir="ltr">{c.phone}</dd>
+                  </div>
+                ) : null}
+                {c.email ? (
+                  <div>
+                    <dt>{t('إيميل الشركة')}</dt>
+                    <dd dir="ltr">{c.email}</dd>
+                  </div>
+                ) : null}
+                {c.address ? (
+                  <div>
+                    <dt>{t('عنوان الشركة')}</dt>
+                    <dd>{c.address}</dd>
+                  </div>
+                ) : null}
+              </dl>
+              <p className="hint">{t('صاحب الشركة بس هو اللي يقدر يغيّر البيانات دي.')}</p>
+            </section>
+          )}
+        </>
+      )}
+    </main>
+  );
+}

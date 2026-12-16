@@ -97,3 +97,35 @@ test('L4 an unverified company has no public logo, and replacing or removing the
   assert.equal(gone.status, 200);
   assert.equal((await getAs(`/public/jobs/${OPEN}/logo`)).status, 404);
 });
+
+test('L5 contact details: the owner saves them, anyone in the team reads them, listed jobs show them to the public, a confidential job does not', async () => {
+  const put = (who: string, body: unknown) =>
+    app.request('/v1/employer/company/contact', {
+      method: 'PUT',
+      body: JSON.stringify(body),
+      headers: { authorization: `Bearer ${auth[who]}`, 'content-type': 'application/json' },
+    });
+  const body = { phone: '+20 100 123 4567', email: 'hr@example.test', address: 'المعادي، القاهرة', lat: 29.96, lng: 31.25 };
+  assert.equal((await put('recruiterA', body)).status, 403); // only the owner
+  for (const bad of [
+    { ...body, phone: 'abc' },
+    { ...body, email: 'not-an-email' },
+    { ...body, lat: 50, lng: 31 }, // outside Egypt
+    { ...body, lat: 29.9, lng: null }, // a point needs both numbers
+  ])
+    assert.equal((await put('ownerA', bad)).status, 400, JSON.stringify(bad));
+  assert.equal((await put('ownerA', body)).status, 200);
+  const mine = (await (await getAs('/employer/company/contact', 'recruiterA')).json()) as Record<string, unknown>;
+  assert.equal(mine.email, 'hr@example.test');
+  assert.equal(mine.can_edit, false);
+  const job = (await (await getAs('/public/jobs/logo-open')).json()) as { company_contact: Record<string, unknown> | null };
+  assert.equal(job.company_contact?.phone, '+20 100 123 4567');
+  assert.equal(job.company_contact?.lat, 29.96);
+  const hidden = (await (await getAs('/public/jobs/logo-conf')).json()) as { company_contact: unknown };
+  assert.equal(hidden.company_contact, null); // a confidential job shows nothing about the company
+  const page = (await (await getAs(`/public/jobs/${OPEN}/company`)).json()) as { contact: { email: string } | null };
+  assert.equal(page.contact?.email, 'hr@example.test');
+  assert.equal((await put('ownerA', { phone: '', email: '', address: '', lat: null, lng: null })).status, 200); // clearing works
+  const cleared = (await (await getAs('/public/jobs/logo-open')).json()) as { company_contact: Record<string, unknown> | null };
+  assert.equal(cleared.company_contact?.phone ?? null, null);
+});

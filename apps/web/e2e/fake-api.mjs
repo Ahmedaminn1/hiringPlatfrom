@@ -35,6 +35,7 @@ const jobAlerts = {};
 const savedJobs = {}; // phone -> [job id], newest first
 const JOBS = {
   'synthetic-1': job(1, {
+    company_contact: { phone: '+20 100 123 4567', email: 'hr@example.test', address: 'المعادي، القاهرة', lat: null, lng: null },
     title: 'مندوب مبيعات تجريبي',
     salary: { min: 8000, max: 10000, basis: 'net' },
     typical_response_days: 3,
@@ -452,6 +453,7 @@ createServer(async (req, res) => {
         typical_response_days: 3,
         open_jobs: 1,
         has_logo: false,
+        contact: j.company_contact ?? null,
         jobs: [j],
       }),
     );
@@ -1408,6 +1410,20 @@ createServer(async (req, res) => {
       st.sub.cancelled_at = '2026-12-09T10:00:00.000Z';
       res.statusCode = 204;
       return res.end();
+    }
+    if (path === '/v1/employer/company/contact') {
+      if (req.method === 'PUT') {
+        const b = await readBody(req);
+        if (b.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(b.email)) return problem(res, 400, 'validation_error', 'الإيميل مش مظبوط.');
+        st.contact = { phone: b.phone || null, email: b.email || null, address: b.address || null, lat: b.lat ?? null, lng: b.lng ?? null };
+        return res.end('{"saved":true}');
+      }
+      return res.end(
+        JSON.stringify({
+          ...(st.contact ?? { phone: null, email: null, address: null, lat: null, lng: null }),
+          can_edit: who !== 'recruiter',
+        }),
+      );
     }
     if (path === '/v1/employer/company/logo') {
       if (req.method === 'PUT') {
