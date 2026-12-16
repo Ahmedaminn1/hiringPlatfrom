@@ -59,7 +59,7 @@ export default async function SavedJobs() {
                   {soon ? <span className="soon">{t('بتنتهي قريب')}</span> : null}
                   {!j.listed ? <span className="ended">{t('الوظيفة خلصت')}</span> : null}
                 </p>
-                <SaveButton jobId={j.id} saved next={here} />
+                <SaveButton jobId={j.id} saved next={here} corner />
               </li>
             );
           })}

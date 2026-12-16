@@ -193,7 +193,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
                       {salary ? <p className="salary">{salary}</p> : null}
                       {posted ? <p className="posted">{posted}</p> : null}
                       <Applicants n={job.applicants} />
-                      <SaveButton jobId={job.id} saved={saved.has(job.id)} next={here} />
+                      <SaveButton jobId={job.id} saved={saved.has(job.id)} next={here} corner />
                     </li>
                   );
                 })}
