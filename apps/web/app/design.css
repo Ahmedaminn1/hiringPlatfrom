@@ -2272,3 +2272,21 @@ html body section[aria-labelledby='contact'] dd a {
   min-block-size: 44px;
   min-inline-size: 44px;
 }
+
+/* ---------- text written by people: each paragraph follows its own language ---------- */
+html body .prose {
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+html body .older-docs summary {
+  cursor: pointer;
+  min-block-size: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+}
+html body .browse-filters .filter-group:has(a:nth-child(13)) > div {
+  max-block-size: 24rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}

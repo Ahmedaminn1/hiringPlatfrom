@@ -657,7 +657,7 @@ paths:
               type: object
               required: [categories]
               properties:
-                categories: { type: array, maxItems: 12, items: { type: string } }
+                categories: { type: array, maxItems: 40, items: { type: string } }
       responses:
         '200': { description: OK }
         '422': { description: مجال مش معروف }
@@ -1933,9 +1933,10 @@ components:
       description: من app.hire_result فقط. ممنوع أي حساب تاني للنجاح في الواجهة أو التقارير.
     JobCategory:
       type: string
-      description: 'v1.6 — 12 قطاع. التركيز/المكتب من GET /public/categories (category_settings)، مش متثبت هنا.'
+      description: 'v1.7 — 36 قطاع. التركيز/المكتب من GET /public/categories (category_settings)، مش متثبت هنا.'
       enum: [social_media, content, design, performance_marketing, ai_automation, marketing,
-             admin_secretarial, office_management, human_resources, accounting, sales, customer_service]
+             admin_secretarial, office_management, human_resources, accounting, sales, customer_service,
+             software_development, it_support, data_analytics, engineering, construction_architecture, manufacturing, quality, logistics, purchasing, drivers_delivery, technicians, healthcare, pharmacy, education, translation, legal, finance_banking, real_estate, hospitality_tourism, restaurants, retail, security, project_management, beauty_fitness]
     EmploymentType: { type: string, enum: [full_time, part_time, freelance, internship] }
     Workplace: { type: string, enum: [onsite, remote, hybrid] }
     JobStatus: { type: string, enum: [draft, pending_review, published, paused, hidden, closed, expired] }

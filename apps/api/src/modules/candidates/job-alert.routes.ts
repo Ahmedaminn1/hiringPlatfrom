@@ -6,7 +6,7 @@ import { readBody, requireActor, type ModuleDeps } from '../../http/route-kit.js
 import { Id } from '../../shared/schemas.js';
 import type { Router } from '../../types.js';
 
-const PrefsBody = z.object({ categories: z.array(z.string().regex(/^[a-z_]{1,40}$/)).max(12) });
+const PrefsBody = z.object({ categories: z.array(z.string().regex(/^[a-z_]{1,40}$/)).max(40) });
 const UnsubscribeBody = z.object({ c: Id, s: z.string().regex(/^[0-9a-f]{64}$/) });
 
 /** Job alerts by email: the candidate's fields (the consent itself is the ordinary /v1/me/consents), and the public unsubscribe link. */
