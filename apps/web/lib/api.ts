@@ -26,12 +26,15 @@ export interface ApiRequest {
   form?: FormData;
   /** The candidate's access token. It is read from an httpOnly cookie on the web server and never reaches the page. */
   token?: string;
+  /** The version of a picture the browser already has (If-None-Match): the API answers 304 while it is unchanged. */
+  ifNoneMatch?: string;
 }
 
 export async function apiFetch(path: string, req: ApiRequest = {}): Promise<Response> {
   const headers: Record<string, string> = { accept: 'application/json' };
   if (req.token) headers.authorization = `Bearer ${req.token}`;
   if (req.body !== undefined) headers['content-type'] = 'application/json';
+  if (req.ifNoneMatch) headers['if-none-match'] = req.ifNoneMatch;
   const init = {
     method: req.method ?? 'GET',
     headers,
