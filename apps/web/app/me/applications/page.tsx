@@ -54,6 +54,7 @@ export default async function MyApplications({ searchParams }: { searchParams: P
       <h1>{t('طلباتي')}</h1>
       <nav className="me-nav" aria-label={t('حسابي')}>
         <Link href="/me/profile">{t('ملفي')}</Link>
+        <Link href="/me/saved">{t('المحفوظة')}</Link>
         <Link href="/me/internships">{t('تدريبي')}</Link>
         <Link href="/me/onboarding">{t('استلامي')}</Link>
         <Link href="/me/account?reset=1">{t('الباسورد')}</Link>

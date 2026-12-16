@@ -535,6 +535,64 @@ paths:
       parameters: [ $ref: '#/components/parameters/Id' ]
       responses:
         '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Consent' } } } }
+  /me/saved-jobs:
+    get:
+      tags: [candidate]
+      operationId: listMySavedJobs
+      summary: وظايفي المحفوظة، الأحدث الأول. الوظيفة اللي خلصت بتفضل بعلامة listed=false
+      x-roles: [candidate]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, slug, title, company_name, city, employment_type, expires_at, saved_at, listed]
+                      properties:
+                        id: { type: string, format: uuid }
+                        slug: { type: string }
+                        title: { type: string }
+                        company_name: { type: [string, 'null'], description: 'null للوظيفة السرية أو اللي مبقتش معروضة' }
+                        city: { type: string }
+                        employment_type: { type: string }
+                        expires_at: { type: [string, 'null'], format: date-time }
+                        saved_at: { type: string, format: date-time }
+                        listed: { type: boolean, description: 'false لو الوظيفة اتقفلت أو انتهت' }
+  /me/saved-jobs/ids:
+    get:
+      tags: [candidate]
+      operationId: getMySavedJobIds
+      summary: أي من الوظايف دي (ids مفصولة بفاصلة، لحد 50) محفوظة عندي
+      x-roles: [candidate]
+      parameters: [ { name: ids, in: query, required: false, schema: { type: string } } ]
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: object, required: [ids], properties: { ids: { type: array, items: { type: string, format: uuid } } } } } } }
+  /me/saved-jobs/{id}:
+    put:
+      tags: [candidate]
+      operationId: saveJob
+      summary: احفظ وظيفة معروضة (100 على الأكتر)
+      x-roles: [candidate]
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      responses:
+        '200': { description: اتحفظت, content: { application/json: { schema: { type: object, required: [saved], properties: { saved: { type: boolean } } } } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { description: too_many_saved_jobs }
+    delete:
+      tags: [candidate]
+      operationId: unsaveJob
+      summary: شيل وظيفة من المحفوظة
+      x-roles: [candidate]
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      responses:
+        '200': { description: اتشالت, content: { application/json: { schema: { type: object, required: [saved], properties: { saved: { type: boolean } } } } } }
   /me/job-alerts:
     get:
       tags: [candidate]

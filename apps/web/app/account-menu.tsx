@@ -46,6 +46,7 @@ export function AccountMenu({ offers = 0, interviews = 0 }: { offers?: number; i
           {interviews > 0 ? <span className="acct-count">{interviews}</span> : null}
         </Link>
         <Link href="/me/applications">{t('طلباتي')}</Link>
+        <Link href="/me/saved">{t('المحفوظة')}</Link>
         <Link href="/me/internships">{t('تدريبي')}</Link>
         <Link href="/me/onboarding">{t('استلامي')}</Link>
         <Link href="/me/account?reset=1">{t('تغيير الباسورد')}</Link>

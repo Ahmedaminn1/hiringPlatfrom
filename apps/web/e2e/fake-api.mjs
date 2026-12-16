@@ -32,6 +32,7 @@ const job = (n, extra) => ({
   ...extra,
 });
 const jobAlerts = {};
+const savedJobs = {}; // phone -> [job id], newest first
 const JOBS = {
   'synthetic-1': job(1, {
     title: 'مندوب مبيعات تجريبي',
@@ -699,6 +700,43 @@ createServer(async (req, res) => {
     const a = accounts[phone];
     return res.end(
       JSON.stringify({ has_account: hasAccount(phone), full_name: a?.full_name ?? null, email: a?.email ?? null, phone_e164: phone }),
+    );
+  }
+  if (path.startsWith('/v1/me/saved-jobs')) {
+    const phone = /^Bearer at-(\+\d+)$/.exec(req.headers.authorization ?? '')?.[1];
+    if (!phone) return problem(res, 401, 'unauthorized', 'سجّل دخول الأول.');
+    const mine = (savedJobs[phone] ??= []);
+    if (path === '/v1/me/saved-jobs/ids') {
+      const wanted = (url.searchParams.get('ids') ?? '').split(',');
+      return res.end(JSON.stringify({ ids: mine.filter((id) => wanted.includes(id)) }));
+    }
+    const id = path.split('/')[4];
+    if (id && req.method === 'PUT') {
+      if (!byId(id)) return problem(res, 404, 'job_not_found', 'مش موجود.');
+      if (!mine.includes(id)) mine.unshift(id);
+      return res.end('{"saved":true}');
+    }
+    if (id && req.method === 'DELETE') {
+      savedJobs[phone] = mine.filter((x) => x !== id);
+      return res.end('{"saved":false}');
+    }
+    return res.end(
+      JSON.stringify({
+        items: mine.map((jid) => {
+          const j = byId(jid);
+          return {
+            id: j.id,
+            slug: j.slug,
+            title: j.title,
+            company_name: j.company_name,
+            city: j.city,
+            employment_type: j.employment_type,
+            expires_at: null,
+            saved_at: '2026-12-15T10:00:00.000Z',
+            listed: true,
+          };
+        }),
+      }),
     );
   }
   if (path === '/v1/me/job-alerts') {

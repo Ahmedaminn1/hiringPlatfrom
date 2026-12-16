@@ -1669,3 +1669,73 @@ html body .logo-reminder-icon {
   color: #fff;
   animation: check-pop 0.5s ease both;
 }
+
+/* ---------- save and share ---------- */
+html body .save-form {
+  margin: 0;
+}
+html body .save-button,
+html body .share-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  padding: 0 1rem;
+  border: 1px solid var(--field);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+html body .save-button:hover,
+html body .share-button:hover {
+  border-color: var(--brand);
+  transform: translateY(-1px);
+}
+html body .save-button:active,
+html body .share-button:active {
+  transform: scale(0.97);
+}
+html body .save-button.is-saved {
+  background: var(--warn-soft);
+  border-color: var(--c4);
+}
+html body .save-button.is-saved span {
+  color: var(--c4);
+  animation: check-pop 0.35s ease both;
+}
+html body .share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+html body .share-button.wa {
+  background: #1fa855;
+  border-color: #1fa855;
+  color: #fff;
+}
+html body .apply-box {
+  display: grid;
+  gap: 0.6rem;
+}
+html body .card-job .save-form {
+  margin-block-start: 0.5rem;
+}
+html body .saved-list .soon {
+  background: var(--warn-soft);
+  color: var(--ink);
+  border: 1px solid var(--c4);
+}
+html body .saved-list .ended {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
