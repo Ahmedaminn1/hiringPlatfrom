@@ -85,3 +85,18 @@ test('P7 bad input is a 400 problem, never a 500', async () => {
     assert.match(String(r.headers['content-type']), /application\/problem\+json/);
   }
 });
+
+test('P8 the result says how many jobs match, and a minimum salary and a posted-within window narrow the list', async () => {
+  const all = (await get()).body as Page & { total: number };
+  assert.equal(all.total, 3);
+  const rich = (await get('?min_salary=9000')).body as Page & { total: number };
+  assert.deepEqual(rich.items.map((j) => j.slug), ['j-open-1']); // only a shown salary counts: the other two hide theirs
+  assert.equal(rich.total, 1);
+  const none = (await get('?min_salary=20000')).body as Page & { total: number };
+  assert.equal(none.items.length, 0);
+  assert.equal(none.total, 0);
+  const fresh = (await get('?posted=1')).body as Page & { total: number };
+  assert.equal(fresh.items.length, 0); // every fixture is older than a day
+  assert.equal((await get('?posted=3')).status, 400);
+  assert.equal((await get('?min_salary=abc')).status, 400);
+});

@@ -98,6 +98,10 @@ export const PublicJobsQuery = z.object({
   city: searchText.optional(),
   employment_type: z.enum(EMPLOYMENT_TYPES).optional(),
   workplace: z.enum(WORKPLACES).optional(),
+  /** Posted within the last 1, 7 or 30 days. */
+  posted: z.enum(['1', '7', '30']).optional(),
+  /** Jobs whose shown salary reaches at least this (monthly, EGP). Jobs that hide their salary are left out when it is set. */
+  min_salary: z.coerce.number().int().min(0).max(1_000_000).optional(),
   cursor: z.string().max(300).optional(),
   limit: z.coerce.number().int().min(1).max(100).default(20),
 });

@@ -3,14 +3,18 @@ import { CompanyAvatar } from '../../company-avatar';
 import { Applicants } from '../../applicants';
 import { ApiError, listPublicJobs, type JobsPage, type JobsQuery } from '../../../lib/api';
 import { CATEGORIES, CATEGORY_LABELS } from '../../../lib/job-form';
-import { employmentLabel, salaryLabel, workplaceLabel } from '../../../lib/labels';
+import { employmentLabel, numberLabel, salaryLabel, workplaceLabel } from '../../../lib/labels';
 import { getLangAndT } from '../../../lib/i18n/server';
+import { msg } from '../../../lib/i18n/lang';
 import { SaveButton } from '../../save-button';
 import { savedAmong } from '../../../lib/saved-jobs';
 import { accessTokenOrNull } from '../../../lib/session';
 
 const TYPES = ['full_time', 'part_time', 'freelance'];
 const PLACES = ['onsite', 'remote', 'hybrid'];
+const POSTED = ['1', '7', '30'];
+const SALARIES = ['5000', '8000', '12000', '20000'];
+const postedLabel = (v: string) => (v === '1' ? msg('آخر 24 ساعة') : v === '7' ? msg('آخر أسبوع') : msg('آخر شهر'));
 
 // Read on every request: a job can close at any minute, so nothing here is cached.
 export const dynamic = 'force-dynamic';
@@ -23,7 +27,8 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
   const { t } = loc;
   const params = await searchParams;
   const query: JobsQuery = {};
-  for (const key of ['q', 'category', 'city', 'employment_type', 'workplace', 'cursor'] as const) query[key] = first(params[key]);
+  for (const key of ['q', 'category', 'city', 'employment_type', 'workplace', 'posted', 'min_salary', 'cursor'] as const)
+    query[key] = first(params[key]);
 
   let page: JobsPage | null = null;
   let failed = false;
@@ -44,7 +49,8 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
   const q = query.q;
   // What the visitor chose, kept when they change one thing.
   const chosen: Record<string, string> = {};
-  for (const key of ['q', 'category', 'city', 'employment_type', 'workplace'] as const) if (query[key]) chosen[key] = query[key];
+  for (const key of ['q', 'category', 'city', 'employment_type', 'workplace', 'posted', 'min_salary'] as const)
+    if (query[key]) chosen[key] = query[key];
   const href = (change: Record<string, string | undefined>) => {
     const next = new URLSearchParams();
     for (const [k, v] of Object.entries({ ...chosen, ...change })) if (v) next.set(k, v);
@@ -56,8 +62,28 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
     { key: 'employment_type' as const, title: t('نوع الدوام'), values: TYPES, label: employmentLabel },
     { key: 'workplace' as const, title: t('مكان العمل'), values: PLACES, label: workplaceLabel },
     { key: 'category' as const, title: t('التخصص'), values: CATEGORIES, label: (c: string) => CATEGORY_LABELS[c] ?? c },
+    { key: 'posted' as const, title: t('وقت النشر'), values: POSTED, label: postedLabel },
+    {
+      key: 'min_salary' as const,
+      title: t('المرتب'),
+      values: SALARIES,
+      label: () => msg('من {n} جنيه'),
+      params: (v: string) => ({ n: numberLabel(Number(v), loc) }),
+    },
   ];
   const filtered = Object.keys(chosen).length > 0;
+  const cities = Object.entries(page?.facets?.city ?? {})
+    .sort((a, b) => b[1] - a[1])
+    .map(([c]) => c);
+  const activeLabel = (k: string, v: string): string => {
+    if (k === 'q') return `“${v}”`;
+    if (k === 'city') return v;
+    if (k === 'category') return t(CATEGORY_LABELS[v] ?? v);
+    if (k === 'employment_type') return t(employmentLabel(v));
+    if (k === 'workplace') return t(workplaceLabel(v));
+    if (k === 'posted') return t(postedLabel(v));
+    return t('من {n} جنيه', { n: numberLabel(Number(v), loc) });
+  };
 
   return (
     <main className="jobs-page">
@@ -68,17 +94,39 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
       <form action="/jobs" method="get" className="search" role="search">
         <label htmlFor="q">{t('دوّر على وظيفة')}</label>
         {Object.entries(chosen)
-          .filter(([k]) => k !== 'q')
+          .filter(([k]) => k !== 'q' && k !== 'city')
           .map(([k, v]) => (
             <input key={k} type="hidden" name={k} value={v} />
           ))}
         <div className="search-row">
           <input id="q" name="q" type="search" defaultValue={q ?? ''} maxLength={100} autoComplete="off" />
+          {cities.length > 0 || query.city ? (
+            <select name="city" defaultValue={query.city ?? ''} aria-label={t('المدينة')}>
+              <option value="">{t('كل المدن')}</option>
+              {(query.city && !cities.includes(query.city) ? [query.city, ...cities] : cities).map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+          ) : null}
           <button type="submit" className="button">
             {t('بحث')}
           </button>
         </div>
       </form>
+
+      {filtered ? (
+        <ul className="active-filters" aria-label={t('الفلاتر المختارة')}>
+          {Object.entries(chosen).map(([k, v]) => (
+            <li key={k}>
+              <Link href={href({ [k]: undefined })} aria-label={t('شيل الفلتر {name}', { name: activeLabel(k, v) })}>
+                {activeLabel(k, v)} <span aria-hidden="true">×</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : null}
 
       <div className="browse">
         <nav className="browse-filters" aria-label={t('نوع الشغل')}>
@@ -94,7 +142,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
                   const on = query[g.key] === v;
                   return (
                     <Link key={v} href={href({ [g.key]: on ? undefined : v })} aria-current={on ? 'true' : undefined}>
-                      {t(g.label(v))}
+                      {t(g.label(v), g.params?.(v))}
                     </Link>
                   );
                 })}
@@ -112,6 +160,9 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
             </section>
           ) : page && page.items.length > 0 ? (
             <>
+              <p className="result-count" aria-live="polite">
+                {t('{n} وظيفة', { n: numberLabel(page.total ?? page.items.length, loc) })}
+              </p>
               <ul className="jobs" aria-label={t('نتايج البحث')}>
                 {page.items.map((job) => {
                   const salary = salaryLabel(job.salary, loc);

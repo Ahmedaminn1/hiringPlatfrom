@@ -41,7 +41,15 @@ export function registerPublicJobRoutes(app: Router, { db, webBaseUrl }: ModuleD
   app.get('/public/jobs', async (c) => {
     const q = readQuery(c, PublicJobsQuery);
     const after = q.cursor ? decodeCursor(q.cursor) : null;
-    const filters: PublicJobFilters = [q.q ?? null, q.category ?? null, q.city ?? null, q.employment_type ?? null, q.workplace ?? null];
+    const filters: PublicJobFilters = [
+      q.q ?? null,
+      q.category ?? null,
+      q.city ?? null,
+      q.employment_type ?? null,
+      q.workplace ?? null,
+      q.posted ? Number(q.posted) : null,
+      q.min_salary ?? null,
+    ];
     return c.json(
       await withSession(db, null, async (tx) => {
         const repo = new PublicJobRepository(tx);
@@ -55,6 +63,7 @@ export function registerPublicJobRoutes(app: Router, { db, webBaseUrl }: ModuleD
         return {
           items: page.map((r) => ({ ...presentPublicJob(r.id, r), applicants: counts.get(r.id) ?? 0, has_logo: logos.has(r.id) })),
           facets,
+          total: Object.values(facets.category ?? {}).reduce((a, b) => a + b, 0),
           next_cursor: rows.length > q.limit && last ? encodeCursor(last.cursor_ts, last.id) : null,
         };
       }),

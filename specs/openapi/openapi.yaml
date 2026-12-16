@@ -44,6 +44,8 @@ paths:
         - { name: city, in: query, schema: { type: string } }
         - { name: employment_type, in: query, schema: { $ref: '#/components/schemas/EmploymentType' } }
         - { name: workplace, in: query, schema: { $ref: '#/components/schemas/Workplace' } }
+        - { name: posted, in: query, description: 'نزلت خلال آخر 1 أو 7 أو 30 يوم', schema: { type: string, enum: ['1', '7', '30'] } }
+        - { name: min_salary, in: query, description: 'المرتب المعروض يوصل للرقم ده على الأقل (جنيه في الشهر). الوظايف اللي مخبّية المرتب بتتشال لما يتحدد', schema: { type: integer, minimum: 0 } }
         - $ref: '#/components/parameters/Cursor'
         - $ref: '#/components/parameters/Limit'
       responses:
@@ -57,6 +59,7 @@ paths:
                 properties:
                   items: { type: array, items: { $ref: '#/components/schemas/PublicJob' } }
                   facets: { type: object, additionalProperties: { type: object, additionalProperties: { type: integer } } }
+                  total: { type: integer, minimum: 0, description: 'عدد كل الوظايف اللي بتطابق الفلاتر (مش الصفحة بس)' }
                   next_cursor: { type: [string, 'null'] }
   /public/categories:
     get:
