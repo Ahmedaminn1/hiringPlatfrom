@@ -1797,3 +1797,54 @@ html body .job-head .company a {
   min-height: 44px;
   min-width: 44px;
 }
+
+/* ---------- polish: things the screenshots showed ---------- */
+/* The "New" badge keeps its own size instead of stretching across the card. */
+html body .card-job .badge-new {
+  justify-self: start;
+  align-self: flex-start;
+  inline-size: fit-content;
+  line-height: 1.5;
+}
+/* Phone: filter values wrap to the next line instead of being cut off at the screen edge. */
+html body .filter-group > div {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+/* Search bar: the field takes a full row on a phone, the city and the button share the next one. */
+html body .search-row {
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+html body .search-row input {
+  flex: 1 1 14rem;
+}
+html body .search-row select {
+  flex: 1 1 8rem;
+  max-inline-size: none;
+}
+html body .search-row .button {
+  flex: 0 0 auto;
+}
+@media (min-width: 48rem) {
+  html body .search-row select {
+    flex: 0 0 11rem;
+  }
+}
+/* Job page side box: every action is the same width. */
+html body .apply-box > a,
+html body .apply-box > button,
+html body .apply-box form button,
+html body .apply-box .share a,
+html body .apply-box .share button {
+  inline-size: 100%;
+  justify-content: center;
+  text-align: center;
+}
+html body .apply-box .share {
+  display: grid;
+  gap: 0.5rem;
+}
+html body .job-page .jobs {
+  align-items: stretch;
+}
