@@ -21,6 +21,10 @@ export interface InterviewRow {
   id: string;
   status: string;
   location: string | null;
+  mode: string;
+  platform: string | null;
+  meeting_link: string | null;
+  dress_code: string | null;
   slots: { start: string; end: string }[];
   scheduled: { start: string; end: string } | null;
   confirm_deadline: Date | string | null;
@@ -37,8 +41,18 @@ export class InterviewRepository extends BaseRepository {
          $1,
          ARRAY(SELECT tstzrange((s->>'start')::timestamptz, (s->>'end')::timestamptz)
                  FROM jsonb_array_elements($2::jsonb) WITH ORDINALITY AS t(s, o) ORDER BY o),
-         $3, $4, decode($5, 'hex'))`,
-      [applicationId, JSON.stringify(input.slots), input.location, input.confirm_deadline ?? null, tokenHash],
+         $3, $4, decode($5, 'hex'), $6, $7, $8, $9)`,
+      [
+        applicationId,
+        JSON.stringify(input.slots),
+        input.location ?? null,
+        input.confirm_deadline ?? null,
+        tokenHash,
+        input.mode,
+        input.platform ?? null,
+        input.meeting_link ?? null,
+        input.dress_code ?? null,
+      ],
       'application_not_found',
     );
   }
@@ -61,7 +75,7 @@ export class InterviewRepository extends BaseRepository {
 
   listForApplication(applicationId: string): Promise<InterviewRow[]> {
     return this.many<InterviewRow>(
-      `SELECT i.id, i.status, i.location, i.confirm_deadline, i.link_expires_at, i.created_at, i.updated_at,
+      `SELECT i.id, i.status, i.location, i.mode, i.platform, i.meeting_link, i.dress_code, i.confirm_deadline, i.link_expires_at, i.created_at, i.updated_at,
               (SELECT coalesce(jsonb_agg(jsonb_build_object('start', lower(x), 'end', upper(x)) ORDER BY o), '[]'::jsonb)
                  FROM unnest(i.proposed_slots) WITH ORDINALITY AS u(x, o)) AS slots,
               CASE WHEN i.scheduled_slot IS NULL THEN NULL

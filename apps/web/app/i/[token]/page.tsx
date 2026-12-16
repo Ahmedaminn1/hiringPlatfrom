@@ -4,6 +4,7 @@ import { ApiError } from '../../../lib/api';
 import { getInterviewLink, isLinkToken, type InterviewLinkView } from '../../../lib/links';
 import { candidateDateTimeLabel, candidateInterviewStatusLabel, slotLabel } from '../../../lib/labels';
 import { interviewAction } from './actions';
+import { InterviewDetails } from '../../interview-details';
 
 export const dynamic = 'force-dynamic';
 // The address holds the credential: keep it out of search engines and out of any Referer header (rule K2).
@@ -87,10 +88,7 @@ export default async function InterviewPage({
         </p>
       ) : null}
       <dl className="facts-list">
-        <div>
-          <dt>المكان</dt>
-          <dd>{view.location}</dd>
-        </div>
+        <InterviewDetails iv={view} t={(k) => k} />
         {view.status === 'confirmed' && view.scheduled ? (
           <div>
             <dt>الميعاد المتأكد</dt>

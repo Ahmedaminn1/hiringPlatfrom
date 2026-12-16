@@ -1670,7 +1670,11 @@ createServer(async (req, res) => {
       const iv = {
         id: `60000000-0000-4000-8000-${String(100 + ++ivSeq).padStart(12, '0')}`,
         status: 'proposed',
-        location: b.location,
+        location: b.location ?? 'أونلاين',
+        mode: b.mode ?? 'offline',
+        platform: b.platform ?? null,
+        meeting_link: b.meeting_link ?? null,
+        dress_code: b.dress_code ?? null,
         slots: b.slots,
         scheduled: null,
         confirm_deadline: null,

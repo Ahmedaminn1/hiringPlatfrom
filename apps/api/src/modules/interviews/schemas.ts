@@ -8,10 +8,24 @@ const Slot = z
 export const ProposeInput = z
   .object({
     slots: z.array(Slot).min(1).max(6),
-    location: z.string().trim().min(1).max(300),
+    /** Where it happens. Required for an offline interview; for an online one it is optional (the platform is shown instead). */
+    location: z.string().trim().max(300).optional(),
     confirm_deadline: z.string().datetime({ offset: true }).optional(),
+    mode: z.enum(['online', 'offline']).default('offline'),
+    platform: z.enum(['zoom', 'teams', 'google_meet', 'other']).optional(),
+    meeting_link: z
+      .string()
+      .trim()
+      .max(500)
+      .regex(/^https:\/\/\S+$/)
+      .optional(),
+    dress_code: z.enum(['formal', 'semi_formal', 'casual']).optional(),
   })
-  .strict();
+  .strict()
+  .refine((v) => (v.mode === 'online' ? v.platform !== undefined && v.meeting_link !== undefined : !!v.location), {
+    message: 'online needs a platform and a link; offline needs a place',
+    path: ['mode'],
+  });
 export type ProposeInput = z.infer<typeof ProposeInput>;
 
 export const CancelInput = z.object({ reason: z.string().max(500).optional() }).strict();

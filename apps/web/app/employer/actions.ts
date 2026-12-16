@@ -190,11 +190,24 @@ export async function proposeInterviewAction(form: FormData): Promise<void> {
     slots.push({ start, end });
   }
   const location = String(form.get('location') ?? '').trim();
-  if (slots.length === 0 || !location || location.length > 300) redirect(`${back}?problem=slot_bad`);
+  const mode = form.get('mode') === 'online' ? 'online' : 'offline';
+  const platform = String(form.get('platform') ?? '');
+  const meetingLink = String(form.get('meeting_link') ?? '').trim();
+  const dressCode = String(form.get('dress_code') ?? '');
+  if (slots.length === 0 || location.length > 300) redirect(`${back}?problem=slot_bad`);
+  if (mode === 'offline' && !location) redirect(`${back}?problem=slot_bad`);
+  if (mode === 'online' && (!platform || !/^https:\/\/\S+$/.test(meetingLink) || meetingLink.length > 500))
+    redirect(`${back}?problem=interview_online`);
   const tok = await token(back);
   let f: string;
   try {
-    const r = await proposeInterview(id, tok, { slots, location });
+    const r = await proposeInterview(id, tok, {
+      slots,
+      mode,
+      ...(location ? { location } : {}),
+      ...(mode === 'online' ? { platform, meeting_link: meetingLink } : {}),
+      ...(dressCode ? { dress_code: dressCode } : {}),
+    });
     if (r.ok) f = r.data.sms === 'failed' ? 'problem=sms_failed' : 'interview=1';
     else if (r.problem.status === 409)
       f = `problem=${r.problem.code === 'interview_already_active' ? 'interview_active' : r.problem.code === 'interview_needs_shortlist' ? 'interview_shortlist' : 'state'}`;

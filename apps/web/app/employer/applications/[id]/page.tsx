@@ -9,7 +9,16 @@ import {
   unwrapForCompanyPage,
 } from '../../../../lib/company';
 import { EMPLOYER_PROBLEMS } from '../../../../lib/employer-problems';
-import { appStatusLabel, checkLabel, dateLabel, dateTimeLabel, interviewStatusLabel, moveLabel } from '../../../../lib/labels';
+import {
+  appStatusLabel,
+  checkLabel,
+  dateLabel,
+  dateTimeLabel,
+  dressCodeLabel,
+  interviewPlatformLabel,
+  interviewStatusLabel,
+  moveLabel,
+} from '../../../../lib/labels';
 import { requireStaffToken } from '../../../../lib/staff-session';
 import { ContactBox } from '../../contact-box';
 import { addToPoolAction } from '../../talent-pool/actions';
@@ -200,7 +209,17 @@ export default async function EmployerApplication({
                             </p>
                           ))
                         : null}
-                      {i.location ? <p className="facts">{t('المكان: {place}', { place: i.location })}</p> : null}
+                      {i.mode === 'online' ? (
+                        <p className="facts">
+                          {t('أونلاين')}
+                          {i.platform ? ` · ${t(interviewPlatformLabel(i.platform))}` : ''}
+                        </p>
+                      ) : i.location ? (
+                        <p className="facts">{t('المكان: {place}', { place: i.location })}</p>
+                      ) : null}
+                      {i.dress_code ? (
+                        <p className="facts">{t('اللبس المطلوب: {code}', { code: t(dressCodeLabel(i.dress_code)) })}</p>
+                      ) : null}
                       {['proposed', 'confirmed', 'reschedule_requested'].includes(i.status) ? (
                         <form action={interviewAction}>
                           <input type="hidden" name="app" value={a.application_id} />
@@ -253,8 +272,36 @@ export default async function EmployerApplication({
                         </div>
                       ))}
                     </details>
-                    <label htmlFor="location">{t('مكان المقابلة')}</label>
+                    <fieldset className="choices">
+                      <legend>{t('نوع المقابلة')}</legend>
+                      <label className="check">
+                        <input type="radio" name="mode" value="offline" defaultChecked />
+                        <span>{t('من مقر الشركة')}</span>
+                      </label>
+                      <label className="check">
+                        <input type="radio" name="mode" value="online" />
+                        <span>{t('أونلاين')}</span>
+                      </label>
+                    </fieldset>
+                    <label htmlFor="location">{t('مكان المقابلة (للمقابلة من مقر الشركة)')}</label>
                     <input id="location" name="location" type="text" maxLength={300} />
+                    <label htmlFor="platform">{t('المنصة (للمقابلة الأونلاين)')}</label>
+                    <select id="platform" name="platform" defaultValue="">
+                      <option value="">{t('اختار')}</option>
+                      <option value="zoom">Zoom</option>
+                      <option value="teams">Microsoft Teams</option>
+                      <option value="google_meet">Google Meet</option>
+                      <option value="other">{t('منصة تانية')}</option>
+                    </select>
+                    <label htmlFor="meeting_link">{t('لينك المقابلة (للمقابلة الأونلاين)')}</label>
+                    <input id="meeting_link" name="meeting_link" type="url" dir="ltr" maxLength={500} placeholder="https://" />
+                    <label htmlFor="dress_code">{t('اللبس المطلوب (اختياري)')}</label>
+                    <select id="dress_code" name="dress_code" defaultValue="">
+                      <option value="">{t('مش محدد')}</option>
+                      <option value="formal">{t('رسمي (Formal)')}</option>
+                      <option value="semi_formal">{t('شبه رسمي (Semi-formal)')}</option>
+                      <option value="casual">{t('كاجوال (Casual)')}</option>
+                    </select>
                     <button className="button" type="submit">
                       {t('ابعت المواعيد')}
                     </button>

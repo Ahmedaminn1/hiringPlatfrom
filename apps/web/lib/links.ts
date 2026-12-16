@@ -14,6 +14,10 @@ export interface InterviewLinkView {
   job_title: string;
   company_name: string;
   location: string;
+  mode?: 'online' | 'offline';
+  platform?: string | null;
+  meeting_link?: string | null;
+  dress_code?: string | null;
   status: string;
   slots: TimeRange[];
   scheduled: TimeRange | null;
