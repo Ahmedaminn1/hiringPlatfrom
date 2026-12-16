@@ -5,6 +5,9 @@ import { ApiError, listPublicJobs, type JobsPage, type JobsQuery } from '../../.
 import { CATEGORIES, CATEGORY_LABELS } from '../../../lib/job-form';
 import { employmentLabel, salaryLabel, workplaceLabel } from '../../../lib/labels';
 import { getLangAndT } from '../../../lib/i18n/server';
+import { SaveButton } from '../../save-button';
+import { savedAmong } from '../../../lib/saved-jobs';
+import { accessTokenOrNull } from '../../../lib/session';
 
 const TYPES = ['full_time', 'part_time', 'freelance'];
 const PLACES = ['onsite', 'remote', 'hybrid'];
@@ -48,6 +51,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
     return next.size ? `/jobs?${next}` : '/jobs';
   };
   const here = href({});
+  const saved = await savedAmong(page?.items.map((j) => j.id) ?? [], await accessTokenOrNull());
   const groups = [
     { key: 'employment_type' as const, title: t('نوع الدوام'), values: TYPES, label: employmentLabel },
     { key: 'workplace' as const, title: t('مكان العمل'), values: PLACES, label: workplaceLabel },
@@ -125,6 +129,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
                       </p>
                       {salary ? <p className="salary">{salary}</p> : null}
                       <Applicants n={job.applicants} />
+                      <SaveButton jobId={job.id} saved={saved.has(job.id)} next={here} />
                     </li>
                   );
                 })}

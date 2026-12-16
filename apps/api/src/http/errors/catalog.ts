@@ -52,6 +52,7 @@ export const ERRORS = {
 
   // Jobs (migration 018)
   job_not_found: { status: 404, message_ar: NOT_FOUND },
+  too_many_saved_jobs: { status: 409, message_ar: 'وصلت للحد الأقصى من الوظايف المحفوظة (100). شيل بعضها الأول.' },
   job_not_open: { status: 410, message_ar: 'الوظيفة دي مش متاحة دلوقتي.' },
   job_title_required: { status: 400, message_ar: 'اختار المسمى الوظيفي من القايمة.' },
   job_title_category_mismatch: { status: 400, message_ar: 'المسمى الوظيفي مش من نفس القطاع.' },

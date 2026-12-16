@@ -46,6 +46,11 @@ export async function requireAccessToken(next: string): Promise<string> {
   redirect(jar.get(REFRESH_COOKIE)?.value ? `/session/refresh${q}` : `/login${q}`);
 }
 
+/** The access token when there is one (a page open to everyone that shows a saved state); never redirects. */
+export async function accessTokenOrNull(): Promise<string | undefined> {
+  return (await cookies()).get(ACCESS_COOKIE)?.value;
+}
+
 /** Whether a visitor looks signed in (for the header link only; the API decides what a token is worth). */
 export async function hasSession(): Promise<boolean> {
   const jar = await cookies();

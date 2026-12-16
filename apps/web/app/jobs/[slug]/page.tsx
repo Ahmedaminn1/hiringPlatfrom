@@ -1,5 +1,9 @@
 import Link from 'next/link';
 import { CompanyAvatar } from '../../company-avatar';
+import { SaveButton } from '../../save-button';
+import { ShareButtons } from '../../share-buttons';
+import { savedAmong } from '../../../lib/saved-jobs';
+import { accessTokenOrNull } from '../../../lib/session';
 import { notFound } from 'next/navigation';
 import { ApiError } from '../../../lib/api';
 import { getPublicJob, type JobDetail } from '../../../lib/candidate';
@@ -54,6 +58,8 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
     );
   }
 
+  const saved = (await savedAmong([job.id], await accessTokenOrNull())).has(job.id);
+  const jobPath = `/jobs/${encodeURIComponent(job.slug)}`;
   const salary = salaryLabel(job.salary, loc);
   const shift = shiftLabel(job.schedule.shift, loc);
   const hours =
@@ -124,6 +130,8 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
           <Link className="button" href={`/jobs/${encodeURIComponent(job.slug)}/apply`}>
             {t('قدّم على الوظيفة')}
           </Link>
+          <SaveButton jobId={job.id} saved={saved} next={jobPath} />
+          <ShareButtons title={job.title} path={jobPath} />
           <Link className="report" href={`/jobs/${encodeURIComponent(job.slug)}/report`}>
             {t('بلّغ عن الوظيفة')}
           </Link>
