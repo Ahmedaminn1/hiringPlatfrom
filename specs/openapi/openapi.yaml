@@ -115,6 +115,31 @@ paths:
       responses:
         '200': { description: الصورة, content: { image/png: { schema: { type: string, format: binary } }, image/jpeg: { schema: { type: string, format: binary } }, image/webp: { schema: { type: string, format: binary } } } }
         '404': { $ref: '#/components/responses/NotFound' }
+  /public/jobs/{id}/company:
+    get:
+      tags: [public]
+      operationId: getPublicJobCompany
+      summary: 'صفحة الشركة العامة من وظيفة معروضة (مش وظيفة سرية) — الاسم والمجال والتوثيق ووظايفها المفتوحة'
+      security: []
+      x-roles: [anonymous, candidate]
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      responses:
+        '200':
+          description: بيانات الشركة
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [name, verified, open_jobs, jobs]
+                properties:
+                  name: { type: string }
+                  industry: { type: [string, 'null'] }
+                  verified: { type: boolean }
+                  typical_response_days: { type: [number, 'null'] }
+                  open_jobs: { type: integer, minimum: 0 }
+                  has_logo: { type: boolean }
+                  jobs: { type: array, items: { $ref: '#/components/schemas/PublicJob' } }
+        '404': { $ref: '#/components/responses/NotFound' }
   /public/company-leads:
     post:
       tags: [public]

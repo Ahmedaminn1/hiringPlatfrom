@@ -95,6 +95,26 @@ export interface JobDetail {
   has_logo?: boolean;
   // fit_hint is deliberately not typed: the candidate screens never show a match percentage (rule C1).
 }
+export interface CompanyPage {
+  name: string;
+  industry: string | null;
+  verified: boolean;
+  typical_response_days: number | null;
+  open_jobs: number;
+  has_logo?: boolean;
+  jobs: Array<{
+    id: string;
+    slug: string;
+    title: string;
+    city: string;
+    employment_type: string;
+    workplace: string;
+    salary?: { min: number; max: number; basis: string } | null;
+    published_at?: string | null;
+    has_logo?: boolean;
+  }>;
+}
+export const getCompanyOfJob = (jobId: string) => call<CompanyPage>(`/v1/public/jobs/${encodeURIComponent(jobId)}/company`);
 export const getPublicJob = (slug: string) => call<JobDetail>(`/v1/public/jobs/${encodeURIComponent(slug)}`);
 
 // ---- apply ----

@@ -78,6 +78,37 @@ export class PublicJobRepository extends BaseRepository {
     );
   }
 
+  /** The company behind a listed, non-confidential job: name, field, verified flag, typical reply time, how many jobs are open. */
+  companyOfJob(jobId: string): Promise<{
+    company_name: string;
+    industry: string | null;
+    verified: boolean;
+    avg_response_days: number | null;
+    open_jobs: number;
+  } | null> {
+    return this.maybeOne(
+      `SELECT company_name, industry, verified, avg_response_days::float8 AS avg_response_days, open_jobs
+         FROM app.public_company_profile($1::uuid)`,
+      [jobId],
+    );
+  }
+
+  /** The open, non-confidential jobs of the company behind this job (newest first, at most 20). */
+  companyJobs(jobId: string): Promise<PublicJobRow[]> {
+    return this.many<PublicJobRow>(
+      `SELECT id, slug, title, description, category::text AS category, city, area, employment_type::text AS employment_type,
+              workplace::text AS workplace, work_days::int[] AS work_days, to_char(start_time, 'HH24:MI') AS start_time,
+              to_char(end_time, 'HH24:MI') AS end_time, shift::text AS shift, weekly_hours::float8 AS weekly_hours,
+              salary_min::float8 AS salary_min, salary_max::float8 AS salary_max, salary_basis::text AS salary_basis,
+              company_name, industry, published_at, expires_at, avg_response_days::float8 AS avg_response_days,
+              published_at::text AS cursor_ts
+         FROM app.public_job_list() l
+        WHERE l.id IN (SELECT job_id FROM app.public_company_jobs($1::uuid))
+        ORDER BY published_at DESC, id DESC`,
+      [jobId],
+    );
+  }
+
   /** How many applications each listed job has (a number only, no names). Jobs that are not listed are left out. */
   async applicantCounts(ids: string[]): Promise<Map<string, number>> {
     if (ids.length === 0) return new Map();

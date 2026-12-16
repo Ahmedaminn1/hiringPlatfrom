@@ -100,3 +100,20 @@ test('P8 the result says how many jobs match, and a minimum salary and a posted-
   assert.equal((await get('?posted=3')).status, 400);
   assert.equal((await get('?min_salary=abc')).status, 400);
 });
+
+test('P9 the company page opens from a listed job, shows only that company\'s open non-confidential jobs, and never from a confidential one', async () => {
+  const { body } = await get();
+  const id = (slug: string) => body.items.find((j) => j.slug === slug)!.id as string;
+  const co = async (jobId: string) => inject(app, { method: 'GET', url: `/v1/public/jobs/${jobId}/company`, headers: {} });
+  const a = await co(id('j-open-1'));
+  assert.equal(a.statusCode, 200);
+  const page = a.json() as { name: string; open_jobs: number; jobs: Array<{ slug: string }>; id?: unknown };
+  assert.equal(page.name, 'A');
+  assert.equal(page.open_jobs, 1);
+  assert.deepEqual(page.jobs.map((j) => j.slug), ['j-open-1']); // the confidential one and other companies' jobs stay out
+  assert.equal(page.id, undefined);
+  assert.equal((await co(id('j-open-2'))).statusCode, 404); // confidential job: no company page
+  assert.equal((await co('00000000-0000-4000-8000-000000000000')).statusCode, 404);
+  assert.equal((await co('not-an-id')).statusCode, 404);
+  assert.equal(((await co(id('j-open-3'))).json() as { jobs: unknown[] }).jobs.length, 1);
+});

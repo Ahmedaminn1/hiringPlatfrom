@@ -440,6 +440,23 @@ createServer(async (req, res) => {
     return res.end(JSON.stringify({ items: [JOBS['synthetic-1'], JOBS['synthetic-2']], facets, total: 7, next_cursor: 'page-2' }));
   }
 
+  const companyOf = /^\/v1\/public\/jobs\/([^/]+)\/company$/.exec(path)?.[1];
+  if (companyOf) {
+    const j = byId(companyOf);
+    if (!j || !j.company_name) return problem(res, 404, 'not_found', 'مش موجود.');
+    return res.end(
+      JSON.stringify({
+        name: j.company_name,
+        industry: 'مبيعات',
+        verified: true,
+        typical_response_days: 3,
+        open_jobs: 1,
+        has_logo: false,
+        jobs: [j],
+      }),
+    );
+  }
+
   const slug = /^\/v1\/public\/jobs\/([^/]+)$/.exec(path)?.[1];
   if (slug) {
     if (slug === 'closed-job') return problem(res, 410, 'job_not_open', 'الوظيفة دي مش متاحة دلوقتي.');
