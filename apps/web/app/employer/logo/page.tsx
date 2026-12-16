@@ -17,6 +17,8 @@ export default async function LogoPage({ searchParams }: { searchParams: Promise
   const token = await requireStaffToken(here);
   const { data: logo, forbidden } = await loadForPage(getMyLogo(token), here);
   const sp = await searchParams;
+  // A new address on every render: the browser otherwise keeps showing the picture it already has after an upload.
+  const shown = Date.now();
   return (
     <main>
       <h1>{t('شعار الشركة')}</h1>
@@ -30,7 +32,7 @@ export default async function LogoPage({ searchParams }: { searchParams: Promise
             <h2 id="logo-now">{t('الشعار الحالي')}</h2>
             {logo.has_logo ? (
               <>
-                <img className="logo-preview" src="/employer/logo/file" alt={t('شعار الشركة')} width={96} height={96} />
+                <img className="logo-preview" src={`/employer/logo/file?v=${shown}`} alt={t('شعار الشركة')} width={96} height={96} />
                 <p className="status">{logo.verified ? t('ظاهر للناس على وظايفك.') : t('هيظهر للناس لما الشركة تتوثّق.')}</p>
                 {logo.can_edit ? (
                   <form action={removeLogoAction}>
