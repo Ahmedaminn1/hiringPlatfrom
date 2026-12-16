@@ -1591,6 +1591,7 @@ paths:
                 properties:
                   id: { type: string, format: uuid }
                   setup_link: { type: string, format: uri }
+                  emailed: { type: boolean }
         '409': { description: email_taken أو plan_team_limit }
   /company/team/{id}/setup-link:
     post:
@@ -1609,6 +1610,7 @@ paths:
                 required: [setup_link]
                 properties:
                   setup_link: { type: string }
+                  emailed: { type: boolean }
         '404': { description: مش موجود }
   /company/audit-log:
     get:
@@ -2492,6 +2494,7 @@ components:
       properties:
         setup_link: { type: string, format: uri, description: 'بيتبعت لصاحبه بس؛ مرة واحدة' }
         setup_link_expires_at: { type: string, format: date-time }
+        emailed: { type: boolean, description: 'اللينك اتبعت بالإيميل لصاحبه' }
 
     AdminCompany:
       type: object
@@ -2518,6 +2521,7 @@ components:
         owner_staff_id: { type: string, format: uuid }
         setup_link: { type: string, format: uri }
         setup_link_expires_at: { type: string, format: date-time }
+        emailed: { type: boolean, description: 'اللينك اتبعت بالإيميل لصاحبه' }
 
     Dashboard:
       type: object

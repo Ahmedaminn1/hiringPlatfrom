@@ -51,11 +51,14 @@ export interface CompanyInput {
 }
 
 export const createCompany = (body: CompanyInput, token: string) =>
-  call<{ company_id: string; owner_staff_id: string; setup_link: string; setup_link_expires_at: string }>('/v1/admin/companies', {
-    method: 'POST',
-    token,
-    body,
-  });
+  call<{ company_id: string; owner_staff_id: string; setup_link: string; setup_link_expires_at: string; emailed?: boolean }>(
+    '/v1/admin/companies',
+    {
+      method: 'POST',
+      token,
+      body,
+    },
+  );
 
 export interface AdminReport {
   id: string;
@@ -139,10 +142,13 @@ export const recordVerificationCall = (id: string, body: { result: string; phone
 export const decideVerification = (id: string, body: { decision: string; reason_code?: string; note?: string }, token: string) =>
   call<unknown>(companyPath(id, 'verification-decision'), { method: 'POST', token, body });
 export const newSetupLink = (staffId: string, token: string) =>
-  call<{ setup_link: string; setup_link_expires_at: string }>(`/v1/admin/staff/${encodeURIComponent(staffId)}/setup-link`, {
-    method: 'POST',
-    token,
-  });
+  call<{ setup_link: string; setup_link_expires_at: string; emailed?: boolean }>(
+    `/v1/admin/staff/${encodeURIComponent(staffId)}/setup-link`,
+    {
+      method: 'POST',
+      token,
+    },
+  );
 
 export interface CompanyDocument {
   id: string;

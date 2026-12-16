@@ -2272,3 +2272,17 @@ html body section[aria-labelledby='contact'] dd a {
   min-block-size: 44px;
   min-inline-size: 44px;
 }
+
+/* ---------- a password link that was emailed ---------- */
+html body .sent-mail {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+html body .link-fallback summary {
+  cursor: pointer;
+  min-block-size: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--brand);
+  font-weight: 600;
+}

@@ -59,6 +59,15 @@ export class OrganizationRepository extends BaseRepository {
   }
 
   /** Admins only (row-level security): every company with its first owner and its subscription as it stands today. */
+  /** Who a setup link is for (admins read staff accounts). */
+  staffContact(staffId: string): Promise<{ email: string; full_name: string; company: string | null } | null> {
+    return this.maybeOne(
+      `SELECT u.email::text AS email, u.full_name, c.name AS company
+         FROM app.staff_users u LEFT JOIN app.companies c ON c.id = u.company_id WHERE u.id = $1`,
+      [staffId],
+    );
+  }
+
   companies(): Promise<CompanyRow[]> {
     return this.many<CompanyRow>(
       `SELECT c.id, c.name, c.industry, c.status::text AS status, c.verification::text AS verification, c.created_at,

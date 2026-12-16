@@ -11,7 +11,7 @@ import { getT } from '../../../lib/i18n/server';
 export interface InviteState {
   error?: string;
   /** A credential: answered to this form only, never put in an address or a cookie. */
-  invited?: { email: string; link: string };
+  invited?: { email: string; link: string; emailed: boolean };
 }
 
 const HERE = '/employer/team';
@@ -36,7 +36,7 @@ export async function inviteTeamAction(_prev: InviteState, form: FormData): Prom
       return { error: EMPLOYER_PROBLEMS[r.problem.code] ? t(EMPLOYER_PROBLEMS[r.problem.code] ?? '') : r.problem.message_ar };
     }
     revalidatePath(HERE);
-    return { invited: { email, link: r.data.setup_link } };
+    return { invited: { email, link: r.data.setup_link, emailed: r.data.emailed === true } };
   } catch (e) {
     if (e instanceof ApiError) return { error: t('مقدرناش نوصّل للخدمة دلوقتي. جرّب تاني.') };
     throw e;
@@ -47,6 +47,7 @@ export interface MemberLinkState {
   error?: string;
   /** A credential, as above. */
   link?: string;
+  emailed?: boolean;
 }
 
 export async function memberLinkAction(_prev: MemberLinkState, form: FormData): Promise<MemberLinkState> {
@@ -60,7 +61,7 @@ export async function memberLinkAction(_prev: MemberLinkState, form: FormData): 
       if (r.problem.status === 401) redirect(`/employer/session/refresh?next=${encodeURIComponent(HERE)}`);
       return { error: EMPLOYER_PROBLEMS[r.problem.code] ? t(EMPLOYER_PROBLEMS[r.problem.code] ?? '') : r.problem.message_ar };
     }
-    return { link: r.data.setup_link };
+    return { link: r.data.setup_link, emailed: r.data.emailed === true };
   } catch (e) {
     if (e instanceof ApiError) return { error: t('مقدرناش نعمل اللينك دلوقتي. جرّب تاني.') };
     throw e;

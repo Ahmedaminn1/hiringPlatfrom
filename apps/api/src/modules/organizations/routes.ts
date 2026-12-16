@@ -1,5 +1,6 @@
 import { withSession } from '../../db/session.js';
 import { idParam, readBody, readQuery, requireActor, type ModuleDeps } from '../../http/route-kit.js';
+import { sendSetupEmail } from '../../shared/setup-email.js';
 import type { Router } from '../../types.js';
 import { registerHireRoutes } from './hire.routes.js';
 import { registerTalentRoutes } from './talent.routes.js';
@@ -9,7 +10,7 @@ import { CompanyInput, LeadInput, LeadsQuery } from './schemas.js';
 
 /** Company leads and creation, staff setup links, and the company dashboard. */
 export function registerOrganizationRoutes(app: Router, deps: ModuleDeps): void {
-  const { db, webBaseUrl } = deps;
+  const { db, webBaseUrl, mailer, log } = deps;
   registerHireRoutes(app, deps);
   registerTeamRoutes(app, deps);
   registerTalentRoutes(app, deps);
@@ -35,13 +36,19 @@ export function registerOrganizationRoutes(app: Router, deps: ModuleDeps): void 
   app.post('/admin/companies', async (c) => {
     const claims = requireActor(c, 'admin');
     const input = await readBody(c, CompanyInput);
-    return c.json(await withSession(db, claims, (tx) => OrganizationService.for(tx).createCompany(input, webBaseUrl)), 201);
+    const created = await withSession(db, claims, (tx) => OrganizationService.for(tx).createCompany(input, webBaseUrl));
+    // After the commit: the company exists even if the email does not go out.
+    const invite = { name: input.owner_name, company: input.name, link: created.setup_link };
+    return c.json({ ...created, emailed: await sendSetupEmail(mailer, log, input.owner_email, invite) }, 201);
   });
 
   app.post('/admin/staff/:id/setup-link', async (c) => {
     const claims = requireActor(c, 'admin');
     const id = idParam(c);
-    return c.json(await withSession(db, claims, (tx) => OrganizationService.for(tx).newSetupLink(id, webBaseUrl)), 201);
+    const { contact, ...link } = await withSession(db, claims, (tx) => OrganizationService.for(tx).newSetupLink(id, webBaseUrl));
+    const invite = { name: contact?.full_name, company: contact?.company, link: link.setup_link };
+    const emailed = contact ? await sendSetupEmail(mailer, log, contact.email, invite) : false;
+    return c.json({ ...link, emailed }, 201);
   });
 
   app.get('/company/dashboard', async (c) => {

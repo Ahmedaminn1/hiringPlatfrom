@@ -6,6 +6,7 @@ import type { Db } from './db/session.js';
 import { forbidden, problemFor, sendError, unauthorized } from './http/errors/index.js';
 import { serializeError } from './logging.js';
 import { MAX_DOCUMENT_BYTES, registerAuthRoutes, registerHealthRoutes, registerModuleRoutes } from './modules/index.js';
+import type { Mailer } from './shared/mailer.js';
 import type { FileStore } from './shared/file-store.js';
 import { noopLogger, type AppEnv, type Ctx, type Logger } from './types.js';
 
@@ -31,6 +32,8 @@ export interface AppOptions {
   alertsSecret?: string;
   /** Where uploaded files go (R2 on Workers). Without it uploads answer files_unavailable. */
   files?: FileStore;
+  /** Sends staff password links. Without it the link is only answered to whoever asked for it. */
+  mailer?: Mailer;
 }
 
 /**
@@ -158,6 +161,7 @@ export function buildApp(opts: AppOptions): Hono<AppEnv> {
     webBaseUrl: opts.webBaseUrl ?? 'http://localhost:3001',
     files: opts.files,
     alertsSecret: opts.alertsSecret,
+    mailer: opts.mailer,
   };
   registerModuleRoutes(v1, deps);
   registerAuthRoutes(v1, {
