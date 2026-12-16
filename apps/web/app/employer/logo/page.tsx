@@ -32,21 +32,27 @@ export default async function LogoPage({ searchParams }: { searchParams: Promise
               <>
                 <img className="logo-preview" src="/employer/logo/file" alt={t('شعار الشركة')} width={96} height={96} />
                 <p className="status">{logo.verified ? t('ظاهر للناس على وظايفك.') : t('هيظهر للناس لما الشركة تتوثّق.')}</p>
-                <form action={removeLogoAction}>
-                  <button className="button secondary" type="submit">
-                    {t('شيل الشعار')}
-                  </button>
-                </form>
+                {logo.can_edit ? (
+                  <form action={removeLogoAction}>
+                    <button className="button secondary" type="submit">
+                      {t('شيل الشعار')}
+                    </button>
+                  </form>
+                ) : null}
               </>
             ) : (
               <p>{t('لسه مفيش شعار.')}</p>
             )}
           </section>
-          <section className="panel" aria-labelledby="logo-up">
-            <h2 id="logo-up">{logo.has_logo ? t('غيّر الشعار') : t('ارفع شعار')}</h2>
-            <p className="hint">{t('صورة مربعة وواضحة أحسن حاجة. صاحب الشركة بس هو اللي يقدر يغيّره.')}</p>
-            <LogoForm />
-          </section>
+          {logo.can_edit ? (
+            <section className="panel" aria-labelledby="logo-up">
+              <h2 id="logo-up">{logo.has_logo ? t('غيّر الشعار') : t('ارفع شعار')}</h2>
+              <p className="hint">{t('صورة مربعة وواضحة أحسن حاجة. صاحب الشركة بس هو اللي يقدر يغيّره.')}</p>
+              <LogoForm />
+            </section>
+          ) : (
+            <p className="hint">{t('صاحب الشركة بس هو اللي يقدر يرفع الشعار أو يغيّره.')}</p>
+          )}
         </>
       )}
     </main>

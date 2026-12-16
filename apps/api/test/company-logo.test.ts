@@ -67,8 +67,10 @@ test('L3 a verified company shows its logo on a listed job, never on a confident
   assert.equal((await getAs(`/public/jobs/${OPEN}/logo`)).status, 404); // no logo yet
   assert.equal((await put('ownerA', PNG)).status, 200);
   assert.equal(stored.size, 1);
-  const mine = (await (await getAs('/employer/company/logo', 'recruiterA')).json()) as { has_logo: boolean; verified: boolean };
-  assert.deepEqual(mine, { has_logo: true, verified: true });
+  const mine = (await (await getAs('/employer/company/logo', 'recruiterA')).json()) as { has_logo: boolean; verified: boolean; can_edit: boolean };
+  assert.deepEqual(mine, { has_logo: true, verified: true, can_edit: false });
+  const owner = (await (await getAs('/employer/company/logo', 'ownerA')).json()) as { can_edit: boolean };
+  assert.equal(owner.can_edit, true);
   const list = (await (await getAs('/public/jobs')).json()) as { items: Array<{ id: string; has_logo: boolean }> };
   assert.equal(list.items.find((j) => j.id === OPEN)?.has_logo, true);
   assert.equal(list.items.find((j) => j.id === CONF)?.has_logo, false);

@@ -1643,3 +1643,29 @@ html body fieldset.choices .check:has(input:focus-visible) {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
+
+/* ---------- reminder to add the company logo ---------- */
+html body .logo-reminder {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius);
+  background: var(--warn-soft);
+  border: 1px solid color-mix(in srgb, var(--c4) 50%, transparent);
+  font-weight: 600;
+}
+html body .logo-reminder .button {
+  margin-inline-start: auto;
+}
+html body .logo-reminder-icon {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 50%;
+  background: var(--grad-warm);
+  color: #fff;
+  animation: check-pop 0.5s ease both;
+}

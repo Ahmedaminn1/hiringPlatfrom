@@ -1366,7 +1366,7 @@ createServer(async (req, res) => {
         st.logo = false;
         return res.end('{"has_logo":false}');
       }
-      return res.end(JSON.stringify({ has_logo: Boolean(st.logo), verified: true }));
+      return res.end(JSON.stringify({ has_logo: Boolean(st.logo), verified: true, can_edit: true }));
     }
     if (path === '/v1/employer/company/logo/file') {
       if (!st.logo) return problem(res, 404, 'not_found', 'مش موجود.');
