@@ -1,3 +1,4 @@
+import type { Mailer } from '../shared/mailer.js';
 import { z, type ZodTypeAny } from 'zod';
 import type { ActorKind, Claims } from '../auth/jwt.js';
 import type { SmsSender } from '../auth/otp.js';
@@ -18,6 +19,8 @@ export interface ModuleDeps {
   alertsSecret?: string;
   /** Uploaded files; absent where there is no bucket. */
   files?: FileStore;
+  /** Email; absent where no provider is set up. */
+  mailer?: Mailer;
 }
 
 export type ClaimsOf<K extends ActorKind> = Extract<Claims, { actor_kind: K }>;

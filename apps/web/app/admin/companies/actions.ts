@@ -11,7 +11,7 @@ export interface CreateCompanyState {
   /** Which field to mark. */
   field?: 'name' | 'owner_name' | 'owner_email';
   /** The setup link is a credential: it is answered to this form only, never put in an address or a cookie. */
-  created?: { name: string; email: string; link: string; expires: string };
+  created?: { name: string; email: string; link: string; expires: string; emailed: boolean };
 }
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -34,7 +34,16 @@ export async function createCompanyAction(_prev: CreateCompanyState, form: FormD
       { name, owner_name, owner_email, ...(industry ? { industry } : {}), ...(lead_id ? { lead_id } : {}) },
       token,
     );
-    if (r.ok) return { created: { name, email: owner_email, link: r.data.setup_link, expires: r.data.setup_link_expires_at } };
+    if (r.ok)
+      return {
+        created: {
+          name,
+          email: owner_email,
+          link: r.data.setup_link,
+          expires: r.data.setup_link_expires_at,
+          emailed: r.data.emailed === true,
+        },
+      };
     if (r.problem.status === 401) redirect(`/admin/session/refresh?next=${encodeURIComponent(HERE)}`);
     return { error: r.problem.message_ar, field: r.problem.code === 'email_taken' ? 'owner_email' : undefined };
   } catch (e) {

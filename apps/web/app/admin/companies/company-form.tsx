@@ -1,6 +1,7 @@
 'use client';
 
 import { useActionState } from 'react';
+import { SetupLinkResult } from '../../setup-link-result';
 import { keepFields } from '../../../lib/keep-fields';
 import { dateTimeLabel } from '../../../lib/labels';
 import { createCompanyAction, type CreateCompanyState } from './actions';
@@ -19,13 +20,16 @@ export function CompanyForm({ prefill }: { prefill: Prefill }) {
   const [state, action, pending] = useActionState<CreateCompanyState, FormData>(createCompanyAction, {});
 
   if (state.created) {
-    const { name, email, link, expires } = state.created;
+    const { name, email, link, expires, emailed } = state.created;
     return (
       <section className="notice" aria-label={t('الشركة اتعملت')}>
         <p role="status">{t('اتعملت «{name}».', { name })}</p>
-        <label htmlFor="setup-link">{t('لينك عمل الباسورد — ابعته لـ {email} بس', { email })}</label>
-        <input id="setup-link" className="link-box" type="text" readOnly dir="ltr" value={link} onFocus={(e) => e.target.select()} />
-        <p>{t('انسخه دلوقتي: مش هيظهر تاني. بيشتغل مرة واحدة لحد {date}.', { date: dateTimeLabel(expires, loc) ?? '' })}</p>
+        <SetupLinkResult id="setup-link" email={email} link={link} emailed={emailed} />
+        <p className="hint">
+          {t(emailed ? 'اللينك بيشتغل مرة واحدة لحد {date}.' : 'انسخه دلوقتي: مش هيظهر تاني. بيشتغل مرة واحدة لحد {date}.', {
+            date: dateTimeLabel(expires, loc) ?? '',
+          })}
+        </p>
         {/* A full load, so the form starts empty and the link is gone. */}
         <a className="button secondary" href="/admin/companies">
           {t('شركة تانية')}

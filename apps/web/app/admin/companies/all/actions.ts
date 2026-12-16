@@ -43,6 +43,7 @@ export interface LinkState {
   error?: string;
   /** A credential: answered to this form only, never put in an address or a cookie. */
   link?: string;
+  emailed?: boolean;
 }
 
 export async function setupLinkAction(_prev: LinkState, form: FormData): Promise<LinkState> {
@@ -50,7 +51,7 @@ export async function setupLinkAction(_prev: LinkState, form: FormData): Promise
   const token = await requireAdminToken(HERE);
   try {
     const r = await newSetupLink(text(form, 'staff_id'), token);
-    if (r.ok) return { link: r.data.setup_link };
+    if (r.ok) return { link: r.data.setup_link, emailed: r.data.emailed === true };
     if (r.problem.status === 401) redirect(`/admin/session/refresh?next=${encodeURIComponent(HERE)}`);
     return { error: r.problem.message_ar };
   } catch (e) {

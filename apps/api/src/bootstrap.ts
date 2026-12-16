@@ -2,6 +2,7 @@ import type { AppOptions } from './app.js';
 import { createSmsSender } from './auth/sms.js';
 import { parseTotpKey } from './auth/totp.js';
 import type { Env } from './config/env.js';
+import { createMailer } from './shared/mailer.js';
 
 /**
  * The app's options from a validated environment. Node (main.ts) and Workers (worker.ts) differ only in how they reach the
@@ -17,6 +18,8 @@ export function appOptionsFromEnv(env: Env, runtime: Pick<AppOptions, 'db' | 'cl
     sms: createSmsSender(env),
     totpKey: env.TOTP_ENC_KEY ? parseTotpKey(env.TOTP_ENC_KEY) : undefined,
     expectedEnv: env.APP_ENV,
+    // Only a real provider: the screens say "we emailed it" when the mailer accepts.
+    mailer: env.EMAIL_PROVIDER === 'resend' ? createMailer(env) : undefined,
     // Local default: the web app's dev server. Production must set it (config/env.ts).
     webBaseUrl: env.WEB_BASE_URL ?? 'http://localhost:3001',
   };

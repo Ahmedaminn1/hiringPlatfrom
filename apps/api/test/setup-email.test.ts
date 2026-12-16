@@ -1,0 +1,31 @@
+// The staff password link by email: what is in it, and that a failing provider never breaks the request.
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import type { Email } from '../src/shared/mailer.js';
+import { sendSetupEmail, setupEmail } from '../src/shared/setup-email.js';
+import { noopLogger } from '../src/types.js';
+
+const link = 'https://jobs.test/staff/setup/synthetic';
+
+test('SE1 the email carries the link and escapes names', () => {
+  const m = setupEmail({ name: '<b>x</b>', company: 'A & B', link });
+  assert.ok(m.text.includes(link));
+  assert.ok(m.html.includes(`href="${link}"`));
+  assert.ok(m.html.includes('&lt;b&gt;x&lt;/b&gt;'));
+  assert.ok(!m.html.includes('<b>x</b>'));
+  assert.ok(m.html.includes('A &amp; B'));
+});
+
+test('SE2 true only when the provider accepts; never throws', async () => {
+  const sent: Email[] = [];
+  const ok = { send: async (m: Email) => void sent.push(m) };
+  assert.equal(await sendSetupEmail(ok, noopLogger, 'owner@example.test', { link }), true);
+  assert.equal(sent[0]?.to, 'owner@example.test');
+  const down = {
+    send: async () => {
+      throw new Error('mail_provider_status_500');
+    },
+  };
+  assert.equal(await sendSetupEmail(down, noopLogger, 'owner@example.test', { link }), false);
+  assert.equal(await sendSetupEmail(undefined, noopLogger, 'owner@example.test', { link }), false);
+});
