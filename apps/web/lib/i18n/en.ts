@@ -1662,6 +1662,8 @@ export const EN: Record<string, string> = {
   'لينك المقابلة (للمقابلة الأونلاين)': 'Interview link (for an online interview)',
   'اللبس المطلوب (اختياري)': 'Dress code (optional)',
   'مش محدد': 'Not specified',
+  'للمقابلة الأونلاين اختار المنصة واكتب لينك المقابلة (يبدأ بـ https://).':
+    'For an online interview, choose the platform and write the interview link (starting with https://).',
   'اتنشرت النهارده': 'Posted today',
   'اتنشرت امبارح': 'Posted yesterday',
   'اتنشرت من {n} يوم': 'Posted {n} days ago',
