@@ -1648,6 +1648,9 @@ export const EN: Record<string, string> = {
     'Monthly figures in EGP from public web pages; they differ between sources. For guidance only, not job offers. Last reviewed: December 2026.',
   المصدر: 'Source',
   المجال: 'Field',
+  'صاحب الشركة بس هو اللي يقدر يرفع الشعار أو يغيّره.': 'Only the company owner can add or change the logo.',
+  'ارفع شعارك': 'Add your logo',
+  'ارفع شعار شركتك عشان يظهر على إعلاناتك.': 'Add your company logo so it shows on your ads.',
   مرفوعة: 'Uploaded',
   'صورة مربعة وواضحة أحسن حاجة. صاحب الشركة بس هو اللي يقدر يغيّره.':
     'A clear square picture works best. Only the company owner can change it.',

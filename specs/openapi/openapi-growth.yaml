@@ -334,7 +334,7 @@ paths:
       operationId: getMyCompanyLogo
       summary: هل للشركة شعار، وهل بيظهر للناس (الشركة موثّقة)
       x-roles: [company_owner, recruiter, dept_manager]
-      responses: { '200': { description: OK, content: { application/json: { schema: { type: object, required: [has_logo, verified], properties: { has_logo: { type: boolean }, verified: { type: boolean } } } } } } }
+      responses: { '200': { description: OK, content: { application/json: { schema: { type: object, required: [has_logo, verified, can_edit], properties: { has_logo: { type: boolean }, verified: { type: boolean }, can_edit: { type: boolean, description: 'true لصاحب الشركة بس (هو اللي يرفع الشعار)' } } } } } } }
     put:
       tags: [verification]
       operationId: setMyCompanyLogo

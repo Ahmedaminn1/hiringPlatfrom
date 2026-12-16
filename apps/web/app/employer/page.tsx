@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ApiError } from '../../lib/api';
-import { listCompanyJobs, unwrapForCompanyPage, type CompanyJob } from '../../lib/company';
+import { getMyLogo, listCompanyJobs, unwrapForCompanyPage, type CompanyJob } from '../../lib/company';
 import { EMPLOYER_PROBLEMS } from '../../lib/employer-problems';
 import { jobStatusLabel, numberLabel } from '../../lib/labels';
 import { requireStaffToken } from '../../lib/staff-session';
@@ -30,12 +30,28 @@ export default async function EmployerJobs({ searchParams }: { searchParams: Pro
     if (!(e instanceof ApiError)) throw e;
     console.error(JSON.stringify({ event: 'company_jobs_load_failed', reason: e.message, status: e.status }));
   }
+  // The owner is reminded once, until the company has a logo. A failure here only hides the reminder.
+  const needsLogo = await getMyLogo(token).then(
+    (logo) => logo.ok && logo.data.can_edit && !logo.data.has_logo,
+    () => false,
+  );
   const problemKey = typeof sp.problem === 'string' ? EMPLOYER_PROBLEMS[sp.problem] : undefined;
   const problem = problemKey ? t(problemKey) : undefined;
 
   return (
     <main>
       <h1>{t('وظايف الشركة')}</h1>
+      {needsLogo ? (
+        <p className="logo-reminder">
+          <span className="logo-reminder-icon" aria-hidden="true">
+            ★
+          </span>
+          <span>{t('ارفع شعار شركتك عشان يظهر على إعلاناتك.')}</span>
+          <Link className="button" href="/employer/logo">
+            {t('ارفع شعارك')}
+          </Link>
+        </p>
+      ) : null}
       {problem ? (
         <p className="error" role="alert">
           {problem}
