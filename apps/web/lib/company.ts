@@ -269,6 +269,19 @@ export const getMyLogo = (token: string) =>
 export const setMyLogo = (form: FormData, token: string) =>
   call<{ has_logo: boolean }>('/v1/employer/company/logo', { method: 'PUT', token, form });
 export const removeMyLogo = (token: string) => call<{ has_logo: boolean }>('/v1/employer/company/logo', { method: 'DELETE', token });
+export interface CompanyContact {
+  phone: string | null;
+  email: string | null;
+  address: string | null;
+  lat: number | null;
+  lng: number | null;
+  can_edit: boolean;
+}
+export const getMyContact = (token: string) => call<CompanyContact>('/v1/employer/company/contact', { token });
+export const setMyContact = (
+  body: { phone: string; email: string; address: string; lat: number | null; lng: number | null },
+  token: string,
+) => call<{ saved: boolean }>('/v1/employer/company/contact', { method: 'PUT', token, body });
 export const getVerification = (token: string) => call<VerificationState>('/v1/employer/verification', { token });
 export const uploadDocument = (form: FormData, token: string) =>
   call<{ id: string }>('/v1/employer/verification/documents', { method: 'POST', token, form });

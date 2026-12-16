@@ -2196,3 +2196,42 @@ html body form.form h2.step-title {
   border-block-end: 2px solid var(--line);
   color: var(--ink);
 }
+
+/* ---------- company map ---------- */
+html body .map-wrap {
+  display: grid;
+  gap: 0.6rem;
+  margin-block: 0.6rem;
+}
+html body .map-box {
+  inline-size: 100%;
+  block-size: 18rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  z-index: 0;
+}
+html body .map-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+html body .map-pin span {
+  display: block;
+  inline-size: 28px;
+  block-size: 28px;
+  border-radius: 50% 50% 50% 0;
+  background: var(--brand);
+  border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
+  transform: rotate(-45deg);
+}
+html body .wide-field {
+  grid-column: 1 / -1;
+}
+html body section[aria-labelledby='contact'] dd a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+}

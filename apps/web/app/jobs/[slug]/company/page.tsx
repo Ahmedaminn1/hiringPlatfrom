@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CompanyAvatar } from '../../../company-avatar';
+import { CompanyContact } from '../../../company-contact';
 import { getCompanyOfJob, getPublicJob, type CompanyPage } from '../../../../lib/candidate';
 import { ApiError } from '../../../../lib/api';
 import { daysSince, employmentLabel, numberLabel, salaryLabel, workplaceLabel } from '../../../../lib/labels';
@@ -68,6 +69,7 @@ export default async function CompanyPublicPage({ params }: { params: Promise<{ 
           </div>
         </div>
       </section>
+      <CompanyContact contact={page.contact} t={t} />
       <section className="panel" aria-labelledby="open">
         <h2 id="open">{t('الوظايف المفتوحة ({n})', { n: numberLabel(page.open_jobs, loc) })}</h2>
         <ul className="jobs" aria-label={t('الوظايف المفتوحة')}>

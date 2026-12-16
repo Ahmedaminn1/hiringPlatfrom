@@ -1,0 +1,48 @@
+'use server';
+
+import { revalidatePath } from 'next/cache';
+import { redirect } from 'next/navigation';
+import { ApiError } from '../../../lib/api';
+import { setMyContact } from '../../../lib/company';
+import { requireStaffToken } from '../../../lib/staff-session';
+import { getT } from '../../../lib/i18n/server';
+
+export interface ContactState {
+  done?: boolean;
+  error?: string;
+}
+
+const HERE = '/employer/contact';
+
+const num = (v: FormDataEntryValue | null): number | null => {
+  const s = String(v ?? '').trim();
+  if (!s) return null;
+  const n = Number(s);
+  return Number.isFinite(n) ? n : null;
+};
+
+export async function saveContactAction(_prev: ContactState, form: FormData): Promise<ContactState> {
+  const t = await getT();
+  const token = await requireStaffToken(HERE);
+  const phone = String(form.get('phone') ?? '').trim();
+  const email = String(form.get('email') ?? '').trim();
+  const address = String(form.get('address') ?? '').trim();
+  const lat = num(form.get('lat'));
+  const lng = num(form.get('lng'));
+  if (phone && !/^\+?[0-9 ()-]{7,20}$/.test(phone)) return { error: t('رقم الموبايل مش مظبوط. اكتب أرقام بس (ينفع + في الأول).') };
+  if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { error: t('الإيميل مش مظبوط.') };
+  if (address.length > 300) return { error: t('العنوان طويل (300 حرف بالكتير).') };
+  try {
+    const r = await setMyContact({ phone, email, address, lat, lng }, token);
+    if (!r.ok) {
+      if (r.problem.status === 401) redirect(`/employer/session/refresh?next=${encodeURIComponent(HERE)}`);
+      if (r.problem.status === 403) return { error: t('صاحب الشركة بس هو اللي يقدر يغيّر البيانات دي.') };
+      return { error: r.problem.message_ar };
+    }
+  } catch (e) {
+    if (e instanceof ApiError) return { error: t('مقدرناش نحفظ البيانات دلوقتي. جرّب تاني بعد شوية.') };
+    throw e;
+  }
+  revalidatePath(HERE);
+  return { done: true };
+}

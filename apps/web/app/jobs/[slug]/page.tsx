@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { CompanyAvatar } from '../../company-avatar';
 import { SaveButton } from '../../save-button';
 import { ShareButtons } from '../../share-buttons';
+import { CompanyContact } from '../../company-contact';
 import { savedAmong } from '../../../lib/saved-jobs';
 import { accessTokenOrNull } from '../../../lib/session';
 import { notFound } from 'next/navigation';
@@ -135,6 +136,7 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
               <p className="prose">{job.description}</p>
             </section>
           ) : null}
+          <CompanyContact contact={job.company_contact} t={t} />
           {similar.length > 0 ? (
             <section className="panel" aria-labelledby="similar">
               <h2 id="similar">{t('وظايف مشابهة')}</h2>

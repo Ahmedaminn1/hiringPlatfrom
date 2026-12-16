@@ -45,3 +45,23 @@ export const VerificationDecisionInput = z
   })
   .strict();
 export type VerificationDecisionInput = z.infer<typeof VerificationDecisionInput>;
+
+const optionalText = (max: number) => z.string().trim().max(max).optional();
+
+/** The company's contact details and map point. Phone and email are optional; the point needs both numbers or neither. */
+export const CompanyContactInput = z
+  .object({
+    phone: z
+      .string()
+      .trim()
+      .regex(/^\+?[0-9 ()-]{7,20}$/)
+      .or(z.literal(''))
+      .optional(),
+    email: z.string().trim().max(200).email().or(z.literal('')).optional(),
+    address: optionalText(300),
+    lat: z.number().min(21.5).max(32).nullable().optional(),
+    lng: z.number().min(24.5).max(37).nullable().optional(),
+  })
+  .strict()
+  .refine((v) => (v.lat == null) === (v.lng == null), { message: 'lat and lng come together', path: ['lat'] });
+export type CompanyContactInput = z.infer<typeof CompanyContactInput>;

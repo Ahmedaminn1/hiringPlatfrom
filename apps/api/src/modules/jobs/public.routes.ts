@@ -27,10 +27,12 @@ export function registerPublicJobRoutes(app: Router, { db, webBaseUrl }: ModuleD
         if (row === null) throw fail((await repo.gone(slug)) ? 'job_gone' : 'not_found');
         const applicants = (await repo.applicantCounts([row.id])).get(row.id) ?? 0;
         const has_logo = (await repo.logoJobs([row.id])).has(row.id);
+        const company_contact = await repo.contactOfJob(row.id);
         return {
           ...presentPublicJob(row.id, row),
           applicants,
           has_logo,
+          company_contact,
           job_posting_jsonld: jobPosting(row, `${webBaseUrl}/jobs/${row.slug}`),
           fit_hint: null,
         };
@@ -57,6 +59,7 @@ export function registerPublicJobRoutes(app: Router, { db, webBaseUrl }: ModuleD
           typical_response_days: company.avg_response_days,
           open_jobs: company.open_jobs,
           has_logo: logos.has(id),
+          contact: await repo.contactOfJob(id),
           jobs: rows.map((r) => ({ ...presentPublicJob(r.id, r), applicants: counts.get(r.id) ?? 0, has_logo: logos.has(r.id) })),
         };
       }),

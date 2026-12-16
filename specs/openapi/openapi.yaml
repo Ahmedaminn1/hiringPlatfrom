@@ -100,6 +100,7 @@ paths:
                   - $ref: '#/components/schemas/PublicJob'
                   - type: object
                     properties:
+                      company_contact: { type: [object, 'null'], description: 'بيانات تواصل الشركة وموقعها (لو كتبتهم ومش وظيفة سرية)', properties: { phone: { type: [string, 'null'] }, email: { type: [string, 'null'] }, address: { type: [string, 'null'] }, lat: { type: [number, 'null'] }, lng: { type: [number, 'null'] } } }
                       job_posting_jsonld: { type: [object, 'null'], description: 'schema.org JobPosting؛ null للشركة السرية لو مش مطابقة لمتطلبات جوجل' }
                       fit_hint: { $ref: '#/components/schemas/FitHint' }
         '404': { $ref: '#/components/responses/NotFound' }
@@ -138,6 +139,7 @@ paths:
                   typical_response_days: { type: [number, 'null'] }
                   open_jobs: { type: integer, minimum: 0 }
                   has_logo: { type: boolean }
+                  contact: { type: [object, 'null'], description: 'بيانات تواصل الشركة وموقعها (لو كتبتهم ومش وظيفة سرية)', properties: { phone: { type: [string, 'null'] }, email: { type: [string, 'null'] }, address: { type: [string, 'null'] }, lat: { type: [number, 'null'] }, lng: { type: [number, 'null'] } } }
                   jobs: { type: array, items: { $ref: '#/components/schemas/PublicJob' } }
         '404': { $ref: '#/components/responses/NotFound' }
   /public/company-leads:
