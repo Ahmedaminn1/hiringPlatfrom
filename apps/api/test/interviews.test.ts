@@ -270,3 +270,32 @@ test('I14 no absence costs quota: the candidate’s weekly quota is untouched by
   assert.equal(q.json().used, quotaBefore);
   assert.ok(quotaBefore >= 0);
 });
+
+test('I15 an interview is online (platform and https link) or offline (a place), with an optional dress code', async () => {
+  const list = async () => (await call('GET', `/company/applications/${APP1}/interviews`, 'ownerA')).json() as Array<{ id: string; status: string }>;
+  for (const i of await list()) {
+    if (['proposed', 'confirmed', 'reschedule_requested'].includes(i.status)) await call('POST', `/company/interviews/${i.id}/cancel`, 'ownerA', {});
+  }
+  const bad = [
+    { slots: [slot(48)], mode: 'online' }, // no platform, no link
+    { slots: [slot(48)], mode: 'online', platform: 'zoom' }, // no link
+    { slots: [slot(48)], mode: 'online', platform: 'zoom', meeting_link: 'http://zoom.us/j/1' }, // not https
+    { slots: [slot(48)], mode: 'online', platform: 'skype', meeting_link: 'https://x.test/1' },
+    { slots: [slot(48)], mode: 'offline' }, // no place
+    { slots: [slot(48)], location: 'x', dress_code: 'pyjamas' },
+  ];
+  for (const b of bad) assert.equal((await propose('ownerA', APP1, b)).statusCode, 400, JSON.stringify(b));
+  const ok = await propose('ownerA', APP1, {
+    slots: [slot(48)],
+    mode: 'online',
+    platform: 'google_meet',
+    meeting_link: 'https://meet.google.com/abc-defg-hij',
+    dress_code: 'semi_formal',
+  });
+  assert.equal(ok.statusCode, 201, ok.body);
+  const row = (await list()).find((i) => i.status === 'proposed') as unknown as Record<string, unknown>;
+  assert.equal(row.mode, 'online');
+  assert.equal(row.platform, 'google_meet');
+  assert.equal(row.meeting_link, 'https://meet.google.com/abc-defg-hij');
+  assert.equal(row.dress_code, 'semi_formal');
+});

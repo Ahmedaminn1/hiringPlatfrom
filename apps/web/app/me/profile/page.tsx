@@ -18,6 +18,7 @@ import { CvBox } from './cv-box';
 import { JobAlertsBox } from './job-alerts-box';
 import { getJobAlerts } from '../../../lib/job-alerts';
 import { ProfileForm } from './profile-form';
+import { InterviewDetails } from '../../interview-details';
 import { msg } from '../../../lib/i18n/lang';
 import { getLangAndT } from '../../../lib/i18n/server';
 
@@ -257,10 +258,7 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
                   <h2 id={`iv-${iv.id}`}>{t('مقابلة: {title}', { title: iv.job_title })}</h2>
                   <p className="company">{iv.company_name}</p>
                   <dl className="facts-list">
-                    <div>
-                      <dt>{t('المكان')}</dt>
-                      <dd>{iv.location}</dd>
-                    </div>
+                    <InterviewDetails iv={iv} t={t} />
                     {iv.status === 'confirmed' && iv.scheduled ? (
                       <div>
                         <dt>{t('الميعاد المتأكد')}</dt>

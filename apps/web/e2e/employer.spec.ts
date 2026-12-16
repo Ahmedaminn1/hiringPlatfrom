@@ -362,6 +362,16 @@ test.describe('E21-E25 interviews and decisions', () => {
     await expect(page.getByText('المكان: مكتب الشركة، المعادي')).toBeVisible();
     await expect(page.getByText('اقترح مواعيد مقابلة')).toHaveCount(0); // one open interview at a time
   });
+  test('E21b an online interview needs a platform and an https link; the dress code is offered', async ({ page }) => {
+    await signIn(page);
+    await page.goto(`/employer/applications/${app(9)}`);
+    await page.getByText('اقترح مواعيد مقابلة').click();
+    await page.getByLabel('بداية الميعاد 1').fill('2027-06-01T10:00');
+    await page.getByLabel('أونلاين', { exact: true }).check();
+    await page.getByLabel('اللبس المطلوب').selectOption('semi_formal');
+    await page.getByRole('button', { name: 'ابعت المواعيد' }).click();
+    await expect(page.locator('p.error')).toContainText('اختار المنصة واكتب لينك المقابلة');
+  });
   test('E22 bad slots are explained before sending: past, over a day, no place', async ({ page }) => {
     await signIn(page);
     await page.goto(`/employer/applications/${app(9)}`);

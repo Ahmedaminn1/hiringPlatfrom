@@ -309,3 +309,18 @@ export function daysSince(iso: string | null | undefined, now: number = Date.now
   const ms = now - new Date(iso).getTime();
   return Number.isFinite(ms) ? Math.max(0, Math.floor(ms / 86_400_000)) : null;
 }
+
+const INTERVIEW_PLATFORM: Record<string, string> = {
+  zoom: 'Zoom',
+  teams: 'Microsoft Teams',
+  google_meet: 'Google Meet',
+  other: 'منصة تانية',
+};
+export const interviewPlatformLabel = (c: string): string => INTERVIEW_PLATFORM[c] ?? c;
+
+const DRESS_CODE: Record<string, string> = {
+  formal: 'رسمي (Formal)',
+  semi_formal: 'شبه رسمي (Semi-formal)',
+  casual: 'كاجوال (Casual)',
+};
+export const dressCodeLabel = (c: string): string => DRESS_CODE[c] ?? c;

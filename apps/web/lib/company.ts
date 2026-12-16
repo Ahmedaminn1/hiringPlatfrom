@@ -181,6 +181,10 @@ export interface CompanyInterview {
   id: string;
   status: InterviewStatus;
   location: string | null;
+  mode?: 'online' | 'offline';
+  platform?: string | null;
+  meeting_link?: string | null;
+  dress_code?: string | null;
   slots: { start: string; end: string }[];
   scheduled: { start: string; end: string } | null;
   confirm_deadline: string | null;
@@ -191,7 +195,15 @@ export const listApplicationInterviews = (id: string, token: string) =>
 export const proposeInterview = (
   id: string,
   token: string,
-  body: { slots: { start: string; end: string }[]; location: string; confirm_deadline?: string },
+  body: {
+    slots: { start: string; end: string }[];
+    location?: string;
+    mode?: 'online' | 'offline';
+    platform?: string;
+    meeting_link?: string;
+    dress_code?: string;
+    confirm_deadline?: string;
+  },
 ) =>
   call<{ interview_id: string; status: 'proposed'; link_expires_at: string; sms: 'sent' | 'failed' | 'in_app' }>(
     `/v1/company/applications/${encodeURIComponent(id)}/interviews`,

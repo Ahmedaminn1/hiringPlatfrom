@@ -1296,7 +1296,11 @@ paths:
               additionalProperties: false
               properties:
                 slots: { type: array, minItems: 1, maxItems: 6, description: 'مواعيد جاية، كل واحد 24 ساعة بالكتير، من غير تكرار', items: { type: object, required: [start, end], properties: { start: { type: string, format: date-time }, end: { type: string, format: date-time } } } }
-                location: { type: string, minLength: 1, maxLength: 300 }
+                location: { type: string, maxLength: 300, description: 'مطلوب لو أوفلاين (مقر الشركة أو العنوان)' }
+                mode: { type: string, enum: [online, offline], default: offline }
+                platform: { type: string, enum: [zoom, teams, google_meet, other], description: 'مطلوبة لو أونلاين' }
+                meeting_link: { type: string, maxLength: 500, pattern: '^https://\\S+$', description: 'لينك المقابلة الأونلاين، مطلوب لو أونلاين' }
+                dress_code: { type: string, enum: [formal, semi_formal, casual], description: 'شرط اللبس' }
                 confirm_deadline: { type: string, format: date-time, description: قبل أول ميعاد }
       responses:
         '201':
@@ -2229,6 +2233,10 @@ components:
         job_title: { type: string }
         company_name: { type: string }
         location: { type: string }
+        mode: { type: string, enum: [online, offline] }
+        platform: { type: [string, 'null'], enum: [zoom, teams, google_meet, other, null] }
+        meeting_link: { type: [string, 'null'] }
+        dress_code: { type: [string, 'null'], enum: [formal, semi_formal, casual, null] }
         status: { $ref: '#/components/schemas/InterviewStatus' }
         slots: { type: array, items: { $ref: '#/components/schemas/TimeSlot' } }
         scheduled: { oneOf: [ { $ref: '#/components/schemas/TimeSlot' }, { type: 'null' } ] }
@@ -2266,6 +2274,10 @@ components:
         id: { type: string, format: uuid }
         status: { $ref: '#/components/schemas/InterviewStatus' }
         location: { type: [string, 'null'] }
+        mode: { type: string, enum: [online, offline] }
+        platform: { type: [string, 'null'] }
+        meeting_link: { type: [string, 'null'] }
+        dress_code: { type: [string, 'null'] }
         slots: { type: array, items: { $ref: '#/components/schemas/TimeSlot' } }
         scheduled: { oneOf: [ { $ref: '#/components/schemas/TimeSlot' }, { type: 'null' } ] }
         confirm_deadline: { type: [string, 'null'], format: date-time }
