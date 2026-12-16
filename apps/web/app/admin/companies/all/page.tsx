@@ -55,6 +55,29 @@ function PlanSelect({ id, plans }: { id: string; plans: Plan[] }) {
   );
 }
 
+/** A company may upload the same paper again: the newest of each kind first, the earlier ones folded away. */
+function newestByType(documents: CompanyDocument[]) {
+  const sorted = [...documents].sort((a, b) => b.created_at.localeCompare(a.created_at));
+  const latest = sorted.filter((d, i) => sorted.findIndex((x) => x.doc_type === d.doc_type) === i);
+  return { latest, older: sorted.filter((d) => !latest.includes(d)) };
+}
+
+async function DocumentButton({ d }: { d: CompanyDocument }) {
+  const loc = await getLangAndT();
+  const { t } = loc;
+  return (
+    <form action={`/admin/companies/documents/${d.id}`} method="post" className="form">
+      <button className="button secondary" type="submit">
+        {t('نزّل {type} — {status} — {date}', {
+          type: t(DOCUMENT_TYPES[d.doc_type] ?? d.doc_type),
+          status: t(DOCUMENT_STATUS[d.status] ?? d.status),
+          date: dateLabel(d.created_at, loc) ?? '',
+        })}
+      </button>
+    </form>
+  );
+}
+
 async function Verification({ c, documents }: { c: AdminCompany; documents: CompanyDocument[] }) {
   const loc = await getLangAndT();
   const { t } = loc;
@@ -62,17 +85,17 @@ async function Verification({ c, documents }: { c: AdminCompany; documents: Comp
     <details className="withdraw">
       <summary>{msg('مراجعة التوثيق')}</summary>
       {documents.length === 0 ? <p className="hint">{msg('مفيش مستندات.')}</p> : null}
-      {documents.map((d) => (
-        <form key={d.id} action={`/admin/companies/documents/${d.id}`} method="post" className="form">
-          <button className="button secondary" type="submit">
-            {t('نزّل {type} — {status} — {date}', {
-              type: t(DOCUMENT_TYPES[d.doc_type] ?? d.doc_type),
-              status: t(DOCUMENT_STATUS[d.status] ?? d.status),
-              date: dateLabel(d.created_at, loc) ?? '',
-            })}
-          </button>
-        </form>
+      {newestByType(documents).latest.map((d) => (
+        <DocumentButton key={d.id} d={d} />
       ))}
+      {newestByType(documents).older.length > 0 ? (
+        <details className="older-docs">
+          <summary>{t('نسخ أقدم ({n})', { n: newestByType(documents).older.length })}</summary>
+          {newestByType(documents).older.map((d) => (
+            <DocumentButton key={d.id} d={d} />
+          ))}
+        </details>
+      ) : null}
       <form action={callAction} className="form">
         <input type="hidden" name="id" value={c.id} />
         <label htmlFor={`ph-${c.id}`}>{msg('الرقم اللي اتصلت بيه')}</label>

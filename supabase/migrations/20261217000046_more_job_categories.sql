@@ -1,0 +1,25 @@
+-- تخصصات أكتر. القيمة الجديدة في الـ enum ماينفعش تتستخدم في نفس الـ transaction، فالبيانات في migration 047.
+ALTER TYPE app.job_category ADD VALUE IF NOT EXISTS 'software_development';
+ALTER TYPE app.job_category ADD VALUE IF NOT EXISTS 'it_support';
+ALTER TYPE app.job_category ADD VALUE IF NOT EXISTS 'data_analytics';
+ALTER TYPE app.job_category ADD VALUE IF NOT EXISTS 'engineering';
+ALTER TYPE app.job_category ADD VALUE IF NOT EXISTS 'construction_architecture';
+ALTER TYPE app.job_category ADD VALUE IF NOT EXISTS 'manufacturing';
+ALTER TYPE app.job_category ADD VALUE IF NOT EXISTS 'quality';
+ALTER TYPE app.job_category ADD VALUE IF NOT EXISTS 'logistics';
+ALTER TYPE app.job_category ADD VALUE IF NOT EXISTS 'purchasing';
+ALTER TYPE app.job_category ADD VALUE IF NOT EXISTS 'drivers_delivery';
+ALTER TYPE app.job_category ADD VALUE IF NOT EXISTS 'technicians';
+ALTER TYPE app.job_category ADD VALUE IF NOT EXISTS 'healthcare';
+ALTER TYPE app.job_category ADD VALUE IF NOT EXISTS 'pharmacy';
+ALTER TYPE app.job_category ADD VALUE IF NOT EXISTS 'education';
+ALTER TYPE app.job_category ADD VALUE IF NOT EXISTS 'translation';
+ALTER TYPE app.job_category ADD VALUE IF NOT EXISTS 'legal';
+ALTER TYPE app.job_category ADD VALUE IF NOT EXISTS 'finance_banking';
+ALTER TYPE app.job_category ADD VALUE IF NOT EXISTS 'real_estate';
+ALTER TYPE app.job_category ADD VALUE IF NOT EXISTS 'hospitality_tourism';
+ALTER TYPE app.job_category ADD VALUE IF NOT EXISTS 'restaurants';
+ALTER TYPE app.job_category ADD VALUE IF NOT EXISTS 'retail';
+ALTER TYPE app.job_category ADD VALUE IF NOT EXISTS 'security';
+ALTER TYPE app.job_category ADD VALUE IF NOT EXISTS 'project_management';
+ALTER TYPE app.job_category ADD VALUE IF NOT EXISTS 'beauty_fitness';

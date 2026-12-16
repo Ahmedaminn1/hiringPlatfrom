@@ -1,7 +1,7 @@
 'use client';
 
 import { msg } from '../../../lib/i18n/lang';
-import { useActionState, useEffect, useRef } from 'react';
+import { Fragment, useActionState, useEffect, useRef } from 'react';
 import { CATEGORY_LABELS, MUST_ROWS, NICE_ROWS, QUESTION_ROWS, type FormValues } from '../../../lib/job-form';
 import { keepFields } from '../../../lib/keep-fields';
 import { saveJob, type JobFormState } from './actions';
@@ -24,6 +24,17 @@ const SHIFT = [
   ['rotating', msg('ورديات متغيرة')],
 ];
 const DAYS = [msg('الأحد'), msg('الإثنين'), msg('التلات'), msg('الأربع'), msg('الخميس'), msg('الجمعة'), msg('السبت')];
+/** Every half hour of the day, plus a saved value that is not on the half hour. */
+function timeSlots(current: string): string[] {
+  const slots = Array.from({ length: 48 }, (_, i) => `${String(Math.floor(i / 2)).padStart(2, '0')}:${i % 2 ? '30' : '00'}`);
+  return current && !slots.includes(current) ? [...slots, current].sort() : slots;
+}
+/** 09:00 → 9:00 ص (the value stays 24-hour). */
+function timeLabel(slot: string, lang: string): string {
+  const [h = 0, m = 0] = slot.split(':').map(Number);
+  const half = lang === 'ar' ? (h < 12 ? 'ص' : 'م') : h < 12 ? 'AM' : 'PM';
+  return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${half}`;
+}
 const range = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
 
 export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
@@ -90,6 +101,7 @@ export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
       <textarea
         id="description"
         name="description"
+        dir="auto"
         rows={6}
         maxLength={5000}
         defaultValue={str('description')}
@@ -139,28 +151,24 @@ export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
         ))}
         <Err k="work_days" />
       </fieldset>
-      <label htmlFor="start_time">{t('من الساعة (اختياري)')}</label>
-      <input
-        id="start_time"
-        name="start_time"
-        type="text"
-        inputMode="numeric"
-        dir="ltr"
-        placeholder="09:00"
-        defaultValue={str('start_time')}
-        {...invalid('times')}
-      />
-      <label htmlFor="end_time">{t('لحد الساعة')}</label>
-      <input
-        id="end_time"
-        name="end_time"
-        type="text"
-        inputMode="numeric"
-        dir="ltr"
-        placeholder="17:00"
-        defaultValue={str('end_time')}
-        {...invalid('times')}
-      />
+      {(
+        [
+          ['start_time', msg('من الساعة (اختياري)')],
+          ['end_time', msg('لحد الساعة')],
+        ] as const
+      ).map(([name, label]) => (
+        <Fragment key={name}>
+          <label htmlFor={name}>{t(label)}</label>
+          <select id={name} name={name} defaultValue={str(name)} {...invalid('times')}>
+            <option value="">{t('من غير ميعاد ثابت')}</option>
+            {timeSlots(str(name)).map((slot) => (
+              <option key={slot} value={slot}>
+                {timeLabel(slot, loc.lang)}
+              </option>
+            ))}
+          </select>
+        </Fragment>
+      ))}
       <Err k="times" />
       <label htmlFor="weekly_hours">{t('ساعات الشغل في الأسبوع')}</label>
       <input

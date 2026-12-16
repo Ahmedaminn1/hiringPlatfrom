@@ -2273,6 +2273,57 @@ html body section[aria-labelledby='contact'] dd a {
   min-inline-size: 44px;
 }
 
+/* ---------- text written by people: each paragraph follows its own language ---------- */
+html body .prose {
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+html body .older-docs summary {
+  cursor: pointer;
+  min-block-size: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+}
+/* A long group (the specialties) reads better as wrapping pills than as one tall checklist. */
+@media (min-width: 52rem) {
+  html body .browse-filters .filter-group:has(a:nth-child(13)) > div {
+    flex-flow: row wrap;
+    gap: 0.4rem;
+    max-block-size: 22rem;
+    padding: 0.25rem;
+    overflow: hidden auto;
+    scrollbar-width: thin;
+  }
+  html body .browse-filters .filter-group:has(a:nth-child(13)) a {
+    justify-content: center;
+    margin: 0;
+    padding-inline: 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition:
+      background 0.15s ease,
+      border-color 0.15s ease,
+      transform 0.15s ease;
+  }
+  html body .browse-filters .filter-group:has(a:nth-child(13)) a::before {
+    display: none;
+  }
+  html body .browse-filters .filter-group:has(a:nth-child(13)) a:hover {
+    border-color: var(--brand);
+    transform: translateY(-1px);
+  }
+  html body .browse-filters .filter-group:has(a:nth-child(13)) a[aria-current='true'] {
+    border-color: var(--brand);
+    background: var(--brand);
+    color: var(--on-brand);
+    font-weight: 700;
+  }
+}
 /* ---------- a password link that was emailed ---------- */
 html body .sent-mail {
   font-size: 1.1rem;

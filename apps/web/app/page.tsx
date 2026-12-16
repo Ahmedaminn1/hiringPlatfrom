@@ -3,38 +3,29 @@ import { CompanyAvatar } from './company-avatar';
 import { Applicants } from './applicants';
 import { ApiError, listPublicJobs, type PublicJob } from '../lib/api';
 import { CATEGORY_LABELS } from '../lib/job-form';
-import { msg } from '../lib/i18n/lang';
 import { getLangAndT } from '../lib/i18n/server';
-import { employmentLabel, workplaceLabel } from '../lib/labels';
+import { employmentLabel, numberLabel, workplaceLabel } from '../lib/labels';
 
 export const dynamic = 'force-dynamic';
 
-/** Reference salaries from public pages, by month, in EGP. Estimates only: each row names its source. Reviewed December 2026. */
-const MARKET_SALARIES = [
-  {
-    field: msg('خدمة عملاء (مبتدئ)'),
-    range: msg('٧٬٠٠٠ – ١٠٬٠٠٠'),
-    source: 'Wuzzuf Careers',
-    href: 'https://wuzzuf.net/careers/call-center-agent-salary-in-egypt/',
-  },
-  {
-    field: msg('مبيعات (مسؤول حسابات)'),
-    range: msg('٨٬٠٠٠ – ١٥٬٠٠٠'),
-    source: 'Glassdoor',
-    href: 'https://www.glassdoor.com/Salary/WUZZUF-Egypt-Salaries-EI_IE1110405.0,6_IL.7,12_IN69.htm',
-  },
-  {
-    field: msg('تصميم (UX)'),
-    range: msg('١١٬٠٠٠ – ١٣٬٠٠٠'),
-    source: 'Glassdoor',
-    href: 'https://www.glassdoor.com/Salary/WUZZUF-Egypt-Salaries-EI_IE1110405.0,6_IL.7,12_IN69.htm',
-  },
-  {
-    field: msg('محاسبة (محاسب أول)'),
-    range: msg('متوسط ≈ ٢٨٬٥٠٠'),
-    source: 'Bayt',
-    href: 'https://www.bayt.com/en/egypt/salaries/companies/wuzzuf/',
-  },
+/**
+ * Market salaries in Egypt, monthly EGP, from two public salary guides (read December 2026). Survey estimates, not offers.
+ * Not the same basis: cvpromaker states take-home pay; mafeshsho8l states pay before tax and insurance.
+ */
+const CVPRO = { name: 'CVProMaker', href: 'https://www.cvpromaker.com/salaries/egypt' };
+const MAFESH = { name: 'mafeshsho8l', href: 'https://mafeshsho8l.com/salary-guide-egypt' };
+const MARKET_SALARIES: { title: string; junior: [number, number]; mid: [number, number]; source: typeof CVPRO }[] = [
+  { title: 'Frontend Developer', junior: [8000, 19000], mid: [15000, 34000], source: CVPRO },
+  { title: 'Backend Developer', junior: [10000, 24000], mid: [21000, 44000], source: CVPRO },
+  { title: 'Mobile Developer', junior: [9000, 20000], mid: [17000, 47000], source: CVPRO },
+  { title: 'DevOps Engineer', junior: [12000, 22000], mid: [20000, 45000], source: CVPRO },
+  { title: 'UI / UX Designer', junior: [8000, 17000], mid: [15000, 35000], source: CVPRO },
+  { title: 'Data / Analytics', junior: [10000, 20000], mid: [18000, 38000], source: CVPRO },
+  { title: 'Digital Marketing Specialist', junior: [6000, 12000], mid: [14000, 28000], source: MAFESH },
+  { title: 'Accountant', junior: [6000, 10000], mid: [12000, 22000], source: MAFESH },
+  { title: 'HR Specialist', junior: [6000, 11000], mid: [13000, 25000], source: MAFESH },
+  { title: 'Sales Representative', junior: [5000, 10000], mid: [12000, 25000], source: MAFESH },
+  { title: 'Customer Support', junior: [4500, 8000], mid: [9000, 16000], source: MAFESH },
 ];
 
 const POPULAR = ['social_media', 'content', 'design', 'sales', 'accounting', 'customer_service'];
@@ -51,8 +42,10 @@ async function latestJobs(): Promise<PublicJob[]> {
 }
 
 export default async function Home() {
-  const { t } = await getLangAndT();
+  const loc = await getLangAndT();
+  const { t } = loc;
   const jobs = await latestJobs();
+  const range = ([a, b]: [number, number]) => t('من {a} إلى {b}', { a: numberLabel(a, loc), b: numberLabel(b, loc) });
   return (
     <main className="home">
       <section className="hero">
@@ -115,25 +108,29 @@ export default async function Home() {
       <section aria-labelledby="market" className="market">
         <h2 id="market">{t('رواتب السوق في مصر (تقريبية)')}</h2>
         <p className="hint">
-          {t('أرقام شهرية بالجنيه من صفحات عامة على النت، مختلفة من مصدر للتاني. للاسترشاد بس، مش عروض شغل. آخر مراجعة: ديسمبر ٢٠٢٦.')}
+          {t('بالجنيه في الشهر، من أدلة مرتبات عامة على النت. تقديرات للاسترشاد وبتختلف من مصدر للتاني. آخر مراجعة: ديسمبر ٢٠٢٦.')}
         </p>
         <div className="market-scroll">
           <table>
             <thead>
               <tr>
-                <th scope="col">{t('المجال')}</th>
-                <th scope="col">{t('المرتب الشهري (جنيه)')}</th>
+                <th scope="col">{t('الوظيفة')}</th>
+                <th scope="col">{t('مبتدئ')}</th>
+                <th scope="col">{t('خبرة متوسطة')}</th>
                 <th scope="col">{t('المصدر')}</th>
               </tr>
             </thead>
             <tbody>
               {MARKET_SALARIES.map((r) => (
-                <tr key={r.field}>
-                  <th scope="row">{t(r.field)}</th>
-                  <td>{t(r.range)}</td>
+                <tr key={r.title}>
+                  <th scope="row">
+                    <bdi>{r.title}</bdi>
+                  </th>
+                  <td>{range(r.junior)}</td>
+                  <td>{range(r.mid)}</td>
                   <td>
-                    <a href={r.href} target="_blank" rel="noopener noreferrer">
-                      {r.source}
+                    <a href={r.source.href} target="_blank" rel="noopener noreferrer">
+                      {r.source.name}
                     </a>
                   </td>
                 </tr>
