@@ -29,7 +29,8 @@
     "db:reset": "bash scripts/local-db.sh reset",
     "db:down": "bash scripts/local-db.sh down",
     "db:psql": "bash scripts/local-db.sh psql",
-    "setup:env": "node scripts/init-local-env.mjs"
+    "setup:env": "node scripts/init-local-env.mjs",
+    "dev:preview": "node scripts/dev-preview.mjs"
   },
   "devDependencies": {
     "prettier": "3.10.2",

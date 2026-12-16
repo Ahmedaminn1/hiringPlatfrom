@@ -190,7 +190,7 @@ export default async function EmployerApplication({
               ) : (
                 <ul className="jobs">
                   {interviews.map((i) => (
-                    <li key={i.id} className="job">
+                    <li key={i.id} className="job interview-card" data-status={i.status}>
                       <p className="status">{t(interviewStatusLabel(i.status))}</p>
                       {i.scheduled ? <p>{t('الميعاد: {date}', { date: dateTimeLabel(i.scheduled.start, loc) ?? '' })}</p> : null}
                       {!i.scheduled

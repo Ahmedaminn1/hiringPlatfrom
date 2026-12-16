@@ -4,6 +4,7 @@
 //    The job answer carries fit_hint with a match_score on purpose: the candidate screens must never show it (rule C1).
 //  - Candidate state is kept per phone, so parallel tests that use different numbers never touch each other.
 //    A number ending in 9999 has used its whole weekly quota; one ending in 8888 has already applied to synthetic-1.
+import { Buffer } from 'node:buffer';
 import { randomUUID } from 'node:crypto';
 import { createServer } from 'node:http';
 import process from 'node:process';
@@ -1352,6 +1353,27 @@ createServer(async (req, res) => {
       st.sub.cancelled_at = '2026-12-09T10:00:00.000Z';
       res.statusCode = 204;
       return res.end();
+    }
+    if (path === '/v1/employer/company/logo') {
+      if (req.method === 'PUT') {
+        let raw = '';
+        for await (const chunk of req) raw += chunk.toString('latin1');
+        if (!raw.includes('PNG')) return problem(res, 422, 'file_type_not_allowed', 'الملف لازم يكون PDF أو صورة JPG أو PNG.');
+        st.logo = true;
+        return res.end('{"has_logo":true}');
+      }
+      if (req.method === 'DELETE') {
+        st.logo = false;
+        return res.end('{"has_logo":false}');
+      }
+      return res.end(JSON.stringify({ has_logo: Boolean(st.logo), verified: true }));
+    }
+    if (path === '/v1/employer/company/logo/file') {
+      if (!st.logo) return problem(res, 404, 'not_found', 'مش موجود.');
+      res.setHeader('content-type', 'image/png');
+      return res.end(
+        Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==', 'base64'),
+      );
     }
     if (path === '/v1/employer/verification' && req.method === 'GET') return res.end(JSON.stringify(st.ver));
     if (path === '/v1/employer/verification/documents') {

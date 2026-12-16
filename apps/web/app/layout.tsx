@@ -42,7 +42,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         {/* Before first paint: no saved choice means follow the device setting. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
-      <body>
+      <body suppressHydrationWarning>
         <LangProvider lang={lang}>
           <div className="masthead" aria-hidden="true">
             <span>{t('العدد الأول · القاهرة')}</span>

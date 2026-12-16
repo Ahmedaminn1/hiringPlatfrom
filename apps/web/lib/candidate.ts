@@ -92,6 +92,7 @@ export interface JobDetail {
   industry?: string | null;
   typical_response_days?: number | null;
   applicants?: number;
+  has_logo?: boolean;
   // fit_hint is deliberately not typed: the candidate screens never show a match percentage (rule C1).
 }
 export const getPublicJob = (slug: string) => call<JobDetail>(`/v1/public/jobs/${encodeURIComponent(slug)}`);

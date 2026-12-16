@@ -32,9 +32,9 @@ export default async function AuditLog({ searchParams }: { searchParams: Promise
         </section>
       ) : (
         <>
-          <ol aria-label={t('السجل')}>
+          <ol className="timeline" aria-label={t('السجل')}>
             {rows.map((r) => (
-              <li key={r.id}>
+              <li key={r.id} data-kind={r.action.split('.')[0]}>
                 {dateTimeLabel(r.at, loc)} — {auditActorLabel(r)} — {t(auditActionLabel(r.action))}
                 {r.reason ? ` — ${r.reason}` : ''}
               </li>

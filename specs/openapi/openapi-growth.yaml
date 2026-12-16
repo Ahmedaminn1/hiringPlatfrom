@@ -328,6 +328,37 @@ paths:
         required: true
         content: { multipart/form-data: { schema: { type: object, required: [doc_type, file], properties: { doc_type: { type: string, enum: [commercial_register, tax_card, other] }, file: { type: string, format: binary } } } } }
       responses: { '201': { description: اتسجّل } }
+  /employer/company/logo:
+    get:
+      tags: [verification]
+      operationId: getMyCompanyLogo
+      summary: هل للشركة شعار، وهل بيظهر للناس (الشركة موثّقة)
+      x-roles: [company_owner, recruiter, dept_manager]
+      responses: { '200': { description: OK, content: { application/json: { schema: { type: object, required: [has_logo, verified], properties: { has_logo: { type: boolean }, verified: { type: boolean } } } } } } }
+    put:
+      tags: [verification]
+      operationId: setMyCompanyLogo
+      summary: رفع شعار الشركة (PNG أو JPEG أو WebP، لحد 1 ميجا). صاحب الشركة بس
+      x-roles: [company_owner]
+      requestBody:
+        required: true
+        content: { multipart/form-data: { schema: { type: object, required: [file], properties: { file: { type: string, format: binary } } } } }
+      responses: { '200': { description: اتحفظ, content: { application/json: { schema: { type: object, required: [has_logo], properties: { has_logo: { type: boolean } } } } } } }
+    delete:
+      tags: [verification]
+      operationId: removeMyCompanyLogo
+      summary: شيل الشعار
+      x-roles: [company_owner]
+      responses: { '200': { description: اتشال, content: { application/json: { schema: { type: object, required: [has_logo], properties: { has_logo: { type: boolean } } } } } } }
+  /employer/company/logo/file:
+    get:
+      tags: [verification]
+      operationId: getMyCompanyLogoFile
+      summary: صورة شعار الشركة لفريقها (حتى قبل التوثيق)
+      x-roles: [company_owner, recruiter, dept_manager]
+      responses:
+        '200': { description: الصورة, content: { image/png: { schema: { type: string, format: binary } }, image/jpeg: { schema: { type: string, format: binary } }, image/webp: { schema: { type: string, format: binary } } } }
+        '404': { $ref: './openapi.yaml#/components/responses/NotFound' }
   /employer/verification:
     get:
       tags: [verification]

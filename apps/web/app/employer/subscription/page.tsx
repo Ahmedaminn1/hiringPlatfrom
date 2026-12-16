@@ -27,7 +27,7 @@ export default async function SubscriptionPage({ searchParams }: { searchParams:
         <Unavailable here={here} forbidden={forbidden} what={t('الاشتراك')} />
       ) : (
         <>
-          <p className="status">
+          <p className="status plan-banner">
             {s.plan.name_ar} — {t(subscriptionStatusLabel(s.status))}
             {s.founding_partner ? ` (${t('شريك مؤسس')})` : ''}
           </p>
@@ -39,7 +39,7 @@ export default async function SubscriptionPage({ searchParams }: { searchParams:
           <p>{t('الفترة بتخلص: {date}', { date: dateLabel(s.current_period_end, loc) ?? '' })}</p>
           {s.cancelled_at ? <p>{t('التجديد موقوف من {date}.', { date: dateLabel(s.cancelled_at, loc) ?? '' })}</p> : null}
           <h2>{t('حدود الباقة')}</h2>
-          <ul>
+          <ul className="limits">
             {s.plan.max_open_jobs !== undefined ? <li>{t('وظايف مفتوحة: {n}', { n: numberLabel(s.plan.max_open_jobs, loc) })}</li> : null}
             {s.plan.max_team_members !== undefined ? (
               <li>{t('أعضاء الفريق: {n}', { n: numberLabel(s.plan.max_team_members, loc) })}</li>

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { CompanyAvatar } from '../../company-avatar';
 import { notFound } from 'next/navigation';
 import { ApiError } from '../../../lib/api';
 import { getPublicJob, type JobDetail } from '../../../lib/candidate';
@@ -66,9 +67,7 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
         <div>
           <section className="panel">
             <div className="job-head">
-              <span className="avatar" aria-hidden="true">
-                {(job.company_name ?? t('شركة غير معلنة')).trim().charAt(0)}
-              </span>
+              <CompanyAvatar jobId={job.id} name={job.company_name ?? t('شركة غير معلنة')} hasLogo={job.has_logo} />
               <div>
                 <h1>{job.title}</h1>
                 <p className="company">{job.company_name ?? t('شركة غير معلنة')}</p>

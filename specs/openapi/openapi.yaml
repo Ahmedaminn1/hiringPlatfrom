@@ -101,6 +101,17 @@ paths:
                       fit_hint: { $ref: '#/components/schemas/FitHint' }
         '404': { $ref: '#/components/responses/NotFound' }
         '410': { description: الوظيفة انتهت أو اتقفلت }
+  /public/jobs/{id}/logo:
+    get:
+      tags: [public]
+      operationId: getPublicJobLogo
+      summary: شعار الشركة لوظيفة معروضة (شركة موثّقة، مش وظيفة سرية). صورة PNG أو JPEG أو WebP
+      security: []
+      x-roles: [anonymous, candidate]
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      responses:
+        '200': { description: الصورة, content: { image/png: { schema: { type: string, format: binary } }, image/jpeg: { schema: { type: string, format: binary } }, image/webp: { schema: { type: string, format: binary } } } }
+        '404': { $ref: '#/components/responses/NotFound' }
   /public/company-leads:
     post:
       tags: [public]
@@ -1873,6 +1884,7 @@ components:
         published_at: { type: string, format: date-time }
         expires_at: { type: [string, 'null'], format: date-time }
         typical_response_days: { type: [number, 'null'], description: 'من بيانات فعلية فقط؛ null = مايظهرش أي وعد' }
+        has_logo: { type: boolean, description: 'true لو الشركة موثّقة ورفعت شعار، والوظيفة مش سرية: الصورة في GET /public/jobs/{id}/logo' }
         applicants: { type: integer, minimum: 0, description: 'عدد الطلبات اللي اتبعتت على الوظيفة (رقم بس، من غير أي بيانات). موجود في قايمة الوظايف العامة وتفاصيل الوظيفة.' }
 
     FitHint:

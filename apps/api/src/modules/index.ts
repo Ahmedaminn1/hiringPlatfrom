@@ -12,7 +12,7 @@ import {
 import { registerCompanyInterviewRoutes, registerInterviewLinkRoutes } from './interviews/index.js';
 import { registerJobRoutes } from './jobs/index.js';
 import { registerSubscriptionRoutes } from './subscriptions/index.js';
-import { registerDocumentRoutes, registerTrustRoutes } from './trust-safety/index.js';
+import { registerDocumentRoutes, registerLogoRoutes, registerTrustRoutes } from './trust-safety/index.js';
 import { registerAdminRoutes, registerJobRunRoutes } from './platform/index.js';
 import { registerOrganizationRoutes } from './organizations/index.js';
 import { registerEmployeeDocumentRoutes, registerPostHireRoutes, registerProbationRoutes } from './post-hire/index.js';
@@ -38,6 +38,7 @@ export function registerModuleRoutes(app: Router, deps: ModuleDeps): void {
   registerInterviewLinkRoutes(app, deps);
   registerTrustRoutes(app, deps);
   registerDocumentRoutes(app, deps);
+  registerLogoRoutes(app, deps);
   registerJobRunRoutes(app, deps);
   registerOrganizationRoutes(app, deps);
   registerPostHireRoutes(app, deps);
