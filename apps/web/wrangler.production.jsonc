@@ -1,0 +1,16 @@
+// PRODUCTION web Worker (OpenNext). Prepared configuration only: nothing has been deployed from it.
+// Deploy only from a protected CI job with a manual approval: `pnpm cf:build` then `wrangler deploy --config wrangler.production.jsonc`.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hiring-web-prod",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // No workers.dev address: reached through wuzzafny.com once DNS is pointed at it.
+  "workers_dev": false,
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "images": { "binding": "IMAGES" },
+  // Server code reaches the API Worker through a service binding (public URL calls between Workers are refused).
+  "services": [{ "binding": "API", "service": "hiring-api-prod" }],
+  "observability": { "enabled": true, "head_sampling_rate": 1 },
+}
