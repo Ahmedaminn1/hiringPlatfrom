@@ -5,7 +5,7 @@ import { Applicants } from './applicants';
 import { ApiError, listPublicJobs, type PublicJob } from '../lib/api';
 import { CATEGORY_LABELS } from '../lib/job-form';
 import { getLangAndT } from '../lib/i18n/server';
-import { employmentLabel, numberLabel, salaryLabel, workplaceLabel } from '../lib/labels';
+import { employmentLabel, numberLabel, workplaceLabel } from '../lib/labels';
 
 export const dynamic = 'force-dynamic';
 
@@ -47,61 +47,12 @@ export default async function Home() {
   const { t } = loc;
   const jobs = await latestJobs();
   const range = ([a, b]: [number, number]) => t('من {a} إلى {b}', { a: numberLabel(a, loc), b: numberLabel(b, loc) });
-  const tickerText = (job: PublicJob) =>
-    [
-      job.title,
-      job.company_name,
-      job.city,
-      t(employmentLabel(job.employment_type)),
-      t(workplaceLabel(job.workplace)),
-      salaryLabel(job.salary),
-    ]
-      .filter(Boolean)
-      .join(' · ');
   return (
     <main className="home">
-      <div className="news-ticker" aria-label={t('أحدث الوظايف')}>
-        <strong>{t('أحدث الوظايف')}</strong>
-        <div className="news-ticker-window">
-          <div className="news-ticker-track">
-            <div className="news-ticker-items">
-              {jobs.length ? (
-                jobs.map((job) => (
-                  <Link key={job.id} href={`/jobs/${encodeURIComponent(job.slug)}`}>
-                    {tickerText(job)}
-                  </Link>
-                ))
-              ) : (
-                <Link href="/jobs">{t('شوف الوظايف')}</Link>
-              )}
-            </div>
-            <div className="news-ticker-items" aria-hidden="true">
-              {jobs.length ? jobs.map((job) => <span key={job.id}>{tickerText(job)}</span>) : <span>{t('شوف الوظايف')}</span>}
-            </div>
-          </div>
-        </div>
-      </div>
       <section className="hero">
         <span className="skyline" aria-hidden="true" />
-        <h1>
-          {t('فرصتك القادمة')}
-          <br />
-          <em>
-            {t('تبدأ من هنا')}
-            <svg viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M4 15 C60 5,140 4,296 10" stroke="#c62724" strokeWidth="6" fill="none" strokeLinecap="round" />
-              <path d="M30 19 C90 13,170 12,250 15" stroke="#c62724" strokeWidth="3" fill="none" strokeLinecap="round" opacity=".6" />
-            </svg>
-          </em>
-        </h1>
+        <h1>{t('قدّم على شغلك الجاي في دقايق، وتابع طلبك خطوة بخطوة')}</h1>
         <p>{t('وظايف متراجعة قبل النشر، وحالة طلبك قدامك طول الوقت.')}</p>
-        <div className="hero-art" aria-hidden="true">
-          <span className="hero-stamp">
-            {t('وظائف جديدة')}
-            <strong>{t('كل يوم')}</strong>
-            <small>{t('فرصتك هنا')}</small>
-          </span>
-        </div>
         <form action="/jobs" method="get" className="search" role="search">
           <label htmlFor="home-q">{t('الوظيفة أو المجال')}</label>
           <div className="search-row">

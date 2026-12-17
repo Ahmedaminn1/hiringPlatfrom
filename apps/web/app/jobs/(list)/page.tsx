@@ -180,7 +180,6 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
                             : t('اتنشرت من أكتر من شهر');
                   return (
                     <li key={job.id} className="job card-job">
-                      <span className="classified-badge">{loc.lang === 'ar' ? 'فرصة عمل' : 'Job opportunity'}</span>
                       {job.company_name ? (
                         <CompanyHover slug={job.slug} name={job.company_name}>
                           <CompanyAvatar jobId={job.id} name={job.company_name} hasLogo={job.has_logo} />
@@ -210,9 +209,6 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
                       {posted ? <p className="posted">{posted}</p> : null}
                       <Applicants n={job.applicants} />
                       <SaveButton jobId={job.id} saved={saved.has(job.id)} next={here} corner />
-                      <Link className="classified-details" href={`/jobs/${encodeURIComponent(job.slug)}`}>
-                        {loc.lang === 'ar' ? 'التفاصيل والتقديم ←' : 'Details and apply →'}
-                      </Link>
                     </li>
                   );
                 })}
