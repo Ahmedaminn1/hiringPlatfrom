@@ -20,6 +20,6 @@ configuration only. Preview files and the Preview deploy job are untouched.
    `JWT_SECRET`, `OTP_PEPPER`, `TOTP_ENC_KEY`, `RESEND_API_KEY`, `WHATSAPP_TOKEN`.
 4. WhatsApp production number and the `wuzzafny_otp` template.
 5. Domain: `wuzzafny.com` (web) and `api.wuzzafny.com` (API) as Worker custom domains; then set `routes` in both production files.
-6. A protected CI job (GitHub environment `production`, required reviewer) that deploys with the production files. Not from a laptop.
+6. Protected deploy: `.github/workflows/deploy-production.yml` (manual only, needs the `production` GitHub environment). Before the first run, in GitHub: Settings, Environments, New environment `production`; turn on Required reviewers (add the owner); limit deployment branches to `main`; add environment secrets `CLOUDFLARE_API_TOKEN` (a token made for production: Workers Scripts Edit, Hyperdrive Read) and `CLOUDFLARE_ACCOUNT_ID`. Then Actions, Deploy Production, Run workflow, type `DEPLOY-PRODUCTION`. Leave `probe` off until step 5 is done.
 7. First admin with TOTP; run `supabase/preview-checks/app_api_login_audit.sql` against production.
 8. Backups and point-in-time recovery, monitoring, security review.
