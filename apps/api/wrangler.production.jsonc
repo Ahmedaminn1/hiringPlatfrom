@@ -1,0 +1,54 @@
+{
+  // PRODUCTION API Worker. This file is a prepared configuration only: nothing has been deployed from it and nothing may be
+  // until the open items in docs/runbooks/production-setup.md are closed (legal and data-location decision, first admin, WhatsApp
+  // number, backups). Deploy only from a protected CI job with a manual approval, never from a developer machine:
+  //   wrangler deploy --config wrangler.production.jsonc
+  "name": "hiring-api-prod",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // No workers.dev address: the API is reached only through its own domain once DNS is pointed at it (api.wuzzafny.com).
+  "workers_dev": false,
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+  },
+  "vars": {
+    // /health/ready also checks that the database marker says "production", so this Worker refuses any other database.
+    "APP_ENV": "production",
+    "JWT_ISSUER": "https://api.wuzzafny.com",
+    "JWT_AUDIENCE": "hiring-api-prod",
+    "SMS_PROVIDER": "whatsapp",
+    "EMAIL_PROVIDER": "resend",
+    "EMAIL_FROM": "Wuzzafny <no-reply@wuzzafny.com>",
+    "WHATSAPP_LANGUAGE": "ar_EG",
+    "WHATSAPP_OTP_TEMPLATE": "wuzzafny_otp",
+    "WEB_BASE_URL": "https://wuzzafny.com",
+  },
+  // Private bucket for company verification documents. Create it first (wrangler r2 bucket create hiring-prod-documents).
+  // Never give it public access.
+  "r2_buckets": [
+    {
+      "binding": "DOCUMENTS",
+      "bucket_name": "hiring-prod-documents",
+    },
+  ],
+  // Secrets are never written here. Set each one by hand on the production Worker, in your own terminal:
+  //   JWT_SECRET, OTP_PEPPER, TOTP_ENC_KEY, RESEND_API_KEY, WHATSAPP_TOKEN (and the WhatsApp phone-number id), new values, not Preview's.
+  // Hyperdrive: caching DISABLED (row-level security context must not be cached), origin connection limit 8.
+  //   HYPERDRIVE      = hiring-prod-db   (login app_api.nuiuajidhndjrybxjtcn)
+  //   HYPERDRIVE_CRON = hiring-prod-cron (login app_cron.nuiuajidhndjrybxjtcn, can only run the scheduled jobs)
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "78d50b269eac4edf91c29db2777ee78b",
+    },
+    {
+      "binding": "HYPERDRIVE_CRON",
+      "id": "1d7396b380f74acaaee02c8e437e8422",
+    },
+  ],
+  "triggers": {
+    "crons": ["*/15 * * * *", "0 * * * *", "0 5 * * *"],
+  },
+}
