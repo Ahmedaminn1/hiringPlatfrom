@@ -45,10 +45,22 @@ export class ResendMailer implements Mailer {
     const res = await this.fetchFn('https://api.resend.com/emails', {
       method: 'POST',
       headers: { authorization: `Bearer ${this.cfg.apiKey}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ from: this.cfg.from, to: [mail.to], subject: mail.subject, html: mail.html, text: mail.text, headers }),
+      body: JSON.stringify({
+        from: this.cfg.from,
+        to: [mail.to],
+        subject: mail.subject,
+        html: mail.html,
+        text: mail.text,
+        ...(Object.keys(headers).length ? { headers } : {}),
+      }),
     });
-    // The reason is a status code only: the answer may repeat the address.
-    if (!res.ok) throw new MailProviderError(`mail_provider_status_${res.status}`);
+    // The reason is the status and Resend's error name and message with anything that looks like an address removed: the answer may repeat it.
+    if (!res.ok) {
+      const body = (await res.json().catch(() => null)) as { name?: unknown; message?: unknown } | null;
+      const name = typeof body?.name === 'string' ? body.name.slice(0, 40) : '';
+      const message = typeof body?.message === 'string' ? body.message.replace(/\S+@\S+/g, '<address>').slice(0, 90) : '';
+      throw new MailProviderError(`mail_provider_status_${res.status}${name ? ` ${name}` : ''}${message ? `: ${message}` : ''}`);
+    }
   }
 }
 

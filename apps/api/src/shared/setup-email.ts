@@ -50,7 +50,7 @@ export async function sendSetupEmail(mailer: Mailer | undefined, log: Logger, to
     ]);
     return true;
   } catch (e) {
-    log.error('setup_email_failed', { reason: e instanceof Error ? e.message.slice(0, 60) : 'unknown' });
+    log.error('setup_email_failed', { reason: e instanceof Error ? e.message.slice(0, 160) : 'unknown' });
     return false;
   } finally {
     clearTimeout(timer);

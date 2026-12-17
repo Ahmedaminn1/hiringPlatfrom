@@ -55,3 +55,16 @@ test('SE3 the default Resend mailer calls fetch as a plain function (Workers ref
   assert.equal(seen.length, 1);
   assert.ok(seen[0] === undefined || seen[0] === globalThis, 'fetch must not be called with the mailer as this');
 });
+
+test("SE4 a refusal names Resend's error without any address", async () => {
+  const { MailProviderError, ResendMailer } = await import('../src/shared/mailer.js');
+  const mailer = new ResendMailer(
+    { apiKey: 'k'.repeat(20), from: 'A <a@example.test>' },
+    (async () =>
+      new Response(JSON.stringify({ name: 'validation_error', message: 'Invalid to field: p@x.test' }), { status: 400 })) as never,
+  );
+  await assert.rejects(
+    mailer.send({ to: 'p@x.test', subject: 's', html: 'h', text: 't' }),
+    (e) => e instanceof MailProviderError && e.message.startsWith('mail_provider_status_400 validation_error') && !e.message.includes('@'),
+  );
+});
