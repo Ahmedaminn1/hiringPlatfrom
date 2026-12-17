@@ -1,0 +1,9 @@
+.select { position:relative; min-width:0; }
+.select summary { display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:52px; padding:10px 12px; border:1px solid #a4957e; border-radius:2px; background:#f3e8d5; color:#081e32; cursor:pointer; list-style:none; }
+.select summary::-webkit-details-marker { display:none; }.select summary span { color:#006449; font-size:1.3rem; line-height:1; }
+.select[open] summary { outline:2px solid #00775a; outline-offset:2px; }
+.menu { position:absolute; z-index:40; top:calc(100% + 5px); right:0; width:max(100%,220px); max-height:min(360px,55vh); overflow:auto; padding:5px; border:1px solid #081e32; background:#f3e8d5 url('/images/home/paper-texture.webp') center/450px; box-shadow:4px 4px 0 #081e32; scrollbar-color:#006449 #eadcc6; }
+.option { display:block; margin:0 !important; color:#081e32 !important; font-size:.95rem !important; font-weight:600 !important; cursor:pointer; }
+.option input { position:absolute; opacity:0; width:1px; height:1px; }
+.option span { display:block; padding:8px 10px; border-bottom:1px solid #b8ab95; }
+.option:last-child span { border-bottom:0; }.option:hover span,.option input:focus-visible + span { background:#d4e7d8; color:#005b43; outline:2px solid #006449; outline-offset:-2px; }.option input:checked + span { background:#006449; color:white; }

@@ -1,0 +1,21 @@
+.overlay { position:fixed; inset:0; z-index:2000; display:grid; place-items:center; overflow:hidden; background:#061d3299; pointer-events:none; animation:backdrop 6.2s forwards; }
+.scene { position:relative; width:min(600px,85vw); height:min(400px,62vh); animation:depart 6.2s ease-in-out forwards; }
+.letter { position:absolute; inset:0; padding:clamp(18px,4vw,38px); overflow:hidden; background:#eadcc6 url('/images/home/paper-texture.webp') repeat; background-size:500px; border:1px solid #aa9070; color:#081e32; box-shadow:0 12px 32px #0005; transform-origin:center bottom; animation:fold 6.2s ease-in-out forwards; }
+.writing { font-family:'Aref Ruqaa Ink',serif; font-size:clamp(16px,2.3vw,24px); line-height:1.45; max-height:100%; overflow:hidden; animation:write 2.8s steps(35,end) both; }
+.writing p { margin:0 0 .45em; color:#081e32; }.writing hr { border:0; border-top:1px solid #907e69; }.body { max-height:4.5em; overflow:hidden; overflow-wrap:anywhere; }
+.stamp { position:absolute; bottom:14px; left:20px; border:3px double #b42220; border-radius:50%; padding:12px; color:#b42220; font-family:'Aref Ruqaa Ink',serif; transform:rotate(-16deg); }
+.envelope { position:absolute; left:20%; right:20%; bottom:0; height:45%; opacity:0; background:#dfc49b; border:1px solid #aa8d69; box-shadow:0 10px 24px #0004; animation:envelope 6.2s forwards; }
+.envelope::before { content:''; position:absolute; inset:0; background:#ecd4ae; clip-path:polygon(0 0,50% 65%,100% 0); }.envelope::after { content:''; position:absolute; inset:0; background:#e6cba5; clip-path:polygon(0 100%,0 25%,50% 72%,100% 25%,100% 100%); }
+.postage { position:absolute; z-index:1; left:12px; top:10px; color:#a92922; border:2px dashed #a92922; padding:4px 7px; font-size:11px; line-height:1.2; transform:rotate(-8deg); }
+@keyframes write { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0 0 0 0); } }
+@keyframes fold { 0%,48% { transform:scale(1); opacity:1; } 65% { transform:translateY(20%) scale(.55,.35) rotate(-3deg); opacity:1; } 72%,100% { transform:translateY(30%) scale(.35,.15); opacity:0; } }
+@keyframes envelope { 0%,60% { opacity:0; } 66%,100% { opacity:1; } }
+@keyframes depart { 0%,75% { opacity:1; transform:translate(0,0) scale(1); } 100% { opacity:0; transform:translate(50vw,-35vh) rotate(-12deg) scale(.35); } }
+@keyframes backdrop { 0%,80% { opacity:1; } 100% { opacity:0; } }
+@media(prefers-reduced-motion:reduce) { .overlay { display:none; } }
+.writing { display:flex; flex-direction:column; height:100%; max-height:none; }
+.greeting { flex:none; text-align:right; }
+.body { flex:1; max-height:none; padding:clamp(8px,2vw,20px) 0; display:flex; align-items:center; justify-content:center; text-align:center; white-space:pre-wrap; }
+.signature { align-self:flex-end; text-align:right; max-width:65%; font-size:.8em; line-height:1.3; }
+.signature p { margin:0 0 .2em; }
+.stamp { left:auto; right:20px; }

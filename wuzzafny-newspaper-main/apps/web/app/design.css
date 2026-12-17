@@ -1,0 +1,909 @@
+/* The professional look: one token layer (light and dark) and the components built on it. Loaded after globals.css, so it wins. */
+
+:root:root {
+  color-scheme: light;
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --field: #cbd5e1;
+  --brand: #0a7c5a;
+  --brand-dark: #086348;
+  --brand-soft: #e4f5ee;
+  --on-brand: #ffffff;
+  --accent: #f5b83d;
+  --danger: #b42318;
+  --danger-soft: #fdecea;
+  --warn-soft: #fff6df;
+  --focus: #1d4ed8;
+  --hero-a: #e9f7f1;
+  --hero-b: #f6f8fb;
+  --header-bg: rgb(255 255 255 / 0.85);
+  --shadow: 0 1px 2px rgb(15 23 42 / 0.05), 0 4px 14px rgb(15 23 42 / 0.05);
+  --shadow-up: 0 12px 30px rgb(15 23 42 / 0.12);
+  --radius: 14px;
+  /* legacy names used by older rules */
+  --page: var(--bg);
+  --paper: var(--bg);
+  --ad: var(--surface);
+  --chip: var(--surface-2);
+  --rule: var(--line);
+  --deep: #0b3b32;
+  --night: #0b1220;
+  --amber: var(--accent);
+  --red: var(--danger);
+  --display: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --hand: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+}
+html:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --surface: #121b2e;
+  --surface-2: #19243a;
+  --ink: #e8eef8;
+  --muted: #a3b2c8;
+  --line: #243350;
+  --field: #34476a;
+  --brand: #3ddc9f;
+  --brand-dark: #6ae9b9;
+  --brand-soft: #123a30;
+  --on-brand: #04261c;
+  --accent: #f5b83d;
+  --danger: #ff8a80;
+  --danger-soft: #3a1a1a;
+  --warn-soft: #3a2f12;
+  --focus: #7aa7ff;
+  --hero-a: #0f2a28;
+  --hero-b: #0b1220;
+  --header-bg: rgb(11 18 32 / 0.85);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 14px rgb(0 0 0 / 0.25);
+  --shadow-up: 0 12px 30px rgb(0 0 0 / 0.45);
+  --deep: #0f2a28;
+  --night: #070c16;
+}
+
+/* ---------- base ---------- */
+html body {
+  background: var(--bg);
+  background-image: none;
+  color: var(--ink);
+  font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+html body h1,
+html body h2,
+html body h3,
+html body main h2 {
+  font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0;
+}
+html body h1 {
+  font-size: clamp(1.75rem, 4.5vw, 2.75rem);
+  line-height: 1.3;
+}
+html body main h2 {
+  font-size: clamp(1.375rem, 3vw, 1.75rem);
+}
+html body p,
+html body li {
+  color: inherit;
+}
+html body .hint,
+html body .company,
+html body .crumb {
+  color: var(--muted);
+}
+html body a {
+  color: var(--brand);
+}
+html body main a:not(.button):not(.avatar) {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+html body :focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+html body ::selection {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+/* ---------- header ---------- */
+html body .masthead {
+  display: none;
+}
+html body .site {
+  background: var(--header-bg);
+  backdrop-filter: saturate(1.4) blur(12px);
+  border: 0;
+  border-block-end: 1px solid var(--line);
+  box-shadow: none;
+}
+html body .site a {
+  color: var(--ink);
+  font-weight: 600;
+}
+html body .site a.brand .wordmark {
+  mix-blend-mode: normal;
+}
+html[data-theme='dark'] body .site a.brand img {
+  filter: brightness(0) invert(1);
+}
+html body .site nav a:not(.brand):not([href='/login']) {
+  border-radius: 10px;
+  box-shadow: none;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+html body .site nav a:not(.brand):not([href='/login']):hover {
+  background: var(--surface-2);
+}
+html body .site nav a[aria-current='page']:not(.brand) {
+  background: var(--brand-soft);
+  color: var(--brand);
+  box-shadow: none;
+}
+html body .site nav a[href='/login'],
+html body .acct > summary {
+  background: var(--brand);
+  color: var(--on-brand);
+  box-shadow: none;
+  border-radius: 10px;
+}
+html body .site nav a[href='/login']:hover,
+html body .acct > summary:hover {
+  background: var(--brand-dark);
+}
+html body .acct-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow-up);
+  color: var(--ink);
+}
+html body .acct-panel a,
+html body .acct-panel button {
+  color: var(--ink);
+}
+html body .acct-panel a:hover,
+html body .acct-panel button:hover {
+  background: var(--surface-2);
+}
+.lang-switch button,
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    transform 0.1s ease,
+    border-color 0.15s ease;
+}
+.lang-switch button:hover,
+.theme-toggle:hover {
+  background: var(--surface-2);
+  border-color: var(--field);
+}
+.lang-switch button:active,
+.theme-toggle:active {
+  transform: scale(0.94);
+}
+.theme-toggle svg {
+  transition: transform 0.35s ease;
+}
+.theme-toggle:hover svg {
+  transform: rotate(18deg);
+}
+
+/* ---------- buttons and fields ---------- */
+html body .button,
+html body button.button {
+  background: var(--brand);
+  color: var(--on-brand);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  box-shadow: none;
+  font-weight: 700;
+  transition:
+    background-color 0.15s ease,
+    transform 0.1s ease,
+    box-shadow 0.2s ease;
+}
+html body .button:hover,
+html body button.button:hover {
+  background: var(--brand-dark);
+  box-shadow: 0 6px 16px rgb(10 124 90 / 0.25);
+  transform: translateY(-1px);
+}
+html body .button:active,
+html body button.button:active {
+  transform: translateY(0) scale(0.98);
+}
+html body .button.secondary,
+html body main .hero a.button.secondary {
+  background: var(--surface);
+  color: var(--brand);
+  border: 1px solid var(--field);
+}
+html body .button.secondary:hover {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+  box-shadow: none;
+}
+html body .button.danger,
+html body .danger {
+  color: var(--danger);
+}
+html body .form input,
+html body .form select,
+html body .form textarea,
+html body input[type='search'],
+html body input[type='text'],
+html body input[type='tel'],
+html body input[type='email'],
+html body input[type='password'],
+html body input[type='number'],
+html body input[type='date'],
+html body select,
+html body textarea {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--field);
+  border-radius: 10px;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+html body input::placeholder,
+html body textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+html body input:focus,
+html body select:focus,
+html body textarea:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgb(10 124 90 / 0.22);
+  outline: none;
+}
+html body label {
+  color: var(--ink);
+}
+
+/* ---------- surfaces ---------- */
+html body .panel,
+html body .state,
+html body .stat,
+html body .card-job,
+html body .browse-filters,
+html body main > .form,
+html body main.auth form.form,
+html body main.auth > .form,
+html body ol.features li,
+html body .review-box,
+html body .link-box,
+html body .metric {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  clip-path: none;
+}
+html body .notice {
+  background: var(--brand-soft);
+  color: var(--ink);
+  border: 1px solid transparent;
+  border-inline-start: 4px solid var(--brand);
+  border-radius: 12px;
+}
+html body .error {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border: 1px solid transparent;
+  border-inline-start: 4px solid var(--danger);
+  border-radius: 12px;
+}
+html body .caution {
+  background: var(--warn-soft);
+  color: var(--ink);
+  border-radius: 12px;
+}
+html body .chips span,
+html body .pill,
+html body .tag,
+html body .popular a,
+html body main .popular a {
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: none;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+html body .popular a:hover {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+  color: var(--brand);
+}
+html body table {
+  background: var(--surface);
+  color: var(--ink);
+}
+html body th,
+html body td {
+  border-color: var(--line);
+}
+
+/* ---------- cards: lift on hover ---------- */
+html body .card-job,
+html body main .latest li {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+html body .card-job:hover,
+html body main .latest li:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-up);
+  border-color: var(--brand);
+}
+html body .card-job .avatar,
+html body .avatar {
+  background: linear-gradient(135deg, var(--brand), #34d3a0);
+  color: #fff;
+  border: 0;
+  border-radius: 12px;
+  font-weight: 700;
+}
+html body .card-job h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+html body .card-job h3 a:hover {
+  color: var(--brand);
+}
+
+/* ---------- home ---------- */
+html body .hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--hero-a), var(--hero-b));
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: none;
+  color: var(--ink);
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+}
+html body .hero::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: min(46%, 30rem);
+  background: url('/hero-art.svg') center / contain no-repeat;
+  opacity: 0.95;
+  pointer-events: none;
+}
+html body .hero::after,
+html body .hero .skyline {
+  display: none;
+}
+html body .hero h1::after {
+  display: none;
+}
+html body .hero > * {
+  position: relative;
+  max-inline-size: min(100%, 34rem);
+}
+html body .hero h1 {
+  font-size: clamp(1.75rem, 4.2vw, 2.625rem);
+  text-shadow: none;
+  max-inline-size: min(100%, 34rem);
+}
+html body .hero .search,
+html body .hero .popular {
+  max-inline-size: min(100%, 34rem);
+}
+html body .hero .search {
+  padding: 1rem;
+  margin-block: 1.25rem 0.75rem;
+}
+html body .hero .search label {
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+html body .hero .search-row input {
+  border: 1px solid var(--field);
+  background: var(--surface);
+  color: var(--ink);
+}
+html body .hero .search-row .button {
+  background: var(--brand);
+  color: var(--on-brand);
+  box-shadow: none;
+}
+html body .hero .button.secondary,
+html body main .hero a.button.secondary {
+  background: var(--surface);
+  color: var(--brand);
+  border: 1px solid var(--field);
+}
+html body .popular a,
+html body main .popular a {
+  font-weight: 600;
+}
+html body .hero h1,
+html body .hero p,
+html body .hero .search label {
+  color: var(--ink);
+}
+html body .hero p {
+  color: var(--muted);
+}
+html body .hero .search {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  clip-path: none;
+}
+html body .hero .search label {
+  color: var(--muted);
+}
+html body .hero .trust li {
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+}
+html body .hero .trust li::before {
+  color: var(--brand);
+}
+@media (max-width: 52rem) {
+  html body .hero::before {
+    display: none;
+  }
+}
+html body ol.features li::before,
+html body .features .step {
+  background: var(--brand);
+  color: var(--on-brand);
+  border-radius: 50%;
+  box-shadow: none;
+}
+html body .cta {
+  background: linear-gradient(135deg, #0a7c5a, #0b3b32);
+  color: #fff;
+  border: 0;
+  border-radius: 24px;
+  box-shadow: var(--shadow-up);
+  clip-path: none;
+}
+html body .cta h2,
+html body .cta p {
+  color: #fff;
+}
+html body .cta .button {
+  background: #fff;
+  color: #0b3b32;
+}
+html body .cta .button:hover {
+  background: #e4f5ee;
+}
+
+/* ---------- footer ---------- */
+html body .foot {
+  background: var(--surface);
+  color: var(--muted);
+  border: 0;
+  border-block-start: 1px solid var(--line);
+}
+html body .foot a {
+  color: var(--muted);
+}
+html body .foot a:hover {
+  color: var(--brand);
+}
+
+/* ---------- company and admin shell ---------- */
+html body .side {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+html body .side a,
+html body .side summary,
+html body .side-group {
+  color: var(--ink);
+  border-radius: 10px;
+}
+html body .side a:hover {
+  background: var(--surface-2);
+}
+html body .side a[aria-current='page'] {
+  background: var(--brand-soft);
+  color: var(--brand);
+  box-shadow: none;
+}
+html body .shell-main {
+  background: transparent;
+}
+html body .stat-number {
+  color: var(--brand);
+}
+
+/* ---------- reveal cards on scroll (interaction only, never on page change) ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@supports (animation-timeline: view()) {
+  html body .latest li,
+  html body ol.features li,
+  html body .stat,
+  html body .cta {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body *,
+  html body *::before,
+  html body *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- leftovers from the old look ---------- */
+html body input[type]:not([type='checkbox']):not([type='radio']):not([type='hidden']),
+html body select,
+html body textarea {
+  background: var(--surface);
+  border: 1px solid var(--field);
+  color: var(--ink);
+}
+html body input[type='checkbox'],
+html body input[type='radio'] {
+  accent-color: var(--brand);
+}
+html body main > section h2,
+html body main.home > section > h2 {
+  border: 0;
+  display: block;
+}
+html body main .filter-group a::before {
+  background: var(--surface);
+  border: 1.5px solid var(--field);
+  border-radius: 6px;
+}
+html body main .filter-group a[aria-current='true']::before {
+  background: var(--brand);
+  border-color: var(--brand);
+  box-shadow: inset 0 0 0 3px var(--surface);
+}
+html body main .filter-group a:hover {
+  background: var(--surface-2);
+}
+html body ol.features li::before,
+html body .features .step {
+  background: var(--brand);
+  color: var(--on-brand);
+  font-family: inherit;
+  font-weight: 700;
+}
+html body .site nav a[href='/login'][aria-current='page'] {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+html body .pw button,
+html body .pw-toggle {
+  color: var(--muted);
+}
+html body .site nav a[aria-current='page']:not(.brand) {
+  border-radius: 10px;
+}
+@media (min-width: 48rem) {
+  html body .site nav a,
+  html body .acct > summary {
+    white-space: nowrap;
+  }
+}
+html body ol.features li h2 {
+  font-size: 1.125rem;
+}
+html body main .notice,
+html body main .panel .notice,
+html body .shell-main .notice {
+  background: var(--brand-soft);
+  color: var(--ink);
+}
+html body main .error,
+html body .shell-main .error {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+@media (max-width: 30rem) {
+  html body .site nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.25rem;
+  }
+}
+@media (max-width: 64rem) {
+  html body .site nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.25rem;
+  }
+}
+
+/* Side menu: a light card in light mode, a dark card in dark mode; the company and the admin differ by the colour of the top edge. */
+html body .side.company,
+html body .side.admin {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-block-start: 4px solid var(--brand);
+}
+html body .side.admin {
+  border-block-start-color: var(--ink);
+}
+html body .side a,
+html body main .side a,
+html body .side a:hover {
+  color: var(--ink);
+}
+html body .side a:hover {
+  background: var(--surface-2);
+}
+html body .side a[aria-current='page'],
+html body .side a[aria-current='page']:hover {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+html body .side a .icon {
+  color: var(--muted);
+}
+html body .side a[aria-current='page'] .icon,
+html body .side a:hover .icon {
+  color: var(--brand);
+}
+html body .side p,
+html body .side-group > p {
+  color: var(--muted);
+}
+html body .side .button.secondary {
+  background: var(--surface);
+  border-color: var(--field);
+  color: var(--brand);
+}
+html body .side-group + .side-group {
+  border-block-start-color: var(--line);
+}
+html:root[data-theme='dark'] body .actions-list .tone-0 {
+  background: #123a30;
+}
+html:root[data-theme='dark'] body .actions-list .tone-1 {
+  background: #3a2f12;
+}
+html:root[data-theme='dark'] body .actions-list .tone-2 {
+  background: #15294a;
+}
+html:root[data-theme='dark'] body main .actions-list a {
+  color: var(--ink);
+}
+
+/* ---------- notification bell ---------- */
+.bell {
+  position: relative;
+}
+.bell > summary {
+  list-style: none;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    transform 0.1s ease;
+}
+.bell > summary::-webkit-details-marker {
+  display: none;
+}
+.bell > summary:hover {
+  background: var(--surface-2);
+}
+.bell > summary:active {
+  transform: scale(0.94);
+}
+.bell-count {
+  position: absolute;
+  inset-block-start: -0.35rem;
+  inset-inline-end: -0.35rem;
+  min-inline-size: 1.25rem;
+  block-size: 1.25rem;
+  padding-inline: 0.3rem;
+  border-radius: 999px;
+  background: var(--danger);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+  text-align: center;
+}
+html:root[data-theme='dark'] .bell-count {
+  color: #1a0505;
+}
+.bell-panel {
+  position: absolute;
+  inset-block-start: calc(100% + 0.5rem);
+  inset-inline-end: 0;
+  z-index: 60;
+  inline-size: min(18rem, 86vw);
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow-up);
+}
+.bell-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-block-size: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.bell-row:hover {
+  background: var(--surface-2);
+}
+.bell-mute {
+  min-block-size: 2.75rem;
+  border: 0;
+  border-block-start: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+.bell-panel .hint {
+  padding: 0.5rem 0.75rem;
+  margin: 0;
+}
+
+/* ---------- selects: the open list follows the theme ---------- */
+html body .form select,
+html body select {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--field);
+}
+html body select option {
+  background: var(--surface);
+  color: var(--ink);
+}
+html body .applicants {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+html body .market-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+html body .market table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+html body .market th,
+html body .market td {
+  padding: 0.75rem 1rem;
+  text-align: start;
+  border-block-end: 1px solid var(--line);
+}
+html body .market thead th {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+html body .market tbody tr:last-child > * {
+  border-block-end: 0;
+}
+html body .market a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+}
+
+/* ---------- dark-mode contrast fixes found by the page scan ---------- */
+html body .inbox-banner {
+  background: var(--danger-soft);
+  color: var(--ink);
+  border-color: var(--danger);
+}
+html body .inbox-banner a {
+  color: var(--ink);
+}
+html body .acct-dot,
+html body .acct-count {
+  background: var(--danger);
+  color: #fff;
+}
+html:root[data-theme='dark'] body .acct-dot,
+html:root[data-theme='dark'] body .acct-count {
+  color: #1a0505;
+}
+html body .acct > summary span {
+  color: inherit;
+}
+html body .button.secondary.danger,
+html body .danger-zone .button.secondary,
+html body .danger-zone h2 {
+  color: var(--danger);
+  background: var(--surface);
+}
+html body .danger-zone h2 {
+  background: transparent;
+}
+html body .danger-zone,
+html body .button.secondary.danger {
+  border-color: var(--danger);
+}
+html body .stat-label {
+  color: var(--muted);
+}
+html body main a.stat.urgent {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+}
+html body main a.stat.urgent .stat-number {
+  color: var(--danger);
+}

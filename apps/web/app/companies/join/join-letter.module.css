@@ -1,0 +1,13 @@
+:global(html body) main.paper { border-radius:5px 11px 7px 12px / 9px 5px 12px 6px; }
+.field { display:grid; grid-template-columns:minmax(130px,auto) minmax(0,1fr); align-items:baseline; gap:12px; }
+:global(html body) .paper .field label { margin:1rem 0 0; white-space:nowrap; }
+:global(html body) .paper .field input { min-height:2.6rem; text-align:start; }
+.message { width:min(100%,34rem); margin:2rem auto 0; }
+:global(html body) .paper .message label { display:block; margin:0 0 .5rem; text-align:center; }
+:global(html body) .paper .message textarea { display:block; min-height:9rem; text-align:center; }
+.signoff { margin:2rem 0 0; text-align:left; color:#102a3a; font:700 1.35rem/1.6 'Aref Ruqaa Ink',serif; }
+.reply { min-height:24rem; display:flex; flex-direction:column; color:#102a3a; font:700 1.35rem/1.8 'Aref Ruqaa Ink',serif; }
+.reply p { margin:0; }
+.reply .replyBody { flex:1; display:grid; place-items:center; text-align:center; padding:2rem 0; }
+.reply .signoff { margin-top:auto; }
+@media(max-width:480px) { .field { grid-template-columns:1fr; gap:0; }.message { margin-top:1.5rem; } }

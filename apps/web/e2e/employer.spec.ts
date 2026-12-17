@@ -10,14 +10,14 @@ const app = (n: number) => `c0000000-0000-4000-8000-${String(n).padStart(12, '0'
 
 async function attempt(page: Page, email: string, password: string) {
   await page.goto('/employer/login');
-  await page.getByLabel('الإيميل').fill(email);
-  await page.getByLabel('الباسورد').fill(password);
+  await page.getByLabel('من: البريد الإلكتروني').fill(email);
+  await page.getByLabel('كلمة السر').fill(password);
   await page.getByRole('button', { name: 'دخول' }).click();
 }
 async function signIn(page: Page, email = 'owner@example.test', password = 'Passw0rd!', next?: string) {
   await page.goto(next ? `/employer/login?new=1&next=${encodeURIComponent(next)}` : '/employer/login');
-  await page.getByLabel('الإيميل').fill(email);
-  await page.getByLabel('الباسورد').fill(password);
+  await page.getByLabel('من: البريد الإلكتروني').fill(email);
+  await page.getByLabel('كلمة السر').fill(password);
   await page.getByRole('button', { name: 'دخول' }).click();
   await page.waitForURL((u) => !u.pathname.endsWith('/employer/login'));
 }
@@ -58,8 +58,8 @@ test.describe('E2 guard', () => {
   test('E2 no session goes to the login and comes back', async ({ page }) => {
     await page.goto(`/employer/jobs/${PUB}`);
     await expect(page).toHaveURL(/\/employer\/login\?next=/);
-    await page.getByLabel('الإيميل').fill('owner@example.test');
-    await page.getByLabel('الباسورد').fill('Passw0rd!');
+    await page.getByLabel('من: البريد الإلكتروني').fill('owner@example.test');
+    await page.getByLabel('كلمة السر').fill('Passw0rd!');
     await page.getByRole('button', { name: 'دخول' }).click();
     await expect(page).toHaveURL(new RegExp(`/employer/jobs/${PUB}$`));
   });
@@ -429,7 +429,7 @@ test.describe('E26-E32 the rest of the company screens', () => {
   test('a refused sign-in keeps the email', async ({ page }) => {
     await attempt(page, 'owner@example.test', 'wrong-password');
     await expect(page.locator('#staff-error')).toBeVisible();
-    await expect(page.getByLabel('الإيميل')).toHaveValue('owner@example.test');
+    await expect(page.getByLabel('من: البريد الإلكتروني')).toHaveValue('owner@example.test');
   });
   test('E26 the dashboard shows the numbers, says so when there is not enough measurement, and links the action items', async ({
     page,

@@ -6,15 +6,15 @@ import { expect, test, type Page } from '@playwright/test';
 const phone = (project: string, n: number) => `0101${project === 'desktop' ? 2 : 1}${n}0${'8888'}`;
 
 async function enterCode(page: Page, number: string) {
-  await page.getByLabel('رقم الموبايل').fill(number);
-  await page.getByRole('button', { name: 'ابعتلي الكود' }).click();
-  await page.getByLabel('كود التحقق').fill('123456');
+  await page.getByLabel('رقم الهاتف').fill(number);
+  await page.getByRole('button', { name: 'إرسال الرمز' }).click();
+  await page.getByLabel('رمز التحقق').fill('123456');
   await page.getByRole('button', { name: 'دخول' }).click();
   await page.waitForURL((u) => u.pathname !== '/login');
 }
 
 test('E53-E56 who saw my data, a copy of it, an appeal and a deletion request', async ({ page }, info) => {
-  await page.goto('/login?new=1&next=%2Fme%2Fprivacy');
+  await page.goto('/login?new=1&type=candidate&next=%2Fme%2Fprivacy');
   await enterCode(page, phone(info.project.name, 1));
   await expect(page.getByRole('list', { name: 'مين شاف بياناتي' })).toContainText('شركة تجريبية');
 
@@ -67,7 +67,7 @@ test('E58 a company with no account leaves its details', async ({ page }) => {
 });
 
 test('E62-E63 the profile is saved, a fact is confirmed, and a consent is withdrawn only when ticked', async ({ page }, info) => {
-  await page.goto('/login?new=1&next=%2Fme%2Fprofile');
+  await page.goto('/login?new=1&type=candidate&next=%2Fme%2Fprofile');
   await enterCode(page, phone(info.project.name, 3));
   await page.getByLabel('المحافظة').fill('القاهرة');
   await page.getByRole('button', { name: 'احفظ' }).click();

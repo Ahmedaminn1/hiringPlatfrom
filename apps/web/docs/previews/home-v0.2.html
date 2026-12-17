@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Home preview v0.2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* VOICE  product mock-up: calm, credible, professional & trust (owner direction A)
+   IDEA   a shipped job platform home; the hero shows the platform's core promise: a job card with requirement states, no score
+   PICTURE the evidence card in the hero (met / uncertain / not met rows)
+   COLOUR owner tokens: teal #007E82, navy #13334D, tint #E5F2F2, canvas #F7F9FA
+   TYPE   IBM Plex Sans Arabic + Inter for Latin
+   LAYOUT desktop: hero text+search beside the card; mobile: stacked, card under search */
+      :root {
+        color-scheme: light;
+        --p: #007e82;
+        --p2: #00716d;
+        --navy: #0a2a42;
+        --line: #d9dfe8;
+        --canvas: #f7f9fa;
+        --card: #fff;
+        --tint: #e5f2f2;
+        --t2: #536976;
+        --ok: #15803d;
+        --warn: #b45309;
+        --err: #dc2626;
+        --info: #2563eb;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        scroll-padding-top: 80px;
+      }
+      body {
+        margin: 0;
+        background: var(--canvas);
+        color: var(--navy);
+        font:
+          16px/1.7 'IBM Plex Sans Arabic',
+          'Inter',
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      a {
+        color: inherit;
+      }
+      bdi,
+      .num {
+        font-family: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
+      }
+      .wrap {
+        max-width: 1200px;
+        margin-inline: auto;
+        padding-inline: max(16px, 4vw);
+      }
+      .note {
+        background: #fff7e6;
+        border-bottom: 1px solid #f3deb0;
+        font-size: 13px;
+        color: #7a4a06;
+      }
+      .note .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        align-items: center;
+        justify-content: space-between;
+        padding-block: 8px;
+      }
+      .note .seg {
+        display: flex;
+        gap: 4px;
+        flex-wrap: wrap;
+      }
+      .note button {
+        font: inherit;
+        font-size: 13px;
+        border: 1px solid #e7c98b;
+        background: #fff;
+        color: #7a4a06;
+        border-radius: 6px;
+        padding: 4px 10px;
+        min-height: 32px;
+        cursor: pointer;
+      }
+      .note button[aria-pressed='true'] {
+        background: #7a4a06;
+        color: #fff;
+        border-color: #7a4a06;
+      }
+      header {
+        background: var(--card);
+        border-bottom: 1px solid var(--line);
+        position: sticky;
+        top: 0;
+        z-index: 5;
+      }
+      header .wrap {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        min-height: 68px;
+      }
+      .lg-mark {
+        display: none;
+      }
+      @media (max-width: 340px) {
+        .lg-full {
+          display: none;
+        }
+        .lg-mark {
+          display: block;
+        }
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+      }
+      .logo-ph {
+        width: 40px;
+        height: 40px;
+        border: 2px dashed var(--p);
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        font-size: 11px;
+        color: var(--p);
+        line-height: 1.1;
+        text-align: center;
+      }
+      .logo b {
+        font:
+          700 17px/1.1 'Inter',
+          sans-serif;
+        color: var(--navy);
+        letter-spacing: -0.01em;
+      }
+      .logo small {
+        display: block;
+        font:
+          600 9px/1.2 'Inter',
+          sans-serif;
+        color: var(--t2);
+        letter-spacing: 0.12em;
+      }
+      nav.main {
+        display: flex;
+        gap: 4px;
+        margin-inline-start: auto;
+        align-items: center;
+      }
+      nav.main a {
+        text-decoration: none;
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-weight: 500;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+      }
+      nav.main a:hover {
+        background: var(--tint);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 0 20px;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1;
+        text-decoration: none;
+        cursor: pointer;
+        border: 1px solid transparent;
+      }
+      .btn.pri {
+        background: var(--p);
+        color: #fff;
+      }
+      .btn.pri:hover {
+        background: var(--p2);
+      }
+      .btn.sec {
+        background: var(--card);
+        color: var(--p2);
+        border-color: var(--p);
+      }
+      .btn.sec:hover {
+        background: var(--tint);
+      }
+      .btn.ghost {
+        background: transparent;
+        color: var(--p2);
+      }
+      :focus-visible {
+        outline: 3px solid var(--p);
+        outline-offset: 2px;
+        border-radius: 6px;
+      }
+      .menu-btn {
+        display: none;
+        margin-inline-start: auto;
+        width: 44px;
+        height: 44px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      .menu-btn span,
+      .menu-btn span::before,
+      .menu-btn span::after {
+        display: block;
+        width: 18px;
+        height: 2px;
+        background: var(--navy);
+        margin: auto;
+        position: relative;
+        content: '';
+      }
+      .menu-btn span::before {
+        position: absolute;
+        top: -6px;
+      }
+      .menu-btn span::after {
+        position: absolute;
+        top: 6px;
+      }
+      .hero {
+        background: var(--tint);
+        border-bottom: 1px solid #cfe6e6;
+      }
+      .hero .wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: 48px;
+        align-items: center;
+        padding-block: clamp(40px, 6vw, 80px);
+      }
+      h1 {
+        font-size: clamp(28px, 4vw, 40px);
+        line-height: 1.3;
+        margin: 0 0 12px;
+        font-weight: 700;
+        text-wrap: balance;
+      }
+      .lead {
+        font-size: 18px;
+        color: var(--t2);
+        margin: 0 0 28px;
+      }
+      .search {
+        display: flex;
+        gap: 8px;
+        background: var(--card);
+        padding: 8px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        box-shadow: 0 1px 2px rgb(19 51 77/0.06);
+      }
+      .search label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+      }
+      .search input {
+        flex: 1;
+        border: 0;
+        font: inherit;
+        font-size: 16px;
+        padding: 0 12px;
+        min-height: 48px;
+        color: var(--navy);
+        background: transparent;
+      }
+      .search input:focus-visible {
+        outline: none;
+      }
+      .search:focus-within {
+        outline: 3px solid var(--p);
+        outline-offset: 2px;
+      }
+      .hint {
+        font-size: 14px;
+        color: var(--t2);
+        margin: 12px 0 0;
+      }
+      .ev {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 8px 24px rgb(19 51 77/0.1);
+        position: relative;
+      }
+      .ev .tag {
+        position: absolute;
+        inset-block-start: -12px;
+        inset-inline-start: 20px;
+        background: var(--navy);
+        color: #fff;
+        font-size: 12px;
+        padding: 3px 10px;
+        border-radius: 6px;
+      }
+      .ev h3 {
+        margin: 4px 0 2px;
+        font-size: 20px;
+      }
+      .ev .meta {
+        color: var(--t2);
+        font-size: 14px;
+        margin: 0 0 16px;
+      }
+      .req {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 0;
+        border-top: 1px solid var(--line);
+        font-size: 15px;
+      }
+      .req i {
+        flex: none;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-style: normal;
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .req .s {
+        margin-inline-start: auto;
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .r-ok i {
+        background: #dcfce7;
+        color: var(--ok);
+      }
+      .r-ok .s {
+        color: var(--ok);
+      }
+      .r-un i {
+        background: #fef3c7;
+        color: var(--warn);
+      }
+      .r-un .s {
+        color: var(--warn);
+      }
+      .r-no i {
+        background: #fee2e2;
+        color: var(--err);
+      }
+      .r-no .s {
+        color: var(--err);
+      }
+      .ev .foot {
+        margin: 14px 0 0;
+        font-size: 14px;
+        color: var(--t2);
+        background: var(--canvas);
+        border-radius: 8px;
+        padding: 10px 12px;
+      }
+      section.band {
+        padding-block: clamp(40px, 5vw, 72px);
+      }
+      .head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+      }
+      h2 {
+        font-size: clamp(22px, 2.6vw, 28px);
+        line-height: 1.35;
+        margin: 0;
+        font-weight: 700;
+      }
+      .sub {
+        color: var(--t2);
+        margin: 4px 0 0;
+      }
+      .sectors {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 12px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .sectors a {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px;
+        min-height: 112px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 600;
+        transition:
+          border-color 0.15s,
+          transform 0.15s;
+      }
+      .sectors a:hover {
+        border-color: var(--p);
+        transform: translateY(-2px);
+      }
+      .sectors svg {
+        width: 32px;
+        height: 32px;
+      }
+      .track {
+        font-size: 13px;
+        color: var(--t2);
+        font-weight: 400;
+      }
+      .jobs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .job {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        position: relative;
+      }
+      .job:hover {
+        border-color: var(--p);
+      }
+      .job h3 {
+        margin: 0;
+        font-size: 18px;
+        line-height: 1.45;
+      }
+      .job h3 a {
+        text-decoration: none;
+      }
+      .job h3 a::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 12px;
+      }
+      .job .co {
+        margin: 0;
+        color: var(--navy);
+      }
+      .job .facts {
+        margin: 0;
+        color: var(--t2);
+        font-size: 14px;
+      }
+      .job .sal {
+        margin: 6px 0 0;
+        font-weight: 700;
+        color: var(--p2);
+      }
+      .job .when {
+        margin: auto 0 0;
+        padding-top: 10px;
+        border-top: 1px solid var(--line);
+        font-size: 13px;
+        color: var(--t2);
+      }
+      .sk {
+        background: linear-gradient(90deg, #eef2f5 25%, #f7f9fa 50%, #eef2f5 75%);
+        background-size: 200% 100%;
+        animation: sh 1.2s infinite linear;
+        border-radius: 6px;
+        height: 14px;
+        margin: 6px 0;
+      }
+      @keyframes sh {
+        to {
+          background-position: -200% 0;
+        }
+      }
+      .state {
+        background: var(--card);
+        border: 1px dashed var(--line);
+        border-radius: 12px;
+        padding: 32px 20px;
+        text-align: center;
+      }
+      .state p {
+        margin: 0 0 16px;
+        color: var(--t2);
+      }
+      .state.err {
+        border-color: #f5c2c2;
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        counter-reset: s;
+      }
+      .steps li {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 20px;
+        counter-increment: s;
+      }
+      .steps li::before {
+        content: counter(s);
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: var(--tint);
+        color: var(--p2);
+        font: 700 16px 'Inter';
+        margin-bottom: 12px;
+      }
+      .steps h3,
+      .trust h3 {
+        margin: 0 0 6px;
+        font-size: 18px;
+      }
+      .steps p,
+      .trust p {
+        margin: 0;
+        color: var(--t2);
+        font-size: 15px;
+      }
+      .white {
+        background: var(--card);
+        border-block: 1px solid var(--line);
+      }
+      .trust {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 32px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .trust li {
+        display: grid;
+        grid-template-columns: 48px minmax(0, 1fr);
+        gap: 16px;
+      }
+      .trust svg {
+        width: 48px;
+        height: 48px;
+      }
+      .co-band {
+        background: var(--navy);
+        color: #fff;
+        border-radius: 16px;
+        padding: clamp(24px, 4vw, 48px);
+        display: flex;
+        gap: 24px;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .co-band h2 {
+        color: #fff;
+      }
+      .co-band p {
+        margin: 8px 0 0;
+        color: #c9d6e0;
+        max-width: 56ch;
+      }
+      .co-band .btn.pri {
+        background: #fff;
+        color: var(--navy);
+      }
+      .co-band .btn.pri:hover {
+        background: var(--tint);
+      }
+      .co-band :focus-visible {
+        outline-color: #fff;
+      }
+      footer {
+        background: var(--card);
+        border-top: 1px solid var(--line);
+        padding-block: 32px;
+        font-size: 14px;
+        color: var(--t2);
+      }
+      footer .wrap {
+        display: flex;
+        gap: 16px 32px;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+      }
+      footer nav {
+        display: flex;
+        gap: 4px 20px;
+        flex-wrap: wrap;
+      }
+      footer a {
+        text-decoration: none;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+      }
+      footer a:hover {
+        color: var(--p2);
+      }
+      dialog {
+        border: 0;
+        border-radius: 16px;
+        padding: 0;
+        width: min(520px, calc(100vw - 32px));
+        box-shadow: 0 24px 48px rgb(19 51 77/0.25);
+        color: var(--navy);
+      }
+      dialog::backdrop {
+        background: rgb(19 51 77/0.45);
+      }
+      .dlg {
+        padding: 24px;
+      }
+      .dlg h2 {
+        font-size: 22px;
+        margin-bottom: 4px;
+      }
+      .f {
+        display: grid;
+        gap: 4px;
+        margin-top: 14px;
+      }
+      .f label {
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .f input,
+      .f textarea {
+        font: inherit;
+        font-size: 16px;
+        border: 1px solid #b9c4cf;
+        border-radius: 8px;
+        padding: 10px 12px;
+        min-height: 44px;
+        color: var(--navy);
+      }
+      .f textarea {
+        min-height: 88px;
+        resize: vertical;
+      }
+      .f .e {
+        color: var(--err);
+        font-size: 14px;
+        min-height: 0;
+      }
+      .req-m {
+        color: var(--err);
+      }
+      .acts {
+        display: flex;
+        gap: 8px;
+        justify-content: flex-start;
+        margin-top: 20px;
+        flex-wrap: wrap;
+      }
+      .ok-msg {
+        background: #ecfdf3;
+        border: 1px solid #b7e4c7;
+        color: var(--ok);
+        border-radius: 8px;
+        padding: 12px;
+        margin-top: 12px;
+      }
+      .mob {
+        display: none;
+      }
+      @media (max-width: 1023px) {
+        .sectors {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .jobs {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .steps {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .hero .wrap {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 40px;
+        }
+        .trust {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 20px;
+        }
+      }
+      @media (max-width: 760px) {
+        nav.main {
+          display: none;
+        }
+        .menu-btn {
+          display: block;
+        }
+        nav.main.open {
+          display: flex;
+          flex-direction: column;
+          align-items: stretch;
+          position: absolute;
+          inset-inline: 0;
+          top: 68px;
+          background: var(--card);
+          border-bottom: 1px solid var(--line);
+          padding: 8px 16px 16px;
+          gap: 4px;
+        }
+      }
+      @media (max-width: 639px) {
+        .sectors {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .jobs,
+        .steps {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .search {
+          flex-direction: column;
+        }
+        .search .btn {
+          width: 100%;
+        }
+        .co-band .btn {
+          width: 100%;
+        }
+        .lead {
+          font-size: 16px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="note" role="note">
+      <div class="wrap">
+        <span>معاينة تصميم v0.2 · الشعار المعتمد (PNG) · الوظائف بيانات توضيحية مش حقيقية</span>
+        <span class="seg" aria-label="حالة قسم الوظائف">
+          <button type="button" data-st="ok" aria-pressed="true">وظائف</button>
+          <button type="button" data-st="load" aria-pressed="false">تحميل</button>
+          <button type="button" data-st="empty" aria-pressed="false">فاضي</button>
+          <button type="button" data-st="err" aria-pressed="false">خطأ</button>
+        </span>
+      </div>
+    </div>
+
+    <header>
+      <div class="wrap">
+        <a class="logo" href="#" aria-label="الرئيسية">
+          <img class="lg-full" src="brand/logo-full.png" width="181" height="44" alt="Plan Project Recruitment" />
+          <img class="lg-mark" src="brand/logo-mark.png" width="42" height="40" alt="Plan Project Recruitment" />
+        </a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="القائمة"><span></span></button>
+        <nav class="main" id="nav" aria-label="الرئيسية">
+          <a href="#jobs">الوظائف</a>
+          <a href="#companies">للشركات</a>
+          <a class="btn sec" href="#">تسجيل الدخول</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="h1">
+        <div class="wrap">
+          <div>
+            <h1 id="h1">فرصتك الجاية تبدأ من هنا.</h1>
+            <p class="lead">اكتشف الوظائف المناسبة لخبرتك ومهاراتك</p>
+            <form class="search" role="search" id="sf">
+              <label for="q">ابحث بالمسمى الوظيفي أو المجال</label>
+              <input id="q" name="q" type="search" maxlength="100" autocomplete="off" placeholder="مثلًا: سوشيال ميديا، محاسب، خدمة عملاء" />
+              <button class="btn pri" type="submit">ابحث</button>
+            </form>
+            <p class="hint">قبل ما تقدّم، هتشوف كل شرط في الوظيفة وحالته عندك.</p>
+          </div>
+          <figure class="ev" aria-label="مثال لكارت وظيفة بحالة الشروط" style="margin: 0">
+            <span class="tag">مثال توضيحي</span>
+            <h3>أخصائي سوشيال ميديا</h3>
+            <p class="meta">القاهرة · دوام كامل · من مقر الشركة</p>
+            <div class="req r-ok"><i aria-hidden="true">✓</i><span>خبرة سنة في إدارة الصفحات</span><span class="s">متحقق</span></div>
+            <div class="req r-ok"><i aria-hidden="true">✓</i><span>Meta Business Suite</span><span class="s">متحقق</span></div>
+            <div class="req r-un"><i aria-hidden="true">?</i><span>كتابة كابشن بالعامية</span><span class="s">مش متأكدين</span></div>
+            <div class="req r-no"><i aria-hidden="true">–</i><span>Canva (مفضّل)</span><span class="s">مش مستوفي</span></div>
+            <p class="foot">تقدر تقدّم دايمًا. الشركة بتشوف الشروط وتقرر.</p>
+          </figure>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="h-sec">
+        <div class="wrap">
+          <div class="head">
+            <div>
+              <h2 id="h-sec">استكشف مجالات العمل</h2>
+              <p class="sub">المجالات من قائمة المنصة. مش كل المجالات فيها وظائف في التجربة الحالية.</p>
+            </div>
+          </div>
+          <ul class="sectors" id="sectors"></ul>
+        </div>
+      </section>
+
+      <section class="band white" id="jobs" aria-labelledby="h-jobs">
+        <div class="wrap">
+          <div class="head">
+            <h2 id="h-jobs">أحدث الوظائف</h2>
+            <a class="btn ghost" href="#">كل الوظائف ←</a>
+          </div>
+          <div id="jobs-box" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="h-how">
+        <div class="wrap">
+          <div class="head"><h2 id="h-how">إزاي بتشتغل</h2></div>
+          <ol class="steps">
+            <li>
+              <h3>استكشف</h3>
+              <p>دوّر بالمجال أو المسمى أو المدينة، من غير حساب.</p>
+            </li>
+            <li>
+              <h3>راجع الشروط</h3>
+              <p>كل وظيفة بتوضّح شروطها الأساسية والمفضّلة، وحالة كل شرط عندك.</p>
+            </li>
+            <li>
+              <h3>قدّم</h3>
+              <p>بموافقة منفصلة لكل شركة. بياناتك ماتروحش لشركة ماقدّمتش ليها.</p>
+            </li>
+            <li>
+              <h3>تابع طلبك</h3>
+              <p>تابع حالة طلبك، واعرف آخر تحديث من الشركة.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="band white" aria-labelledby="h-trust">
+        <div class="wrap">
+          <div class="head"><h2 id="h-trust">الثقة والأمان</h2></div>
+          <ul class="trust">
+            <li>
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect width="48" height="48" rx="12" fill="#E5F2F2" />
+                <path
+                  d="M24 11l11 4v8c0 7-5 12-11 14-6-2-11-7-11-14v-8z"
+                  fill="none"
+                  stroke="#007E82"
+                  stroke-width="2.5"
+                  stroke-linejoin="round"
+                />
+                <path d="M19 24l4 4 7-8" fill="none" stroke="#007E82" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <div>
+                <h3>«متحقق منها» يعني إيه؟</h3>
+                <p>راجعنا السجل التجاري للشركة واتأكدنا من وسيلة تواصل رسمية. ده مش ضمان لكل حاجة، فلو شفت حاجة غلط بلّغنا.</p>
+              </div>
+            </li>
+            <li>
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect width="48" height="48" rx="12" fill="#E5F2F2" />
+                <rect x="15" y="22" width="18" height="14" rx="3" fill="none" stroke="#007E82" stroke-width="2.5" />
+                <path d="M19 22v-4a5 5 0 0110 0v4" fill="none" stroke="#007E82" stroke-width="2.5" />
+              </svg>
+              <div>
+                <h3>بياناتك تحت تحكمك</h3>
+                <p>كل موافقة ليها غرض واضح، وتقدر تسحبها بنفس السهولة. مابنبيعش بياناتك ولا بنشاركها بين الشركات.</p>
+              </div>
+            </li>
+            <li>
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect width="48" height="48" rx="12" fill="#E5F2F2" />
+                <path
+                  d="M17 36V13m0 0h14l-3 5 3 5H17"
+                  fill="none"
+                  stroke="#007E82"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <div>
+                <h3>بلّغ عن وظيفة</h3>
+                <p>لو وظيفة فيها شرط مخالف أو طلب فلوس، بلّغ عنها والإدارة تراجعها.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="band" id="companies" aria-labelledby="h-co">
+        <div class="wrap">
+          <div class="co-band">
+            <div>
+              <h2 id="h-co">بتوظّف؟ ابعتلنا احتياجك</h2>
+              <p>سيب بيانات شركتك والوظائف اللي محتاجها، وفريقنا هيتواصل معاك. التسجيل الذاتي للشركات مش متاح في المرحلة دي.</p>
+            </div>
+            <button class="btn pri" type="button" id="open-co">تواصل معانا</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <a class="logo" href="#" aria-label="الرئيسية"
+          ><img src="brand/logo-full.png" width="148" height="36" alt="Plan Project Recruitment"
+        /></a>
+        <nav aria-label="روابط الموقع">
+          <a href="#jobs">الوظائف</a><a href="#companies">للشركات</a><a href="#">الخصوصية</a><a href="#">الشروط</a
+          ><a href="#companies">تواصل معنا</a>
+        </nav>
+        <span>© <bdi>2026</bdi> Plan Project</span>
+      </div>
+    </footer>
+
+    <dialog id="co" aria-labelledby="co-h">
+      <form class="dlg" id="co-f" novalidate>
+        <h2 id="co-h">تواصل معانا</h2>
+        <p class="sub" style="margin: 0">الحقول اللي عليها <span class="req-m">*</span> مطلوبة.</p>
+        <div class="f">
+          <label for="c1">اسم الشركة <span class="req-m">*</span></label
+          ><input id="c1" required autocomplete="organization" aria-describedby="c1e" /><span class="e" id="c1e"></span>
+        </div>
+        <div class="f">
+          <label for="c2">اسم المسؤول <span class="req-m">*</span></label
+          ><input id="c2" required autocomplete="name" aria-describedby="c2e" /><span class="e" id="c2e"></span>
+        </div>
+        <div class="f">
+          <label for="c3">رقم الموبايل <span class="req-m">*</span></label
+          ><input id="c3" required type="tel" inputmode="tel" dir="ltr" autocomplete="tel" aria-describedby="c3e" /><span
+            class="e"
+            id="c3e"
+          ></span>
+        </div>
+        <div class="f"><label for="c4">البريد الإلكتروني</label><input id="c4" type="email" dir="ltr" autocomplete="email" /></div>
+        <div class="f">
+          <label for="c5">الوظائف اللي محتاجها <span class="req-m">*</span></label
+          ><textarea id="c5" required aria-describedby="c5e"></textarea><span class="e" id="c5e"></span>
+        </div>
+        <div id="co-res" role="status"></div>
+        <div class="acts">
+          <button class="btn pri" type="submit">ابعت</button><button class="btn ghost" type="button" id="co-x">إلغاء</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script>
+      {
+        const SECTORS = [
+          ['social_media', 'سوشيال ميديا', 'f'],
+          ['content', 'كتابة محتوى', 'f'],
+          ['design', 'ديزاين وموشن', 'f'],
+          ['performance_marketing', 'تسويق رقمي وإعلانات ممولة', 'f'],
+          ['ai_automation', 'أتمتة وأدوات AI', 'f'],
+          ['marketing', 'تسويق عام', 'f'],
+          ['admin_secretarial', 'سكرتارية وإدارة', 'o'],
+          ['office_management', 'أوفيس مانجر', 'o'],
+          ['human_resources', 'موارد بشرية', 'o'],
+          ['accounting', 'حسابات', 'o'],
+          ['sales', 'مبيعات', 'o'],
+          ['customer_service', 'خدمة عملاء', 'o'],
+        ];
+        const shapes = [
+          '<circle cx="16" cy="16" r="9"/>',
+          '<rect x="7" y="7" width="18" height="18" rx="4"/>',
+          '<path d="M16 6l10 18H6z"/>',
+          '<path d="M6 16h20M16 6v20"/>',
+          '<rect x="6" y="11" width="20" height="10" rx="5"/>',
+          '<path d="M7 25V12l9-6 9 6v13z"/>',
+        ];
+        const esc = (s) =>
+          String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+        document.getElementById('sectors').innerHTML = SECTORS.map(
+          ([k, n, t], i) =>
+            `<li><a href="#" data-cat="${k}"><svg viewBox="0 0 32 32" aria-hidden="true" fill="${t === 'f' ? '#E5F2F2' : '#EEF2F7'}" stroke="${t === 'f' ? '#007E82' : '#13334D'}" stroke-width="2.2" stroke-linejoin="round">${shapes[i % 6]}</svg><span>${esc(n)}<br><span class="track">${t === 'f' ? 'مجالات التركيز' : 'وظائف المكتب'}</span></span></a></li>`,
+        ).join('');
+        const JOBS = [
+          ['أخصائي سوشيال ميديا', 'استوديو نقطة للتسويق', 'القاهرة', 'دوام كامل', 'من مقر الشركة', [9000, 12000], 'من يوم'],
+          ['كاتب محتوى', 'شركة غير معلنة', 'الجيزة', 'دوام جزئي', 'عن بُعد', [6000, 8000], 'من يومين'],
+          ['محاسب', 'دار المعمار للعقارات', 'القاهرة', 'دوام كامل', 'من مقر الشركة', [10000, 13000], 'من 3 أيام'],
+          ['ممثل خدمة عملاء', 'بيت الجدة للمأكولات', 'الإسكندرية', 'دوام كامل', 'من مقر الشركة', [7000, 9000], 'من 4 أيام'],
+          ['مصمم جرافيك وموشن', 'فكرة للدعاية', 'القاهرة', 'دوام كامل', 'هجين', [11000, 15000], 'من 5 أيام'],
+          ['سكرتير تنفيذي', 'لمسة للأزياء', 'الجيزة', 'دوام كامل', 'من مقر الشركة', null, 'من أسبوع'],
+        ];
+        const fmt = (n) => n.toLocaleString('en-US');
+        const card = (j) =>
+          `<li class="job"><h3><a href="#">${esc(j[0])}</a></h3><p class="co">${esc(j[1])}</p><p class="facts">${esc([j[2], j[3], j[4]].join(' · '))}</p>${j[5] ? `<p class="sal"><bdi>${fmt(j[5][0])} – ${fmt(j[5][1])}</bdi> ج.م صافي / شهر</p>` : ''}<p class="when">${esc(j[6])}</p></li>`;
+        const box = document.getElementById('jobs-box');
+        const view = {
+          ok: () => `<ul class="jobs">${JOBS.map(card).join('')}</ul>`,
+          load: () =>
+            `<ul class="jobs" aria-busy="true">${JOBS.map(() => `<li class="job"><div class="sk" style="width:70%;height:18px"></div><div class="sk" style="width:45%"></div><div class="sk" style="width:60%"></div><div class="sk" style="width:35%;height:16px"></div></li>`).join('')}</ul>`,
+          empty: () => `<div class="state"><p>لسه مفيش وظائف منشورة دلوقتي.</p><a class="btn sec" href="#">شوف كل الوظائف</a></div>`,
+          err: () =>
+            `<div class="state err" role="alert"><p>مقدرناش نحمّل الوظائف دلوقتي.</p><button class="btn pri" type="button" data-retry>حاول تاني</button></div>`,
+        };
+        const segs = [...document.querySelectorAll('[data-st]')];
+        const show = (s) => {
+          box.innerHTML = view[s]();
+          segs.forEach((b) => b.setAttribute('aria-pressed', b.dataset.st === s));
+        };
+        segs.forEach((b) => b.addEventListener('click', () => show(b.dataset.st)));
+        box.addEventListener('click', (e) => {
+          if (e.target.closest('[data-retry]')) {
+            show('load');
+            setTimeout(() => show('ok'), 900);
+          }
+        });
+        show('ok');
+        const mb = document.querySelector('.menu-btn'),
+          nav = document.getElementById('nav');
+        mb.addEventListener('click', () => {
+          const o = nav.classList.toggle('open');
+          mb.setAttribute('aria-expanded', o);
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && nav.classList.contains('open')) {
+            nav.classList.remove('open');
+            mb.setAttribute('aria-expanded', 'false');
+            mb.focus();
+          }
+        });
+        document.getElementById('sf').addEventListener('submit', (e) => e.preventDefault());
+        const dlg = document.getElementById('co'),
+          f = document.getElementById('co-f'),
+          res = document.getElementById('co-res');
+        document.getElementById('open-co').addEventListener('click', () => {
+          res.innerHTML = '';
+          dlg.showModal();
+        });
+        document.getElementById('co-x').addEventListener('click', () => dlg.close());
+        f.addEventListener('submit', (e) => {
+          e.preventDefault();
+          let bad = null;
+          for (const id of ['c1', 'c2', 'c3', 'c5']) {
+            const el = document.getElementById(id),
+              er = document.getElementById(id + 'e');
+            const v = el.value.trim();
+            let m = '';
+            if (!v) m = 'الحقل ده مطلوب.';
+            else if (id === 'c3' && !/^0?1[0125]\d{8}$/.test(v.replace(/\s/g, ''))) m = 'اكتب رقم موبايل مصري صحيح.';
+            er.textContent = m;
+            el.setAttribute('aria-invalid', m ? 'true' : 'false');
+            if (m && !bad) bad = el;
+          }
+          if (bad) {
+            bad.focus();
+            return;
+          }
+          res.innerHTML = '<p class="ok-msg">اتستلم. فريقنا هيتواصل معاك. (في المعاينة مفيش إرسال فعلي)</p>';
+        });
+      }
+    </script>
+  </body>
+</html>

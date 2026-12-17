@@ -6,18 +6,19 @@ import '@fontsource/ibm-plex-sans-arabic/500.css';
 import '@fontsource/ibm-plex-sans-arabic/600.css';
 import '@fontsource/ibm-plex-sans-arabic/700.css';
 import '@fontsource/lalezar/400.css';
+import '@fontsource/cairo/900.css';
 import '@fontsource/aref-ruqaa-ink/700.css';
 import Link from 'next/link';
+import Image from 'next/image';
 import './globals.css';
 import { hasSession } from '../lib/session';
 import { myInbox } from '../lib/inbox';
-import { AccountMenu } from './account-menu';
-import { LogoMark, Wordmark } from './logo';
-import { NavLink } from './nav-link';
+import { SharedHeader } from './shared-header';
+import { TypingSound } from './typing-sound';
 
 export const metadata: Metadata = {
   title: 'وظفني',
-  description: 'دوّر على وظيفة وقدّم من موبايلك.',
+  description: 'ابحث على وظيفة وقدّم من موبايلك.',
 };
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
@@ -28,44 +29,25 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html lang="ar" dir="rtl">
       <body>
-        <div className="masthead" aria-hidden="true">
-          <span>العدد الأول · القاهرة</span>
-          <span>ملحق الوظايف</span>
-          <span>الطبعة: حديثة على الويب</span>
-        </div>
-        <header className="site">
-          <nav aria-label="التنقل">
-            <Link href="/" className="brand" aria-label="الرئيسية">
-              <Wordmark />
-              <LogoMark />
-            </Link>
-            <NavLink href="/jobs">الوظايف</NavLink>
-            <NavLink href="/internships">التدريب</NavLink>
-            <NavLink href="/me/applications">طلباتي</NavLink>
-            <NavLink href="/employer">للشركات</NavLink>
-            {signedIn ? (
-              <AccountMenu offers={inbox.offers} interviews={inbox.interviews + inbox.absences} />
-            ) : (
-              <NavLink href="/login" exact>
-                دخول
-              </NavLink>
-            )}
-          </nav>
-        </header>
-        {children}
+        <TypingSound />
+        <SharedHeader signedIn={signedIn} offers={inbox.offers} interviews={inbox.interviews + inbox.absences}>{children}</SharedHeader>
         <footer className="foot">
-          <nav aria-label="روابط تانية">
-            <Link href="/jobs">كل الوظايف</Link>
+          <nav aria-label="روابط إضافية">
+            <div className="footer-links-main">
+            <Link href="/jobs">كل الوظائف</Link>
             <Link href="/internships">التدريب المدفوع</Link>
+            <Link href="/articles">المقالات</Link>
             <Link href="/me/privacy">خصوصيتي</Link>
             <Link href="/companies/join">سجّل شركتك</Link>
             <Link href="/employer/login">دخول الشركات</Link>
+            </div>
+            <div className="footer-links-legal">
             <Link href="/privacy">سياسة الخصوصية</Link>
             <Link href="/terms">الشروط</Link>
+            </div>
           </nav>
           <p className="foot-brand">
-            <LogoMark size={22} />
-            <span>وظفني — وظايف متراجعة قبل النشر</span>
+            <Link href="/" className="footer-logo" aria-label="وظفني - الرئيسية"><Image src="/images/home/wordmark.webp" alt="وظفني" width={180} height={55} /></Link><span>وظائف مُراجَعة قبل النشر</span>
           </p>
         </footer>
       </body>

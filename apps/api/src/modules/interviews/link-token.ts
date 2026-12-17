@@ -17,5 +17,3 @@ export function hashFromPath(token: string | undefined): string {
   return hashLinkToken(token);
 }
 
-export const interviewLink = (base: string, token: string): string => `${base}/i/${token}`;
-export const absenceLink = (base: string, token: string): string => `${base}/a/${token}`;

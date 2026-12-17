@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { safeEmployerNext } from '../../../lib/safe-path';
 import { StaffLoginForm } from './login-form';
+import styles from './letter-login.module.css';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'دخول الشركات — وظفني' };
@@ -9,7 +10,7 @@ export default async function EmployerLogin({ searchParams }: { searchParams: Pr
   const sp = await searchParams;
   const next = safeEmployerNext(sp.next);
   return (
-    <main className="auth">
+    <main className={`auth ${styles.letter}`}>
       <h1>دخول الشركات</h1>
       {sp.setup === '1' ? (
         <p className="notice" role="status">
@@ -17,7 +18,9 @@ export default async function EmployerLogin({ searchParams }: { searchParams: Pr
         </p>
       ) : null}
       <p>ادخل بالإيميل والباسورد بتوعك عشان تتابع وظايفك والمتقدمين.</p>
+      <p className={styles.salutation}>السادة فريق وظفني، تحية طيبة وبعد،</p>
       <StaffLoginForm next={next} />
+      <div className={styles.signoff}><span>وتفضلوا بقبول التحية،</span><span className={styles.seal} aria-hidden="true">وظفني<br />بريد الشركات</span></div>
       <p className="crumb">
         <Link href="/employer/forgot">نسيت الباسورد؟</Link>
       </p>

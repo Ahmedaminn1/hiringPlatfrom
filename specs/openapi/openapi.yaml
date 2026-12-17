@@ -1815,6 +1815,7 @@ components:
         published_at: { type: string, format: date-time }
         expires_at: { type: [string, 'null'], format: date-time }
         typical_response_days: { type: [number, 'null'], description: 'من بيانات فعلية فقط؛ null = مايظهرش أي وعد' }
+        applicant_count: { type: integer, minimum: 0, description: 'عدد المتقدمين، دون بيانات شخصية.' }
 
     FitHint:
       type: [object, 'null']

@@ -25,7 +25,7 @@ export function registerPublicJobRoutes(app: Router, { db, webBaseUrl }: ModuleD
         const repo = new PublicJobRepository(tx);
         const row = await repo.bySlug(slug);
         if (row === null) throw fail((await repo.gone(slug)) ? 'job_gone' : 'not_found');
-        return { ...presentPublicJob(row.id, row), job_posting_jsonld: jobPosting(row, `${webBaseUrl}/jobs/${row.slug}`), fit_hint: null };
+        return { ...presentPublicJob(row.id, row), applicant_count: await repo.applicantCount(row.id), job_posting_jsonld: jobPosting(row, `${webBaseUrl}/jobs/${row.slug}`), fit_hint: null };
       }),
     );
   });
@@ -41,9 +41,13 @@ export function registerPublicJobRoutes(app: Router, { db, webBaseUrl }: ModuleD
         const rows = await repo.page(filters, after, q.limit + 1);
         const facets = await repo.facets(filters);
         const page = rows.slice(0, q.limit);
+        const details = q.employment_type === 'freelance' && page.length
+          ? await repo.freelanceDetails(page.map((row) => row.id)) : [];
+        const projectDetails = new Map(details.map((detail) => [detail.job_id, detail]));
+        const counts = new Map((await repo.applicantCounts(page.map((row) => row.id))).map((row) => [row.job_id, row.applicant_count]));
         const last = page[page.length - 1];
         return {
-          items: page.map((r) => presentPublicJob(r.id, r)),
+          items: page.map((r) => ({ ...presentPublicJob(r.id, r), ...(projectDetails.has(r.id) ? { freelance_details: projectDetails.get(r.id) } : {}), applicant_count: counts.get(r.id) ?? 0 })),
           facets,
           next_cursor: rows.length > q.limit && last ? encodeCursor(last.cursor_ts, last.id) : null,
         };

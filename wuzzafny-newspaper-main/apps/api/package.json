@@ -1,0 +1,39 @@
+{
+  "name": "recruit-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=.env.local src/main.ts",
+    "start": "tsx src/main.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "test:db": "tsx --test test/db/*.test.ts",
+    "dev:worker": "wrangler dev --port 8788 --ip 127.0.0.1",
+    "dev:seed-auth": "tsx scripts/dev-seed-auth.ts",
+    "jobs:run": "tsx --env-file-if-exists=.env.local scripts/run-jobs.ts",
+    "dev:totp": "tsx scripts/dev-totp.ts",
+    "dev:try-auth": "tsx scripts/dev-try-auth.ts",
+    "dev:try-jobs": "tsx scripts/dev-try-jobs.ts",
+    "test:pool": "tsx --test test/pool/*.test.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "2.1.11",
+    "hono": "4.13.23",
+    "jose": "^5.9.0",
+    "pg": "^8.13.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@hiring/config": "workspace:*",
+    "@hiring/contracts": "workspace:*",
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.11.0",
+    "eslint": "10.16.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

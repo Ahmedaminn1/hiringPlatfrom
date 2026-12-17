@@ -4,8 +4,8 @@ import { expect, test } from '@playwright/test';
 test('E86 the company searches its pool, rates and files a person, and removes them', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'one account, one project');
   await page.goto('/employer/login?new=1&next=%2Femployer%2Ftalent-pool');
-  await page.getByLabel('الإيميل').fill('owner@example.test');
-  await page.getByLabel('الباسورد').fill('Passw0rd!');
+  await page.getByLabel('من: البريد الإلكتروني').fill('owner@example.test');
+  await page.getByLabel('كلمة السر').fill('Passw0rd!');
   await page.getByRole('button', { name: 'دخول' }).click();
   await expect(page.getByRole('heading', { name: 'منى التجريبية' })).toBeVisible();
   await page.getByLabel('تقييم الفريق').selectOption('4');
@@ -20,10 +20,10 @@ test('E86 the company searches its pool, rates and files a person, and removes t
 
 test('E87 a candidate reads the wording and agrees only by ticking', async ({ page }, info) => {
   const path = '/me/applications/30000000-0000-4000-8000-000000000001/talent-pool';
-  await page.goto(`/login?new=1&next=${encodeURIComponent(path)}`);
-  await page.getByLabel('رقم الموبايل').fill(`0101${info.project.name === 'desktop' ? 2 : 1}770000`);
-  await page.getByRole('button', { name: 'ابعتلي الكود' }).click();
-  await page.getByLabel('كود التحقق').fill('123456');
+  await page.goto(`/login?new=1&type=candidate&next=${encodeURIComponent(path)}`);
+  await page.getByLabel('رقم الهاتف').fill(`0101${info.project.name === 'desktop' ? 2 : 1}770000`);
+  await page.getByRole('button', { name: 'إرسال الرمز' }).click();
+  await page.getByLabel('رمز التحقق').fill('123456');
   await page.getByRole('button', { name: 'دخول' }).click();
   await expect(page.getByText('نص موافقة بنك المواهب التجريبي.')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);

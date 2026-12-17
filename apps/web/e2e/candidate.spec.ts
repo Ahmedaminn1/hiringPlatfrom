@@ -12,10 +12,10 @@ function phone(suffix = ''): string {
 }
 
 async function signIn(page: Page, number: string, next?: string) {
-  await page.goto(next ? `/login?new=1&next=${encodeURIComponent(next)}` : '/login?new=1');
-  await page.getByLabel('رقم الموبايل').fill(number);
-  await page.getByRole('button', { name: 'ابعتلي الكود' }).click();
-  await page.getByLabel('كود التحقق').fill('123456');
+  await page.goto(next ? `/login?new=1&type=candidate&next=${encodeURIComponent(next)}` : '/login?new=1&type=candidate');
+  await page.getByLabel('رقم الهاتف').fill(number);
+  await page.getByRole('button', { name: 'إرسال الرمز' }).click();
+  await page.getByLabel('رمز التحقق').fill('123456');
   await page.getByRole('button', { name: 'دخول' }).click();
   // The session is set when the server answers: wait for it before a test reads or changes cookies.
   await page.waitForURL((u) => !u.pathname.startsWith('/login'));
@@ -43,25 +43,25 @@ test.describe('sign-in', () => {
   });
 
   test('a wrong code is explained and the number is kept for another try', async ({ page }) => {
-    await page.goto('/login?new=1');
-    await page.getByLabel('رقم الموبايل').fill(phone());
-    await page.getByRole('button', { name: 'ابعتلي الكود' }).click();
-    await page.getByLabel('كود التحقق').fill('000000');
+    await page.goto('/login?new=1&type=candidate');
+    await page.getByLabel('رقم الهاتف').fill(phone());
+    await page.getByRole('button', { name: 'إرسال الرمز' }).click();
+    await page.getByLabel('رمز التحقق').fill('000000');
     await page.getByRole('button', { name: 'دخول' }).click();
     await expect(page.locator('p.error')).toContainText('الكود مش صح');
-    await expect(page.getByLabel('كود التحقق')).toBeVisible();
+    await expect(page.getByLabel('رمز التحقق')).toBeVisible();
   });
 
   test('a bad number is refused before anything is sent; too many requests shows the API message', async ({ page }) => {
-    await page.goto('/login?new=1');
-    await page.getByLabel('رقم الموبايل').fill('12345');
-    await page.getByRole('button', { name: 'ابعتلي الكود' }).click();
+    await page.goto('/login?new=1&type=candidate');
+    await page.getByLabel('رقم الهاتف').fill('12345');
+    await page.getByRole('button', { name: 'إرسال الرمز' }).click();
     await expect(page.locator('p.error')).toContainText('رقم موبايل مصري');
-    await expect(page.getByLabel('رقم الموبايل')).toHaveValue('12345'); // kept, to be corrected
-    await page.getByLabel('رقم الموبايل').fill(phone('7777'));
-    await page.getByRole('button', { name: 'ابعتلي الكود' }).click();
+    await expect(page.getByLabel('رقم الهاتف')).toHaveValue('12345'); // kept, to be corrected
+    await page.getByLabel('رقم الهاتف').fill(phone('7777'));
+    await page.getByRole('button', { name: 'إرسال الرمز' }).click();
     await expect(page.locator('p.error')).toContainText('طلبات كتير');
-    await expect(page.getByLabel('رقم الموبايل')).toHaveValue(/7777$/);
+    await expect(page.getByLabel('رقم الهاتف')).toHaveValue(/7777$/);
   });
 
   test('"after sign-in" never leaves the site', async ({ page }) => {
@@ -107,7 +107,7 @@ test.describe('job page', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('مندوب مبيعات تجريبي');
     await expect(page.getByText('شركة تجريبية')).toBeVisible();
     await expect(page.getByText(/من .*٨٬?٠٠٠.* إلى .*١٠٬?٠٠٠/)).toBeVisible();
-    await expect(page.getByText('الأحد، الإثنين، التلات، الأربع، الخميس')).toBeVisible();
+    await expect(page.getByText('الأحد، الإثنين، الثلاثاء، الأربع، الخميس')).toBeVisible();
     await expect(page.getByText('خلال ٣ يوم')).toBeVisible();
     // The API sent fit_hint {match_score: 87} on purpose. Nothing of it may reach the page.
     const body = await page.locator('body').innerText();
@@ -222,9 +222,9 @@ test.describe('candidate account', () => {
 
     await context.clearCookies();
     await page.goto('/login');
-    await page.getByLabel('الإيميل أو الموبايل').fill(mail);
-    await page.getByLabel('الباسورد', { exact: true }).fill('correct-horse-9');
-    await page.getByRole('button', { name: 'ادخل بحسابك' }).click();
+    await page.getByLabel('البريد الإلكتروني أو رقم الهاتف').fill(mail);
+    await page.getByLabel('كلمة المرور', { exact: true }).fill('correct-horse-9');
+    await page.getByRole('button', { name: 'تسجيل الدخول' }).click();
     await expect(page).toHaveURL(/\/me\/applications$/);
   });
 
@@ -239,17 +239,17 @@ test.describe('candidate account', () => {
     await expect(page).toHaveURL(/\/me\/applications$/);
     await context.clearCookies();
     await page.goto('/login');
-    await page.getByLabel('الإيميل أو الموبايل').fill(number);
-    await page.getByLabel('الباسورد', { exact: true }).fill('correct-horse-9');
-    await page.getByRole('button', { name: 'ادخل بحسابك' }).click();
+    await page.getByLabel('البريد الإلكتروني أو رقم الهاتف').fill(number);
+    await page.getByLabel('كلمة المرور', { exact: true }).fill('correct-horse-9');
+    await page.getByRole('button', { name: 'تسجيل الدخول' }).click();
     await expect(page).toHaveURL(/\/me\/applications$/);
   });
 
   test('a wrong password is explained and nothing signs in', async ({ page }) => {
     await page.goto('/login');
-    await page.getByLabel('الإيميل أو الموبايل').fill(email());
-    await page.getByLabel('الباسورد', { exact: true }).fill('whatever-123');
-    await page.getByRole('button', { name: 'ادخل بحسابك' }).click();
+    await page.getByLabel('البريد الإلكتروني أو رقم الهاتف').fill(email());
+    await page.getByLabel('كلمة المرور', { exact: true }).fill('whatever-123');
+    await page.getByRole('button', { name: 'تسجيل الدخول' }).click();
     await expect(page.locator('p.error')).toBeVisible();
     await expect(page).toHaveURL(/\/login/);
   });
@@ -258,14 +258,14 @@ test.describe('candidate account', () => {
 test('a signed-in candidate has a profile menu in the header, with the CV page first and a way out', async ({ page }) => {
   await signIn(page, phone());
   await page.goto('/jobs');
-  await expect(page.getByRole('link', { name: 'دخول', exact: true })).toHaveCount(0);
-  await page.locator('summary', { hasText: 'ملفي' }).click();
+  await expect(page.getByRole('link', { name: 'تسجيل الدخول', exact: true })).toHaveCount(0);
+  await page.getByRole('navigation', { name: 'أقسام الجريدة' }).locator('summary[aria-label="ملفي"]').click();
   await page.getByRole('link', { name: /السيرة الذاتية والمعلومات/ }).click();
   await expect(page).toHaveURL(/\/me\/profile$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('ملفي');
-  await page.locator('summary', { hasText: 'ملفي' }).click();
+  await page.getByRole('navigation', { name: 'أقسام الجريدة' }).locator('summary[aria-label="ملفي"]').click();
   await page.getByRole('button', { name: 'خروج' }).click();
-  await expect(page.getByRole('link', { name: 'دخول', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'تسجيل الدخول', exact: true })).toBeVisible();
 });
 
 test('an offer from a company shows in the profile, and the candidate answers it there', async ({ page }) => {
@@ -309,7 +309,7 @@ test('offers and interviews have their own clear sections in the profile, with a
   await expect(page.getByRole('heading', { name: /^المقابلات/ })).toBeVisible();
   await expect(page.getByText('لسه مفيش مقابلات مستنية ردّك')).toBeVisible();
   await expect(page.locator('.inbox-banner')).toContainText('مستنيّك ردّك');
-  await page.locator('summary', { hasText: 'ملفي' }).click();
+  await page.getByRole('navigation', { name: 'أقسام الجريدة' }).locator('summary[aria-label="ملفي"]').click();
   await expect(page.getByRole('link', { name: /^عروض الشغل/ })).toContainText('1');
   await expect(page.getByRole('link', { name: /^المقابلات/ })).toBeVisible();
 });

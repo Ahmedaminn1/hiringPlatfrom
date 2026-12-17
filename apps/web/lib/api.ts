@@ -64,6 +64,9 @@ export interface PublicJob {
   salary?: { min: number; max: number; basis: string } | null;
   company_name?: string | null;
   industry?: string | null;
+  freelance_details?: { duration_days: number | null; skills: string[] };
+  applicant_count?: number;
+  expires_at?: string | null;
 }
 
 export interface JobsPage {

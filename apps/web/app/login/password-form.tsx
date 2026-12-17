@@ -11,7 +11,7 @@ export function PasswordForm({ next }: { next: string }) {
   return (
     <form action={action} className="form" noValidate aria-label="الدخول بالحساب">
       <input type="hidden" name="next" value={next} />
-      <label htmlFor="identifier">الإيميل أو الموبايل</label>
+      <label htmlFor="identifier">البريد الإلكتروني أو رقم الهاتف</label>
       <input
         id="identifier"
         name="identifier"
@@ -24,7 +24,7 @@ export function PasswordForm({ next }: { next: string }) {
         aria-invalid={state.error ? true : undefined}
         aria-describedby={state.error ? 'pw-error' : undefined}
       />
-      <label htmlFor="password">الباسورد</label>
+      <label htmlFor="password">كلمة المرور</label>
       <PasswordInput id="password" name="password" autoComplete="current-password" dir="ltr" required />
       {state.error ? (
         <p id="pw-error" className="error" role="alert">
@@ -32,10 +32,10 @@ export function PasswordForm({ next }: { next: string }) {
         </p>
       ) : null}
       <button className="button" type="submit" disabled={pending}>
-        {pending ? 'بندخّلك…' : 'ادخل بحسابك'}
+        {pending ? 'جارٍ تسجيل الدخول…' : 'تسجيل الدخول'}
       </button>
       <p className="hint">
-        <Link href={`/login?reset=1&next=${encodeURIComponent(next)}`}>نسيت الباسورد؟</Link>
+        <Link href={`/login?reset=1&next=${encodeURIComponent(next)}`}>هل نسيت كلمة المرور؟</Link>
       </p>
     </form>
   );

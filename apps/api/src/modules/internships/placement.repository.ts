@@ -98,14 +98,6 @@ export class PlacementRepository extends BaseRepository {
     return (await this.maybeOne('SELECT 1 FROM app.internships WHERE id = $1', [id])) !== null;
   }
 
-  applicationsOf(internshipId: string): Promise<ApplicationRow[]> {
-    return this.many<ApplicationRow>(
-      `SELECT ${APPLICATION} FROM app.internship_applications
-        WHERE internship_id = $1 AND status <> 'withdrawn' ORDER BY created_at`,
-      [internshipId],
-    );
-  }
-
   /** The company's list: each applicant with the name and city (the name is cut down in the route until they are shortlisted). */
   applicantsOf(internshipId: string): Promise<(ApplicationRow & { full_name: string; city: string | null })[]> {
     return this.many(

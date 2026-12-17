@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "output/wazzafni-newspaper/index.html"
+        ],
+        "createdAt": "2026-12-13T12:29:34.482Z",
+        "reason": "User supplied newspaper references explicitly use warm paper color as the visual identity"
+      }
+    ]
+  }
+}

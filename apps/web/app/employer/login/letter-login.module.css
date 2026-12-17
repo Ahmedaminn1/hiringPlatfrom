@@ -1,0 +1,30 @@
+/* Company sign-in as a piece of correspondence; inputs remain real form controls. */
+:global(html body) .letter { max-inline-size:48rem; width:100%; margin:2.5rem auto; padding:clamp(1.5rem,5vw,4rem); color:#102a3a; background:#e9d5b5 url('/images/home/paper-texture.webp') center/650px; border:1px solid #ae9677; border-radius:0; box-shadow:0 8px 24px #061d322b; }
+:global(html body) .letter h1 { margin:0 0 .4rem; font-family:'Aref Ruqaa Ink',serif; font-size:clamp(2rem,5vw,3rem); font-weight:700; }
+:global(html body) .letter > p { color:#334a53; line-height:1.8; }
+:global(html body) .letter .salutation { margin:2rem 0 1rem; font-family:'Aref Ruqaa Ink',serif; color:#102a3a; font-size:1.45rem; }
+:global(html body) .letter .form { display:grid; gap:.25rem; margin:0; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; }
+:global(html body) .letter .form label { margin:1.1rem 0 .2rem; color:#102a3a; font-family:'Aref Ruqaa Ink',serif; font-size:1.3rem; font-weight:700; }
+:global(html body) .letter .form input:not([type='hidden']) { width:100%; min-height:3rem; padding:.35rem .15rem; border:0; border-bottom:1.5px solid #64726c; border-radius:0; background:transparent; box-shadow:none; color:#081e32; font-family:'Aref Ruqaa Ink',serif; font-size:1.2rem; }
+:global(html body) .letter .form input::placeholder { color:#65716c; font-family:'Aref Ruqaa Ink',serif; opacity:1; }
+:global(html body) .letter .form input:focus { background:#fff8e955; border-bottom-color:#006449; box-shadow:none; }
+:global(html body) .letter .form :global(.pw) { width:100%; }
+:global(html body) .letter .form :global(.pw) input { padding-inline-start:3rem; }
+:global(html body) .letter .form button[type='submit'] { width:auto; min-width:10rem; justify-self:start; margin-top:2rem; border-radius:2px; background:#006449; color:#fff; }
+.signoff { display:flex; justify-content:space-between; align-items:center; min-height:7rem; gap:1rem; margin-top:1.25rem; font-family:'Aref Ruqaa Ink',serif; font-size:1.35rem; }
+.seal { display:grid; place-items:center; width:100px; height:100px; flex:none; border:3px double #b42220; border-radius:50%; color:#b42220; font-size:1rem; line-height:1.3; text-align:center; transform:rotate(-14deg); }
+:global(html body) .letter :global(.crumb) { margin:.5rem 0; font-size:.9rem; }
+@media(max-width:600px) { :global(html body) .letter { margin:1.25rem auto; padding:1.5rem; }.seal { width:78px; height:78px; font-size:.85rem; } }
+:global(html body) :global(main.auth).letter { background:#e9d5b5 url('/images/home/paper-texture.webp') center/650px; border:1px solid #ae9677; }
+:global(html body) :global(main.auth).letter form.form { padding:0; border:0; background:transparent; box-shadow:none; }
+/* Keep typed credentials level and legible; letter headings retain their calligraphy. */
+:global(html body) .letter .form input:not([type='hidden']) { font-family:'IBM Plex Sans Arabic',system-ui,sans-serif; line-height:1.5; }
+/* The same letter treatment also supports longer messages on company registration. */
+:global(html body) main.letter { background:#e9d5b5 url('/images/home/paper-texture.webp') center/650px; border:1px solid #ae9677; }
+:global(html body) main.letter form.form { padding:0; border:0; background:transparent; box-shadow:none; }
+:global(html body) .letter .form textarea { width:100%; min-height:7rem; padding:.5rem .15rem; border:0; border-bottom:1.5px solid #64726c; border-radius:0; background:transparent; box-shadow:none; color:#081e32; font-family:'IBM Plex Sans Arabic',system-ui,sans-serif; font-size:1.1rem; line-height:1.8; resize:vertical; }
+:global(html body) .letter .form textarea:focus { background:#fff8e955; border-bottom-color:#006449; box-shadow:none; }
+.formActions { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:2rem; }
+:global(html body) .letter .form .formActions button { width:auto; min-width:10rem; margin:0; }
+:global(html body) .letter .form .formActions .clearButton { color:#081e32; background:transparent; border:1px solid #081e32; border-radius:2px; }
+:global(html body) .letter .form .formActions .clearButton:hover { background:#00644918; }

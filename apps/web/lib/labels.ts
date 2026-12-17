@@ -14,7 +14,7 @@ export function salaryLabel(s: { min: number; max: number; basis: string } | nul
   return `${range} جنيه (${BASIS[s.basis] ?? s.basis})`;
 }
 
-const DAYS = ['الأحد', 'الإثنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة', 'السبت'];
+const DAYS = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربع', 'الخميس', 'الجمعة', 'السبت'];
 const SHIFT: Record<string, string> = { morning_evening: 'صباحي ومسائي', rotating: 'ورديات متغيرة' };
 
 /** "الأحد، الإثنين ..." from the API's 0 = Sunday ... 6 = Saturday. */
@@ -177,7 +177,7 @@ export const jobReturnReasonLabel = (c: string): string => JOB_RETURN_REASONS[c]
 const REVIEW_FLAGS: Record<string, string> = {
   no_working_hours_times: 'مفيش مواعيد شغل',
   no_must_requirements: 'مفيش شرط أساسي',
-  salary_hidden_from_ad: 'المرتب مخفي من الإعلان',
+  salary_hidden_from_ad: 'الراتب مخفي من الإعلان',
   company_not_verified: 'الشركة مش موثّقة',
 };
 export const reviewFlagLabel = (c: string): string => REVIEW_FLAGS[c] ?? c;
@@ -187,7 +187,7 @@ export const REPORT_REASONS: Record<string, string> = {
   sensitive_data_request: 'طلب بيانات حساسة (بطاقة أو بنك)',
   fake_job: 'وظيفة وهمية أو مش موجودة',
   discriminatory: 'تمييز أو شروط غير قانونية',
-  misleading: 'مضللة (المرتب أو الشغل غير الحقيقي)',
+  misleading: 'مضللة (الراتب أو الشغل غير الحقيقي)',
   other: 'سبب تاني',
 };
 const OTHER_REPORT_REASONS: Record<string, string> = { fake_data: 'بيانات مزيفة', inappropriate_behavior: 'سلوك غير لائق' };
@@ -204,7 +204,7 @@ export const appealKindLabel = (c: string): string => CANDIDATE_APPEAL_KINDS[c] 
 export const JOB_SEARCH: Record<string, string> = {
   immediate: 'متاح فورًا',
   open_to_offers: 'مفتوح للعروض',
-  not_looking: 'مش بدوّر دلوقتي',
+  not_looking: 'مش بابحث دلوقتي',
 };
 export const FACT_TYPES: Record<string, string> = {
   experience: 'خبرة',
@@ -213,7 +213,7 @@ export const FACT_TYPES: Record<string, string> = {
   language: 'لغة',
   certificate: 'شهادة',
   location: 'مكان',
-  expected_salary: 'المرتب المتوقع',
+  expected_salary: 'الراتب المتوقع',
   availability: 'متاح من',
   other: 'معلومة تانية',
 };

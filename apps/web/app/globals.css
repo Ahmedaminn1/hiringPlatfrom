@@ -3367,7 +3367,7 @@ ol.features li,
   inline-size: min(26rem, 42%);
   block-size: auto;
   aspect-ratio: 2 / 1;
-  background: url('/cairo-skyline.png') center / contain no-repeat;
+  background: url('/cairo-skyline.webp') center / contain no-repeat;
   pointer-events: none;
 }
 .hero::after {
@@ -3898,3 +3898,94 @@ html body .acct-panel .acct-row {
   align-items: center;
   min-block-size: 44px;
 }
+/* Wuzzafny: shared visual language across public, candidate and staff screens. */
+:root {
+  --ink: #081e3a;
+  --muted: #526478;
+  --brand: #00775a;
+  --brand-dark: #005c49;
+  --brand-soft: #e5f5ef;
+  --accent: #00b58a;
+  --page: #f5f8f8;
+  --surface: #fff;
+  --line: #dbe5e6;
+  --deep: #081e3a;
+  --night: #081e3a;
+  --shadow: 0 5px 20px rgb(8 30 58 / 0.06);
+  --shadow-up: 0 12px 28px rgb(8 30 58 / 0.12);
+}
+body { color: var(--ink); background: var(--page); }
+.site { background: #fff; backdrop-filter: none; }
+.site nav { max-inline-size: 76rem; }
+.site a { color: var(--ink); }
+.brand-name { color: var(--ink); }
+.button, .site nav a[href='/login'] { background: var(--brand); color: #fff; box-shadow: none; }
+.button:not(.secondary):hover, .site nav a[href='/login']:hover { background: var(--brand-dark); }
+.button.secondary { background: #fff; color: var(--brand-dark); }
+a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible, .button:focus-visible { outline: 3px solid #00775a; outline-offset: 3px; }
+.side { background: var(--ink); }
+.side a[aria-current='page']::before { background: var(--accent); }
+.foot { background: var(--ink); color: #d6e3e7; }
+.foot-brand { color: #d6e3e7; }
+.job, .state, main > .form, .features li, main a.stat { border-color: var(--line); box-shadow: var(--shadow); }
+.chips span, .card-job .avatar { background: var(--brand-soft); color: var(--brand-dark); }
+.home { max-inline-size: 76rem; }
+.hero { min-block-size: 31rem; padding: 3.5rem 3rem; border-radius: 1.25rem; background: linear-gradient(270deg, #fff 0%, #fff 34%, rgb(255 255 255 / .95) 45%, rgb(255 255 255 / .12) 72%), url('/images/wuzzafny-hero.webp') center / cover; box-shadow: var(--shadow); text-align: start; }
+.hero > * { max-inline-size: 35rem; margin-inline-start: 0; margin-inline-end: auto; }
+.hero h1 { color: var(--ink); font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.35; }
+.hero p, .hero .search label { color: var(--muted); }
+.hero .search { background: transparent; padding: 0; }
+.hero .search-row input { background: #fff; border: 1px solid #cedbdc; box-shadow: var(--shadow); }
+.hero .search-row .button { background: var(--brand); color: #fff; box-shadow: none; }
+.hero .search-row .button:hover { background: var(--brand-dark); color: #fff; }
+.hero .button.secondary { color: var(--brand-dark); background: #fff; border-color: var(--brand); }
+.popular, .trust { justify-content: flex-start; color: var(--ink); }
+.popular a { color: var(--brand-dark); background: var(--brand-soft); }
+.popular a:hover { background: #d1eee3; }
+.trust li::before { color: var(--brand); }
+.features .step { background: var(--brand); box-shadow: 0 0 0 4px var(--page); }
+.cta { min-block-size: 16rem; padding: 2.5rem; background: linear-gradient(270deg, #081e3a 0%, #081e3a 45%, rgb(8 30 58 / .75) 64%, rgb(8 30 58 / .1) 100%), url('/images/wuzzafny-employers.webp') center / cover; box-shadow: var(--shadow); text-align: start; }
+.cta h2, .cta p { max-inline-size: 32rem; color: #fff; }
+main .cta a.button { background: var(--brand); color: #fff; }
+@media (max-width: 48rem) {
+  .hero { min-block-size: 0; padding: 2rem 1.25rem 14rem; background: linear-gradient(180deg, #fff 0%, #fff 48%, rgb(255 255 255 / .2) 72%), url('/images/wuzzafny-hero.webp') 30% bottom / auto 100% no-repeat; }
+  .hero h1 { font-size: 2rem; }
+  .cta { padding: 2rem 1.25rem 12rem; background: linear-gradient(180deg, #081e3a 0%, #081e3a 45%, rgb(8 30 58 / .2) 78%), url('/images/wuzzafny-employers.webp') 30% bottom / auto 100% no-repeat; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+.hero .popular span { color: var(--muted); }
+main .hero .popular a, main .hero .button.secondary { color: var(--brand-dark); }
+@media (prefers-reduced-motion: no-preference) { main > * { animation: none; } }
+/* The approved Wuzzafny wordmark, shown from the supplied identity reference. */
+.wuzzafny-logo { display: block; width: 230px; height: 54px; background: url('/images/wuzzafny-identity-reference.webp') no-repeat -1134px -47px / 1440px auto; mix-blend-mode: multiply; }
+.site a.brand { padding: 0; flex: 0 0 auto; }
+.site nav { min-height: 74px; }
+.site nav a[aria-current='page']:not(.brand) { color: var(--brand-dark); }
+main:not(.home) { padding-block-start: 2.5rem; }
+main:not(.home) > h1 { font-size: clamp(1.75rem, 3vw, 2.4rem); line-height: 1.35; margin-block-end: .6rem; }
+main:not(.home) > h1 + p { max-inline-size: 65ch; margin-block-end: 1.75rem; }
+main.auth { max-inline-size: 35rem; margin-block: 2.5rem; padding: 2.5rem; background: #fff; border: 1px solid var(--line); border-radius: 1rem; box-shadow: var(--shadow); }
+main.auth h1 { font-size: 2rem; }
+main.auth .form { margin-block: 1.5rem; }
+.form input, .form select, .form textarea { background: #fff; color: var(--ink); }
+.form label { color: var(--ink); font-weight: 600; }
+.jobs-page { max-inline-size: 76rem; }
+.jobs-page > .search { padding: 1.25rem; background: #fff; border: 1px solid var(--line); border-radius: 1rem; box-shadow: var(--shadow); }
+.jobs-page .search-row { margin-block-end: 0; }
+.browse-filters { border-radius: 1rem; }
+.browse-filters, .results .state { background: #fff; }
+.shell-main { background: var(--page); }
+.shell-main main { padding-block: 2.5rem 4rem; }
+.side { background: #081e3a; }
+.side a { color: #e8f2f2; }
+.me-nav a[aria-current='page'] { background: var(--brand-soft); border-color: var(--brand); color: var(--brand-dark); }
+@media (max-width: 40rem) {
+  .site nav { min-height: 64px; }
+  .wuzzafny-logo { width: 150px; height: 40px; background-size: 939px auto; background-position: -739px -31px; }
+  .site a { font-size: .8rem; padding-inline: .35rem; }
+  main.auth { margin: 1.25rem 1rem 2rem; width: auto; padding: 1.5rem; }
+}
+main.home .hero a.button.secondary { color: #005c49; background: #fff; border-color: #00775a; }
+/* Focus rings follow the newspaper palette across search and form controls. */
+html body :is(a,button,input,select,textarea,summary):focus-visible,
+html body .search-row :is(input,button):focus-visible { outline:3px solid #00775a; outline-offset:3px; }

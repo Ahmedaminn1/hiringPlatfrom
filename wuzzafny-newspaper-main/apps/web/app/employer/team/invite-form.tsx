@@ -1,0 +1,51 @@
+'use client';
+
+import { useActionState } from 'react';
+import { keepFields } from '../../../lib/keep-fields';
+import { inviteTeamAction, type InviteState } from './actions';
+import { useT } from '../../../lib/i18n/client';
+
+export function InviteForm({ jobs }: { jobs: { id: string; title: string }[] }) {
+  const t = useT();
+  const [state, action, pending] = useActionState<InviteState, FormData>(inviteTeamAction, {});
+  return (
+    <form action={action} onSubmit={keepFields(action)} className="form" noValidate>
+      <label htmlFor="team-email">{t('الإيميل')}</label>
+      <input id="team-email" name="email" type="email" dir="ltr" autoComplete="off" />
+      <label htmlFor="team-role">{t('الدور')}</label>
+      <select id="team-role" name="role" defaultValue="">
+        <option value="" disabled>
+          {t('اختار الدور')}
+        </option>
+        <option value="recruiter">{t('مسؤول توظيف')}</option>
+        <option value="dept_manager">{t('مدير قسم')}</option>
+      </select>
+      {jobs.length > 0 ? (
+        <fieldset>
+          <legend>{t('الوظايف اللي يشوفها مدير القسم')}</legend>
+          {jobs.map((j) => (
+            <label key={j.id} className="check">
+              <input type="checkbox" name="job_ids" value={j.id} /> {j.title}
+            </label>
+          ))}
+        </fieldset>
+      ) : null}
+      {state.error ? (
+        <p className="error" role="alert">
+          {state.error}
+        </p>
+      ) : null}
+      {state.invited ? (
+        <div className="notice">
+          <p role="status">{t('عملنا الدعوة.')}</p>
+          <label htmlFor="invite-link">{t('لينك عمل الباسورد — ابعته لـ {email} بس', { email: state.invited.email })}</label>
+          <input id="invite-link" className="link-box" type="text" readOnly dir="ltr" value={state.invited.link} />
+          <p>{t('انسخه دلوقتي: مش هيظهر تاني. بيشتغل مرة واحدة لمدة 72 ساعة.')}</p>
+        </div>
+      ) : null}
+      <button className="button" type="submit" disabled={pending}>
+        {pending ? t('بنعمل الدعوة…') : t('ادعو العضو')}
+      </button>
+    </form>
+  );
+}

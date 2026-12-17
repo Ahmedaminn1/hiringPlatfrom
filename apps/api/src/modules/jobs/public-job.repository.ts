@@ -79,6 +79,22 @@ export class PublicJobRepository extends BaseRepository {
     return this.scalar<boolean>('SELECT app.public_job_gone($1) AS v', [slug]);
   }
 
+  applicantCount(jobId: string): Promise<number> {
+    return this.scalar<number>('SELECT app.public_job_applicant_count($1) AS v', [jobId]);
+  }
+
+  applicantCounts(jobIds: string[]): Promise<{ job_id: string; applicant_count: number }[]> {
+    if (jobIds.length === 0) return Promise.resolve([]);
+    return this.many<{ job_id: string; applicant_count: number }>(
+      'SELECT id AS job_id, app.public_job_applicant_count(id) AS applicant_count FROM unnest($1::uuid[]) AS jobs(id)',
+      [jobIds],
+    );
+  }
+
+  freelanceDetails(ids: string[]): Promise<Array<{ job_id: string; duration_days: number | null; skills: string[] }>> {
+    return this.many('SELECT job_id, duration_days, skills FROM app.public_freelance_details($1::uuid[])', [ids]);
+  }
+
   categories(): Promise<Array<{ category: string; track: string; name_ar: string }>> {
     return this.many('SELECT category::text AS category, track, name_ar FROM app.category_settings ORDER BY sort_order, category');
   }

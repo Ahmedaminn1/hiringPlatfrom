@@ -1,13 +1,16 @@
 import Link from 'next/link';
+import { cookies } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { ApiError } from '../../../lib/api';
 import { getPublicJob, type JobDetail } from '../../../lib/candidate';
 import { employmentLabel, numberLabel, salaryLabel, shiftLabel, workDaysLabel, workplaceLabel } from '../../../lib/labels';
+import styles from './job-article.module.css';
 
 export const dynamic = 'force-dynamic';
 
 export default async function JobPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const en = (await cookies()).get('wuzzafny_language')?.value === 'en';
   let job: JobDetail | null = null;
   let gone = false;
   let failed = false;
@@ -26,11 +29,11 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
   if (gone) {
     return (
       <main>
-        <h1>الوظيفة دي خلصت</h1>
+        <h1>{en ? 'This job is closed' : 'الوظيفة دي خلصت'}</h1>
         <section className="state" aria-live="polite">
-          <p>الشركة قفلت التقديم على الوظيفة دي أو مدتها انتهت.</p>
+          <p>{en ? 'Applications for this job are closed.' : 'الشركة قفلت التقديم على الوظيفة دي أو مدتها انتهت.'}</p>
           <Link className="button" href="/jobs">
-            شوف وظايف تانية
+            {en ? 'Browse other jobs' : 'شوف وظايف تانية'}
           </Link>
         </section>
       </main>
@@ -39,81 +42,89 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
   if (failed || !job) {
     return (
       <main>
-        <h1>الوظيفة</h1>
+        <h1>{en ? 'Job' : 'الوظيفة'}</h1>
         <section className="state" role="alert">
-          <p>مقدرناش نحمّل الوظيفة دلوقتي. جرّب تاني.</p>
+          <p>{en ? 'We could not load this job. Please try again.' : 'مقدرناش نحمّل الوظيفة دلوقتي. جرّب تاني.'}</p>
           <Link className="button" href={`/jobs/${encodeURIComponent(slug)}`}>
-            حاول تاني
+            {en ? 'Try again' : 'حاول تاني'}
           </Link>
         </section>
       </main>
     );
   }
 
-  const salary = salaryLabel(job.salary);
-  const shift = shiftLabel(job.schedule.shift);
-  const hours = job.schedule.start_time && job.schedule.end_time ? `من ${job.schedule.start_time} إلى ${job.schedule.end_time}` : null;
+  const demo = en && job.slug === 'demo-marketing' && job.title === 'أخصائي تسويق (تجريبي)' && job.description === 'وظيفة تجريبية لاختبار واجهة الموقع.';
+  const title = demo ? 'Marketing Specialist (Demo)' : job.title;
+  const description = demo ? 'A demonstration job for testing the website interface.' : job.description;
+  const company = demo && job.company_name === 'شركة تجريبية - للعرض فقط' ? 'Demo company — for display only' : job.company_name;
+  const cities: Record<string, string> = { 'القاهرة': 'Cairo', 'الجيزة': 'Giza', 'الإسكندرية': 'Alexandria' };
+  const city = en ? (cities[job.city] ?? job.city) : job.city;
+  const employment = en ? ({ full_time: 'Full-time', part_time: 'Part-time', freelance: 'Freelance', internship: 'Internship' } as Record<string, string>)[job.employment_type] ?? job.employment_type : employmentLabel(job.employment_type);
+  const workplace = en ? ({ onsite: 'On-site', remote: 'Remote', hybrid: 'Hybrid' } as Record<string, string>)[job.workplace] ?? job.workplace : workplaceLabel(job.workplace);
+  const salary = en && job.salary ? `EGP ${job.salary.min.toLocaleString('en-US')}–${job.salary.max.toLocaleString('en-US')} (${job.salary.basis === 'net' ? 'net' : 'gross'})` : salaryLabel(job.salary);
+  const shift = en ? ({ morning_evening: 'Morning and evening', rotating: 'Rotating shifts' } as Record<string, string>)[job.schedule.shift ?? ''] ?? null : shiftLabel(job.schedule.shift);
+  const hours = job.schedule.start_time && job.schedule.end_time ? (en ? `From ${job.schedule.start_time} to ${job.schedule.end_time}` : `من ${job.schedule.start_time} إلى ${job.schedule.end_time}`) : null;
   return (
-    <main className="job-page">
-      <p className="crumb">
-        <Link href="/jobs">← كل الوظايف</Link>
+    <main className={styles.page} lang={en ? "en" : "ar"} dir={en ? "ltr" : "rtl"}>
+      <p className={styles.crumb}>
+        <Link href="/jobs">{en ? '← All jobs' : '← كل الوظايف'}</Link>
       </p>
-      <div className="job-layout">
-        <div>
-          <section className="panel">
-            <div className="job-head">
-              <span className="avatar" aria-hidden="true">
-                {(job.company_name ?? 'ش').trim().charAt(0)}
-              </span>
-              <div>
-                <h1>{job.title}</h1>
-                <p className="company">{job.company_name ?? 'شركة غير معلنة'}</p>
-              </div>
-            </div>
-            <dl className="facts-list">
-              <dt>المكان</dt>
-              <dd>{[job.city, job.area].filter(Boolean).join('، ')}</dd>
-              <dt>نوع الشغل</dt>
-              <dd>{[employmentLabel(job.employment_type), workplaceLabel(job.workplace)].join(' · ')}</dd>
-              <dt>أيام العمل</dt>
+      <header className={styles.masthead}><span>{en ? 'The jobs newspaper' : 'جريدة فرص الشغل'}</span><span>{en ? 'Classifieds' : 'الإعلانات المبوبة'}</span></header>
+      <div className={styles.layout}>
+        <article className={styles.article}>
+          <span className={styles.kicker}>{en ? 'Job opportunity' : 'فرصة عمل'}</span>
+          <h1>{title}</h1>
+          <p className={styles.company}>{company ?? (en ? 'Company not disclosed' : 'شركة غير معلنة')}</p>
+          <div className={styles.dateline}>{[city, job.area, employment, workplace].filter(Boolean).join(' · ')}</div>
+          {description ? (
+            <section className={styles.story} aria-labelledby="desc">
+              <h2 id="desc">{en ? 'About the job' : 'عن الوظيفة'}</h2>
+              {en && !demo && <p lang="en">The employer’s description is shown in its original language.</p>}<p dir="auto">{description}</p>
+            </section>
+          ) : null}
+        </article>
+        <aside className={styles.sidebar}>
+          <section className={styles.facts}>
+            <h2>{en ? 'Job details' : 'تفاصيل الفرصة'}</h2>
+            <dl>
+              <dt>{en ? 'Location' : 'المكان'}</dt>
+              <dd>{[city, job.area].filter(Boolean).join('، ')}</dd>
+              <dt>{en ? 'Employment' : 'نوع الشغل'}</dt>
+              <dd>{[employment, workplace].join(' · ')}</dd>
+              {job.applicant_count != null ? <><dt>{en ? 'Applicants' : 'عدد المتقدمين'}</dt><dd>{en ? job.applicant_count.toLocaleString('en-US') : `${numberLabel(job.applicant_count)} متقدم`}</dd></> : null}
+              <dt>{en ? 'Working days' : 'أيام العمل'}</dt>
               <dd>
                 {[
-                  workDaysLabel(job.schedule.work_days),
+                  en ? job.schedule.work_days.map(day => ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][day]).filter(Boolean).join(', ') : workDaysLabel(job.schedule.work_days),
                   hours,
                   shift,
-                  job.schedule.weekly_hours ? `${numberLabel(job.schedule.weekly_hours)} ساعة في الأسبوع` : null,
+                  job.schedule.weekly_hours ? (en ? `${job.schedule.weekly_hours} hours per week` : `${numberLabel(job.schedule.weekly_hours)} ساعة في الأسبوع`) : null,
                 ]
                   .filter(Boolean)
                   .join(' · ')}
               </dd>
               {salary ? (
                 <>
-                  <dt>المرتب</dt>
+                  <dt>{en ? 'Salary' : 'المرتب'}</dt>
                   <dd>{salary}</dd>
                 </>
               ) : null}
               {job.typical_response_days != null ? (
                 <>
-                  <dt>الرد</dt>
-                  <dd>الشركة بترد غالبًا خلال {numberLabel(Math.max(1, Math.round(job.typical_response_days)))} يوم</dd>
+                  <dt>{en ? 'Response' : 'الرد'}</dt>
+                  <dd>{en ? `The company usually responds within ${Math.max(1, Math.round(job.typical_response_days))} days` : `الشركة بترد غالبًا خلال ${numberLabel(Math.max(1, Math.round(job.typical_response_days)))} يوم`}</dd>
                 </>
               ) : null}
             </dl>
           </section>
-          {job.description ? (
-            <section className="panel" aria-labelledby="desc">
-              <h2 id="desc">عن الوظيفة</h2>
-              <p className="prose">{job.description}</p>
-            </section>
-          ) : null}
-        </div>
-        <aside className="apply-box">
-          <Link className="button" href={`/jobs/${encodeURIComponent(job.slug)}/apply`}>
-            قدّم على الوظيفة
+          <div className={styles.apply}>
+          <Link className={styles.applyButton} href={`/jobs/${encodeURIComponent(job.slug)}/apply`}>
+            {en ? 'Apply for this job' : 'قدّم على الوظيفة'}
           </Link>
-          <Link className="report" href={`/jobs/${encodeURIComponent(job.slug)}/report`}>
-            بلّغ عن الوظيفة
+          <Link className={styles.report} href={`/jobs/${encodeURIComponent(job.slug)}/report`}>
+            {en ? 'Report this job' : 'بلّغ عن الوظيفة'}
           </Link>
+          </div>
         </aside>
       </div>
     </main>

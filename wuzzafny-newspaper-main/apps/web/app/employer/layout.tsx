@@ -1,0 +1,45 @@
+import { msg } from '../../lib/i18n/lang';
+import type { ReactNode } from 'react';
+import { cookies } from 'next/headers';
+import { STAFF_ACCESS_COOKIE, STAFF_REFRESH_COOKIE } from '../../lib/staff-session';
+import { SideMenu, type MenuGroup } from '../side-menu';
+import { getLangAndT } from '../../lib/i18n/server';
+
+const GROUPS: MenuGroup[] = [
+  {
+    title: msg('التوظيف'),
+    links: [
+      { href: '/employer', label: msg('الوظايف'), exact: true, icon: 'briefcase' },
+      { href: '/employer/dashboard', label: msg('المؤشرات'), icon: 'chart' },
+      { href: '/employer/talent-pool', label: msg('بنك المواهب'), icon: 'users' },
+      { href: '/employer/employees', label: msg('الموظفين الجداد'), exact: true, icon: 'card' },
+      { href: '/employer/employees/template', label: msg('قالب الاستلام'), icon: 'clipboard' },
+      { href: '/employer/internships', label: msg('التدريب المدفوع'), icon: 'cap' },
+      { href: '/employer/hire-results', label: msg('نتايج التعيين'), icon: 'award' },
+      { href: '/employer/appeals', label: msg('الاعتراضات'), icon: 'chat' },
+      { href: '/employer/hidden-jobs', label: msg('وظايف مخفية'), icon: 'eyeoff' },
+    ],
+  },
+  {
+    title: msg('الشركة'),
+    links: [
+      { href: '/employer/team', label: msg('الفريق'), icon: 'users' },
+      { href: '/employer/verification', label: msg('التوثيق'), icon: 'shield' },
+      { href: '/employer/subscription', label: msg('الاشتراك'), icon: 'wallet' },
+      { href: '/employer/audit-log', label: msg('سجل المراجعة'), icon: 'clipboard' },
+    ],
+  },
+];
+
+// The company menu, shown only to a signed-in staff member (the sign-in page has none).
+export default async function EmployerLayout({ children }: { children: ReactNode }) {
+  const { t } = await getLangAndT();
+  const jar = await cookies();
+  const signedIn = Boolean(jar.get(STAFF_ACCESS_COOKIE)?.value || jar.get(STAFF_REFRESH_COOKIE)?.value);
+  if (!signedIn) return <>{children}</>;
+  return (
+    <SideMenu label={t('قايمة الشركة')} tone="company" groups={GROUPS}>
+      {children}
+    </SideMenu>
+  );
+}

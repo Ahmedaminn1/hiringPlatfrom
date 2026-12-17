@@ -10,8 +10,8 @@ test('a member finds their way back from a forgotten password', async ({ page })
 test('the owner makes a new password link for a member', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'one account, one project');
   await page.goto('/employer/login?new=1&next=%2Femployer%2Fteam');
-  await page.getByLabel('الإيميل').fill('owner@example.test');
-  await page.getByLabel('الباسورد').fill('Passw0rd!');
+  await page.getByLabel('من: البريد الإلكتروني').fill('owner@example.test');
+  await page.getByLabel('كلمة السر').fill('Passw0rd!');
   await page.getByRole('button', { name: 'دخول' }).click();
   await page.getByRole('button', { name: 'لينك باسورد جديد' }).first().click();
   await expect(page.getByLabel(/اللينك الجديد/)).toHaveValue(/\/staff\/setup\//);

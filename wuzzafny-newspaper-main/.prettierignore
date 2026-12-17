@@ -1,0 +1,19 @@
+# Imported sources and applied migrations are kept byte for byte.
+supabase/
+specs/
+docs/product/source/
+
+# Hand-formatted documentation.
+*.md
+
+# Older API tests predate Prettier. Reformatting them is a separate change.
+apps/api/test/*.ts
+
+pnpm-lock.yaml
+package-lock.json
+dist/
+.turbo/
+
+# Phase 0 validation evidence: kept as produced, not product code.
+docs/phase-0/validation/
+.claude/

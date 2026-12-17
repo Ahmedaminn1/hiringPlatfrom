@@ -8,7 +8,6 @@ import { logout } from './me/applications/actions';
 
 /** The signed-in candidate's menu in the header: the profile (CV and details) first, then the rest of their account. */
 export function AccountMenu({ offers = 0, interviews = 0 }: { offers?: number; interviews?: number }) {
-  const total = offers + interviews;
   const ref = useRef<HTMLDetailsElement>(null);
   const path = usePathname();
   // The header stays mounted between pages, so close the menu after a choice and when the visitor taps elsewhere.
@@ -26,12 +25,6 @@ export function AccountMenu({ offers = 0, interviews = 0 }: { offers?: number; i
     <details className="acct" ref={ref}>
       <summary aria-label="ملفي">
         <Icon name="user" />
-        <span>ملفي</span>
-        {total > 0 ? (
-          <span className="acct-dot" aria-label={`${total} مستنيين ردك`}>
-            {total}
-          </span>
-        ) : null}
       </summary>
       <div className="acct-panel">
         <Link href="/me/profile">ملفي: السيرة الذاتية والمعلومات</Link>

@@ -69,6 +69,9 @@ importers:
       '@fontsource/aref-ruqaa-ink':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource/cairo':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource/ibm-plex-sans-arabic':
         specifier: ^5.3.1
         version: 5.3.1
@@ -692,6 +695,9 @@ packages:
 
   '@fontsource/aref-ruqaa-ink@5.3.1':
     resolution: {integrity: sha512-AE0+qUIcIdjDnKKqAQHUr2CMEmzYRasrPNCOcBZRci3g1HGEUZ9g+74lQ1KkK2qcSeGAd5wThv7UPO+giR+58g==}
+
+  '@fontsource/cairo@5.3.1':
+    resolution: {integrity: sha512-cjV/QYOluvnLPCMma+gsMsHvNCnz++q9sEZrJlm0BMKT0JY+2MMr6AaaWOufVQxKxLQD4oXwvxEg/g2gGPilRg==}
 
   '@fontsource/ibm-plex-sans-arabic@5.3.1':
     resolution: {integrity: sha512-MGCFBnmbHH3AAsJCVVQE6MteuXGHhTub4RiRkgWog/Gqso7U1tGVQfH7Y6QgxKaF5am/b3i4g1wMvA/OpKuafw==}
@@ -3535,6 +3541,8 @@ snapshots:
       levn: 0.4.1
 
   '@fontsource/aref-ruqaa-ink@5.3.1': {}
+
+  '@fontsource/cairo@5.3.1': {}
 
   '@fontsource/ibm-plex-sans-arabic@5.3.1': {}
 
