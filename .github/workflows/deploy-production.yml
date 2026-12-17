@@ -1,0 +1,104 @@
+name: Deploy Production
+
+# Manual only. Nothing here runs on a push. A person starts it from the Actions tab, and the `production` environment
+# must have a required reviewer, so a second approval is needed before any step that holds the Cloudflare token runs.
+# It deploys the code on `main` that already passed CI. It never touches the database: migrations are applied by hand
+# (docs/runbooks/production-setup.md).
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type DEPLOY-PRODUCTION to confirm'
+        required: true
+        type: string
+      probe:
+        description: 'Run the health checks after deploying (turn on only once api.wuzzafny.com and wuzzafny.com point at the Workers)'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy-production:
+    name: Deploy Production (API and web Workers)
+    if: github.ref == 'refs/heads/main' && inputs.confirm == 'DEPLOY-PRODUCTION'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    # Needs the GitHub environment `production`: required reviewers on, deployment branch limited to main, and the two
+    # secrets below stored in that environment (not as repository secrets).
+    environment:
+      name: production
+      url: https://wuzzafny.com
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      HYPERDRIVE_API_ID: 78d50b269eac4edf91c29db2777ee78b # same ids as apps/api/wrangler.production.jsonc
+      HYPERDRIVE_CRON_ID: 1d7396b380f74acaaee02c8e437e8422
+    steps:
+      - name: Stop early if the Cloudflare secrets are missing
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Environment secret CLOUDFLARE_API_TOKEN is not set in the production environment"; exit 1; }
+          test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "::error::Environment secret CLOUDFLARE_ACCOUNT_ID is not set in the production environment"; exit 1; }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1 (pnpm version comes from packageManager)
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      # The commit being deployed must have a green CI run on main.
+      - name: Require a passing CI run for this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          state=$(gh api "repos/${{ github.repository }}/actions/workflows/ci.yml/runs?head_sha=${{ github.sha }}&status=completed" --jq '[.workflow_runs[] | select(.conclusion == "success")] | length')
+          test "$state" -ge 1 || { echo "::error::No successful CI run for ${{ github.sha }}"; exit 1; }
+
+      # The API must never run against a caching Hyperdrive (row-level security context), on either login.
+      - name: Check Hyperdrive caching is off
+        working-directory: apps/api
+        run: |
+          for id in "$HYPERDRIVE_API_ID" "$HYPERDRIVE_CRON_ID"; do
+            pnpm exec wrangler hyperdrive get "$id" > "$RUNNER_TEMP/hd.txt"
+            node -e '
+              const t = require("fs").readFileSync(process.argv[1], "utf8");
+              const c = JSON.parse(t.slice(t.indexOf("{"))).caching;
+              if (!c || c.disabled !== true) { console.error("Hyperdrive caching is NOT disabled:", JSON.stringify(c)); process.exit(1); }
+            ' "$RUNNER_TEMP/hd.txt"
+            echo "Hyperdrive $id: caching disabled"
+          done
+
+      # The API first: the web Worker's service binding points at it.
+      - name: Deploy the API Worker (hiring-api-prod)
+        working-directory: apps/api
+        run: pnpm exec wrangler deploy --config wrangler.production.jsonc
+
+      - name: Build and deploy the web Worker (hiring-web-prod, OpenNext)
+        working-directory: apps/web
+        run: |
+          pnpm cf:build
+          pnpm exec wrangler deploy --config wrangler.production.jsonc
+
+      # Only after DNS points at the Workers. /health/ready also proves the database marker says production.
+      - name: Health checks on Production
+        if: inputs.probe
+        run: |
+          probe() { # url expected-status expected-text
+            for i in $(seq 1 12); do
+              body=$(curl -sS -m 10 -w '\n%{http_code}' "$1" || true)
+              code=${body##*$'\n'}
+              if [ "$code" = "$2" ] && grep -q "$3" <<< "$body"; then echo "OK  $1 -> $code"; return 0; fi
+              sleep 5
+            done
+            echo "::error::$1 answered $code, expected $2 with '$3'"; return 1
+          }
+          probe "https://api.wuzzafny.com/health/live" 200 '"ok"'
+          probe "https://api.wuzzafny.com/health/ready" 200 '"ready"'
+          probe "https://wuzzafny.com/" 200 'lang="ar"'
