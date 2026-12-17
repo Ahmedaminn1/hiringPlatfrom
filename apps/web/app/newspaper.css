@@ -969,3 +969,8 @@ html[data-theme='dark'] body .newspaper-sheet .bell-row:hover {
   background: rgba(121, 215, 185, 0.12);
   color: #79d7b9;
 }
+
+.newspaper-sheet .missing-list {
+  margin: 0 0 14px;
+  padding-inline-start: 22px;
+}
