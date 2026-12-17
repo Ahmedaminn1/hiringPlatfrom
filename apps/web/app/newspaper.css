@@ -913,3 +913,59 @@ html[data-theme='dark'] body .newspaper-sheet .home .market tbody tr:nth-child(e
 html[data-theme='dark'] body .newspaper-sheet .home .market tbody a {
   color: #79d7b9;
 }
+
+/* Account and bell menus: a small clipped sheet of newsprint instead of a white rounded card. */
+html body .newspaper-sheet .acct-panel,
+html body .newspaper-sheet .bell-panel {
+  background: #f4ead6 url('/images/home/paper-texture.webp') repeat;
+  background-size: 650px auto;
+  color: #081e32;
+  border: 1.5px solid #081e32;
+  border-block-start-width: 4px;
+  border-radius: 0;
+  box-shadow: 5px 5px 0 rgba(8, 30, 50, 0.85);
+  padding: 6px 0;
+}
+html body .newspaper-sheet .acct-panel a,
+html body .newspaper-sheet .acct-panel button,
+html body .newspaper-sheet .bell-row {
+  display: block;
+  inline-size: 100%;
+  padding: 11px 18px;
+  border: 0;
+  border-block-end: 1px dotted #8b806d;
+  border-radius: 0;
+  background: transparent;
+  color: #081e32;
+  font-weight: 700;
+  text-align: start;
+}
+html body .newspaper-sheet .acct-panel > :last-child,
+html body .newspaper-sheet .acct-panel form:last-child button {
+  border-block-end: 0;
+}
+html body .newspaper-sheet .acct-panel a:hover,
+html body .newspaper-sheet .acct-panel button:hover,
+html body .newspaper-sheet .bell-row:hover {
+  background: rgba(0, 124, 91, 0.1);
+  color: #006449;
+}
+html[data-theme='dark'] body .newspaper-sheet .acct-panel,
+html[data-theme='dark'] body .newspaper-sheet .bell-panel {
+  background: #172229;
+  color: #f4e9d6;
+  border-color: #9caaab;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.6);
+}
+html[data-theme='dark'] body .newspaper-sheet .acct-panel a,
+html[data-theme='dark'] body .newspaper-sheet .acct-panel button,
+html[data-theme='dark'] body .newspaper-sheet .bell-row {
+  color: #f4e9d6;
+  border-color: #5b6a70;
+}
+html[data-theme='dark'] body .newspaper-sheet .acct-panel a:hover,
+html[data-theme='dark'] body .newspaper-sheet .acct-panel button:hover,
+html[data-theme='dark'] body .newspaper-sheet .bell-row:hover {
+  background: rgba(121, 215, 185, 0.12);
+  color: #79d7b9;
+}
