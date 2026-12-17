@@ -1819,17 +1819,14 @@ export const EN: Record<string, string> = {
   'ابدأ التسجيل': 'Start now',
   'افتح القايمة': 'Open the menu',
   'اقفل القايمة': 'Close the menu',
-  'فعّلنا التنبيهات. هيوصلك إيميل لما تنزل وظايف جديدة مناسبة، بحد أقصى إيميل في الساعة.':
-    'Alerts are on. You will get an email when matching jobs are posted, at most one an hour.',
-  'حفظنا المجالات.': 'Fields saved.',
+  'فعّلنا التنبيهات. هيوصلك إيميل لما تنزل وظايف جديدة تناسب ملفك وطلباتك، بحد أقصى إيميل في الساعة.':
+    'Alerts are on. You will get an email when new jobs match your profile and applications, at most one an hour.',
   'وقّفنا التنبيهات.': 'Alerts stopped.',
   'معرفناش نكمّل. جرّب تاني.': 'We could not finish. Please try again.',
   'تنبيهات الوظايف على الإيميل': 'Job alerts by email',
   'ضيف إيميل لحسابك الأول عشان توصلك التنبيهات.': 'Add an email to your account first so the alerts can reach you.',
-  'شغّالة. هيوصلك إيميل لما تنزل وظايف جديدة، بحد أقصى إيميل في الساعة.':
-    'On. You get an email when new jobs are posted, at most one an hour.',
-  'المجالات (من غير اختيار = كل المجالات)': 'Fields (none chosen = all fields)',
-  'احفظ المجالات': 'Save fields',
+  'شغّالة. هنبعتلك إيميل لما تنزل وظيفة جديدة تناسب مدينتك والمجالات اللي قدّمت عليها أو حفظتها، بحد أقصى إيميل في الساعة. مش هنبعتلك وظيفة قدّمت عليها قبل كده.':
+    'On. We email you when a new job matches your city and the fields of jobs you applied to or saved, at most one an hour. We never send a job you already applied to.',
   'وقّف التنبيهات': 'Stop the alerts',
   موافق: 'I agree',
   'فعّل التنبيهات': 'Turn the alerts on',
