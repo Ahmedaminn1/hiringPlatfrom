@@ -2337,3 +2337,51 @@ html body .link-fallback summary {
   color: var(--brand);
   font-weight: 600;
 }
+
+.missing-list {
+  margin: 0 0 0.875rem;
+  padding-inline-start: 1.4rem;
+}
+
+/* The company logo and name open the company's page. They sit above the card's own whole-card link. */
+.company-hover {
+  display: contents;
+}
+.company-link {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+.company-link:hover .company-name,
+.company-link:focus-visible .company-name {
+  color: var(--brand, #0e5f73);
+  text-decoration: underline;
+}
+.company-name {
+  cursor: pointer;
+}
+
+.experience-list {
+  display: grid;
+  gap: 1rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+.experience-list li {
+  padding-block-end: 1rem;
+  border-block-end: 1px solid var(--line, #e1ded8);
+}
+.experience-list h3 {
+  margin: 0;
+}
+.experience-dates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}

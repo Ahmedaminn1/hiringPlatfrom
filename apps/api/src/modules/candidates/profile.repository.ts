@@ -1,4 +1,5 @@
 import { BaseRepository } from '../../db/base-repository.js';
+import { fail } from '../../http/errors/index.js';
 import type { ProfileUpdate } from './profile.schemas.js';
 
 export interface ProfileRow {
@@ -75,6 +76,21 @@ export class ProfileRepository extends BaseRepository {
     return this.one<FactRow>(
       `SELECT ${FACT_COLUMNS} FROM app.profile_facts WHERE id = $1 AND candidate_id = app.current_candidate() FOR UPDATE`,
       [id],
+      'fact_not_found',
+    );
+  }
+
+  /** A fact the candidate typed in: they say it is right, so it starts confirmed. 30 experiences at most. */
+  async insertExperience(value: Record<string, unknown>, fromMonth: string): Promise<FactRow> {
+    const n = await this.scalar<number>(
+      "SELECT count(*)::int AS v FROM app.profile_facts WHERE candidate_id = app.current_candidate() AND fact_type = 'experience'",
+    );
+    if (n >= 30) throw fail('too_many_experiences');
+    return this.one<FactRow>(
+      `INSERT INTO app.profile_facts(candidate_id, fact_type, value, source, status, fact_date)
+       VALUES (app.current_candidate(), 'experience', $1::jsonb, 'manual', 'candidate_confirmed', ($2 || '-01')::date)
+       RETURNING ${FACT_COLUMNS}`,
+      [JSON.stringify(value), fromMonth],
       'fact_not_found',
     );
   }
