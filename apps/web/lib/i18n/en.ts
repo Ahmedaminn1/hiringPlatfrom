@@ -447,6 +447,9 @@ export const EN: Record<string, string> = {
   'كمّل بياناتك': 'Complete your details',
   'ملفك مكتمل. تمام كده.': 'Your profile is complete.',
   'حالة البحث عن شغل': 'Job search status',
+  'بنحمّل بيانات الشركة…': 'Loading company details…',
+  'مقدرناش نحمّل بيانات الشركة دلوقتي.': 'We could not load the company details right now.',
+  'صفحة الشركة كاملة ←': 'Full company page ←',
   'حفظنا الخبرة.': 'Experience saved.',
   'راجع البيانات: المسمى والشركة وبداية الشغل لازم يتكتبوا، ونهاية الشغل متكونش قبل البداية.':
     'Check the details: job title, company and start are required, and the end cannot be before the start.',
