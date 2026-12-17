@@ -2338,6 +2338,11 @@ html body .link-fallback summary {
   font-weight: 600;
 }
 
+.missing-list {
+  margin: 0 0 0.875rem;
+  padding-inline-start: 1.4rem;
+}
+
 /* The company logo and name open the company's page. They sit above the card's own whole-card link. */
 .company-hover {
   display: contents;

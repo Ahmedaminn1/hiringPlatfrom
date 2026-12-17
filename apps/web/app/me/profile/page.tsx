@@ -97,6 +97,21 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
   const absencesResult = await listMyAbsences(token).catch(() => null);
   const absences: MyAbsence[] = absencesResult?.ok ? absencesResult.data : [];
   const openAbsences = absences.filter((a) => a.open);
+  // What is still missing from the profile strength: the same five fields and one confirmed work experience the API counts.
+  const missing = profile
+    ? [
+        !profile.full_name ? t('الاسم') : null,
+        !profile.city ? t('المدينة') : null,
+        !profile.area ? t('المنطقة') : null,
+        !profile.job_search_status ? t('حالة البحث عن شغل') : null,
+        !profile.email ? t('الإيميل') : null,
+      ].filter((v): v is string => v !== null)
+    : [];
+  const needsConfirmedFact = profile
+    ? !profile.facts.some(
+        (f) => f.fact_type === 'experience' && ['candidate_confirmed', 'candidate_corrected', 'verified'].includes(f.status),
+      )
+    : false;
   const openOffers = offers.filter((o) => o.status === 'sent');
   const pastOffers = offers.filter((o) => o.status !== 'sent');
   // What the candidate applied for and how far each got. A failed load only hides that section.
@@ -124,6 +139,22 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
               <h2>{t('قوة البروفايل')}</h2>
               <p>{t('ملفك مكتمل بنسبة {pct}%.', { pct: numberLabel(profile.completeness_pct, loc) })}</p>
               <progress value={profile.completeness_pct} max={100} aria-label={t('اكتمال الملف')} />
+              {missing.length > 0 || needsConfirmedFact ? (
+                <>
+                  <p>{t('الناقص في ملفك:')}</p>
+                  <ul className="missing-list">
+                    {missing.map((m) => (
+                      <li key={m}>{m}</li>
+                    ))}
+                    {needsConfirmedFact ? <li>{t('خبرة عملية واحدة على الأقل')}</li> : null}
+                  </ul>
+                  <a className="button" href={missing.length > 0 ? '#basic-details' : '#experience'}>
+                    {t('كمّل بياناتك')}
+                  </a>
+                </>
+              ) : (
+                <p className="hint">{t('ملفك مكتمل. تمام كده.')}</p>
+              )}
               <p className="hint">
                 {t('رقمك:')} <span dir="ltr">{profile.phone_e164}</span>
               </p>
@@ -376,7 +407,7 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
               </section>
             ) : null}
             {profile.needs_refresh ? <p className="notice">{t('بياناتك بقالها أكتر من 6 شهور. راجعها واحفظها.')}</p> : null}
-            <section className="panel">
+            <section className="panel" id="basic-details">
               <h2>{t('البيانات الأساسية')}</h2>
               <ProfileForm profile={profile} />
             </section>
@@ -460,7 +491,7 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
               )}
             </section>
             <ExperienceSection facts={profile.facts} result={typeof sp.exp === 'string' ? sp.exp : undefined} />
-            <section className="panel">
+            <section className="panel" id="about-you">
               <h2>{t('معلومات عنك')}</h2>
               {profile.facts.filter((f) => f.fact_type !== 'experience').length === 0 ? (
                 <p className="hint">{t('لسه مفيش معلومات متسجلة.')}</p>
