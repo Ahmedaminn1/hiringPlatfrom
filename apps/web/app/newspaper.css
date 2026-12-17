@@ -969,3 +969,73 @@ html[data-theme='dark'] body .newspaper-sheet .bell-row:hover {
   background: rgba(121, 215, 185, 0.12);
   color: #79d7b9;
 }
+
+/* Company hover card: shown when pointing at a company name or logo. */
+.company-hover {
+  display: contents;
+}
+.company-name {
+  cursor: help;
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+}
+.company-card {
+  position: fixed;
+  z-index: 60;
+  display: grid;
+  gap: 6px;
+  inline-size: min(320px, calc(100vw - 16px));
+  padding: 14px 16px;
+  text-align: start;
+  font-weight: 400;
+  color: #081e32;
+  background: #f4ead6 url('/images/home/paper-texture.webp') repeat;
+  background-size: 650px auto;
+  border: 1.5px solid #081e32;
+  border-block-start-width: 4px;
+  box-shadow: 5px 5px 0 rgba(8, 30, 50, 0.85);
+}
+.company-card-name {
+  font-size: 1.1rem;
+}
+.company-card-meta,
+.company-card-jobs small {
+  color: #4a5560;
+  font-size: 0.85rem;
+}
+.company-card-count {
+  font-weight: 700;
+  border-block-start: 1px dotted #8b806d;
+  padding-block-start: 6px;
+}
+.company-card-jobs {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.company-card-jobs li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.company-card-jobs a,
+.company-card-more {
+  color: #006449;
+  font-weight: 700;
+}
+html[data-theme='dark'] .company-card {
+  background: #172229;
+  color: #f4e9d6;
+  border-color: #9caaab;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.6);
+}
+html[data-theme='dark'] .company-card-meta,
+html[data-theme='dark'] .company-card-jobs small {
+  color: #b9c2c6;
+}
+html[data-theme='dark'] .company-card-jobs a,
+html[data-theme='dark'] .company-card-more {
+  color: #79d7b9;
+}
