@@ -8,7 +8,7 @@ test('the language switch turns the page English (left to right) and back to Ara
   await page.getByRole('button', { name: 'Switch to English' }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Your next opportunity');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Apply for your next job');
   await expect(page.getByRole('link', { name: 'Jobs', exact: true }).first()).toBeVisible();
 
   // The choice is remembered on the next page.

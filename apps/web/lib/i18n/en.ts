@@ -36,11 +36,6 @@ export const EN: Record<string, string> = {
   'دوّر على وظيفة وقدّم من موبايلك.': 'Find a job and apply from your phone.',
 
   // Home
-  'فرصتك القادمة': 'Your next opportunity',
-  'تبدأ من هنا': 'starts here',
-  'وظائف جديدة': 'New jobs',
-  'كل يوم': 'every day',
-  'فرصتك هنا': 'your chance is here',
   'قدّم على شغلك الجاي في دقايق، وتابع طلبك خطوة بخطوة': 'Apply for your next job in minutes, and follow your application step by step',
   'وظايف متراجعة قبل النشر، وحالة طلبك قدامك طول الوقت.':
     'Every job is reviewed before it is posted, and your application status is always in front of you.',

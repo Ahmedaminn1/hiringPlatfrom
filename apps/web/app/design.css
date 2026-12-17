@@ -2337,3 +2337,8 @@ html body .link-fallback summary {
   color: var(--brand);
   font-weight: 600;
 }
+
+.missing-list {
+  margin: 0 0 0.875rem;
+  padding-inline-start: 1.4rem;
+}
