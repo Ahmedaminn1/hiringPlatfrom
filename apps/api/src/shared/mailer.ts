@@ -32,7 +32,8 @@ export class DisabledMailer implements Mailer {
 export class ResendMailer implements Mailer {
   constructor(
     private readonly cfg: { apiKey: string; from: string },
-    private readonly fetchFn: typeof fetch = fetch,
+    // An arrow, not `fetch` itself: Workers refuse a bare fetch called as a method of this object ("Illegal invocation").
+    private readonly fetchFn: typeof fetch = (input, init) => fetch(input, init),
   ) {}
 
   async send(mail: Email): Promise<void> {

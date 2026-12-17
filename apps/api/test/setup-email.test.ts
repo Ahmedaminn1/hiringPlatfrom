@@ -29,3 +29,24 @@ test('SE2 true only when the provider accepts; never throws', async () => {
   assert.equal(await sendSetupEmail(down, noopLogger, 'owner@example.test', { link }), false);
   assert.equal(await sendSetupEmail(undefined, noopLogger, 'owner@example.test', { link }), false);
 });
+
+test('SE3 the default Resend mailer calls fetch as a plain function (Workers refuse it as a method)', async () => {
+  const { ResendMailer } = await import('../src/shared/mailer.js');
+  const real = globalThis.fetch;
+  let thisSeen: unknown = 'unset';
+  globalThis.fetch = function (this: unknown) {
+    thisSeen = this;
+    return Promise.resolve(new Response('{}', { status: 200 }));
+  } as typeof fetch;
+  try {
+    await new ResendMailer({ apiKey: 'k'.repeat(20), from: 'A <a@example.test>' }).send({
+      to: 'o@example.test',
+      subject: 's',
+      html: 'h',
+      text: 't',
+    });
+  } finally {
+    globalThis.fetch = real;
+  }
+  assert.ok(thisSeen === undefined || thisSeen === globalThis, 'fetch must not be called with the mailer as this');
+});
