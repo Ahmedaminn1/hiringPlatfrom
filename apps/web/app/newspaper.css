@@ -360,15 +360,15 @@ html body .newspaper-sheet .jobs-page .browse {
 @media (min-width: 651px) {
   html body .newspaper-sheet .jobs-page .browse-filters {
     position: sticky;
-    top: 16px;
-    max-height: calc(100vh - 32px);
+    top: 88px;
+    max-height: calc(100vh - 104px);
     overflow-y: auto;
     overscroll-behavior: contain;
   }
 }
 html body .newspaper-sheet .applications-page > .filters {
   position: sticky;
-  top: 0;
+  top: 76px;
   z-index: 10;
   padding: 8px 0;
   background: #f5ead8;
