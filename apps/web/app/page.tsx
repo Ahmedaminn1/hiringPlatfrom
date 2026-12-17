@@ -4,7 +4,7 @@ import { Applicants } from './applicants';
 import { ApiError, listPublicJobs, type PublicJob } from '../lib/api';
 import { CATEGORY_LABELS } from '../lib/job-form';
 import { getLangAndT } from '../lib/i18n/server';
-import { employmentLabel, numberLabel, workplaceLabel } from '../lib/labels';
+import { employmentLabel, numberLabel, salaryLabel, workplaceLabel } from '../lib/labels';
 
 export const dynamic = 'force-dynamic';
 
@@ -46,8 +46,40 @@ export default async function Home() {
   const { t } = loc;
   const jobs = await latestJobs();
   const range = ([a, b]: [number, number]) => t('من {a} إلى {b}', { a: numberLabel(a, loc), b: numberLabel(b, loc) });
+  const tickerText = (job: PublicJob) =>
+    [
+      job.title,
+      job.company_name,
+      job.city,
+      t(employmentLabel(job.employment_type)),
+      t(workplaceLabel(job.workplace)),
+      salaryLabel(job.salary),
+    ]
+      .filter(Boolean)
+      .join(' · ');
   return (
     <main className="home">
+      <div className="news-ticker" aria-label={t('أحدث الوظايف')}>
+        <strong>{t('أحدث الوظايف')}</strong>
+        <div className="news-ticker-window">
+          <div className="news-ticker-track">
+            <div className="news-ticker-items">
+              {jobs.length ? (
+                jobs.map((job) => (
+                  <Link key={job.id} href={`/jobs/${encodeURIComponent(job.slug)}`}>
+                    {tickerText(job)}
+                  </Link>
+                ))
+              ) : (
+                <Link href="/jobs">{t('شوف الوظايف')}</Link>
+              )}
+            </div>
+            <div className="news-ticker-items" aria-hidden="true">
+              {jobs.length ? jobs.map((job) => <span key={job.id}>{tickerText(job)}</span>) : <span>{t('شوف الوظايف')}</span>}
+            </div>
+          </div>
+        </div>
+      </div>
       <section className="hero">
         <span className="skyline" aria-hidden="true" />
         <h1>{t('قدّم على شغلك الجاي في دقايق، وتابع طلبك خطوة بخطوة')}</h1>
