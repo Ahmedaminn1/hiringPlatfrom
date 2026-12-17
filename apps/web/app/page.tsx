@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { CompanyAvatar } from './company-avatar';
+import { CompanyHover } from './company-hover';
 import { Applicants } from './applicants';
 import { ApiError, listPublicJobs, type PublicJob } from '../lib/api';
 import { CATEGORY_LABELS } from '../lib/job-form';
@@ -88,11 +89,25 @@ export default async function Home() {
           <ul className="latest">
             {jobs.map((job) => (
               <li key={job.id} className="job card-job">
-                <CompanyAvatar jobId={job.id} name={job.company_name ?? t('شركة غير معلنة')} hasLogo={job.has_logo} />
+                {job.company_name ? (
+                  <CompanyHover slug={job.slug} name={job.company_name}>
+                    <CompanyAvatar jobId={job.id} name={job.company_name} hasLogo={job.has_logo} />
+                  </CompanyHover>
+                ) : (
+                  <CompanyAvatar jobId={job.id} name={t('شركة غير معلنة')} hasLogo={job.has_logo} />
+                )}
                 <h3>
                   <Link href={`/jobs/${encodeURIComponent(job.slug)}`}>{job.title}</Link>
                 </h3>
-                <p className="company">{job.company_name ?? t('شركة غير معلنة')}</p>
+                <p className="company">
+                  {job.company_name ? (
+                    <CompanyHover slug={job.slug} name={job.company_name}>
+                      <span className="company-name">{job.company_name}</span>
+                    </CompanyHover>
+                  ) : (
+                    t('شركة غير معلنة')
+                  )}
+                </p>
                 <p className="facts chips">
                   {[job.city, t(employmentLabel(job.employment_type)), t(workplaceLabel(job.workplace))].map((x, i) => (
                     <span key={i}>{x}</span>

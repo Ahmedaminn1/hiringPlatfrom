@@ -442,6 +442,9 @@ export const EN: Record<string, string> = {
   'الشركة سحبت العرض': 'The company withdrew the offer',
   'مقدرناش ننفّذ الخطوة. جرّب تاني.': 'We could not carry out the step. Please try again.',
   'مقدرناش نحمّل ملفك دلوقتي. جرّب تاني.': 'We could not load your profile right now. Please try again.',
+  'بنحمّل بيانات الشركة…': 'Loading company details…',
+  'مقدرناش نحمّل بيانات الشركة دلوقتي.': 'We could not load the company details right now.',
+  'صفحة الشركة كاملة ←': 'Full company page ←',
   'حفظنا الخبرة.': 'Experience saved.',
   'راجع البيانات: المسمى والشركة وبداية الشغل لازم يتكتبوا، ونهاية الشغل متكونش قبل البداية.':
     'Check the details: job title, company and start are required, and the end cannot be before the start.',
