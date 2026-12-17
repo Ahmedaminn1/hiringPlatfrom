@@ -139,7 +139,7 @@ export default async function Home() {
             {jobs.map((job) => (
               <li key={job.id} className="job card-job">
                 {job.company_name ? (
-                  <CompanyHover jobId={job.id} slug={job.slug} name={job.company_name}>
+                  <CompanyHover slug={job.slug} name={job.company_name}>
                     <CompanyAvatar jobId={job.id} name={job.company_name} hasLogo={job.has_logo} />
                   </CompanyHover>
                 ) : (
@@ -150,7 +150,7 @@ export default async function Home() {
                 </h3>
                 <p className="company">
                   {job.company_name ? (
-                    <CompanyHover jobId={job.id} slug={job.slug} name={job.company_name}>
+                    <CompanyHover slug={job.slug} name={job.company_name}>
                       <span className="company-name">{job.company_name}</span>
                     </CompanyHover>
                   ) : (

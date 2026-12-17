@@ -182,7 +182,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
                     <li key={job.id} className="job card-job">
                       <span className="classified-badge">{loc.lang === 'ar' ? 'فرصة عمل' : 'Job opportunity'}</span>
                       {job.company_name ? (
-                        <CompanyHover jobId={job.id} slug={job.slug} name={job.company_name}>
+                        <CompanyHover slug={job.slug} name={job.company_name}>
                           <CompanyAvatar jobId={job.id} name={job.company_name} hasLogo={job.has_logo} />
                         </CompanyHover>
                       ) : (
@@ -193,7 +193,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
                       </h2>
                       <p className="company">
                         {job.company_name ? (
-                          <CompanyHover jobId={job.id} slug={job.slug} name={job.company_name}>
+                          <CompanyHover slug={job.slug} name={job.company_name}>
                             <span className="company-name">{job.company_name}</span>
                           </CompanyHover>
                         ) : (
