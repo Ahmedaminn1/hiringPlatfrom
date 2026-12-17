@@ -50,7 +50,7 @@ export default async function MyApplications({ searchParams }: { searchParams: P
     { key: 'ended', label: t('منتهية'), count: items?.filter(ended).length ?? 0 },
   ];
   return (
-    <main className="applications-page">
+    <main>
       <h1>{t('طلباتي')}</h1>
       <nav className="me-nav" aria-label={t('حسابي')}>
         <Link href="/me/profile">{t('ملفي')}</Link>
