@@ -199,7 +199,7 @@ html body .newspaper-sheet .site .acct > summary:hover {
   border: 0;
   border-bottom: 3px double #081e32;
   border-radius: 0;
-  background: url('/images/home/cairo-ink.webp') left bottom / min(46%, 510px) auto no-repeat;
+  background: url('/images/home/cairo-ink.webp') left 2% center / min(46%, 520px) auto no-repeat;
   color: #081e32;
   box-shadow: none;
 }
@@ -679,7 +679,28 @@ html[data-theme='dark'] body .newspaper-sheet .jobs-page .jobs .card-job:focus-w
 
 /* The Cairo ink drawing is the hero picture here: hide the app's own hero illustration. */
 html body .newspaper-sheet .home .hero::before {
-  display: none;
+  content: 'وظائف جديدة\A كل يوم\A فرصتك هنا';
+  white-space: pre;
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 18px auto auto 18px;
+  inline-size: 112px;
+  block-size: 112px;
+  border: 3px double #b3261e;
+  border-radius: 50%;
+  color: #b3261e;
+  background: none;
+  font:
+    800 13px/1.35 'IBM Plex Sans Arabic',
+    sans-serif;
+  text-align: center;
+  transform: rotate(-9deg);
+  opacity: 0.9;
+  pointer-events: none;
+}
+html[lang='en'] body .newspaper-sheet .home .hero::before {
+  content: 'New jobs\A every day\A start here';
 }
 
 /* The section bar is part of the page and follows the reader while scrolling, on a solid background. */
@@ -743,7 +764,7 @@ html[data-theme='dark'] body .newspaper-sheet .home .hero::after {
   border-radius: 0;
   margin: 0;
   z-index: -1;
-  background: url('/images/home/cairo-ink.webp') left bottom / min(46%, 510px) auto no-repeat;
+  background: url('/images/home/cairo-ink.webp') left 2% center / min(46%, 520px) auto no-repeat;
   filter: invert(1) hue-rotate(180deg);
   mix-blend-mode: screen;
   opacity: 0.85;
