@@ -9,6 +9,7 @@ import Link from 'next/link';
 import { cookies } from 'next/headers';
 import './globals.css';
 import './design.css';
+import './theme.css';
 import { hasSession } from '../lib/session';
 import { myInbox } from '../lib/inbox';
 import { dirOf } from '../lib/i18n/lang';

@@ -1,0 +1,390 @@
+/*
+ * Wuzzafny identity, one token layer and the components built on it. Loaded after design.css, so it replaces its look:
+ * a calm neutral page, white work surfaces with a hairline border, one petrol brand colour, one copper accent used sparingly.
+ * No gradients, no shadows that float, no coloured card edges. Hierarchy comes from type size, weight, spacing and rules.
+ */
+
+:root:root {
+  color-scheme: light;
+  --bg: #f3f2ef;
+  --surface: #ffffff;
+  --surface-2: #f6f5f2;
+  --ink: #1b2328;
+  --muted: #5b6770;
+  --line: #e1ded8;
+  --field: #b9b5ad;
+  --brand: #0e5f73;
+  --brand-dark: #0a4a5b;
+  --brand-soft: #e6f0f3;
+  --on-brand: #ffffff;
+  --accent: #b8741a;
+  --accent-soft: #f8eddc;
+  --danger: #b3261e;
+  --danger-soft: #fbe9e7;
+  --warn-soft: #f8eddc;
+  --focus: #0e5f73;
+  --hero-a: var(--surface);
+  --hero-b: var(--surface);
+  --header-bg: #ffffff;
+  --shadow: none;
+  --shadow-up: 0 6px 18px rgb(27 35 40 / 0.1);
+  --radius: 8px;
+}
+html:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #14191d;
+  --surface: #1c2227;
+  --surface-2: #232a30;
+  --ink: #e9edf0;
+  --muted: #9aa7b0;
+  --line: #313a41;
+  --field: #4a555d;
+  --brand: #5cc0d8;
+  --brand-dark: #8fd5e6;
+  --brand-soft: #1a3640;
+  --on-brand: #0b2530;
+  --accent: #e0a14d;
+  --accent-soft: #3a2d17;
+  --danger: #ff9a92;
+  --danger-soft: #3a1d1b;
+  --warn-soft: #3a2d17;
+  --focus: #8fd5e6;
+  --hero-a: var(--surface);
+  --hero-b: var(--surface);
+  --header-bg: #1c2227;
+  --shadow: none;
+  --shadow-up: 0 6px 18px rgb(0 0 0 / 0.5);
+}
+
+/* ---------- page and type ---------- */
+html body {
+  background: var(--bg);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+html body h1 {
+  font-size: clamp(1.625rem, 3.4vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+html body h1::after {
+  display: none;
+}
+html body main h2 {
+  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+  font-weight: 700;
+}
+html body h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+html body a {
+  color: var(--brand);
+}
+html body .hint,
+html body .crumb {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* ---------- header ---------- */
+html body .site {
+  background: var(--header-bg);
+  backdrop-filter: none;
+  border-block-end: 1px solid var(--line);
+  box-shadow: none;
+}
+html body .site nav {
+  min-block-size: 60px;
+  gap: 4px;
+}
+html body .site nav a:not(.brand):not([href='/login']) {
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-weight: 600;
+  color: var(--muted);
+  background: none;
+  border-block-end: 0;
+}
+html body .site nav a:not(.brand):not([href='/login']):hover {
+  color: var(--ink);
+  background: var(--surface-2);
+}
+html body .site nav a[aria-current='page']:not(.brand) {
+  color: var(--brand);
+  background: var(--brand-soft);
+}
+html body .site nav a[href='/login'] {
+  border-radius: 6px;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: 600;
+}
+html body .site nav a[href='/login']:hover {
+  background: var(--brand-dark);
+}
+
+/* ---------- buttons and fields ---------- */
+html body .button,
+html body button.button {
+  border-radius: 6px;
+  font-weight: 600;
+  box-shadow: none;
+  background: var(--brand);
+  color: var(--on-brand);
+  border: 1px solid var(--brand);
+  transform: none;
+}
+html body .button:hover {
+  background: var(--brand-dark);
+  border-color: var(--brand-dark);
+  transform: none;
+}
+html body .button.secondary,
+html body main a.button.secondary {
+  background: transparent;
+  color: var(--brand);
+  border: 1px solid var(--brand);
+}
+html body .button.secondary:hover {
+  background: var(--brand-soft);
+}
+html body input:not([type='checkbox']):not([type='radio']),
+html body select,
+html body textarea {
+  border: 1px solid var(--field);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: none;
+}
+html body input:focus,
+html body select:focus,
+html body textarea:focus {
+  border-color: var(--brand);
+  outline: 2px solid var(--brand);
+  outline-offset: 0;
+}
+
+/* ---------- surfaces ---------- */
+html body .panel,
+html body .browse-filters,
+html body main > .form,
+html body .review-box,
+html body .link-box,
+html body .metric,
+html body .market-scroll {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: none;
+  transform: none;
+}
+html body .panel::before {
+  display: none;
+}
+html body .panel:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---------- home hero: a plain statement and a search bar ---------- */
+html body .hero {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+html body .hero::before {
+  display: none;
+}
+html body .hero > *,
+html body .hero .search,
+html body .hero .popular,
+html body .hero h1 {
+  max-inline-size: 42rem;
+}
+html body .hero .search {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: none;
+  padding: 1rem 1.25rem;
+}
+html body .hero .trust li::before {
+  color: var(--brand);
+}
+html body .popular a,
+html body main .popular a,
+html body .chips span,
+html body .facts span {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 999px;
+  font-weight: 500;
+}
+html body .popular a:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+html body .hero-company a,
+html body p.hero-company {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  color: var(--ink);
+}
+html body .hero-company a {
+  color: var(--brand);
+  font-weight: 600;
+}
+
+/* ---------- job lists: dense rows, not floating cards ---------- */
+html body ul.jobs,
+html body ul.latest {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+html body li.card-job {
+  background: transparent;
+  border: 0;
+  border-block-end: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+  margin: 0;
+}
+html body li.card-job:last-child {
+  border-block-end: 0;
+}
+html body li.card-job:hover {
+  background: var(--surface-2);
+  transform: none;
+  box-shadow: none;
+}
+html body li.card-job h2 a,
+html body li.card-job h3 a {
+  color: var(--brand);
+  font-weight: 700;
+  text-decoration: none;
+}
+html body li.card-job h2 a:hover,
+html body li.card-job h3 a:hover {
+  text-decoration: underline;
+}
+html body li.card-job .company {
+  color: var(--ink);
+  font-weight: 500;
+}
+html body .badge-new {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 0;
+  border-radius: 4px;
+  font-weight: 700;
+}
+html body .avatar {
+  border-radius: 6px;
+}
+html body .salary {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------- filters ---------- */
+html body .browse-filters h2,
+html body .filter-head h2 {
+  font-size: 1.0625rem;
+}
+html body .filter-group a,
+html body main .filter-group a {
+  color: var(--ink);
+}
+html body .filter-group a[aria-current='true'] {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+/* ---------- market table ---------- */
+html body .market table {
+  border-collapse: collapse;
+}
+html body .market thead th {
+  background: var(--surface-2);
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.875rem;
+  border: 0;
+  border-block-end: 1px solid var(--line);
+}
+html body .market tbody th,
+html body .market tbody td {
+  border: 0;
+  border-block-end: 1px solid var(--line);
+}
+html body .market tbody tr:last-child th,
+html body .market tbody tr:last-child td {
+  border-block-end: 0;
+}
+
+/* ---------- cta band and footer ---------- */
+html body .cta {
+  background: var(--brand);
+  color: var(--on-brand);
+  border: 0;
+  border-radius: var(--radius);
+}
+html body .cta .button {
+  background: var(--surface);
+  color: var(--brand);
+  border-color: var(--surface);
+}
+html body .foot {
+  background: var(--surface);
+  border-block-start: 1px solid var(--line);
+}
+
+/* ---------- refinements ---------- */
+html body .hero {
+  padding-block: clamp(1.25rem, 3vw, 2.25rem);
+}
+html body .hero h1 {
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  margin-block-end: 0.5rem;
+}
+html body .hero > p:not(.hero-company) {
+  margin-block-end: 1rem;
+}
+html body .hero .search {
+  margin-block: 0.5rem 0.75rem;
+}
+html body .hero .button.secondary {
+  min-height: 44px;
+  min-width: 44px;
+}
+html body .hero .trust {
+  margin-block: 1rem 0.5rem;
+  gap: 1.25rem;
+}
+html body ul.latest {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+html body ul.latest li.card-job:nth-child(odd) {
+  border-inline-start: 0;
+}
+html body ul.latest li.card-job {
+  padding: 1rem 1.25rem;
+}
+@media (max-width: 52rem) {
+  html body ul.latest {
+    grid-template-columns: 1fr;
+  }
+}
