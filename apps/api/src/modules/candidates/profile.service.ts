@@ -1,18 +1,18 @@
 import type { Tx } from '../../db/session.js';
 import { fail } from '../../http/errors/index.js';
 import { ProfileRepository, type FactRow, type ProfileRow } from './profile.repository.js';
-import type { FactAction, ProfileUpdate } from './profile.schemas.js';
+import { ExperienceValue, type FactAction, type FactCreate, type ProfileUpdate } from './profile.schemas.js';
 
 const iso = (v: Date | string | null): string | null => (v === null ? null : new Date(v).toISOString());
 const CONFIRMED = new Set(['candidate_confirmed', 'candidate_corrected', 'verified']);
 
 /**
- * Completeness: the five profile fields plus at least one fact the candidate has confirmed (or a person verified), as a
+ * Completeness: the five profile fields plus at least one work experience the candidate has confirmed (or a person verified), as a
  * percentage. It drives the "complete your profile" prompt; it is never shown to companies.
  */
 function completeness(p: ProfileRow, facts: FactRow[]): number {
   const parts = [p.full_name, p.city, p.area, p.job_search_status, p.email].map((v) => v !== null && v !== '');
-  parts.push(facts.some((f) => CONFIRMED.has(f.status)));
+  parts.push(facts.some((f) => f.fact_type === 'experience' && CONFIRMED.has(f.status)));
   return Math.round((parts.filter(Boolean).length / parts.length) * 100);
 }
 
@@ -48,6 +48,12 @@ export class ProfileService {
     return this.get();
   }
 
+  async addFact(a: FactCreate): Promise<FactRow> {
+    const out = await this.repo.insertExperience(a.value, a.value.from);
+    await this.repo.touch();
+    return out;
+  }
+
   /**
    * confirm: the candidate says the fact is right. correct: a new value (and no longer counts as verified by anyone).
    * delete: always allowed (it is their data). A fact a person verified cannot be corrected here: the candidate asks support.
@@ -60,7 +66,15 @@ export class ProfileService {
       if (a.action === 'correct') throw fail('fact_change_not_allowed');
       out = f; // confirming a verified fact changes nothing
     } else if (a.action === 'confirm') out = await this.repo.setFact(id, 'candidate_confirmed', null);
-    else out = await this.repo.setFact(id, 'candidate_corrected', a.value!);
+    else {
+      let value = a.value!;
+      if (f.fact_type === 'experience') {
+        const parsed = ExperienceValue.safeParse(value);
+        if (!parsed.success) throw fail('invalid_experience');
+        value = parsed.data;
+      }
+      out = await this.repo.setFact(id, 'candidate_corrected', value);
+    }
     await this.repo.touch();
     return out;
   }

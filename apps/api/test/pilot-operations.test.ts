@@ -215,7 +215,7 @@ test('PO8 the candidate reads and edits their profile; the phone never changes h
   const r = await call('GET', '/me/profile', 'cand', undefined, 'getMyProfile');
   assert.equal(r.statusCode, 200, r.body);
   assert.equal(r.json().facts.length, 2);
-  assert.equal(r.json().completeness_pct, 33); // name and a verified fact of 6
+  assert.equal(r.json().completeness_pct, 17); // only the name of 6: a work experience is what counts, not any fact
   const u = await call(
     'PATCH',
     '/me/profile',
@@ -226,7 +226,26 @@ test('PO8 the candidate reads and edits their profile; the phone never changes h
   assert.equal(u.statusCode, 200, u.body);
   assert.equal(u.json().city, 'Giza');
   assert.equal(u.json().email, 'c@mail.test');
-  assert.equal(u.json().completeness_pct, 100);
+  assert.equal(u.json().completeness_pct, 83); // five fields, still no work experience
+  const exp = await call(
+    'POST',
+    '/me/facts',
+    'cand',
+    { fact_type: 'experience', value: { title: 'Sales rep', company: 'Acme', from: '2023-05', to: null } },
+    'addMyFact',
+  );
+  assert.equal(exp.statusCode, 201, exp.body);
+  assert.equal(exp.json().status, 'candidate_confirmed');
+  assert.equal((await call('GET', '/me/profile', 'cand', undefined, 'getMyProfile')).json().completeness_pct, 100);
+  assert.equal(
+    (
+      await call('POST', '/me/facts', 'cand', {
+        fact_type: 'experience',
+        value: { title: 'x', company: 'y', from: '2024-05', to: '2024-01' },
+      })
+    ).statusCode,
+    400,
+  );
   assert.equal(u.json().needs_refresh, false);
   assert.equal((await call('PATCH', '/me/profile', 'cand', { phone_e164: '+201100000099' })).statusCode, 400);
   assert.equal((await call('PATCH', '/me/profile', 'cand', {})).statusCode, 400);
@@ -253,7 +272,7 @@ test("PO9 facts: confirm and correct their own; a verified fact cannot be correc
   assert.equal((await call('PATCH', `/me/facts/${FACT_VERIFIED}`, 'cand', { action: 'confirm' })).json().status, 'verified');
   assert.equal((await call('PATCH', `/me/facts/${FACT_OTHER}`, 'cand', { action: 'delete' })).statusCode, 404);
   assert.equal((await call('PATCH', `/me/facts/${FACT}`, 'cand', { action: 'delete' })).statusCode, 200);
-  assert.equal((await call('GET', '/me/profile', 'cand')).json().facts.length, 1);
+  assert.equal((await call('GET', '/me/profile', 'cand')).json().facts.length, 2);
 });
 
 test('PO10 the dashboard counts what happened: time to shortlist, new applications, retention only when measured', async () => {
@@ -293,4 +312,3 @@ test('PO-H hire results: pending until the 90-day check is filled; the result co
   assert.equal((await call('PUT', `/company/hire-outcomes/${id}`, 'ownerA', gone)).statusCode, 200);
   assert.deepEqual((await call('GET', '/company/hire-results?result=not_retained', 'ownerA')).json().items.length, 1);
 });
-
