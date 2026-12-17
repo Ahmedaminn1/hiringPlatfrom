@@ -849,3 +849,67 @@ html body .newspaper-sheet .site nav button {
   border-color: transparent;
   box-shadow: none;
 }
+
+/* Market salaries: a printed price table with ink rules, no white card. */
+html body .newspaper-sheet .home .market {
+  background: transparent;
+  border: 0;
+  border-block-start: 3px double #081e32;
+  padding-inline: 0;
+}
+html body .newspaper-sheet .home .market-scroll {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+html body .newspaper-sheet .home .market table {
+  background: transparent;
+  border-collapse: collapse;
+}
+html body .newspaper-sheet .home .market thead th {
+  background: #081e32;
+  color: #f4e9d6;
+  font-weight: 700;
+  border: 0;
+  padding: 10px 14px;
+}
+html body .newspaper-sheet .home .market tbody td,
+html body .newspaper-sheet .home .market tbody th {
+  background: transparent;
+  border: 0;
+  border-block-end: 1px dotted #6f6657;
+  padding: 12px 14px;
+}
+html body .newspaper-sheet .home .market tbody tr:nth-child(even) {
+  background: rgba(8, 30, 50, 0.05);
+}
+html body .newspaper-sheet .home .market tbody tr:last-child td,
+html body .newspaper-sheet .home .market tbody tr:last-child th {
+  border-block-end: 2px solid #081e32;
+}
+html body .newspaper-sheet .home .market tbody td:first-child,
+html body .newspaper-sheet .home .market tbody th:first-child {
+  font-weight: 800;
+}
+html body .newspaper-sheet .home .market tbody a {
+  color: #006449;
+  font-weight: 700;
+}
+html[data-theme='dark'] body .newspaper-sheet .home .market {
+  border-color: #9caaab;
+}
+html[data-theme='dark'] body .newspaper-sheet .home .market thead th {
+  background: #f4e9d6;
+  color: #172229;
+}
+html[data-theme='dark'] body .newspaper-sheet .home .market tbody td,
+html[data-theme='dark'] body .newspaper-sheet .home .market tbody th {
+  border-color: #5b6a70;
+}
+html[data-theme='dark'] body .newspaper-sheet .home .market tbody tr:nth-child(even) {
+  background: rgba(244, 233, 214, 0.06);
+}
+html[data-theme='dark'] body .newspaper-sheet .home .market tbody a {
+  color: #79d7b9;
+}
