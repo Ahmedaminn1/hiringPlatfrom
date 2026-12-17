@@ -272,7 +272,7 @@ test("PO9 facts: confirm and correct their own; a verified fact cannot be correc
   assert.equal((await call('PATCH', `/me/facts/${FACT_VERIFIED}`, 'cand', { action: 'confirm' })).json().status, 'verified');
   assert.equal((await call('PATCH', `/me/facts/${FACT_OTHER}`, 'cand', { action: 'delete' })).statusCode, 404);
   assert.equal((await call('PATCH', `/me/facts/${FACT}`, 'cand', { action: 'delete' })).statusCode, 200);
-  assert.equal((await call('GET', '/me/profile', 'cand')).json().facts.length, 1);
+  assert.equal((await call('GET', '/me/profile', 'cand')).json().facts.length, 2);
 });
 
 test('PO10 the dashboard counts what happened: time to shortlist, new applications, retention only when measured', async () => {

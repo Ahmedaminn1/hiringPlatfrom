@@ -2337,3 +2337,23 @@ html body .link-fallback summary {
   color: var(--brand);
   font-weight: 600;
 }
+
+.experience-list {
+  display: grid;
+  gap: 1rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+.experience-list li {
+  padding-block-end: 1rem;
+  border-block-end: 1px solid var(--line, #e1ded8);
+}
+.experience-list h3 {
+  margin: 0;
+}
+.experience-dates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
