@@ -13,6 +13,7 @@ import { ABSENCE_RESPONSES, listMyAbsences, listMyInterviews, type MyAbsence, ty
 import { absenceResponseLabel, candidateDateTimeLabel, candidateInterviewStatusLabel, slotLabel } from '../../../lib/labels';
 import { getProfile, type Fact } from '../../../lib/profile';
 import { requireAccessToken } from '../../../lib/session';
+import { ExperienceSection } from './experience-section';
 import { factAction } from './actions';
 import { CvBox } from './cv-box';
 import { JobAlertsBox } from './job-alerts-box';
@@ -96,7 +97,7 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
   const absencesResult = await listMyAbsences(token).catch(() => null);
   const absences: MyAbsence[] = absencesResult?.ok ? absencesResult.data : [];
   const openAbsences = absences.filter((a) => a.open);
-  // What is still missing from the profile strength: the same five fields and one confirmed fact the API counts.
+  // What is still missing from the profile strength: the same five fields and one confirmed work experience the API counts.
   const missing = profile
     ? [
         !profile.full_name ? t('الاسم') : null,
@@ -107,7 +108,9 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
       ].filter((v): v is string => v !== null)
     : [];
   const needsConfirmedFact = profile
-    ? !profile.facts.some((f) => ['candidate_confirmed', 'candidate_corrected', 'verified'].includes(f.status))
+    ? !profile.facts.some(
+        (f) => f.fact_type === 'experience' && ['candidate_confirmed', 'candidate_corrected', 'verified'].includes(f.status),
+      )
     : false;
   const openOffers = offers.filter((o) => o.status === 'sent');
   const pastOffers = offers.filter((o) => o.status !== 'sent');
@@ -143,9 +146,9 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
                     {missing.map((m) => (
                       <li key={m}>{m}</li>
                     ))}
-                    {needsConfirmedFact ? <li>{t('معلومة واحدة على الأقل عنك تأكدها')}</li> : null}
+                    {needsConfirmedFact ? <li>{t('خبرة عملية واحدة على الأقل')}</li> : null}
                   </ul>
-                  <a className="button" href={missing.length > 0 ? '#basic-details' : '#about-you'}>
+                  <a className="button" href={missing.length > 0 ? '#basic-details' : '#experience'}>
                     {t('كمّل بياناتك')}
                   </a>
                 </>
@@ -487,30 +490,33 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
                 </>
               )}
             </section>
+            <ExperienceSection facts={profile.facts} result={typeof sp.exp === 'string' ? sp.exp : undefined} />
             <section className="panel" id="about-you">
               <h2>{t('معلومات عنك')}</h2>
-              {profile.facts.length === 0 ? (
+              {profile.facts.filter((f) => f.fact_type !== 'experience').length === 0 ? (
                 <p className="hint">{t('لسه مفيش معلومات متسجلة.')}</p>
               ) : (
                 <ul className="rows">
-                  {profile.facts.map((f) => (
-                    <li key={f.id}>
-                      <h3>{t(FACT_TYPES[f.fact_type] ?? f.fact_type)}</h3>
-                      <p>{text(f)}</p>
-                      <p className="hint">{t(FACT_STATUS[f.status] ?? f.status)}</p>
-                      <form action={factAction} className="inline-form">
-                        <input type="hidden" name="id" value={f.id} />
-                        {f.status === 'extracted' ? (
-                          <button className="button" type="submit" name="action" value="confirm">
-                            {t('صح')}
+                  {profile.facts
+                    .filter((f) => f.fact_type !== 'experience')
+                    .map((f) => (
+                      <li key={f.id}>
+                        <h3>{t(FACT_TYPES[f.fact_type] ?? f.fact_type)}</h3>
+                        <p>{text(f)}</p>
+                        <p className="hint">{t(FACT_STATUS[f.status] ?? f.status)}</p>
+                        <form action={factAction} className="inline-form">
+                          <input type="hidden" name="id" value={f.id} />
+                          {f.status === 'extracted' ? (
+                            <button className="button" type="submit" name="action" value="confirm">
+                              {t('صح')}
+                            </button>
+                          ) : null}
+                          <button className="button secondary" type="submit" name="action" value="delete">
+                            {t('امسحها')}
                           </button>
-                        ) : null}
-                        <button className="button secondary" type="submit" name="action" value="delete">
-                          {t('امسحها')}
-                        </button>
-                      </form>
-                    </li>
-                  ))}
+                        </form>
+                      </li>
+                    ))}
                 </ul>
               )}
             </section>

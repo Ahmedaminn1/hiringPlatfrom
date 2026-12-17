@@ -1,4 +1,4 @@
-// Job alerts by email, against the stand-in API: agree, choose fields, stop; and the unsubscribe link from the email.
+// Job alerts by email, against the stand-in API: agree, then one switch to stop; and the unsubscribe link from the email.
 import { expect, test, type Page } from '@playwright/test';
 
 const digits = (n: number) => String(Math.floor(Math.random() * 10 ** n)).padStart(n, '0');
@@ -13,7 +13,7 @@ async function signIn(page: Page, number: string) {
   await page.waitForURL((u) => !u.pathname.startsWith('/login'));
 }
 
-test('JA1 nothing is on until the candidate agrees; then the fields are chosen; then the alerts are stopped', async ({ page }) => {
+test('JA1 nothing is on until the candidate agrees; then there is no field list, only a stop button', async ({ page }) => {
   await signIn(page, phone());
   await page.goto('/me/profile');
   const box = page.getByRole('region', { name: 'تنبيهات الوظايف على الإيميل' });
@@ -25,11 +25,9 @@ test('JA1 nothing is on until the candidate agrees; then the fields are chosen; 
   await box.getByLabel('موافق').check();
   await box.getByRole('button', { name: 'فعّل التنبيهات' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'فعّلنا التنبيهات' })).toBeVisible();
-  const fields = page.getByRole('region', { name: 'تنبيهات الوظايف على الإيميل' });
-  await fields.getByLabel('مبيعات').check();
-  await fields.getByRole('button', { name: 'احفظ المجالات' }).click();
-  await expect(page.getByRole('status').filter({ hasText: 'حفظنا المجالات' })).toBeVisible();
-  await expect(page.getByRole('region', { name: 'تنبيهات الوظايف على الإيميل' }).getByLabel('مبيعات')).toBeChecked();
+  const on = page.getByRole('region', { name: 'تنبيهات الوظايف على الإيميل' });
+  await expect(on.getByText('هنبعتلك إيميل لما تنزل وظيفة جديدة تناسب مدينتك')).toBeVisible();
+  await expect(on.getByRole('checkbox')).toHaveCount(0);
   await page.getByRole('button', { name: 'وقّف التنبيهات' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'وقّفنا التنبيهات' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'فعّل التنبيهات' })).toBeVisible();
