@@ -33,3 +33,15 @@ export const actOnFact = (id: string, action: 'confirm' | 'delete', token: strin
 export const getConsents = (token: string) => call<Consent[]>('/v1/me/consents', { token });
 export const withdrawConsent = (id: string, token: string) =>
   call<unknown>(`/v1/me/consents/${encodeURIComponent(id)}/withdraw`, { method: 'POST', token });
+
+export interface ExperienceInput {
+  title: string;
+  company: string;
+  from: string;
+  to: string | null;
+  description?: string;
+}
+export const addExperience = (value: ExperienceInput, token: string) =>
+  call<unknown>('/v1/me/facts', { method: 'POST', token, body: { fact_type: 'experience', value } });
+export const correctExperience = (id: string, value: ExperienceInput, token: string) =>
+  call<unknown>(`/v1/me/facts/${encodeURIComponent(id)}`, { method: 'PATCH', token, body: { action: 'correct', value } });

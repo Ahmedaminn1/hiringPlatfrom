@@ -201,6 +201,8 @@ export const ERRORS = {
   start_date_invalid: { status: 422, message_ar: 'تاريخ بداية الشغل مش مناسب.' },
   fact_change_not_allowed: { status: 403, message_ar: 'المعلومة دي اتأكدت من فريقنا ومينفعش تتغير من هنا.' },
   fact_not_found: { status: 404, message_ar: NOT_FOUND },
+  too_many_experiences: { status: 422, message_ar: 'وصلت للحد الأقصى من الخبرات. امسح خبرة قديمة الأول.' },
+  invalid_experience: { status: 422, message_ar: 'بيانات الخبرة مش مظبوطة. راجع المسمى والشركة والتواريخ.' },
 
   // Privacy and admin (batch 10)
   appeal_not_found: { status: 404, message_ar: NOT_FOUND },

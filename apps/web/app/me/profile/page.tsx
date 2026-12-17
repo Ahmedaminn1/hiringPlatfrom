@@ -13,6 +13,7 @@ import { ABSENCE_RESPONSES, listMyAbsences, listMyInterviews, type MyAbsence, ty
 import { absenceResponseLabel, candidateDateTimeLabel, candidateInterviewStatusLabel, slotLabel } from '../../../lib/labels';
 import { getProfile, type Fact } from '../../../lib/profile';
 import { requireAccessToken } from '../../../lib/session';
+import { ExperienceSection } from './experience-section';
 import { factAction } from './actions';
 import { CvBox } from './cv-box';
 import { JobAlertsBox } from './job-alerts-box';
@@ -458,30 +459,33 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
                 </>
               )}
             </section>
+            <ExperienceSection facts={profile.facts} result={typeof sp.exp === 'string' ? sp.exp : undefined} />
             <section className="panel">
               <h2>{t('معلومات عنك')}</h2>
-              {profile.facts.length === 0 ? (
+              {profile.facts.filter((f) => f.fact_type !== 'experience').length === 0 ? (
                 <p className="hint">{t('لسه مفيش معلومات متسجلة.')}</p>
               ) : (
                 <ul className="rows">
-                  {profile.facts.map((f) => (
-                    <li key={f.id}>
-                      <h3>{t(FACT_TYPES[f.fact_type] ?? f.fact_type)}</h3>
-                      <p>{text(f)}</p>
-                      <p className="hint">{t(FACT_STATUS[f.status] ?? f.status)}</p>
-                      <form action={factAction} className="inline-form">
-                        <input type="hidden" name="id" value={f.id} />
-                        {f.status === 'extracted' ? (
-                          <button className="button" type="submit" name="action" value="confirm">
-                            {t('صح')}
+                  {profile.facts
+                    .filter((f) => f.fact_type !== 'experience')
+                    .map((f) => (
+                      <li key={f.id}>
+                        <h3>{t(FACT_TYPES[f.fact_type] ?? f.fact_type)}</h3>
+                        <p>{text(f)}</p>
+                        <p className="hint">{t(FACT_STATUS[f.status] ?? f.status)}</p>
+                        <form action={factAction} className="inline-form">
+                          <input type="hidden" name="id" value={f.id} />
+                          {f.status === 'extracted' ? (
+                            <button className="button" type="submit" name="action" value="confirm">
+                              {t('صح')}
+                            </button>
+                          ) : null}
+                          <button className="button secondary" type="submit" name="action" value="delete">
+                            {t('امسحها')}
                           </button>
-                        ) : null}
-                        <button className="button secondary" type="submit" name="action" value="delete">
-                          {t('امسحها')}
-                        </button>
-                      </form>
-                    </li>
-                  ))}
+                        </form>
+                      </li>
+                    ))}
                 </ul>
               )}
             </section>

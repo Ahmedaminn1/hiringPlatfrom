@@ -428,6 +428,32 @@ paths:
       parameters: [ $ref: '#/components/parameters/Id' ]
       responses:
         '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/ExtractionJob' } } } }
+  /me/facts:
+    post:
+      tags: [candidate]
+      operationId: addMyFact
+      summary: المرشح يضيف خبرة عملية بنفسه
+      x-roles: [candidate]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [fact_type, value]
+              properties:
+                fact_type: { type: string, enum: [experience] }
+                value:
+                  type: object
+                  required: [title, company, from, to]
+                  properties:
+                    title: { type: string }
+                    company: { type: string }
+                    from: { type: string, description: YYYY-MM }
+                    to: { type: string, nullable: true, description: YYYY-MM أو فاضي لو لسه شغال }
+                    description: { type: string }
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/ProfileFact' } } } }
   /me/facts/{id}:
     patch:
       tags: [candidate]
