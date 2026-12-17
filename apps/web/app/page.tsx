@@ -82,8 +82,25 @@ export default async function Home() {
       </div>
       <section className="hero">
         <span className="skyline" aria-hidden="true" />
-        <h1>{t('قدّم على شغلك الجاي في دقايق، وتابع طلبك خطوة بخطوة')}</h1>
+        <h1>
+          {t('فرصتك القادمة')}
+          <br />
+          <em>
+            {t('تبدأ من هنا')}
+            <svg viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M4 15 C60 5,140 4,296 10" stroke="#c62724" strokeWidth="6" fill="none" strokeLinecap="round" />
+              <path d="M30 19 C90 13,170 12,250 15" stroke="#c62724" strokeWidth="3" fill="none" strokeLinecap="round" opacity=".6" />
+            </svg>
+          </em>
+        </h1>
         <p>{t('وظايف متراجعة قبل النشر، وحالة طلبك قدامك طول الوقت.')}</p>
+        <div className="hero-art" aria-hidden="true">
+          <span className="hero-stamp">
+            {t('وظائف جديدة')}
+            <strong>{t('كل يوم')}</strong>
+            <small>{t('فرصتك هنا')}</small>
+          </span>
+        </div>
         <form action="/jobs" method="get" className="search" role="search">
           <label htmlFor="home-q">{t('الوظيفة أو المجال')}</label>
           <div className="search-row">

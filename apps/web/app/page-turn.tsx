@@ -28,12 +28,19 @@ export function PageTurn() {
       layer.inert = true;
       Object.assign(layer.style, { left: `${rect.left}px`, width: `${rect.width}px`, animationPlayState: 'paused' });
       const copy = paper.cloneNode(true) as HTMLElement;
-      copy.querySelectorAll('summary').forEach((summary) => {
+      // The snapshot is only a picture: closed menus keep just their button face, so no stray "Details" labels or duplicate controls appear.
+      copy.querySelectorAll('details').forEach((menu) => {
+        const face = menu.querySelector('summary');
         const plain = document.createElement('div');
-        plain.className = summary.className;
-        plain.style.cssText = 'display:flex;align-items:center';
-        plain.append(...Array.from(summary.childNodes));
-        summary.replaceWith(plain);
+        plain.className = menu.className;
+        if (face) {
+          const faceCopy = document.createElement('div');
+          faceCopy.className = face.className;
+          faceCopy.style.cssText = 'display:inline-flex;align-items:center;justify-content:center';
+          faceCopy.append(...Array.from(face.childNodes));
+          plain.append(faceCopy);
+        }
+        menu.replaceWith(plain);
       });
       Object.assign(copy.style, {
         width: `${rect.width}px`,

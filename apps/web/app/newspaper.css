@@ -199,13 +199,13 @@ html body .newspaper-sheet .site .acct > summary:hover {
   border: 0;
   border-bottom: 3px double #081e32;
   border-radius: 0;
-  background: url('/images/home/cairo-ink.webp') left 2% center / min(46%, 520px) auto no-repeat;
+  background: none;
   color: #081e32;
   box-shadow: none;
 }
-.newspaper-sheet .home .hero > :not(.skyline) {
+.newspaper-sheet .home .hero > :not(.skyline):not(.hero-art) {
   position: relative;
-  max-width: 55%;
+  max-width: none;
 }
 .newspaper-sheet .home .hero .skyline {
   display: none;
@@ -679,28 +679,7 @@ html[data-theme='dark'] body .newspaper-sheet .jobs-page .jobs .card-job:focus-w
 
 /* The Cairo ink drawing is the hero picture here: hide the app's own hero illustration. */
 html body .newspaper-sheet .home .hero::before {
-  content: 'وظائف جديدة\A كل يوم\A فرصتك هنا';
-  white-space: pre;
-  display: grid;
-  place-items: center;
-  position: absolute;
-  inset: 18px auto auto 18px;
-  inline-size: 112px;
-  block-size: 112px;
-  border: 3px double #b3261e;
-  border-radius: 50%;
-  color: #b3261e;
-  background: none;
-  font:
-    800 13px/1.35 'IBM Plex Sans Arabic',
-    sans-serif;
-  text-align: center;
-  transform: rotate(-9deg);
-  opacity: 0.9;
-  pointer-events: none;
-}
-html[lang='en'] body .newspaper-sheet .home .hero::before {
-  content: 'New jobs\A every day\A start here';
+  display: none;
 }
 
 /* The section bar is part of the page and follows the reader while scrolling, on a solid background. */
@@ -749,24 +728,124 @@ html[data-theme='dark'] body .newspaper-sheet .site {
   background: #172229;
 }
 
-/* Dark mode: the Cairo drawing is inverted into pale ink and blended onto the dark panel. */
-html[data-theme='dark'] body .newspaper-sheet .home .hero::after {
-  content: '';
+/* Home hero: headline on the right, Cairo drawing and stamp on the left, search band underneath. */
+html body .newspaper-sheet .home .hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas: 'copy art' 'sub art' 'form form' 'pop pop' 'btn btn' 'trust trust' 'co co';
+  column-gap: 40px;
+  align-items: start;
+  background: none;
+}
+html body .newspaper-sheet .home .hero h1 {
+  grid-area: copy;
+  align-self: end;
+  font-family: 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.6rem, 5.6vw, 5rem);
+  line-height: 1.15;
+}
+html body .newspaper-sheet .home .hero h1 em {
+  position: relative;
+  display: inline-block;
+  color: #c62724;
+  font-style: normal;
+  text-shadow: 2px 2px 0 #006449;
+}
+html body .newspaper-sheet .home .hero h1 em svg {
   position: absolute;
-  display: block;
-  inset: 0;
-  inline-size: auto;
-  block-size: auto;
-  width: auto;
-  height: auto;
-  transform: none;
-  border: 0;
-  border-radius: 0;
-  margin: 0;
-  z-index: -1;
-  background: url('/images/home/cairo-ink.webp') left 2% center / min(46%, 520px) auto no-repeat;
+  inset-inline: -6px;
+  bottom: -18px;
+  inline-size: calc(100% + 12px);
+  block-size: 22px;
+  pointer-events: none;
+}
+html body .newspaper-sheet .home .hero > p:not(.hero-company) {
+  grid-area: sub;
+  max-width: 34rem;
+  margin: 28px 0 0;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+html body .newspaper-sheet .home .hero .hero-art {
+  grid-area: art;
+  position: relative;
+  min-block-size: 300px;
+  align-self: stretch;
+  background: url('/images/home/cairo-ink.webp') center bottom / contain no-repeat;
+  border-inline-start: 1px solid #081e32;
+  padding-inline-start: 0;
+}
+html body .newspaper-sheet .home .hero .hero-stamp {
+  position: absolute;
+  inset-block-start: -4px;
+  inset-inline-end: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  inline-size: 128px;
+  block-size: 128px;
+  border: 3px solid #b42220;
+  border-radius: 50%;
+  color: #b42220;
+  background: #eadcc6c9;
+  font-weight: 900;
+  line-height: 1.25;
+  text-align: center;
+  transform: rotate(-12deg);
+}
+html body .newspaper-sheet .home .hero .hero-stamp small {
+  font-size: 0.8rem;
+}
+html body .newspaper-sheet .home .hero > .search {
+  grid-area: form;
+  margin-block-start: 28px;
+}
+html body .newspaper-sheet .home .hero > .popular {
+  grid-area: pop;
+}
+html body .newspaper-sheet .home .hero > .button.secondary {
+  grid-area: btn;
+  justify-self: start;
+}
+html body .newspaper-sheet .home .hero > .trust {
+  grid-area: trust;
+}
+html body .newspaper-sheet .home .hero > .hero-company {
+  grid-area: co;
+}
+html[data-theme='dark'] body .newspaper-sheet .home .hero .hero-art {
   filter: invert(1) hue-rotate(180deg);
   mix-blend-mode: screen;
-  opacity: 0.85;
-  pointer-events: none;
+  border-color: #9caaab;
+}
+html[data-theme='dark'] body .newspaper-sheet .home .hero .hero-stamp {
+  background: #202e35cc;
+  filter: invert(1) hue-rotate(180deg);
+}
+@media (max-width: 760px) {
+  html body .newspaper-sheet .home .hero {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'copy' 'sub' 'art' 'form' 'pop' 'btn' 'trust' 'co';
+  }
+  html body .newspaper-sheet .home .hero .hero-art {
+    min-block-size: 200px;
+    border: 0;
+  }
+  html body .newspaper-sheet .home .hero .hero-stamp {
+    inline-size: 96px;
+    block-size: 96px;
+    font-size: 0.8rem;
+  }
+}
+
+/* Header icons sit directly on the paper: no white box around the bell, theme or language buttons. */
+html body .newspaper-sheet .site .bell > summary,
+html body .newspaper-sheet .site .theme-toggle,
+html body .newspaper-sheet .site .lang-switch,
+html body .newspaper-sheet .site nav button {
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
 }
