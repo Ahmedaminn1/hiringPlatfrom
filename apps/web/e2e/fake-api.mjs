@@ -523,7 +523,7 @@ createServer(async (req, res) => {
     );
   }
   if (
-    /^\/v1\/me\/(profile|facts\/[^/]+|consents(\/[^/]+\/withdraw)?)$/.test(path) &&
+    /^\/v1\/me\/(profile|facts(\/[^/]+)?|consents(\/[^/]+\/withdraw)?)$/.test(path) &&
     !(path === '/v1/me/consents' && req.method === 'POST')
   ) {
     const phone = /^Bearer at-(\+\d+)$/.exec(req.headers.authorization ?? '')?.[1];
@@ -545,10 +545,26 @@ createServer(async (req, res) => {
       p.consents[0].withdrawn_at = '2026-12-09T10:00:00.000Z';
       return res.end(JSON.stringify(p.consents[0]));
     }
+    if (path === '/v1/me/facts' && req.method === 'POST') {
+      const b = await readBody(req);
+      const fact = {
+        id: `x${p.facts.length + 1}${Date.now()}`,
+        fact_type: b.fact_type,
+        value: b.value,
+        status: 'candidate_confirmed',
+        source_excerpt: null,
+      };
+      p.facts.push(fact);
+      res.statusCode = 201;
+      return res.end(JSON.stringify(fact));
+    }
     if (path.startsWith('/v1/me/facts/')) {
       const b = await readBody(req);
-      if (b.action === 'delete') p.facts = [];
-      else p.facts[0].status = 'candidate_confirmed';
+      const id = decodeURIComponent(path.split('/').pop());
+      const target = p.facts.find((x) => x.id === id);
+      if (b.action === 'delete') p.facts = p.facts.filter((x) => x.id !== id);
+      else if (b.action === 'correct' && target) Object.assign(target, { value: b.value, status: 'candidate_corrected' });
+      else if (target) target.status = 'candidate_confirmed';
       return res.end('{}');
     }
     if (req.method === 'PATCH') Object.assign(p, await readBody(req));
