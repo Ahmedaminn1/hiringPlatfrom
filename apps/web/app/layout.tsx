@@ -5,10 +5,13 @@ import '@fontsource/ibm-plex-sans-arabic/400.css';
 import '@fontsource/ibm-plex-sans-arabic/500.css';
 import '@fontsource/ibm-plex-sans-arabic/600.css';
 import '@fontsource/ibm-plex-sans-arabic/700.css';
+import '@fontsource/aref-ruqaa-ink/700.css';
 import Link from 'next/link';
 import { cookies } from 'next/headers';
 import './globals.css';
 import './design.css';
+import './newspaper.css';
+import { PageTurn } from './page-turn';
 import { hasSession } from '../lib/session';
 import { myInbox } from '../lib/inbox';
 import { dirOf } from '../lib/i18n/lang';
@@ -36,6 +39,20 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : undefined;
   const signedIn = await hasSession();
   const inbox = signedIn ? await myInbox() : { offers: 0, interviews: 0, absences: 0, total: 0 };
+  const now = new Date();
+  const date = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-EG' : 'en-GB', {
+    timeZone: 'Africa/Cairo',
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(now);
+  const dateValue = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Africa/Cairo',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(now);
   return (
     <html lang={lang} dir={dirOf(lang)} data-theme={theme} suppressHydrationWarning>
       <head>
@@ -44,48 +61,52 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       </head>
       <body suppressHydrationWarning>
         <LangProvider lang={lang}>
-          <div className="masthead" aria-hidden="true">
-            <span>{t('العدد الأول · القاهرة')}</span>
-            <span>{t('ملحق الوظايف')}</span>
-            <span>{t('الطبعة: حديثة على الويب')}</span>
+          <div className="newspaper-sheet" data-newspaper>
+            <PageTurn />
+            <div className="masthead">
+              <time dateTime={dateValue}>{date}</time>
+              <span>{lang === 'ar' ? 'جريدة وظفني' : 'Wuzzafny Newspaper'}</span>
+              <span>{lang === 'ar' ? 'الطبعة الإلكترونية · القاهرة' : 'Digital edition · Cairo'}</span>
+            </div>
+            <header className="site">
+              <nav aria-label={t('التنقل')}>
+                <Link href="/" className="brand" aria-label={t('الرئيسية')}>
+                  <Wordmark />
+                  <LogoMark />
+                </Link>
+                <NavLink href="/jobs">{t('الوظايف')}</NavLink>
+                <NavLink href="/internships">{t('التدريب')}</NavLink>
+                <NavLink href="/me/applications">{t('طلباتي')}</NavLink>
+                {signedIn ? (
+                  <AccountMenu offers={inbox.offers} interviews={inbox.interviews + inbox.absences} />
+                ) : (
+                  <NavLink href="/login" exact>
+                    {t('دخول')}
+                  </NavLink>
+                )}
+                {signedIn ? <NotificationBell initial={inbox} /> : null}
+                <LangSwitch lang={lang} />
+                <ThemeToggle />
+              </nav>
+            </header>
+            {children}
+            <footer className="foot">
+              <nav aria-label={t('روابط تانية')}>
+                <Link href="/jobs">{t('كل الوظايف')}</Link>
+                <Link href="/internships">{t('التدريب المدفوع')}</Link>
+                <Link href="/articles">{lang === 'ar' ? 'المقالات' : 'Articles'}</Link>
+                <Link href="/me/privacy">{t('خصوصيتي')}</Link>
+                <Link href="/companies/join">{t('سجّل شركتك')}</Link>
+                <Link href="/employer/login">{t('دخول الشركات')}</Link>
+                <Link href="/privacy">{t('سياسة الخصوصية')}</Link>
+                <Link href="/terms">{t('الشروط')}</Link>
+              </nav>
+              <p className="foot-brand">
+                <LogoMark size={22} />
+                <span>{t('وظفني — وظايف متراجعة قبل النشر')}</span>
+              </p>
+            </footer>
           </div>
-          <header className="site">
-            <nav aria-label={t('التنقل')}>
-              <Link href="/" className="brand" aria-label={t('الرئيسية')}>
-                <Wordmark />
-                <LogoMark />
-              </Link>
-              <NavLink href="/jobs">{t('الوظايف')}</NavLink>
-              <NavLink href="/internships">{t('التدريب')}</NavLink>
-              <NavLink href="/me/applications">{t('طلباتي')}</NavLink>
-              {signedIn ? (
-                <AccountMenu offers={inbox.offers} interviews={inbox.interviews + inbox.absences} />
-              ) : (
-                <NavLink href="/login" exact>
-                  {t('دخول')}
-                </NavLink>
-              )}
-              {signedIn ? <NotificationBell initial={inbox} /> : null}
-              <LangSwitch lang={lang} />
-              <ThemeToggle />
-            </nav>
-          </header>
-          {children}
-          <footer className="foot">
-            <nav aria-label={t('روابط تانية')}>
-              <Link href="/jobs">{t('كل الوظايف')}</Link>
-              <Link href="/internships">{t('التدريب المدفوع')}</Link>
-              <Link href="/me/privacy">{t('خصوصيتي')}</Link>
-              <Link href="/companies/join">{t('سجّل شركتك')}</Link>
-              <Link href="/employer/login">{t('دخول الشركات')}</Link>
-              <Link href="/privacy">{t('سياسة الخصوصية')}</Link>
-              <Link href="/terms">{t('الشروط')}</Link>
-            </nav>
-            <p className="foot-brand">
-              <LogoMark size={22} />
-              <span>{t('وظفني — وظايف متراجعة قبل النشر')}</span>
-            </p>
-          </footer>
         </LangProvider>
       </body>
     </html>
