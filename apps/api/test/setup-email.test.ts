@@ -33,10 +33,14 @@ test('SE2 true only when the provider accepts; never throws', async () => {
 test('SE3 the default Resend mailer calls fetch as a plain function (Workers refuse it as a method)', async () => {
   const { ResendMailer } = await import('../src/shared/mailer.js');
   const real = globalThis.fetch;
-  let thisSeen: unknown = 'unset';
-  globalThis.fetch = function (this: unknown) {
-    thisSeen = this;
+  const seen: unknown[] = [];
+  const spy = { fetch: real };
+  spy.fetch = function (this: unknown) {
+    seen.push(this);
     return Promise.resolve(new Response('{}', { status: 200 }));
+  } as typeof fetch;
+  globalThis.fetch = function (this: unknown, ...args: Parameters<typeof fetch>) {
+    return spy.fetch.apply(this, args);
   } as typeof fetch;
   try {
     await new ResendMailer({ apiKey: 'k'.repeat(20), from: 'A <a@example.test>' }).send({
@@ -48,5 +52,6 @@ test('SE3 the default Resend mailer calls fetch as a plain function (Workers ref
   } finally {
     globalThis.fetch = real;
   }
-  assert.ok(thisSeen === undefined || thisSeen === globalThis, 'fetch must not be called with the mailer as this');
+  assert.equal(seen.length, 1);
+  assert.ok(seen[0] === undefined || seen[0] === globalThis, 'fetch must not be called with the mailer as this');
 });
