@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { createPortal } from 'react-dom';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useT } from '../lib/i18n/client';
 
@@ -18,7 +19,7 @@ interface Card {
  * Wraps a company's name or logo. Pointing at it (or focusing it with the keyboard, or tapping it) opens a small card with the company,
  * its details and the jobs it has open. The data is loaded once, on first use.
  */
-export function CompanyHover({ jobId, slug, children }: { jobId: string; slug: string; children: ReactNode }) {
+export function CompanyHover({ jobId, slug, name, children }: { jobId: string; slug: string; name: string; children: ReactNode }) {
   const t = useT();
   const wrap = useRef<HTMLSpanElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -79,43 +80,55 @@ export function CompanyHover({ jobId, slug, children }: { jobId: string; slug: s
 
   return (
     <span ref={wrap} className="company-hover" onMouseEnter={show} onMouseLeave={hide} onFocus={show} onBlur={hide}>
-      {children}
-      {open && pos ? (
-        <span className="company-card" role="group" aria-label={t('بيانات الشركة')} style={{ top: pos.top, left: pos.left }}>
-          {card === null ? (
-            <span className="hint">{t('بنحمّل بيانات الشركة…')}</span>
-          ) : card === 'failed' ? (
-            <span className="hint">{t('مقدرناش نحمّل بيانات الشركة دلوقتي.')}</span>
-          ) : (
-            <>
-              <strong className="company-card-name">{card.name}</strong>
-              <span className="company-card-meta">
-                {[
-                  card.industry,
-                  card.verified ? t('شركة موثّقة') : null,
-                  card.typical_response_days != null
-                    ? t('بترد غالبًا خلال {n} يوم', { n: String(Math.max(1, Math.round(card.typical_response_days))) })
-                    : null,
-                ]
-                  .filter(Boolean)
-                  .join(' · ')}
-              </span>
-              <span className="company-card-count">{t('الوظايف المفتوحة ({n})', { n: String(card.open_jobs) })}</span>
-              <ul className="company-card-jobs">
-                {card.jobs.map((j) => (
-                  <li key={j.slug}>
-                    <Link href={`/jobs/${encodeURIComponent(j.slug)}`}>{j.title}</Link>
-                    <small>{j.city}</small>
-                  </li>
-                ))}
-              </ul>
-              <Link className="company-card-more" href={`/jobs/${encodeURIComponent(slug)}/company`}>
-                {t('صفحة الشركة كاملة ←')}
-              </Link>
-            </>
-          )}
-        </span>
-      ) : null}
+      <Link className="company-link" href={`/jobs/${encodeURIComponent(slug)}/company`} aria-label={name}>
+        {children}
+      </Link>
+      {open && pos
+        ? createPortal(
+            <span
+              className="company-card"
+              onMouseEnter={show}
+              onMouseLeave={hide}
+              role="group"
+              aria-label={t('بيانات الشركة')}
+              style={{ top: pos.top, left: pos.left }}
+            >
+              {card === null ? (
+                <span className="hint">{t('بنحمّل بيانات الشركة…')}</span>
+              ) : card === 'failed' ? (
+                <span className="hint">{t('مقدرناش نحمّل بيانات الشركة دلوقتي.')}</span>
+              ) : (
+                <>
+                  <strong className="company-card-name">{card.name}</strong>
+                  <span className="company-card-meta">
+                    {[
+                      card.industry,
+                      card.verified ? t('شركة موثّقة') : null,
+                      card.typical_response_days != null
+                        ? t('بترد غالبًا خلال {n} يوم', { n: String(Math.max(1, Math.round(card.typical_response_days))) })
+                        : null,
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </span>
+                  <span className="company-card-count">{t('الوظايف المفتوحة ({n})', { n: String(card.open_jobs) })}</span>
+                  <ul className="company-card-jobs">
+                    {card.jobs.map((j) => (
+                      <li key={j.slug}>
+                        <Link href={`/jobs/${encodeURIComponent(j.slug)}`}>{j.title}</Link>
+                        <small>{j.city}</small>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link className="company-card-more" href={`/jobs/${encodeURIComponent(slug)}/company`}>
+                    {t('صفحة الشركة كاملة ←')}
+                  </Link>
+                </>
+              )}
+            </span>,
+            document.body,
+          )
+        : null}
     </span>
   );
 }

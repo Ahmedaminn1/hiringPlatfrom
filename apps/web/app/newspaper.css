@@ -1039,3 +1039,25 @@ html[data-theme='dark'] .company-card-jobs a,
 html[data-theme='dark'] .company-card-more {
   color: #79d7b9;
 }
+
+/* The company logo and name open the company's page. They sit above the card's own whole-card link. */
+.company-link {
+  position: relative;
+  z-index: 2;
+  color: inherit;
+  text-decoration: none;
+}
+.company-link:hover .company-name,
+.company-link:focus-visible .company-name {
+  color: #006449;
+  text-decoration: underline;
+}
+.company-name {
+  cursor: pointer;
+}
+.company-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+}
