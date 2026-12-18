@@ -167,9 +167,29 @@ test('CV1 the candidate keeps one CV; the company reads it only from the shortli
   const r = await call('POST', `/company/applications/${APP}/cv`, 'ownerA');
   assert.equal(r.status, 200);
   assert.deepEqual(new Uint8Array(await r.arrayBuffer()), PDF);
-  const seen = await raw.query<{ n: number }>(`SELECT count(*)::int AS n FROM app.audit_log WHERE action = 'candidate.view' AND entity_id = '${CAND}'`);
+  const seen = await raw.query<{ n: number }>(
+    `SELECT count(*)::int AS n FROM app.audit_log WHERE action = 'candidate.view' AND entity_id = '${CAND}'`,
+  );
   assert.equal(seen.rows[0]!.n, 1);
 
   assert.equal((await call('DELETE', '/me/cv', 'employee')).status, 204);
   assert.equal(await code(await call('POST', `/company/applications/${APP}/cv`, 'ownerA')), 'document_not_available');
+});
+
+test('PH1 the candidate keeps one photo, sees only their own, and no company route serves it', async () => {
+  const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]);
+  assert.deepEqual(await (await call('GET', '/me/photo', 'employee', undefined, 'getMyPhoto')).json(), { has_photo: false });
+  assert.equal((await call('GET', '/me/photo/file', 'employee', undefined, 'getMyPhotoFile')).status, 404);
+  // a document is not a photo
+  assert.equal(await code(await call('POST', '/me/photo', 'employee', form(PDF))), 'file_type_not_allowed');
+  assert.equal((await call('POST', '/me/photo', 'employee', form(PNG), 'uploadMyPhoto')).status, 201);
+  const before = stored.size;
+  assert.equal((await call('POST', '/me/photo', 'employee', form(PNG))).status, 201); // replaces
+  assert.equal(await drainStorageDeletions(db, files, createLogger()), 1);
+  assert.equal(stored.size, before);
+  const f = await call('GET', '/me/photo/file', 'employee');
+  assert.equal(f.status, 200);
+  assert.equal(f.headers.get('content-type'), 'image/png');
+  assert.equal((await call('DELETE', '/me/photo', 'employee', undefined, 'deleteMyPhoto')).status, 204);
+  assert.deepEqual(await (await call('GET', '/me/photo', 'employee')).json(), { has_photo: false });
 });

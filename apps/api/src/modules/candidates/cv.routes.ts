@@ -2,7 +2,7 @@ import { BaseRepository } from '../../db/base-repository.js';
 import { withSession } from '../../db/session.js';
 import { fail } from '../../http/errors/index.js';
 import { idParam, requireActor, type ModuleDeps } from '../../http/route-kit.js';
-import { MAX_DOCUMENT_BYTES, sniffDocument, type FileStore } from '../../shared/file-store.js';
+import { MAX_DOCUMENT_BYTES, MAX_PHOTO_BYTES, sniffDocument, sniffLogo, type FileStore } from '../../shared/file-store.js';
 import type { Router } from '../../types.js';
 
 interface CvRow {
@@ -32,6 +32,28 @@ class CvRepository extends BaseRepository {
 
   async remove(): Promise<void> {
     await this.exec(`DELETE FROM app.candidate_files WHERE candidate_id = app.current_candidate() AND kind = 'cv'`);
+  }
+
+  /** The candidate's own photo, if any. Only the candidate reaches this row. */
+  async photo(): Promise<{ storage_key: string; mime_type: string } | null> {
+    return this.maybeOne<{ storage_key: string; mime_type: string }>(
+      `SELECT storage_key, mime_type FROM app.candidate_files
+        WHERE candidate_id = app.current_candidate() AND kind = 'profile_photo' ORDER BY created_at DESC LIMIT 1`,
+    );
+  }
+
+  async replacePhoto(key: string, mime: string, size: number): Promise<void> {
+    // The old photo goes; migration 031 queues its object for deletion.
+    await this.exec(`DELETE FROM app.candidate_files WHERE candidate_id = app.current_candidate() AND kind = 'profile_photo'`);
+    await this.exec(
+      `INSERT INTO app.candidate_files(candidate_id, kind, storage_key, mime_type, size_bytes)
+       VALUES (app.current_candidate(), 'profile_photo', $1, $2, $3)`,
+      [key, mime, size],
+    );
+  }
+
+  async removePhoto(): Promise<void> {
+    await this.exec(`DELETE FROM app.candidate_files WHERE candidate_id = app.current_candidate() AND kind = 'profile_photo'`);
   }
 
   open(applicationId: string): Promise<string> {
@@ -82,6 +104,58 @@ export function registerCvRoutes(app: Router, { db, files }: ModuleDeps): void {
   app.delete('/me/cv', async (c) => {
     const claims = requireActor(c, 'candidate');
     await withSession(db, claims, (tx) => new CvRepository(tx).remove());
+    return c.body(null, 204);
+  });
+
+  app.get('/me/photo', async (c) => {
+    const claims = requireActor(c, 'candidate');
+    const row = await withSession(db, claims, (tx) => new CvRepository(tx).photo());
+    return c.json({ has_photo: Boolean(row) });
+  });
+
+  app.get('/me/photo/file', async (c) => {
+    const claims = requireActor(c, 'candidate');
+    const row = await withSession(db, claims, (tx) => new CvRepository(tx).photo());
+    if (!row) throw fail('not_found');
+    const file = await store().get(row.storage_key);
+    if (!file) throw fail('not_found');
+    return c.body(file.bytes, 200, {
+      'content-type': file.contentType,
+      'x-content-type-options': 'nosniff',
+      'content-security-policy': "default-src 'none'; sandbox",
+      'cache-control': 'private, no-cache',
+    });
+  });
+
+  app.post('/me/photo', async (c) => {
+    const claims = requireActor(c, 'candidate');
+    const bucket = store();
+    let form: Record<string, unknown>;
+    try {
+      form = await c.req.parseBody();
+    } catch {
+      throw fail('bad_request');
+    }
+    const file = form.file;
+    if (!(file instanceof Blob) || file.size === 0) throw fail('bad_request');
+    if (file.size > MAX_PHOTO_BYTES) throw fail('payload_too_large');
+    const bytes = await file.arrayBuffer();
+    const type = sniffLogo(new Uint8Array(bytes, 0, Math.min(bytes.byteLength, 16)));
+    if (!type) throw fail('file_type_not_allowed');
+    const key = `photo/${claims.candidate_id}/${crypto.randomUUID()}.${type.extension}`;
+    await bucket.put(key, bytes, type.contentType);
+    try {
+      await withSession(db, claims, (tx) => new CvRepository(tx).replacePhoto(key, type.contentType, bytes.byteLength));
+    } catch (e) {
+      await bucket.delete(key);
+      throw e;
+    }
+    return c.json({ has_photo: true }, 201);
+  });
+
+  app.delete('/me/photo', async (c) => {
+    const claims = requireActor(c, 'candidate');
+    await withSession(db, claims, (tx) => new CvRepository(tx).removePhoto());
     return c.body(null, 204);
   });
 

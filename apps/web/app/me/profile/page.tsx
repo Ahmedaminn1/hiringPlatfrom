@@ -5,6 +5,7 @@ import { unwrapForPage } from '../../../lib/candidate';
 import { FACT_STATUS, FACT_TYPES, JOB_SEARCH, numberLabel } from '../../../lib/labels';
 import { listMyOffers, type MyOffer } from '../../../lib/post-hire';
 import { getMyCv } from '../../../lib/cv';
+import { getMyPhoto } from '../../../lib/photo';
 import { listMyAbsences, listMyInterviews, type MyAbsence, type MyInterview } from '../../../lib/links';
 import { getProfile, type Fact } from '../../../lib/profile';
 import { requireAccessToken } from '../../../lib/session';
@@ -41,6 +42,8 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
   const token = await requireAccessToken(HERE);
   const profile = await load(token);
   const cv = await getMyCv(token).catch(() => null);
+  const photo = await getMyPhoto(token).catch(() => null);
+  const hasPhoto = photo?.ok ? photo.data.has_photo : false;
   // Offers the companies sent to this candidate. A failed load only hides the section.
   const offersResult = await listMyOffers(token).catch(() => null);
   const offers: MyOffer[] = offersResult?.ok ? offersResult.data : [];
@@ -117,9 +120,13 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
           </div>
           <div className="split-main">
             <section className="panel profile-head" id="basic-details" aria-label={t('ملفي')}>
-              <span className="avatar profile-avatar" aria-hidden="true">
-                {profile.full_name.trim().charAt(0)}
-              </span>
+              {hasPhoto ? (
+                <img className="avatar profile-avatar has-photo" src="/me/photo/file" alt="" width={84} height={84} />
+              ) : (
+                <span className="avatar profile-avatar" aria-hidden="true">
+                  {profile.full_name.trim().charAt(0)}
+                </span>
+              )}
               <div className="profile-head-text">
                 <h2>{profile.full_name}</h2>
                 <p className="hint">{[profile.area, profile.city].filter(Boolean).join('، ') || t('لسه مضفتش مدينتك')}</p>

@@ -2,11 +2,13 @@ import Link from 'next/link';
 import { ApiError } from '../../../../lib/api';
 import { unwrapForPage } from '../../../../lib/candidate';
 import { getMyCv } from '../../../../lib/cv';
+import { getMyPhoto } from '../../../../lib/photo';
 import { getProfile } from '../../../../lib/profile';
 import { requireAccessToken } from '../../../../lib/session';
 import { getLangAndT } from '../../../../lib/i18n/server';
 import { CvBox } from '../cv-box';
 import { ExperienceSection } from '../experience-section';
+import { PhotoBox } from '../photo-box';
 import { ProfileForm } from '../profile-form';
 import { EducationEdit, SkillsEdit } from '../skills-education';
 
@@ -39,6 +41,7 @@ export default async function EditProfile({ searchParams }: { searchParams: Prom
     }
   })();
   const cv = tab === 'cv' ? await getMyCv(token).catch(() => null) : null;
+  const photo = tab === 'general' ? await getMyPhoto(token).catch(() => null) : null;
   const one = (k: string) => (typeof sp[k] === 'string' ? (sp[k] as string) : undefined);
   return (
     <main className="wide">
@@ -66,7 +69,12 @@ export default async function EditProfile({ searchParams }: { searchParams: Prom
             </nav>
           </div>
           <div className="split-main">
-            {tab === 'general' ? <ProfileForm profile={profile} /> : null}
+            {tab === 'general' ? (
+              <>
+                <PhotoBox has={photo?.ok ? photo.data.has_photo : false} initial={profile.full_name.trim().charAt(0)} stamp={Date.now()} />
+                <ProfileForm profile={profile} />
+              </>
+            ) : null}
             {tab === 'cv' ? (
               <CvBox
                 has={cv?.ok ? cv.data.has_cv : false}

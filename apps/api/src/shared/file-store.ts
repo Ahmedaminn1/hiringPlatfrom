@@ -34,6 +34,8 @@ export const r2FileStore = (bucket: R2Like): FileStore => ({
 /** The largest upload, of any kind. */
 export const MAX_DOCUMENT_BYTES = 5 * 1024 * 1024;
 export const MAX_LOGO_BYTES = 1024 * 1024;
+/** A person's own photo: PNG, JPEG or WebP, up to 2 MB. */
+export const MAX_PHOTO_BYTES = 2 * 1024 * 1024;
 
 /** A logo is a PNG, JPEG or WebP picture (never SVG, which can carry script), read from the first bytes. */
 export function sniffLogo(bytes: Uint8Array): { contentType: string; extension: string } | null {

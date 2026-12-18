@@ -366,6 +366,63 @@ paths:
       x-roles: [candidate]
       responses:
         '204': { description: اتمسح }
+  /me/photo:
+    get:
+      tags: [candidate]
+      operationId: getMyPhoto
+      summary: هل المرشح رفع صورة شخصية
+      x-roles: [candidate]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [has_photo]
+                properties:
+                  has_photo: { type: boolean }
+    post:
+      tags: [candidate]
+      operationId: uploadMyPhoto
+      summary: المرشح يرفع صورته الشخصية (بتتبدّل لو فيه واحدة)
+      x-roles: [candidate]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file: { type: string, contentMediaType: application/octet-stream, description: 'PNG أو JPG أو WebP، حد أقصى 2MB' }
+      responses:
+        '201':
+          description: اترفعت
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [has_photo]
+                properties:
+                  has_photo: { type: boolean }
+        '413': { description: الملف كبير }
+        '422': { description: نوع الملف غير مقبول }
+    delete:
+      tags: [candidate]
+      operationId: deleteMyPhoto
+      x-roles: [candidate]
+      responses:
+        '204': { description: اتمسحت }
+  /me/photo/file:
+    get:
+      tags: [candidate]
+      operationId: getMyPhotoFile
+      summary: الصورة نفسها، للمرشح صاحبها بس
+      x-roles: [candidate]
+      responses:
+        '200': { description: الصورة }
+        '404': { description: مفيش صورة }
   /company/applications/{id}/cv:
     post:
       tags: [employer]

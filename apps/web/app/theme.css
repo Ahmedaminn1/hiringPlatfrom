@@ -934,3 +934,18 @@ html body form.profile-cards input[readonly] {
   background: var(--surface-2);
   color: var(--muted);
 }
+
+/* ---------- profile photo ---------- */
+html body .avatar.has-photo {
+  object-fit: cover;
+  background: var(--brand-soft);
+}
+html body .photo-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem 1.25rem;
+  align-items: start;
+}
+html body .photo-form {
+  margin-block: 0.5rem;
+}

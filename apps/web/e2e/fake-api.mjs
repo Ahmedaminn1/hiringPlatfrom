@@ -366,6 +366,7 @@ const absencesOfPhone = (phone) =>
         },
       ]
     : []);
+const photoOf = {};
 const cvOf = {};
 // A candidate has a CV unless the test says otherwise; the CV tests use phones containing 99000 and start without one.
 const hasCv = (phone) => cvOf[phone] ?? !phone.includes('99000');
@@ -852,6 +853,29 @@ createServer(async (req, res) => {
     return res.end(
       JSON.stringify(hasCv(phone) ? { has_cv: true, size_bytes: 8, uploaded_at: '2026-12-12T10:00:00.000Z' } : { has_cv: false }),
     );
+  }
+  if (path === '/v1/me/photo' || path === '/v1/me/photo/file') {
+    const phone = /^Bearer at-(\+\d+)$/.exec(req.headers.authorization ?? '')?.[1];
+    if (!phone) return problem(res, 401, 'unauthorized', 'سجّل دخول الأول.');
+    if (path.endsWith('/file')) {
+      if (!photoOf[phone]) return problem(res, 404, 'not_found', 'مش موجود.');
+      res.setHeader('content-type', 'image/png');
+      return res.end(
+        Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==', 'base64'),
+      );
+    }
+    if (req.method === 'POST') {
+      let raw = '';
+      for await (const chunk of req) raw += chunk.toString('latin1');
+      if (!raw.includes('PNG')) return problem(res, 422, 'file_type_not_allowed', 'الصورة لازم تكون PNG أو JPG أو WebP.');
+      photoOf[phone] = true;
+      res.statusCode = 201;
+    } else if (req.method === 'DELETE') {
+      photoOf[phone] = false;
+      res.statusCode = 204;
+      return res.end();
+    }
+    return res.end(JSON.stringify({ has_photo: Boolean(photoOf[phone]) }));
   }
   if (/^\/v1\/me\/onboarding(\/[^/]+\/upload)?$/.test(path)) {
     const phone = /^Bearer at-(\+\d+)$/.exec(req.headers.authorization ?? '')?.[1];
