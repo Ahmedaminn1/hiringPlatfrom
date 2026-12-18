@@ -5,7 +5,7 @@ import { ApiError } from '../../../lib/api';
 import { ABSENCE_RESPONSES, actOnMyInterview, respondToMyAbsence, type AbsenceResponse, type InterviewAction } from '../../../lib/links';
 import { requireAccessToken } from '../../../lib/session';
 
-const HERE = '/me/profile';
+const HERE = '/me/offers';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const KNOWN = new Set([
   'confirm_deadline_passed',

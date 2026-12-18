@@ -202,6 +202,8 @@ export const ERRORS = {
   fact_change_not_allowed: { status: 403, message_ar: 'المعلومة دي اتأكدت من فريقنا ومينفعش تتغير من هنا.' },
   fact_not_found: { status: 404, message_ar: NOT_FOUND },
   too_many_experiences: { status: 422, message_ar: 'وصلت للحد الأقصى من الخبرات. امسح خبرة قديمة الأول.' },
+  too_many_facts: { status: 422, message_ar: 'وصلت للحد الأقصى. امسح واحدة قديمة الأول.' },
+  invalid_fact: { status: 422, message_ar: 'البيانات مش مظبوطة. راجعها.' },
   invalid_experience: { status: 422, message_ar: 'بيانات الخبرة مش مظبوطة. راجع المسمى والشركة والتواريخ.' },
 
   // Privacy and admin (batch 10)

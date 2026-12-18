@@ -3,11 +3,26 @@
 import { redirect } from 'next/navigation';
 import { ApiError } from '../../../lib/api';
 import type { Result } from '../../../lib/candidate';
-import { actOnFact, addExperience, correctExperience, updateProfile, type ExperienceInput } from '../../../lib/profile';
+import {
+  actOnFact,
+  addEducation,
+  addExperience,
+  addSkill,
+  correctExperience,
+  updateProfile,
+  type ExperienceInput,
+} from '../../../lib/profile';
 import { requireAccessToken } from '../../../lib/session';
 import { getT } from '../../../lib/i18n/server';
 
 const HERE = '/me/profile';
+const EDIT = '/me/profile/edit';
+/** Where a form on the edit page returns to: only these tabs, never an address from the form. */
+const TABS = ['general', 'cv', 'experience', 'skills', 'education'];
+const tabOf = (form: FormData, fallback: string) => {
+  const v = String(form.get('tab') ?? fallback);
+  return TABS.includes(v) ? v : fallback;
+};
 
 export interface ProfileState {
   done?: boolean;
@@ -40,15 +55,17 @@ export async function factAction(form: FormData): Promise<void> {
   const token = await requireAccessToken(HERE);
   const id = String(form.get('id') ?? '');
   const action = form.get('action') === 'delete' ? 'delete' : 'confirm';
+  const tab = form.get('tab') ? tabOf(form, 'experience') : null;
+  const back = tab ? `${EDIT}?tab=${tab}` : HERE;
   let r: Result<unknown>;
   try {
     r = await actOnFact(id, action, token);
   } catch (e) {
     if (!(e instanceof ApiError)) throw e;
-    redirect(`${HERE}?problem=1`);
+    redirect(`${back}${tab ? '&' : '?'}problem=1`);
   }
-  if (!r.ok && r.problem.status === 401) redirect(`/session/refresh?next=${encodeURIComponent(HERE)}`);
-  redirect(r.ok ? HERE : `${HERE}?problem=1`);
+  if (!r.ok && r.problem.status === 401) redirect(`/session/refresh?next=${encodeURIComponent(back)}`);
+  redirect(r.ok ? back : `${back}${tab ? '&' : '?'}problem=1`);
 }
 
 const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
@@ -69,15 +86,55 @@ function readExperience(form: FormData): ExperienceInput | null {
 export async function saveExperienceAction(form: FormData): Promise<void> {
   const token = await requireAccessToken(HERE);
   const value = readExperience(form);
-  if (!value) redirect(`${HERE}?exp=invalid#experience`);
+  if (!value) redirect(`${EDIT}?tab=experience&exp=invalid`);
   const id = String(form.get('id') ?? '');
   let r: Result<unknown>;
   try {
     r = id ? await correctExperience(id, value, token) : await addExperience(value, token);
   } catch (e) {
     if (!(e instanceof ApiError)) throw e;
-    redirect(`${HERE}?exp=problem#experience`);
+    redirect(`${EDIT}?tab=experience&exp=problem`);
   }
-  if (!r.ok && r.problem.status === 401) redirect(`/session/refresh?next=${encodeURIComponent(HERE)}`);
-  redirect(r.ok ? `${HERE}?exp=saved#experience` : `${HERE}?exp=problem#experience`);
+  if (!r.ok && r.problem.status === 401) redirect(`/session/refresh?next=${encodeURIComponent(`${EDIT}?tab=experience`)}`);
+  redirect(r.ok ? `${EDIT}?tab=experience&exp=saved` : `${EDIT}?tab=experience&exp=problem`);
+}
+
+const clean = (v: FormDataEntryValue | null, max: number) =>
+  String(v ?? '')
+    .trim()
+    .slice(0, max + 1);
+
+export async function saveSkillAction(form: FormData): Promise<void> {
+  const token = await requireAccessToken(`${EDIT}?tab=skills`);
+  const name = clean(form.get('name'), 80);
+  if (!name || name.length > 80) redirect(`${EDIT}?tab=skills&skill=invalid`);
+  let r: Result<unknown>;
+  try {
+    const level = Number(form.get('level'));
+    r = await addSkill({ name, ...(level === 1 || level === 2 || level === 3 ? { level } : {}) }, token);
+  } catch (e) {
+    if (!(e instanceof ApiError)) throw e;
+    redirect(`${EDIT}?tab=skills&skill=problem`);
+  }
+  if (!r.ok && r.problem.status === 401) redirect(`/session/refresh?next=${encodeURIComponent(`${EDIT}?tab=skills`)}`);
+  redirect(`${EDIT}?tab=skills&skill=${r.ok ? 'saved' : 'problem'}`);
+}
+
+export async function saveEducationAction(form: FormData): Promise<void> {
+  const token = await requireAccessToken(`${EDIT}?tab=education`);
+  const degree = clean(form.get('degree'), 120);
+  const school = clean(form.get('school'), 120);
+  const year = String(form.get('year') ?? '').trim();
+  if (!degree || !school || degree.length > 120 || school.length > 120 || !/^\d{4}$/.test(year)) {
+    redirect(`${EDIT}?tab=education&edu=invalid`);
+  }
+  let r: Result<unknown>;
+  try {
+    r = await addEducation({ degree, school, year }, token);
+  } catch (e) {
+    if (!(e instanceof ApiError)) throw e;
+    redirect(`${EDIT}?tab=education&edu=problem`);
+  }
+  if (!r.ok && r.problem.status === 401) redirect(`/session/refresh?next=${encodeURIComponent(`${EDIT}?tab=education`)}`);
+  redirect(`${EDIT}?tab=education&edu=${r.ok ? 'saved' : 'problem'}`);
 }

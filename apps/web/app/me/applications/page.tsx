@@ -116,12 +116,12 @@ export default async function MyApplications({ searchParams }: { searchParams: P
                 <p className="status">{t(a.status_label_ar)}</p>
                 <Progress status={a.status} />
                 {a.status === 'offer' ? (
-                  <Link className="button secondary" href="/me/profile#offers">
+                  <Link className="button secondary" href="/me/offers#offers">
                     {t('شوف العرض واردّ عليه')}
                   </Link>
                 ) : null}
                 {a.status === 'interview_scheduled' ? (
-                  <Link className="button secondary" href="/me/profile#interviews">
+                  <Link className="button secondary" href="/me/offers#interviews">
                     {t('شوف المقابلات')}
                   </Link>
                 ) : null}

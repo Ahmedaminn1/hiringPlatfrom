@@ -583,3 +583,394 @@ html body .experience-dates > div {
 html body .experience-dates {
   grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
 }
+
+/* ---------- profile header: who you are, at a glance ---------- */
+html body .profile-head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 1rem 1.25rem;
+}
+html body .profile-head .profile-avatar {
+  inline-size: 84px;
+  block-size: 84px;
+  font-size: 2rem;
+  border-radius: 50%;
+}
+html body .profile-head h2 {
+  margin: 0 0 0.25rem;
+}
+html body .profile-head-text p {
+  margin: 0 0 0.5rem;
+}
+html body .status-chip {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+html body .status-chip.muted {
+  background: var(--surface-2);
+  color: var(--muted);
+  font-weight: 500;
+  margin-inline-start: 0.75rem;
+}
+html body .profile-head .contact-info {
+  grid-column: 1 / -1;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0 1rem;
+}
+html body .profile-head .contact-info summary {
+  flex-wrap: wrap;
+  font-weight: 700;
+}
+html body #basic-details > details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+}
+html body #basic-details > details > summary h2 {
+  margin: 0;
+}
+html body #basic-details > details > summary span {
+  color: var(--brand);
+  font-weight: 600;
+}
+html body #basic-details > details[open] > summary span {
+  display: none;
+}
+
+/* Avatars: a flat tint with the initial, never a gradient. */
+html body .avatar:not(.has-logo) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--brand-soft);
+  background-image: none;
+  color: var(--brand-dark);
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: none;
+}
+
+/* ---------- account menu: who you are on top, rows with icons, quiet dividers ---------- */
+html body .acct-panel {
+  min-inline-size: 16rem;
+  padding: 0.5rem 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 20px rgba(20, 30, 36, 0.12);
+}
+html body .acct-panel a.acct-head {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.75rem 1rem;
+  border-block-end: 1px solid var(--line);
+  margin-block-end: 0.25rem;
+}
+html body .acct-head-title {
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+html body .acct-head-sub {
+  color: var(--brand);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+html body .acct-panel a.acct-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-block-size: 44px;
+  padding: 0 1rem;
+  color: var(--ink);
+  font-weight: 500;
+}
+html body .acct-panel a.acct-row svg {
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  color: var(--muted);
+  flex: none;
+}
+html body .acct-panel a.acct-row .acct-count {
+  margin-inline-start: auto;
+}
+html body .acct-panel a:hover,
+html body .acct-panel button:hover {
+  background: var(--surface-2);
+}
+html body .acct-panel hr {
+  margin: 0.25rem 0;
+  border: 0;
+  border-block-start: 1px solid var(--line);
+}
+html body .acct-panel button {
+  min-block-size: 44px;
+  padding: 0 1rem;
+  inline-size: 100%;
+  text-align: start;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+html body .profile-head {
+  position: relative;
+}
+html body .profile-head .profile-edit {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-start: 1rem;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding: 0 0.75rem;
+  color: var(--brand);
+  font-weight: 600;
+}
+html body .profile-head .contact-info {
+  background: var(--surface-2);
+  padding: 0.25rem 1rem 1rem;
+}
+html body dl.kv {
+  display: grid;
+  grid-template-columns: minmax(8rem, 12rem) 1fr;
+  gap: 0.6rem 1rem;
+  margin: 0.5rem 0;
+}
+html body dl.kv dt {
+  color: var(--muted);
+  font-weight: 600;
+}
+html body dl.kv dd {
+  margin: 0;
+  color: var(--ink);
+}
+html body dl.kv dd a {
+  color: var(--brand);
+  font-weight: 600;
+}
+html body .kv-title {
+  margin: 1rem 0 0;
+  font-size: 1rem;
+}
+
+html body .profile-head .profile-edit {
+  inset-inline-start: auto;
+  inset-inline-end: 1rem;
+}
+html[dir='rtl'] body dl.kv dd[dir='ltr'] {
+  text-align: right;
+}
+html body .acct-panel a.acct-head {
+  display: grid;
+  justify-items: start;
+}
+html body .acct-panel a.acct-row {
+  justify-content: flex-start;
+}
+html body .acct-panel a.acct-row > span:not(.acct-count) {
+  flex: 0 1 auto;
+}
+html body .acct-head-title,
+html body .acct-head-sub {
+  display: block;
+}
+
+html body .profile-head .profile-edit-form {
+  grid-column: 1 / -1;
+  order: 3;
+}
+html body .profile-head .profile-edit-form > summary {
+  color: var(--brand);
+  font-weight: 600;
+}
+
+/* ---------- CV from the profile: a plain sheet on screen, the only thing on paper ---------- */
+html body .cv-sheet {
+  max-inline-size: 48rem;
+  margin: 1rem auto;
+  padding: 2rem;
+  background: #fff;
+  color: #111;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+html body .cv-sheet h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.75rem;
+}
+html body .cv-sheet header p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0.25rem 0;
+  color: #444;
+}
+html body .cv-sheet h3 {
+  margin: 1.5rem 0 0.5rem;
+  padding-block-end: 0.25rem;
+  border-block-end: 2px solid #111;
+  font-size: 1.1rem;
+}
+html body .cv-sheet ol,
+html body .cv-sheet ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.75rem;
+}
+html body .cv-sheet p {
+  margin: 0.15rem 0;
+}
+@media print {
+  html body header.site,
+  html body .site-header,
+  html body .foot,
+  html body .cv-actions,
+  html body nav {
+    display: none !important;
+  }
+  html body {
+    background: #fff;
+  }
+  html body .cv-sheet {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    max-inline-size: none;
+  }
+}
+
+/* ---------- profile view: sections with an edit link; edit page with a section menu ---------- */
+html body .section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+html body .section-head h2 {
+  margin: 0;
+}
+html body .section-head a {
+  color: var(--brand);
+  font-weight: 600;
+  min-block-size: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+html body ul.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  list-style: none;
+}
+html body ul.chips li span {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-weight: 500;
+}
+html body ul.skill-list {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0 0 1rem;
+  list-style: none;
+}
+html body ul.skill-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-block-end: 1px solid var(--line);
+  padding-block-end: 0.5rem;
+}
+html body .edit-nav ul.rows a {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: 0.75rem;
+  border-inline-start: 3px solid transparent;
+  color: var(--ink);
+  font-weight: 500;
+}
+html body .edit-nav ul.rows a[aria-current='page'] {
+  border-inline-start-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+  font-weight: 700;
+}
+html body .profile-head .profile-edit {
+  gap: 0.4rem;
+}
+html body .profile-head .profile-edit svg {
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+}
+
+html body form.profile-cards {
+  display: grid;
+  gap: 1rem;
+}
+html body form.profile-cards > .panel {
+  display: grid;
+  gap: 0.5rem;
+}
+html body form.profile-cards > .button {
+  justify-self: start;
+}
+html body form.profile-cards input[readonly] {
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+/* ---------- profile photo ---------- */
+html body .avatar.has-photo {
+  object-fit: cover;
+  background: var(--brand-soft);
+}
+html body .photo-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem 1.25rem;
+  align-items: start;
+}
+html body .photo-form {
+  margin-block: 0.5rem;
+}
+
+/* header: with a photo the account button is the round photo */
+html body .acct.has-photo > summary {
+  padding: 0;
+  inline-size: 40px;
+  block-size: 40px;
+  min-inline-size: 40px;
+  border-radius: 50%;
+  background: transparent;
+  border: 2px solid var(--brand);
+  overflow: hidden;
+  position: relative;
+}
+html body .acct-photo {
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+html body .acct.has-photo .acct-dot {
+  position: absolute;
+  inset-block-start: -4px;
+  inset-inline-end: -4px;
+}

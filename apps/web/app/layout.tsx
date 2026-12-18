@@ -10,7 +10,8 @@ import { cookies } from 'next/headers';
 import './globals.css';
 import './design.css';
 import './theme.css';
-import { hasSession } from '../lib/session';
+import { accessTokenOrNull, hasSession } from '../lib/session';
+import { getMyPhoto } from '../lib/photo';
 import { myInbox } from '../lib/inbox';
 import { dirOf } from '../lib/i18n/lang';
 import { LangProvider } from '../lib/i18n/client';
@@ -37,6 +38,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : undefined;
   const signedIn = await hasSession();
   const inbox = signedIn ? await myInbox() : { offers: 0, interviews: 0, absences: 0, total: 0 };
+  const photoToken = signedIn ? await accessTokenOrNull() : undefined;
+  const photo = photoToken ? await getMyPhoto(photoToken).catch(() => null) : null;
+  const hasPhoto = photo?.ok ? photo.data.has_photo : false;
   return (
     <html lang={lang} dir={dirOf(lang)} data-theme={theme} suppressHydrationWarning>
       <head>
@@ -60,7 +64,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
               <NavLink href="/internships">{t('التدريب')}</NavLink>
               <NavLink href="/me/applications">{t('طلباتي')}</NavLink>
               {signedIn ? (
-                <AccountMenu offers={inbox.offers} interviews={inbox.interviews + inbox.absences} />
+                <AccountMenu photo={hasPhoto} offers={inbox.offers} interviews={inbox.interviews + inbox.absences} />
               ) : (
                 <NavLink href="/login" exact>
                   {t('دخول')}

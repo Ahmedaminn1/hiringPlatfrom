@@ -15,7 +15,7 @@ async function signIn(page: Page, number: string) {
 
 test('JA1 nothing is on until the candidate agrees; then there is no field list, only a stop button', async ({ page }) => {
   await signIn(page, phone());
-  await page.goto('/me/profile');
+  await page.goto('/me/alerts');
   const box = page.getByRole('region', { name: 'تنبيهات الوظايف على الإيميل' });
   await expect(box.getByRole('button', { name: 'فعّل التنبيهات' })).toBeVisible();
   await expect(box.getByText('بحد أقصى إيميل في الساعة')).toBeVisible();
@@ -35,7 +35,7 @@ test('JA1 nothing is on until the candidate agrees; then there is no field list,
 
 test('JA2 an account with no email is told to add one first', async ({ page }) => {
   await signIn(page, `010${digits(4)}8888`.slice(0, 11));
-  await page.goto('/me/profile');
+  await page.goto('/me/alerts');
   await expect(page.getByText('ضيف إيميل لحسابك الأول')).toBeVisible();
 });
 

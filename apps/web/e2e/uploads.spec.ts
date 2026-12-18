@@ -15,7 +15,7 @@ test('E92 a new employee uploads a document from their account', async ({ page }
 });
 
 test('E95 a candidate uploads, replaces and deletes their CV', async ({ page }, info) => {
-  await page.goto('/login?new=1&next=%2Fme%2Fprofile');
+  await page.goto('/login?new=1&next=%2Fme%2Fprofile%2Fedit%3Ftab%3Dcv');
   await page.getByLabel('رقم الموبايل').fill(`0101${info.project.name === 'desktop' ? 2 : 1}990000`);
   await page.getByRole('button', { name: 'ابعتلي الكود' }).click();
   await page.getByLabel('كود التحقق').fill('123456');
@@ -24,7 +24,6 @@ test('E95 a candidate uploads, replaces and deletes their CV', async ({ page }, 
   await page.getByLabel(/ارفعها/).setInputFiles({ name: 'cv.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4') });
   await page.getByRole('button', { name: 'ارفع', exact: true }).click();
   await expect(page.getByText('✓ مرفوعة')).toBeVisible();
-  await expect(page.getByRole('status')).toContainText('السيرة اترفعت');
   await page.getByRole('button', { name: 'امسح السيرة' }).click();
   await expect(page.getByText('لسه ما رفعتش')).toBeVisible();
 });

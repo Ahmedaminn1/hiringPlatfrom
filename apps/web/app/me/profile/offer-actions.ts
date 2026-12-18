@@ -5,7 +5,7 @@ import { ApiError } from '../../../lib/api';
 import { DECLINE_REASONS, respondToMyOffer } from '../../../lib/post-hire';
 import { requireAccessToken } from '../../../lib/session';
 
-const HERE = '/me/profile';
+const HERE = '/me/offers';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /** Accepts or declines one of the candidate's own offers. The answer comes back on the profile page. */
