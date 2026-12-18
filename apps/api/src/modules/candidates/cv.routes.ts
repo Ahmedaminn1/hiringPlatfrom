@@ -16,9 +16,9 @@ interface CvRow {
 const cleanName = (raw: unknown): string | null => {
   if (typeof raw !== 'string') return null;
   const base = raw.split(/[\\/]/).pop() ?? '';
-  // eslint-disable-next-line no-control-regex
-  const name = base
-    .replace(/[\u0000-\u001f\u007f]/g, '')
+  const name = [...base]
+    .filter((ch) => ch.charCodeAt(0) > 0x1f && ch.charCodeAt(0) !== 0x7f)
+    .join('')
     .trim()
     .slice(0, 120);
   return name || null;
