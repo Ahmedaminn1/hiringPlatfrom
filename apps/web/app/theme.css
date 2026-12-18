@@ -790,3 +790,60 @@ html body .profile-head .profile-edit-form > summary {
   color: var(--brand);
   font-weight: 600;
 }
+
+/* ---------- CV from the profile: a plain sheet on screen, the only thing on paper ---------- */
+html body .cv-sheet {
+  max-inline-size: 48rem;
+  margin: 1rem auto;
+  padding: 2rem;
+  background: #fff;
+  color: #111;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+html body .cv-sheet h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.75rem;
+}
+html body .cv-sheet header p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0.25rem 0;
+  color: #444;
+}
+html body .cv-sheet h3 {
+  margin: 1.5rem 0 0.5rem;
+  padding-block-end: 0.25rem;
+  border-block-end: 2px solid #111;
+  font-size: 1.1rem;
+}
+html body .cv-sheet ol,
+html body .cv-sheet ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.75rem;
+}
+html body .cv-sheet p {
+  margin: 0.15rem 0;
+}
+@media print {
+  html body header.site,
+  html body .site-header,
+  html body .foot,
+  html body .cv-actions,
+  html body nav {
+    display: none !important;
+  }
+  html body {
+    background: #fff;
+  }
+  html body .cv-sheet {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    max-inline-size: none;
+  }
+}

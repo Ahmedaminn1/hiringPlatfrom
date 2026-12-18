@@ -210,6 +210,10 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
                     {cv?.ok && cv.data.has_cv ? t('مرفوعة') : t('لسه ما رفعتش.')}{' '}
                     <a href="#cv">{cv?.ok && cv.data.has_cv ? t('استبدلها') : t('ارفعها')}</a>
                   </dd>
+                  <dt>{t('الـ CV من ملفك')}</dt>
+                  <dd>
+                    <Link href="/me/cv">{t('اعمل CV من بياناتك')}</Link>
+                  </dd>
                 </dl>
                 <h3 className="kv-title">{t('معلومات عامة')}</h3>
                 <dl className="kv">
