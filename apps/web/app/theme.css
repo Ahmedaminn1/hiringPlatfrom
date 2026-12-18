@@ -388,3 +388,198 @@ html body ul.latest li.card-job {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- home hero, second pass: full-width search, one quiet row underneath ---------- */
+html body .hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1.5rem;
+  row-gap: 0.75rem;
+}
+html body .hero > h1,
+html body .hero > p:not(.hero-company),
+html body .hero > .search,
+html body .hero > .popular {
+  flex: 1 1 100%;
+  max-inline-size: none;
+  margin-block: 0;
+}
+html body .hero > h1 {
+  max-inline-size: 40rem;
+}
+html body .hero > .search {
+  padding: 0.75rem;
+}
+html body .hero > .search label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+html body .hero > .button.secondary,
+html body .hero > .trust,
+html body .hero > .hero-company {
+  flex: 0 1 auto;
+  margin: 0;
+}
+html body .hero > .trust {
+  margin-inline-start: auto;
+}
+html body .hero > .hero-company {
+  inline-size: 100%;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid var(--line);
+}
+html body .hero > .search,
+html body .hero > .popular {
+  inline-size: 100%;
+  max-inline-size: none;
+  margin-inline: 0;
+}
+html body .hero > .popular {
+  justify-content: flex-start;
+}
+html body .hero > .search .search-row {
+  margin: 0;
+}
+html body .hero > .hero-company {
+  max-inline-size: none;
+  margin-inline: 0;
+}
+
+/* ---------- job page: action buttons share the button radius ---------- */
+html body .apply-box .button,
+html body .apply-box .save-button,
+html body .apply-box .share-button,
+html body .apply-box .report {
+  border-radius: 6px;
+}
+html body .apply-box .share-button.wa {
+  background: #1f7a4d;
+  border-color: #1f7a4d;
+}
+html body .apply-box .report {
+  background: transparent;
+}
+
+@media (max-width: 40rem) {
+  html body .market-scroll {
+    overflow-x: auto;
+  }
+  html body .market table {
+    min-inline-size: 34rem;
+  }
+  html body .market th,
+  html body .market td {
+    white-space: nowrap;
+  }
+}
+
+/* On a phone five stacked buttons must not float over the job text. */
+@media (max-width: 51.99rem) {
+  html body .apply-box {
+    position: static;
+  }
+}
+
+/* The company's own logo at the top of its menu. */
+html body .side-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 64px;
+  block-size: 64px;
+  margin: 0.75rem auto 0.25rem;
+  background: #fff;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+html body .side-logo img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+
+/* ---------- profile: forms read like forms ---------- */
+html body .panel form.form {
+  display: grid;
+  gap: 0.5rem;
+}
+html body .panel form.form label:not(.check) {
+  font-weight: 600;
+  margin-block-start: 0.5rem;
+}
+html body .panel form.form input:not([type='checkbox']):not([type='file']):not([type='hidden']),
+html body .panel form.form select,
+html body .panel form.form textarea {
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: 0.5rem 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--field);
+  border-radius: 6px;
+  color: var(--ink);
+}
+html body .panel form.form textarea {
+  min-block-size: 6rem;
+}
+html body .panel form.form input:focus-visible,
+html body .panel form.form select:focus-visible,
+html body .panel form.form textarea:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
+}
+html body .panel label.check {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-block-size: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 500;
+}
+html body .panel label.check input {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  accent-color: var(--brand);
+}
+html body .panel form.form input[type='file'] {
+  padding: 0.5rem 0;
+}
+html body .panel form.form > .button {
+  justify-self: start;
+  min-inline-size: 10rem;
+  margin-block-start: 0.5rem;
+}
+html body .panel details > summary {
+  color: var(--brand);
+  font-weight: 600;
+  cursor: pointer;
+  min-block-size: 44px;
+  display: flex;
+  align-items: center;
+}
+html body .experience-dates input {
+  inline-size: 100%;
+}
+html body .experience-list .inline-form {
+  margin-block-start: 0.5rem;
+}
+html body .panel form.form label.check {
+  border: 0;
+  background: none;
+  padding: 0;
+  box-shadow: none;
+}
+html body .experience-form,
+html body .experience-form > *,
+html body .experience-dates > div {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+html body .experience-dates {
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+}

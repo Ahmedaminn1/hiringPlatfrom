@@ -17,12 +17,14 @@ export async function SideMenu({
   label,
   tone,
   groups,
+  header,
   footer,
   children,
 }: {
   label: string;
   tone: 'admin' | 'company';
   groups: MenuGroup[];
+  header?: ReactNode;
   footer?: ReactNode;
   children: ReactNode;
 }) {
@@ -31,6 +33,7 @@ export async function SideMenu({
     <div className="shell">
       <nav className={`side ${tone}`} aria-label={t(label)}>
         <SideToggle openLabel={t('افتح القايمة')} closeLabel={t('اقفل القايمة')} />
+        {header}
         {groups.map((g) => (
           <div key={g.title} className="side-group">
             <p aria-hidden="true">{t(g.title)}</p>

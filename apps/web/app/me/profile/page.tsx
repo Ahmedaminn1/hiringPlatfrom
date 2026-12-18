@@ -411,6 +411,7 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
               <h2>{t('البيانات الأساسية')}</h2>
               <ProfileForm profile={profile} />
             </section>
+            <ExperienceSection facts={profile.facts} result={typeof sp.exp === 'string' ? sp.exp : undefined} />
             <JobAlertsBox alerts={alerts?.ok ? alerts.data : null} result={typeof sp.alerts === 'string' ? sp.alerts : undefined} />
             <CvBox has={cv?.ok ? cv.data.has_cv : false} uploadedAt={cv?.ok ? cv.data.uploaded_at : undefined} />
             <section className="panel" aria-labelledby="my-applications">
@@ -490,7 +491,6 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
                 </>
               )}
             </section>
-            <ExperienceSection facts={profile.facts} result={typeof sp.exp === 'string' ? sp.exp : undefined} />
             <section className="panel" id="about-you">
               <h2>{t('معلومات عنك')}</h2>
               {profile.facts.filter((f) => f.fact_type !== 'experience').length === 0 ? (
