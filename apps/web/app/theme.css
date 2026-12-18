@@ -949,3 +949,28 @@ html body .photo-row {
 html body .photo-form {
   margin-block: 0.5rem;
 }
+
+/* header: with a photo the account button is the round photo */
+html body .acct.has-photo > summary {
+  padding: 0;
+  inline-size: 40px;
+  block-size: 40px;
+  min-inline-size: 40px;
+  border-radius: 50%;
+  background: transparent;
+  border: 2px solid var(--brand);
+  overflow: hidden;
+  position: relative;
+}
+html body .acct-photo {
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+html body .acct.has-photo .acct-dot {
+  position: absolute;
+  inset-block-start: -4px;
+  inset-inline-end: -4px;
+}

@@ -33,3 +33,16 @@ test('a candidate adds a profile photo, sees it in the header, and removes it', 
   await page.goto('/me/profile');
   await expect(page.locator('img.profile-avatar')).toHaveCount(0);
 });
+
+test('with a photo, the header account button is the round photo and still opens the menu', async ({ page }) => {
+  await signIn(page, `01095${digits(6)}`, '/me/profile/edit?tab=general');
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==', 'base64');
+  await page.getByLabel('ارفع صورة').setInputFiles({ name: 'me.png', mimeType: 'image/png', buffer: png });
+  await page.getByRole('button', { name: 'احفظ الصورة' }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'الصورة اتحفظت' })).toBeVisible();
+  await page.goto('/me/profile');
+  const summary = page.locator('header.site .acct > summary');
+  await expect(summary.locator('img.acct-photo')).toBeVisible();
+  await summary.click();
+  await expect(page.getByRole('link', { name: 'عروض الشغل' })).toBeVisible();
+});

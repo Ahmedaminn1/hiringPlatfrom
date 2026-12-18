@@ -8,7 +8,7 @@ import { useT } from '../lib/i18n/client';
 import { logout } from './me/applications/actions';
 
 /** The signed-in candidate's menu in the header: the profile (CV and details) first, then the rest of their account. */
-export function AccountMenu({ offers = 0, interviews = 0 }: { offers?: number; interviews?: number }) {
+export function AccountMenu({ offers = 0, interviews = 0, photo = false }: { offers?: number; interviews?: number; photo?: boolean }) {
   const t = useT();
   const total = offers + interviews;
   const ref = useRef<HTMLDetailsElement>(null);
@@ -25,10 +25,16 @@ export function AccountMenu({ offers = 0, interviews = 0 }: { offers?: number; i
     return () => document.removeEventListener('click', away);
   }, []);
   return (
-    <details className="acct" ref={ref}>
+    <details className={photo ? 'acct has-photo' : 'acct'} ref={ref}>
       <summary aria-label={t('ملفي')}>
-        <Icon name="user" />
-        <span>{t('ملفي')}</span>
+        {photo ? (
+          <img className="acct-photo" src="/me/photo/file" alt="" width={40} height={40} />
+        ) : (
+          <>
+            <Icon name="user" />
+            <span>{t('ملفي')}</span>
+          </>
+        )}
         {total > 0 ? (
           <span className="acct-dot" aria-label={t('{n} مستنيين ردك', { n: total })}>
             {total}
