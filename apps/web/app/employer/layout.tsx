@@ -3,6 +3,8 @@ import type { ReactNode } from 'react';
 import { cookies } from 'next/headers';
 import { STAFF_ACCESS_COOKIE, STAFF_REFRESH_COOKIE } from '../../lib/staff-session';
 import { SideMenu, type MenuGroup } from '../side-menu';
+import { getMyLogo } from '../../lib/company';
+import { staffAccessTokenOrNull } from '../../lib/staff-session';
 import { getLangAndT } from '../../lib/i18n/server';
 
 const GROUPS: MenuGroup[] = [
@@ -39,8 +41,21 @@ export default async function EmployerLayout({ children }: { children: ReactNode
   const jar = await cookies();
   const signedIn = Boolean(jar.get(STAFF_ACCESS_COOKIE)?.value || jar.get(STAFF_REFRESH_COOKIE)?.value);
   if (!signedIn) return <>{children}</>;
+  // The company's own logo at the top of its menu, when it uploaded one. A failure only hides it.
+  const token = await staffAccessTokenOrNull();
+  const hasLogo = token
+    ? await getMyLogo(token).then(
+        (r) => r.ok && r.data.has_logo,
+        () => false,
+      )
+    : false;
+  const header = hasLogo ? (
+    <span className="side-logo">
+      <img src="/employer/logo/file" alt="" width={64} height={64} />
+    </span>
+  ) : null;
   return (
-    <SideMenu label={t('قايمة الشركة')} tone="company" groups={GROUPS}>
+    <SideMenu label={t('قايمة الشركة')} tone="company" groups={GROUPS} header={header}>
       {children}
     </SideMenu>
   );
