@@ -842,8 +842,9 @@ createServer(async (req, res) => {
     const phone = /^Bearer at-(\+\d+)$/.exec(req.headers.authorization ?? '')?.[1];
     if (!phone) return problem(res, 401, 'unauthorized', 'سجّل دخول الأول.');
     if (req.method === 'POST') {
-      req.resume();
-      cvOf[phone] = true;
+      let raw = '';
+      for await (const chunk of req) raw += chunk.toString('latin1');
+      cvOf[phone] = /filename="([^"]*)"/.exec(raw)?.[1] || true;
       res.statusCode = 201;
     } else if (req.method === 'DELETE') {
       cvOf[phone] = false;
@@ -851,7 +852,16 @@ createServer(async (req, res) => {
       return res.end();
     }
     return res.end(
-      JSON.stringify(hasCv(phone) ? { has_cv: true, size_bytes: 8, uploaded_at: '2026-12-12T10:00:00.000Z' } : { has_cv: false }),
+      JSON.stringify(
+        hasCv(phone)
+          ? {
+              has_cv: true,
+              size_bytes: 8,
+              uploaded_at: '2026-12-12T10:00:00.000Z',
+              file_name: typeof cvOf[phone] === 'string' ? cvOf[phone] : null,
+            }
+          : { has_cv: false },
+      ),
     );
   }
   if (path === '/v1/me/photo' || path === '/v1/me/photo/file') {

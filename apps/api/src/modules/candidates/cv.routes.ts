@@ -9,24 +9,37 @@ interface CvRow {
   storage_key: string;
   size_bytes: string | number;
   created_at: Date | string;
+  file_name: string | null;
 }
+
+/** What the candidate named the file, without any folder part or control characters. */
+const cleanName = (raw: unknown): string | null => {
+  if (typeof raw !== 'string') return null;
+  const base = raw.split(/[\\/]/).pop() ?? '';
+  // eslint-disable-next-line no-control-regex
+  const name = base
+    .replace(/[\u0000-\u001f\u007f]/g, '')
+    .trim()
+    .slice(0, 120);
+  return name || null;
+};
 
 /** The candidate's own file rows, and the company's one door to them (migration 032). */
 class CvRepository extends BaseRepository {
   mine(): Promise<CvRow[]> {
     return this.many<CvRow>(
-      `SELECT storage_key, size_bytes, created_at FROM app.candidate_files
+      `SELECT storage_key, size_bytes, created_at, file_name FROM app.candidate_files
         WHERE candidate_id = app.current_candidate() AND kind = 'cv' ORDER BY created_at DESC`,
     );
   }
 
-  async replace(key: string, mime: string, size: number): Promise<void> {
+  async replace(key: string, mime: string, size: number, name: string | null): Promise<void> {
     // The old row goes; migration 031 queues its object for deletion.
     await this.exec(`DELETE FROM app.candidate_files WHERE candidate_id = app.current_candidate() AND kind = 'cv'`);
     await this.exec(
-      `INSERT INTO app.candidate_files(candidate_id, kind, storage_key, mime_type, size_bytes)
-       VALUES (app.current_candidate(), 'cv', $1, $2, $3)`,
-      [key, mime, size],
+      `INSERT INTO app.candidate_files(candidate_id, kind, storage_key, mime_type, size_bytes, file_name)
+       VALUES (app.current_candidate(), 'cv', $1, $2, $3, $4)`,
+      [key, mime, size, name],
     );
   }
 
@@ -62,7 +75,9 @@ class CvRepository extends BaseRepository {
 }
 
 const present = (r: CvRow | undefined) =>
-  r ? { has_cv: true, size_bytes: Number(r.size_bytes), uploaded_at: new Date(r.created_at).toISOString() } : { has_cv: false };
+  r
+    ? { has_cv: true, size_bytes: Number(r.size_bytes), uploaded_at: new Date(r.created_at).toISOString(), file_name: r.file_name }
+    : { has_cv: false };
 
 export function registerCvRoutes(app: Router, { db, files }: ModuleDeps): void {
   const store = (): FileStore => {
@@ -90,15 +105,16 @@ export function registerCvRoutes(app: Router, { db, files }: ModuleDeps): void {
     const bytes = await file.arrayBuffer();
     const type = sniffDocument(new Uint8Array(bytes, 0, Math.min(bytes.byteLength, 8)));
     if (!type) throw fail('file_type_not_allowed');
+    const name = cleanName((file as { name?: unknown }).name);
     const key = `cv/${claims.candidate_id}/${crypto.randomUUID()}.${type.extension}`;
     await bucket.put(key, bytes, type.contentType);
     try {
-      await withSession(db, claims, (tx) => new CvRepository(tx).replace(key, type.contentType, bytes.byteLength));
+      await withSession(db, claims, (tx) => new CvRepository(tx).replace(key, type.contentType, bytes.byteLength, name));
     } catch (e) {
       await bucket.delete(key);
       throw e;
     }
-    return c.json({ has_cv: true, size_bytes: bytes.byteLength, uploaded_at: new Date().toISOString() }, 201);
+    return c.json({ has_cv: true, size_bytes: bytes.byteLength, uploaded_at: new Date().toISOString(), file_name: name }, 201);
   });
 
   app.delete('/me/cv', async (c) => {

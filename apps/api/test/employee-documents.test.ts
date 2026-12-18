@@ -159,7 +159,9 @@ test('CV1 the candidate keeps one CV; the company reads it only from the shortli
   assert.equal((await call('POST', '/me/cv', 'employee', form())).status, 201); // replaces
   assert.equal(await drainStorageDeletions(db, files, createLogger()), 1);
   assert.equal(stored.size, before);
-  assert.equal(((await (await call('GET', '/me/cv', 'employee')).json()) as { has_cv: boolean }).has_cv, true);
+  const mine = (await (await call('GET', '/me/cv', 'employee')).json()) as { has_cv: boolean; file_name: string | null };
+  assert.equal(mine.has_cv, true);
+  assert.equal(mine.file_name, 'a.pdf');
 
   assert.equal(await code(await call('POST', `/company/applications/${APP}/cv`, 'ownerA')), 'contact_locked');
   await raw.exec(`UPDATE app.applications SET status = 'shortlisted' WHERE id = '${APP}'`);
