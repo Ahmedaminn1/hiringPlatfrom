@@ -67,14 +67,17 @@ test('E58 a company with no account leaves its details', async ({ page }) => {
 });
 
 test('E62-E63 the profile is saved, a fact is confirmed, and a consent is withdrawn only when ticked', async ({ page }, info) => {
-  await page.goto('/login?new=1&next=%2Fme%2Fprofile');
+  await page.goto('/login?new=1&next=%2Fme%2Fprofile%2Fedit%3Ftab%3Dgeneral');
   await enterCode(page, phone(info.project.name, 3));
   await page.getByLabel('المحافظة').fill('القاهرة');
-  await page.getByRole('button', { name: 'احفظ' }).click();
+  await page.getByRole('button', { name: 'احفظ', exact: true }).click();
   await expect(page.getByRole('status')).toContainText('اتحفظت');
   await expect(page.getByLabel('المحافظة')).toHaveValue('القاهرة');
+  await page.goto('/me/profile');
   await page.getByRole('button', { name: 'صح' }).click();
-  await expect(page.getByText('أكدتها')).toBeVisible();
+  // a confirmed skill moves into the skills section
+  await expect(page.getByRole('button', { name: 'صح' })).toHaveCount(0);
+  await expect(page.getByText('مبيعات')).toBeVisible();
 
   await page.goto('/me/privacy');
   await page.getByLabel('فاهم إن سحب الموافقة نهائي').check();

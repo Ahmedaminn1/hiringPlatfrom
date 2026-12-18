@@ -41,6 +41,10 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
   const sp = await searchParams;
   const token = await requireAccessToken(HERE);
   const profile = await load(token);
+  // Skills, education and experience have their own sections; anything still waiting for a confirmation stays here.
+  const about = (profile?.facts ?? []).filter(
+    (f) => f.status === 'extracted' || !['experience', 'skill', 'education'].includes(f.fact_type),
+  );
   const cv = await getMyCv(token).catch(() => null);
   const photo = await getMyPhoto(token).catch(() => null);
   const hasPhoto = photo?.ok ? photo.data.has_photo : false;
@@ -179,30 +183,28 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
             <ProfileSections facts={profile.facts} />
             <section className="panel" id="about-you">
               <h2>{t('معلومات عنك')}</h2>
-              {profile.facts.filter((f) => !['experience', 'skill', 'education'].includes(f.fact_type)).length === 0 ? (
+              {about.length === 0 ? (
                 <p className="hint">{t('لسه مفيش معلومات متسجلة.')}</p>
               ) : (
                 <ul className="rows">
-                  {profile.facts
-                    .filter((f) => !['experience', 'skill', 'education'].includes(f.fact_type))
-                    .map((f) => (
-                      <li key={f.id}>
-                        <h3>{t(FACT_TYPES[f.fact_type] ?? f.fact_type)}</h3>
-                        <p>{text(f)}</p>
-                        <p className="hint">{t(FACT_STATUS[f.status] ?? f.status)}</p>
-                        <form action={factAction} className="inline-form">
-                          <input type="hidden" name="id" value={f.id} />
-                          {f.status === 'extracted' ? (
-                            <button className="button" type="submit" name="action" value="confirm">
-                              {t('صح')}
-                            </button>
-                          ) : null}
-                          <button className="button secondary" type="submit" name="action" value="delete">
-                            {t('امسحها')}
+                  {about.map((f) => (
+                    <li key={f.id}>
+                      <h3>{t(FACT_TYPES[f.fact_type] ?? f.fact_type)}</h3>
+                      <p>{text(f)}</p>
+                      <p className="hint">{t(FACT_STATUS[f.status] ?? f.status)}</p>
+                      <form action={factAction} className="inline-form">
+                        <input type="hidden" name="id" value={f.id} />
+                        {f.status === 'extracted' ? (
+                          <button className="button" type="submit" name="action" value="confirm">
+                            {t('صح')}
                           </button>
-                        </form>
-                      </li>
-                    ))}
+                        ) : null}
+                        <button className="button secondary" type="submit" name="action" value="delete">
+                          {t('امسحها')}
+                        </button>
+                      </form>
+                    </li>
+                  ))}
                 </ul>
               )}
             </section>

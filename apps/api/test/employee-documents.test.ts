@@ -178,6 +178,7 @@ test('CV1 the candidate keeps one CV; the company reads it only from the shortli
 
 test('PH1 the candidate keeps one photo, sees only their own, and no company route serves it', async () => {
   const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]);
+  await drainStorageDeletions(db, files, createLogger()); // leftovers from the tests above
   assert.deepEqual(await (await call('GET', '/me/photo', 'employee', undefined, 'getMyPhoto')).json(), { has_photo: false });
   assert.equal((await call('GET', '/me/photo/file', 'employee', undefined, 'getMyPhotoFile')).status, 404);
   // a document is not a photo
