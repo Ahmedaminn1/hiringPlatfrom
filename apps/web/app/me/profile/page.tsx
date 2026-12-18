@@ -154,7 +154,7 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
                   <dd dir="ltr">{profile.email ?? '—'}</dd>
                   <dt>{t('السيرة الذاتية (CV)')}</dt>
                   <dd>
-                    {cv?.ok && cv.data.has_cv ? t('مرفوعة') : t('لسه ما رفعتش.')}{' '}
+                    {cv?.ok && cv.data.has_cv ? (cv.data.file_name ?? t('مرفوعة')) : t('لسه ما رفعتش.')}{' '}
                     <Link href="/me/profile/edit?tab=cv">{cv?.ok && cv.data.has_cv ? t('استبدلها') : t('ارفعها')}</Link>
                   </dd>
                 </dl>

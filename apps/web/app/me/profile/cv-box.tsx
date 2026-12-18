@@ -6,7 +6,7 @@ import { deleteCvAction, uploadCvAction, type CvActionState } from './cv-actions
 import { useLoc } from '../../../lib/i18n/client';
 import { dateLabel } from '../../../lib/labels';
 
-export function CvBox({ has, uploadedAt, next }: { has: boolean; uploadedAt?: string; next?: string }) {
+export function CvBox({ has, uploadedAt, next, fileName }: { has: boolean; uploadedAt?: string; next?: string; fileName?: string | null }) {
   const loc = useLoc();
   const { t } = loc;
   const [state, action, pending] = useActionState<CvActionState, FormData>(uploadCvAction, {});
@@ -19,6 +19,8 @@ export function CvBox({ has, uploadedAt, next }: { has: boolean; uploadedAt?: st
         {uploaded ? <span className="done-pill">✓ {t('مرفوعة')}</span> : null}
       </h2>
       <p className="hint">
+        {has && fileName ? <bdi className="file-name">{fileName}</bdi> : null}
+        {has && fileName ? ' · ' : null}
         {has ? (uploadedAt ? t('مرفوعة من {date}.', { date: dateLabel(uploadedAt, loc) ?? '' }) : t('مرفوعة.')) : t('لسه ما رفعتش.')}{' '}
         {t('الشركة بتشوفها بعد ما تضمك للقايمة المختصرة، وكل مرة بتفتحها بتظهرلك في «مين شاف بياناتي».')}
       </p>

@@ -79,6 +79,7 @@ export default async function EditProfile({ searchParams }: { searchParams: Prom
               <CvBox
                 has={cv?.ok ? cv.data.has_cv : false}
                 uploadedAt={cv?.ok ? cv.data.uploaded_at : undefined}
+                fileName={cv?.ok ? cv.data.file_name : undefined}
                 next="/me/profile/edit?tab=cv"
               />
             ) : null}

@@ -333,6 +333,7 @@ paths:
                   has_cv: { type: boolean }
                   size_bytes: { type: integer }
                   uploaded_at: { type: string, format: date-time }
+                  file_name: { type: [string, 'null'], description: 'اسم الملف زي ما المرشح رفعه' }
     post:
       tags: [candidate]
       operationId: uploadMyCv
@@ -358,6 +359,7 @@ paths:
                   has_cv: { type: boolean }
                   size_bytes: { type: integer }
                   uploaded_at: { type: string, format: date-time }
+                  file_name: { type: [string, 'null'], description: 'اسم الملف زي ما المرشح رفعه' }
         '413': { description: الملف كبير }
         '422': { description: نوع الملف غير مقبول }
     delete:
