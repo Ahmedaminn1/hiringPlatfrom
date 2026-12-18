@@ -180,7 +180,7 @@ test('PH1 the candidate keeps one photo, sees only their own, and no company rou
   const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]);
   await drainStorageDeletions(db, files, createLogger()); // leftovers from the tests above
   assert.deepEqual(await (await call('GET', '/me/photo', 'employee', undefined, 'getMyPhoto')).json(), { has_photo: false });
-  assert.equal((await call('GET', '/me/photo/file', 'employee', undefined, 'getMyPhotoFile')).status, 404);
+  assert.equal((await call('GET', '/me/photo/file', 'employee')).status, 404);
   // a document is not a photo
   assert.equal(await code(await call('POST', '/me/photo', 'employee', form(PDF))), 'file_type_not_allowed');
   assert.equal((await call('POST', '/me/photo', 'employee', form(PNG), 'uploadMyPhoto')).status, 201);
@@ -191,6 +191,6 @@ test('PH1 the candidate keeps one photo, sees only their own, and no company rou
   const f = await call('GET', '/me/photo/file', 'employee');
   assert.equal(f.status, 200);
   assert.equal(f.headers.get('content-type'), 'image/png');
-  assert.equal((await call('DELETE', '/me/photo', 'employee', undefined, 'deleteMyPhoto')).status, 204);
+  assert.equal((await call('DELETE', '/me/photo', 'employee')).status, 204);
   assert.deepEqual(await (await call('GET', '/me/photo', 'employee')).json(), { has_photo: false });
 });
