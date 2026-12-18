@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ApiError } from '../../../lib/api';
 import { listMyApplications, unwrapForPage } from '../../../lib/candidate';
-import { FACT_STATUS, FACT_TYPES } from '../../../lib/labels';
+import { FACT_STATUS, FACT_TYPES, JOB_SEARCH } from '../../../lib/labels';
 import { getMyCv } from '../../../lib/cv';
 import { APPLICATION_STATUS, myInternApplications, myPlacements, PLACEMENT_STATUS } from '../../../lib/internships';
 import { dateLabel, numberLabel } from '../../../lib/labels';
@@ -180,6 +180,52 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
             </section>
           </div>
           <div className="split-main">
+            <section className="panel profile-head" id="basic-details" aria-label={t('ملفي')}>
+              <span className="avatar profile-avatar" aria-hidden="true">
+                {profile.full_name.trim().charAt(0)}
+              </span>
+              <div className="profile-head-text">
+                <h2>{profile.full_name}</h2>
+                <p className="hint">{[profile.area, profile.city].filter(Boolean).join('، ') || t('لسه مضفتش مدينتك')}</p>
+                {profile.job_search_status && JOB_SEARCH[profile.job_search_status] ? (
+                  <span className="status-chip">{t(JOB_SEARCH[profile.job_search_status] as string)}</span>
+                ) : null}
+              </div>
+              <details className="profile-edit-form" open={missing.length > 0}>
+                <summary>{t('عدّل بياناتك')}</summary>
+                <ProfileForm profile={profile} />
+              </details>
+              <details className="contact-info" open>
+                <summary>
+                  {t('بيانات التواصل')}
+                  <span className="status-chip muted">{t('الشركات اللي بتقدّم عليها بس بتشوفها')}</span>
+                </summary>
+                <dl className="kv">
+                  <dt>{t('الموبايل')}</dt>
+                  <dd dir="ltr">{profile.phone_e164}</dd>
+                  <dt>{t('الإيميل')}</dt>
+                  <dd dir="ltr">{profile.email ?? '—'}</dd>
+                  <dt>{t('السيرة الذاتية (CV)')}</dt>
+                  <dd>
+                    {cv?.ok && cv.data.has_cv ? t('مرفوعة') : t('لسه ما رفعتش.')}{' '}
+                    <a href="#cv">{cv?.ok && cv.data.has_cv ? t('استبدلها') : t('ارفعها')}</a>
+                  </dd>
+                </dl>
+                <h3 className="kv-title">{t('معلومات عامة')}</h3>
+                <dl className="kv">
+                  <dt>{t('المدينة')}</dt>
+                  <dd>{profile.city ?? '—'}</dd>
+                  <dt>{t('المنطقة')}</dt>
+                  <dd>{profile.area ?? '—'}</dd>
+                  <dt>{t('حالة البحث عن شغل')}</dt>
+                  <dd>
+                    {profile.job_search_status && JOB_SEARCH[profile.job_search_status]
+                      ? t(JOB_SEARCH[profile.job_search_status] as string)
+                      : '—'}
+                  </dd>
+                </dl>
+              </details>
+            </section>
             {openOffers.length + openInterviews.length + openAbsences.length > 0 ? (
               <div className="inbox-banner">
                 <span>{t('مستنيّك ردّك:')}</span>
@@ -407,10 +453,6 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
               </section>
             ) : null}
             {profile.needs_refresh ? <p className="notice">{t('بياناتك بقالها أكتر من 6 شهور. راجعها واحفظها.')}</p> : null}
-            <section className="panel" id="basic-details">
-              <h2>{t('البيانات الأساسية')}</h2>
-              <ProfileForm profile={profile} />
-            </section>
             <ExperienceSection facts={profile.facts} result={typeof sp.exp === 'string' ? sp.exp : undefined} />
             <JobAlertsBox alerts={alerts?.ok ? alerts.data : null} result={typeof sp.alerts === 'string' ? sp.alerts : undefined} />
             <CvBox has={cv?.ok ? cv.data.has_cv : false} uploadedAt={cv?.ok ? cv.data.uploaded_at : undefined} />
