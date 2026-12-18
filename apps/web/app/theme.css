@@ -847,3 +847,90 @@ html body .cv-sheet p {
     max-inline-size: none;
   }
 }
+
+/* ---------- profile view: sections with an edit link; edit page with a section menu ---------- */
+html body .section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+html body .section-head h2 {
+  margin: 0;
+}
+html body .section-head a {
+  color: var(--brand);
+  font-weight: 600;
+  min-block-size: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+html body ul.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  list-style: none;
+}
+html body ul.chips li span {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-weight: 500;
+}
+html body ul.skill-list {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0 0 1rem;
+  list-style: none;
+}
+html body ul.skill-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-block-end: 1px solid var(--line);
+  padding-block-end: 0.5rem;
+}
+html body .edit-nav ul.rows a {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: 0.75rem;
+  border-inline-start: 3px solid transparent;
+  color: var(--ink);
+  font-weight: 500;
+}
+html body .edit-nav ul.rows a[aria-current='page'] {
+  border-inline-start-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+  font-weight: 700;
+}
+html body .profile-head .profile-edit {
+  gap: 0.4rem;
+}
+html body .profile-head .profile-edit svg {
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+}
+
+html body form.profile-cards {
+  display: grid;
+  gap: 1rem;
+}
+html body form.profile-cards > .panel {
+  display: grid;
+  gap: 0.5rem;
+}
+html body form.profile-cards > .button {
+  justify-self: start;
+}
+html body form.profile-cards input[readonly] {
+  background: var(--surface-2);
+  color: var(--muted);
+}

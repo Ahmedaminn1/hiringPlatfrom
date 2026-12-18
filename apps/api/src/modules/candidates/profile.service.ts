@@ -1,7 +1,7 @@
 import type { Tx } from '../../db/session.js';
 import { fail } from '../../http/errors/index.js';
 import { ProfileRepository, type FactRow, type ProfileRow } from './profile.repository.js';
-import { ExperienceValue, type FactAction, type FactCreate, type ProfileUpdate } from './profile.schemas.js';
+import { EducationValue, ExperienceValue, SkillValue, type FactAction, type FactCreate, type ProfileUpdate } from './profile.schemas.js';
 
 const iso = (v: Date | string | null): string | null => (v === null ? null : new Date(v).toISOString());
 const CONFIRMED = new Set(['candidate_confirmed', 'candidate_corrected', 'verified']);
@@ -49,7 +49,12 @@ export class ProfileService {
   }
 
   async addFact(a: FactCreate): Promise<FactRow> {
-    const out = await this.repo.insertExperience(a.value, a.value.from);
+    const out =
+      a.fact_type === 'experience'
+        ? await this.repo.insertExperience(a.value, a.value.from)
+        : a.fact_type === 'skill'
+          ? await this.repo.insertSimpleFact('skill', a.value, null)
+          : await this.repo.insertSimpleFact('education', a.value, a.value.year);
     await this.repo.touch();
     return out;
   }
@@ -71,6 +76,10 @@ export class ProfileService {
       if (f.fact_type === 'experience') {
         const parsed = ExperienceValue.safeParse(value);
         if (!parsed.success) throw fail('invalid_experience');
+        value = parsed.data;
+      } else if (f.fact_type === 'skill' || f.fact_type === 'education') {
+        const parsed = (f.fact_type === 'skill' ? SkillValue : EducationValue).safeParse(value);
+        if (!parsed.success) throw fail('invalid_fact');
         value = parsed.data;
       }
       out = await this.repo.setFact(id, 'candidate_corrected', value);

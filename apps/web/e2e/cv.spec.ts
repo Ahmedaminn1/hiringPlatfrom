@@ -13,7 +13,7 @@ async function signIn(page: Page, number: string, next: string) {
 
 test('the CV page is built from the profile and offers a PDF download', async ({ page }) => {
   await signIn(page, `01095${digits(6)}`, '/me/profile');
-  await page.getByRole('link', { name: 'اعمل CV من بياناتك' }).click();
+  await page.getByRole('link', { name: 'اعمل CV من بياناتك' }).first().click();
   await expect(page).toHaveURL(/\/me\/cv$/);
   await expect(page.getByRole('heading', { name: 'مرشح تجريبي' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'نزّل CV بصيغة PDF' })).toBeVisible();

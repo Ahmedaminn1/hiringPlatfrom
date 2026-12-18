@@ -432,7 +432,7 @@ paths:
     post:
       tags: [candidate]
       operationId: addMyFact
-      summary: المرشح يضيف خبرة عملية بنفسه
+      summary: المرشح يضيف خبرة أو مهارة أو مؤهل بنفسه
       x-roles: [candidate]
       requestBody:
         required: true
@@ -442,16 +442,20 @@ paths:
               type: object
               required: [fact_type, value]
               properties:
-                fact_type: { type: string, enum: [experience] }
+                fact_type: { type: string, enum: [experience, skill, education] }
                 value:
                   type: object
-                  required: [title, company, from, to]
+                  description: الخبرة title وcompany وfrom وto وdescription. المهارة name. المؤهل degree وschool وyear.
                   properties:
                     title: { type: string }
                     company: { type: string }
                     from: { type: string, description: YYYY-MM }
                     to: { type: string, nullable: true, description: YYYY-MM أو فاضي لو لسه شغال }
                     description: { type: string }
+                    name: { type: string }
+                    degree: { type: string }
+                    school: { type: string }
+                    year: { type: string, description: YYYY }
       responses:
         '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/ProfileFact' } } } }
   /me/facts/{id}:

@@ -18,8 +18,21 @@ test('X2 the end cannot be before the start, and unknown fields are refused', ()
   assert.equal(ExperienceValue.safeParse({ ...ok, salary: 1 }).success, false);
 });
 
-test('X3 only experiences can be added by hand', () => {
+test('X3 an experience, a skill and a degree can be added by hand; nothing else', () => {
   assert.equal(FactCreate.safeParse({ fact_type: 'experience', value: ok }).success, true);
   assert.equal(FactCreate.safeParse({ fact_type: 'skill', value: ok }).success, false);
+  assert.equal(FactCreate.safeParse({ fact_type: 'skill', value: { name: 'Excel' } }).success, true);
+  assert.equal(FactCreate.safeParse({ fact_type: 'skill', value: { name: 'Excel', level: 3 } }).success, true);
+  assert.equal(FactCreate.safeParse({ fact_type: 'skill', value: { name: 'Excel', level: 4 } }).success, false);
+  assert.equal(FactCreate.safeParse({ fact_type: 'skill', value: { name: ' ' } }).success, false);
+  assert.equal(
+    FactCreate.safeParse({ fact_type: 'education', value: { degree: 'BSc', school: 'Cairo University', year: '2024' } }).success,
+    true,
+  );
+  assert.equal(
+    FactCreate.safeParse({ fact_type: 'education', value: { degree: 'BSc', school: 'Cairo University', year: '24' } }).success,
+    false,
+  );
+  assert.equal(FactCreate.safeParse({ fact_type: 'language', value: { name: 'English' } }).success, false);
   assert.equal(FactCreate.safeParse({ fact_type: 'experience', value: { ...ok, description: 'x'.repeat(1001) } }).success, false);
 });

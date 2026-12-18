@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Icon } from '../../icons';
 import { ApiError } from '../../../lib/api';
 import { unwrapForPage } from '../../../lib/candidate';
 import { FACT_STATUS, FACT_TYPES, JOB_SEARCH, numberLabel } from '../../../lib/labels';
@@ -7,10 +8,8 @@ import { getMyCv } from '../../../lib/cv';
 import { listMyAbsences, listMyInterviews, type MyAbsence, type MyInterview } from '../../../lib/links';
 import { getProfile, type Fact } from '../../../lib/profile';
 import { requireAccessToken } from '../../../lib/session';
-import { ExperienceSection } from './experience-section';
+import { ProfileSections } from './view-sections';
 import { factAction } from './actions';
-import { CvBox } from './cv-box';
-import { ProfileForm } from './profile-form';
 import { getLangAndT } from '../../../lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
@@ -97,9 +96,9 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
                     ))}
                     {needsConfirmedFact ? <li>{t('خبرة عملية واحدة على الأقل')}</li> : null}
                   </ul>
-                  <a className="button" href={missing.length > 0 ? '#basic-details' : '#experience'}>
+                  <Link className="button" href={missing.length > 0 ? '/me/profile/edit?tab=general' : '/me/profile/edit?tab=experience'}>
                     {t('كمّل بياناتك')}
-                  </a>
+                  </Link>
                 </>
               ) : (
                 <p className="hint">{t('ملفك مكتمل. تمام كده.')}</p>
@@ -128,10 +127,10 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
                   <span className="status-chip">{t(JOB_SEARCH[profile.job_search_status] as string)}</span>
                 ) : null}
               </div>
-              <details className="profile-edit-form" open={missing.length > 0}>
-                <summary>{t('عدّل بياناتك')}</summary>
-                <ProfileForm profile={profile} />
-              </details>
+              <Link className="profile-edit" href="/me/profile/edit?tab=general" aria-label={t('عدّل بياناتك')}>
+                <Icon name="sliders" />
+                <span>{t('عدّل')}</span>
+              </Link>
               <details className="contact-info" open>
                 <summary>
                   {t('بيانات التواصل')}
@@ -145,11 +144,7 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
                   <dt>{t('السيرة الذاتية (CV)')}</dt>
                   <dd>
                     {cv?.ok && cv.data.has_cv ? t('مرفوعة') : t('لسه ما رفعتش.')}{' '}
-                    <a href="#cv">{cv?.ok && cv.data.has_cv ? t('استبدلها') : t('ارفعها')}</a>
-                  </dd>
-                  <dt>{t('الـ CV من ملفك')}</dt>
-                  <dd>
-                    <Link href="/me/cv">{t('اعمل CV من بياناتك')}</Link>
+                    <Link href="/me/profile/edit?tab=cv">{cv?.ok && cv.data.has_cv ? t('استبدلها') : t('ارفعها')}</Link>
                   </dd>
                 </dl>
                 <h3 className="kv-title">{t('معلومات عامة')}</h3>
@@ -174,16 +169,15 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
               </div>
             ) : null}
             {profile.needs_refresh ? <p className="notice">{t('بياناتك بقالها أكتر من 6 شهور. راجعها واحفظها.')}</p> : null}
-            <ExperienceSection facts={profile.facts} result={typeof sp.exp === 'string' ? sp.exp : undefined} />
-            <CvBox has={cv?.ok ? cv.data.has_cv : false} uploadedAt={cv?.ok ? cv.data.uploaded_at : undefined} />
+            <ProfileSections facts={profile.facts} />
             <section className="panel" id="about-you">
               <h2>{t('معلومات عنك')}</h2>
-              {profile.facts.filter((f) => f.fact_type !== 'experience').length === 0 ? (
+              {profile.facts.filter((f) => !['experience', 'skill', 'education'].includes(f.fact_type)).length === 0 ? (
                 <p className="hint">{t('لسه مفيش معلومات متسجلة.')}</p>
               ) : (
                 <ul className="rows">
                   {profile.facts
-                    .filter((f) => f.fact_type !== 'experience')
+                    .filter((f) => !['experience', 'skill', 'education'].includes(f.fact_type))
                     .map((f) => (
                       <li key={f.id}>
                         <h3>{t(FACT_TYPES[f.fact_type] ?? f.fact_type)}</h3>

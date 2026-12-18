@@ -8,7 +8,7 @@ const RESULT: Record<string, string> = {
   problem: 'معرفناش نحفظ الخبرة. جرّب تاني.',
 };
 
-interface Exp {
+export interface Exp {
   id: string;
   title: string;
   company: string;
@@ -17,7 +17,7 @@ interface Exp {
   description: string;
 }
 
-const read = (f: Fact): Exp => {
+export const read = (f: Fact): Exp => {
   const v = f.value as Record<string, unknown>;
   const s = (k: string) => (typeof v[k] === 'string' ? (v[k] as string) : '');
   return {
@@ -30,7 +30,7 @@ const read = (f: Fact): Exp => {
   };
 };
 
-const monthLabel = (m: string, lang: string) => {
+export const monthLabel = (m: string, lang: string) => {
   const d = new Date(`${m}-01T00:00:00Z`);
   return Number.isNaN(d.getTime())
     ? m
@@ -104,6 +104,7 @@ export async function ExperienceSection({ facts, result }: { facts: Fact[]; resu
               </details>
               <form action={factAction} className="inline-form">
                 <input type="hidden" name="id" value={e.id} />
+                <input type="hidden" name="tab" value="experience" />
                 <button className="button secondary" type="submit" name="action" value="delete">
                   {t('امسحها')}
                 </button>

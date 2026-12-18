@@ -95,6 +95,22 @@ export class ProfileRepository extends BaseRepository {
     );
   }
 
+  /** A skill or a degree the candidate typed in. 60 skills and 12 degrees at most; a degree is dated by its year. */
+  async insertSimpleFact(factType: 'skill' | 'education', value: Record<string, unknown>, year: string | null): Promise<FactRow> {
+    const n = await this.scalar<number>(
+      'SELECT count(*)::int AS v FROM app.profile_facts WHERE candidate_id = app.current_candidate() AND fact_type = $1::app.fact_type',
+      [factType],
+    );
+    if (n >= (factType === 'skill' ? 60 : 12)) throw fail('too_many_facts');
+    return this.one<FactRow>(
+      `INSERT INTO app.profile_facts(candidate_id, fact_type, value, source, status, fact_date)
+       VALUES (app.current_candidate(), $1::app.fact_type, $2::jsonb, 'manual', 'candidate_confirmed', ($3::text || '-01-01')::date)
+       RETURNING ${FACT_COLUMNS}`,
+      [factType, JSON.stringify(value), year],
+      'fact_not_found',
+    );
+  }
+
   setFact(id: string, status: string, value: Record<string, unknown> | null): Promise<FactRow> {
     return this.one<FactRow>(
       `UPDATE app.profile_facts SET status = $2::app.fact_status, value = coalesce($3::jsonb, value)

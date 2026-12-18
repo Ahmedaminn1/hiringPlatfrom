@@ -43,6 +43,18 @@ export const ExperienceValue = z
   .refine((v) => v.to === null || v.to >= v.from, { message: 'the end is before the start', path: ['to'] });
 export type ExperienceValue = z.infer<typeof ExperienceValue>;
 
-/** addFact: the candidate writes an experience themselves. */
-export const FactCreate = z.object({ fact_type: z.literal('experience'), value: ExperienceValue }).strict();
+/** A skill the candidate lists: a name and, if they want, how well they know it (1 beginner, 2 good, 3 expert). */
+export const SkillValue = z.object({ name: line(80), level: z.number().int().min(1).max(3).optional() }).strict();
+export type SkillValue = z.infer<typeof SkillValue>;
+
+/** A degree: what, where, and the year it ended (or ends). */
+export const EducationValue = z.object({ degree: line(120), school: line(120), year: z.string().regex(/^\d{4}$/) }).strict();
+export type EducationValue = z.infer<typeof EducationValue>;
+
+/** addFact: the candidate writes an experience, a skill or a degree themselves. */
+export const FactCreate = z.discriminatedUnion('fact_type', [
+  z.object({ fact_type: z.literal('experience'), value: ExperienceValue }).strict(),
+  z.object({ fact_type: z.literal('skill'), value: SkillValue }).strict(),
+  z.object({ fact_type: z.literal('education'), value: EducationValue }).strict(),
+]);
 export type FactCreate = z.infer<typeof FactCreate>;

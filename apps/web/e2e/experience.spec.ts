@@ -11,8 +11,8 @@ async function signIn(page: Page, number: string, next: string) {
   await page.waitForURL((u) => !u.pathname.startsWith('/login'));
 }
 
-test('a candidate adds, edits and deletes a work experience on the profile', async ({ page }) => {
-  await signIn(page, `01095${digits(6)}`, '/me/profile');
+test('a candidate adds, edits and deletes a work experience from the edit page', async ({ page }) => {
+  await signIn(page, `01095${digits(6)}`, '/me/profile/edit?tab=experience');
   const section = page.locator('#experience');
   await expect(section.getByText('لسه مضفتش خبرات.')).toBeVisible();
 
@@ -38,7 +38,7 @@ test('a candidate adds, edits and deletes a work experience on the profile', asy
 });
 
 test('an end month before the start month is refused', async ({ page }) => {
-  await signIn(page, `01095${digits(6)}`, '/me/profile');
+  await signIn(page, `01095${digits(6)}`, '/me/profile/edit?tab=experience');
   const section = page.locator('#experience');
   await section.getByLabel('المسمى الوظيفي').fill('محاسب');
   await section.getByLabel('الشركة').fill('شركة النور');
@@ -46,4 +46,23 @@ test('an end month before the start month is refused', async ({ page }) => {
   await section.getByLabel('إلى').fill('2024-01');
   await section.getByRole('button', { name: 'ضيف الخبرة' }).click();
   await expect(page.locator('#experience').getByRole('alert')).toContainText('راجع البيانات');
+});
+
+test('skills and degrees are added on the edit page and read on the profile', async ({ page }) => {
+  await signIn(page, `01095${digits(6)}`, '/me/profile/edit?tab=skills');
+  await page.getByLabel('اسم المهارة').fill('Excel');
+  await page.getByRole('button', { name: 'ضيف المهارة' }).click();
+  await expect(page.getByText('حفظنا المهارة.')).toBeVisible();
+
+  await page.goto('/me/profile/edit?tab=education');
+  await page.getByLabel('المؤهل', { exact: true }).fill('بكالوريوس تجارة');
+  await page.getByLabel('الجامعة أو المعهد').fill('جامعة القاهرة');
+  await page.getByLabel('سنة التخرج').fill('2024');
+  await page.getByRole('button', { name: 'ضيف المؤهل' }).click();
+  await expect(page.getByText('حفظنا المؤهل.')).toBeVisible();
+
+  await page.goto('/me/profile');
+  await expect(page.locator('ul.chips')).toContainText('Excel');
+  await expect(page.getByRole('heading', { name: 'بكالوريوس تجارة' })).toBeVisible();
+  await expect(page.getByText('جامعة القاهرة')).toBeVisible();
 });

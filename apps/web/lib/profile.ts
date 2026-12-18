@@ -45,3 +45,17 @@ export const addExperience = (value: ExperienceInput, token: string) =>
   call<unknown>('/v1/me/facts', { method: 'POST', token, body: { fact_type: 'experience', value } });
 export const correctExperience = (id: string, value: ExperienceInput, token: string) =>
   call<unknown>(`/v1/me/facts/${encodeURIComponent(id)}`, { method: 'PATCH', token, body: { action: 'correct', value } });
+
+export interface SkillInput {
+  name: string;
+  level?: 1 | 2 | 3;
+}
+export interface EducationInput {
+  degree: string;
+  school: string;
+  year: string;
+}
+export const addSkill = (value: SkillInput, token: string) =>
+  call<unknown>('/v1/me/facts', { method: 'POST', token, body: { fact_type: 'skill', value } });
+export const addEducation = (value: EducationInput, token: string) =>
+  call<unknown>('/v1/me/facts', { method: 'POST', token, body: { fact_type: 'education', value } });
