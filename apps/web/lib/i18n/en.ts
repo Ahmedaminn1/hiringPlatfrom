@@ -467,7 +467,6 @@ export const EN: Record<string, string> = {
   تعديل: 'Edit',
   'ضيف خبرة': 'Add experience',
   'قوة البروفايل': 'Profile strength',
-  'ملفك مكتمل بنسبة {pct}%.': 'Your profile is {pct}% complete.',
   'اكتمال الملف': 'Profile completeness',
   'رقمك:': 'Your number:',
   'كل طلباتي': 'All my applications',

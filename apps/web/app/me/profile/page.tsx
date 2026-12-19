@@ -91,8 +91,10 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
         <div className="split">
           <div className="split-side">
             <section className="panel">
-              <h2>{t('قوة البروفايل')}</h2>
-              <p>{t('ملفك مكتمل بنسبة {pct}%.', { pct: numberLabel(profile.completeness_pct, loc) })}</p>
+              <div className="meter-head">
+                <h2>{t('قوة البروفايل')}</h2>
+                <strong>{numberLabel(profile.completeness_pct, loc)}%</strong>
+              </div>
               <progress value={profile.completeness_pct} max={100} aria-label={t('اكتمال الملف')} />
               {missing.length > 0 || needsConfirmedFact ? (
                 <>

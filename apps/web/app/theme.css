@@ -994,3 +994,65 @@ html body .acct.has-photo .acct-dot {
   inset-block-start: -4px;
   inset-inline-end: -4px;
 }
+
+/* ---------- profile screen, as in the new design ---------- */
+html body .meter-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-end: 0.75rem;
+}
+html body .meter-head h2 {
+  margin: 0;
+}
+html body .meter-head strong {
+  color: var(--brand);
+  font-size: 1.25rem;
+}
+html body progress {
+  block-size: 0.6rem;
+  margin-block-end: 0.75rem;
+}
+html body .profile-head .avatar.profile-avatar:not(.has-photo) {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+html body .section-head a {
+  font-size: 0.875rem;
+}
+html body .experience-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html body .experience-list > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.1rem 1rem;
+  padding-block: 0.85rem;
+  border-block-end: 1px solid var(--line);
+}
+html body .experience-list > li:last-child {
+  border-block-end: 0;
+}
+html body .experience-list > li > h3 {
+  grid-column: 1;
+  margin: 0;
+}
+html body .experience-list > li > p {
+  grid-column: 1;
+  margin: 0;
+}
+html body .experience-list > li > p.hint {
+  grid-column: 2;
+  grid-row: 1;
+  white-space: nowrap;
+}
+@media (max-width: 40rem) {
+  html body .experience-list > li > p.hint {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
