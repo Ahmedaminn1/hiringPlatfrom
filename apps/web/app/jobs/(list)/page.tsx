@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { MIcon } from '../../material-icons';
 import { CompanyAvatar } from '../../company-avatar';
 import { CompanyHover } from '../../company-hover';
 import { Applicants } from '../../applicants';
@@ -88,34 +89,58 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
 
   return (
     <main className="jobs-page">
-      <h1>{t('الوظايف')}</h1>
-      <p className="hint">
-        {t('بتدوّر على تدريب مدفوع؟')} <Link href="/internships">{t('شوف التدريب المدفوع')}</Link>
-      </p>
-      <form action="/jobs" method="get" className="search" role="search">
-        <label htmlFor="q">{t('دوّر على وظيفة')}</label>
-        {Object.entries(chosen)
-          .filter(([k]) => k !== 'q' && k !== 'city')
-          .map(([k, v]) => (
-            <input key={k} type="hidden" name={k} value={v} />
-          ))}
-        <div className="search-row">
-          <input id="q" name="q" type="search" defaultValue={q ?? ''} maxLength={100} autoComplete="off" />
-          {cities.length > 0 || query.city ? (
-            <select name="city" defaultValue={query.city ?? ''} aria-label={t('المدينة')}>
-              <option value="">{t('كل المدن')}</option>
-              {(query.city && !cities.includes(query.city) ? [query.city, ...cities] : cities).map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
+      <header className="jl-head">
+        <div className="jl-title">
+          <div>
+            <h1>{t('الوظايف المتاحة')}</h1>
+            <p className="hint">
+              {t('بتدوّر على تدريب مدفوع؟')} <Link href="/internships">{t('شوف التدريب المدفوع')}</Link>
+            </p>
+          </div>
+          {page && page.items.length > 0 ? (
+            <span className="jl-count" aria-live="polite">
+              {t('{n} وظيفة', { n: numberLabel(page.total ?? page.items.length, loc) })}
+            </span>
           ) : null}
-          <button type="submit" className="button">
+        </div>
+        <form action="/jobs" method="get" className="sh-search" role="search">
+          {Object.entries(chosen)
+            .filter(([k]) => k !== 'q' && k !== 'city')
+            .map(([k, v]) => (
+              <input key={k} type="hidden" name={k} value={v} />
+            ))}
+          <label className="sh-q">
+            <MIcon name="search" size={24} />
+            <span className="sr-only">{t('دوّر على وظيفة')}</span>
+            <input
+              id="q"
+              name="q"
+              type="search"
+              defaultValue={q ?? ''}
+              maxLength={100}
+              autoComplete="off"
+              placeholder={t('دوّر على وظيفة')}
+            />
+          </label>
+          {cities.length > 0 || query.city ? (
+            <label className="sh-city">
+              <MIcon name="location_on" size={22} />
+              <select name="city" defaultValue={query.city ?? ''} aria-label={t('المدينة')}>
+                <option value="">{t('كل المدن')}</option>
+                {(query.city && !cities.includes(query.city) ? [query.city, ...cities] : cities).map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ) : null}
+          <button type="submit" className="sh-go">
+            <MIcon name="search" size={22} />
             {t('بحث')}
           </button>
-        </div>
-      </form>
+        </form>
+      </header>
 
       {filtered ? (
         <ul className="active-filters" aria-label={t('الفلاتر المختارة')}>
@@ -161,9 +186,6 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
             </section>
           ) : page && page.items.length > 0 ? (
             <>
-              <p className="result-count" aria-live="polite">
-                {t('{n} وظيفة', { n: numberLabel(page.total ?? page.items.length, loc) })}
-              </p>
               <ul className="jobs" aria-label={t('نتايج البحث')}>
                 {page.items.map((job) => {
                   const salary = salaryLabel(job.salary, loc);

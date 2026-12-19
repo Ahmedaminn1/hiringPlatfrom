@@ -758,6 +758,7 @@ export const EN: Record<string, string> = {
   'آخر العمليات': 'Latest operations',
   النظام: 'System',
   'شركات موثّقة': 'Verified companies',
+  'الوظايف المتاحة': 'Open jobs',
   'وظايف متراجعة قبل النشر': 'Jobs reviewed before posting',
   'مهام فشلت (آخر 50)': 'Failed tasks (last 50)',
   'البلاغات — وظفني': 'Reports — Wuzzafny',
