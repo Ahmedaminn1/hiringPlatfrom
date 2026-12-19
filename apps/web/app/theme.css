@@ -157,9 +157,9 @@ html body main a.button.secondary {
 html body .button.secondary:hover {
   background: var(--brand-soft);
 }
-html body input:not([type='checkbox']):not([type='radio']),
-html body select,
-html body textarea {
+html body input:not([type='checkbox']):not([type='radio']):not(.stitch input),
+html body select:not(.stitch select),
+html body textarea:not(.stitch textarea) {
   border: 1px solid var(--field);
   border-radius: 6px;
   background: var(--surface);
@@ -1277,8 +1277,8 @@ html body main.auth .auth-alt {
 }
 
 /* ---------- fields across the site: pill shaped, as in the new design ---------- */
-html body input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='hidden']):not([type='range']),
-html body select {
+html body input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='hidden']):not([type='range']):not(.stitch input),
+html body select:not(.stitch select) {
   border-radius: 999px;
   padding-inline: 1.1rem;
 }

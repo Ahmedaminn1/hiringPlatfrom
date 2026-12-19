@@ -10,6 +10,7 @@ import { cookies } from 'next/headers';
 import './globals.css';
 import './design.css';
 import './theme.css';
+import './stitch.css';
 import { accessTokenOrNull, hasSession } from '../lib/session';
 import { getMyPhoto } from '../lib/photo';
 import { myInbox } from '../lib/inbox';
