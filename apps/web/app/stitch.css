@@ -7780,3 +7780,16 @@ html body .stitch form.split-form > fieldset > legend {
 html body .stitch form.split-form > fieldset > legend + * {
   margin-top: 0;
 }
+
+/* The side menu shows the real wordmark with the account kind under it. */
+html body .side .side-brand {
+  display: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+@media (min-width: 64rem) {
+  html body .side .side-brand {
+    display: flex;
+  }
+}

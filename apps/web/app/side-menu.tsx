@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { getLangAndT } from '../lib/i18n/server';
 import { Icon, type IconName } from './icons';
+import { Wordmark } from './logo';
 import { NavLink } from './nav-link';
 import { SideToggle } from './side-toggle';
 
@@ -34,11 +35,7 @@ export async function SideMenu({
       <nav className={`side ${tone}`} aria-label={t(label)}>
         <SideToggle openLabel={t('افتح القايمة')} closeLabel={t('اقفل القايمة')} />
         <p className="side-brand">
-          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <rect width="36" height="36" rx="10" fill="#004549" />
-            <path d="M8 12L13.5 24L18 15.5L22.5 24L28 12" stroke="#6CF8BB" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          <strong>Wuzzafny</strong>
+          <Wordmark height={26} />
           <small>{t(tone === 'admin' ? 'لوحة الإدارة' : 'حساب الشركات')}</small>
         </p>
         {header}
