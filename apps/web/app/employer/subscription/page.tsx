@@ -19,50 +19,69 @@ export default async function SubscriptionPage({ searchParams }: { searchParams:
   const { data: s, forbidden } = await loadForPage(getSubscription(token), here);
   const sp = await searchParams;
   const lapsed = s && (s.status === 'lapsed' || s.status === 'deleted');
+  const limits = [
+    s?.plan.max_open_jobs !== undefined ? t('وظايف مفتوحة: {n}', { n: numberLabel(s.plan.max_open_jobs, loc) }) : null,
+    s?.plan.max_team_members !== undefined ? t('أعضاء الفريق: {n}', { n: numberLabel(s.plan.max_team_members, loc) }) : null,
+    s?.plan.monthly_applicants_limit !== undefined
+      ? t('متقدمين في الشهر: {n}', { n: numberLabel(s.plan.monthly_applicants_limit, loc) })
+      : null,
+    s?.plan.monthly_sms_limit !== undefined ? t('رسائل SMS في الشهر: {n}', { n: numberLabel(s.plan.monthly_sms_limit, loc) }) : null,
+  ].filter((x): x is string => x !== null);
   return (
-    <main>
-      <h1>{t('الاشتراك')}</h1>
+    <main className="stitch flex flex-col gap-gutter-lg py-8">
+      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('الاشتراك')}</h1>
       <Flash sp={sp} done={{ cancelled: t('وقّفنا التجديد. الاشتراك بيفضل شغال لحد آخر الفترة.') }} />
       {!s ? (
         <Unavailable here={here} forbidden={forbidden} what={t('الاشتراك')} />
       ) : (
-        <>
-          <p className="status plan-banner">
-            {s.plan.name_ar} — {t(subscriptionStatusLabel(s.status))}
-            {s.founding_partner ? ` (${t('شريك مؤسس')})` : ''}
-          </p>
-          {lapsed ? (
-            <p className="notice" role="status">
-              {t('الاشتراك انتهى. الوظايف المنشورة بتفضل ظاهرة، لكن مينفعش تنشر جديد لحد ما تجدد. كلّم فريق الدعم للتجديد.')}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-start">
+          <section className="rounded-xl bg-light-primary text-light-on-primary p-gutter-lg flex flex-col gap-gutter-sm">
+            <p className="font-headline text-headline-md !text-white">
+              {s.plan.name_ar} — {t(subscriptionStatusLabel(s.status))}
+              {s.founding_partner ? ` (${t('شريك مؤسس')})` : ''}
             </p>
-          ) : null}
-          <p>{t('الفترة بتخلص: {date}', { date: dateLabel(s.current_period_end, loc) ?? '' })}</p>
-          {s.cancelled_at ? <p>{t('التجديد موقوف من {date}.', { date: dateLabel(s.cancelled_at, loc) ?? '' })}</p> : null}
-          <h2>{t('حدود الباقة')}</h2>
-          <ul className="limits">
-            {s.plan.max_open_jobs !== undefined ? <li>{t('وظايف مفتوحة: {n}', { n: numberLabel(s.plan.max_open_jobs, loc) })}</li> : null}
-            {s.plan.max_team_members !== undefined ? (
-              <li>{t('أعضاء الفريق: {n}', { n: numberLabel(s.plan.max_team_members, loc) })}</li>
+            <p className="font-label text-label-sm text-light-secondary-container">
+              {t('الفترة بتخلص: {date}', { date: dateLabel(s.current_period_end, loc) ?? '' })}
+            </p>
+            {s.cancelled_at ? (
+              <p className="font-label text-label-sm text-light-secondary-container">
+                {t('التجديد موقوف من {date}.', { date: dateLabel(s.cancelled_at, loc) ?? '' })}
+              </p>
             ) : null}
-            {s.plan.monthly_applicants_limit !== undefined ? (
-              <li>{t('متقدمين في الشهر: {n}', { n: numberLabel(s.plan.monthly_applicants_limit, loc) })}</li>
+          </section>
+          <div className="lg:col-span-2 flex flex-col gap-gutter-lg">
+            {lapsed ? (
+              <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
+                {t('الاشتراك انتهى. الوظايف المنشورة بتفضل ظاهرة، لكن مينفعش تنشر جديد لحد ما تجدد. كلّم فريق الدعم للتجديد.')}
+              </p>
             ) : null}
-            {s.plan.monthly_sms_limit !== undefined ? (
-              <li>{t('رسائل SMS في الشهر: {n}', { n: numberLabel(s.plan.monthly_sms_limit, loc) })}</li>
+            <section className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <h2 className="font-headline text-headline-md text-light-on-surface">{t('حدود الباقة')}</h2>
+              <ul className="flex flex-col divide-y divide-light-outline-variant">
+                {limits.map((x) => (
+                  <li key={x} className="py-3 font-body text-body-md text-light-on-surface">
+                    {x}
+                  </li>
+                ))}
+              </ul>
+            </section>
+            {!s.cancelled_at && !lapsed ? (
+              <details className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+                <summary className="cursor-pointer min-h-[44px] inline-flex items-center font-label text-label-lg text-light-error">
+                  {t('إيقاف التجديد')}
+                </summary>
+                <p className="text-body-md text-light-on-surface-variant">
+                  {t('الاشتراك هيفضل شغال لحد آخر الفترة وبعدها مش هيتجدد. متأكد؟')}
+                </p>
+                <form action={cancelSubscriptionAction}>
+                  <button className="button secondary" type="submit">
+                    {t('أيوه، وقّف التجديد')}
+                  </button>
+                </form>
+              </details>
             ) : null}
-          </ul>
-          {!s.cancelled_at && !lapsed ? (
-            <details className="withdraw">
-              <summary>{t('إيقاف التجديد')}</summary>
-              <p>{t('الاشتراك هيفضل شغال لحد آخر الفترة وبعدها مش هيتجدد. متأكد؟')}</p>
-              <form action={cancelSubscriptionAction}>
-                <button className="button secondary" type="submit">
-                  {t('أيوه، وقّف التجديد')}
-                </button>
-              </form>
-            </details>
-          ) : null}
-        </>
+          </div>
+        </div>
       )}
     </main>
   );
