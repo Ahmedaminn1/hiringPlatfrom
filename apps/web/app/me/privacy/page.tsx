@@ -52,12 +52,26 @@ export default async function Privacy({ searchParams }: { searchParams: Promise<
   const outcome = outcomeKey ? t(outcomeKey) : undefined;
   const data = await load(await requireAccessToken(HERE));
   return (
-    <main>
-      <h1>{t('موافقاتي وبياناتي')}</h1>
-      <p>{t('كل موافقة لغرض واحد. تقدر تسحبها في أي وقت، والسحب بيتنفذ فورًا.')}</p>
-      <nav className="me-nav" aria-label={t('حسابي')}>
-        <Link href="/me/applications">{t('طلباتي')}</Link>
-        <Link href="/me/profile">{t('ملفي')}</Link>
+    <main className="stitch flex-1 max-w-4xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-lg">
+      <div className="flex flex-col gap-gutter-xs">
+        <h1 className="font-headline text-headline-lg text-light-on-surface">{t('موافقاتي وبياناتي')}</h1>
+        <p className="font-body text-body-md text-light-on-surface-variant">
+          {t('كل موافقة لغرض واحد. تقدر تسحبها في أي وقت، والسحب بيتنفذ فورًا.')}
+        </p>
+      </div>
+      <nav className="flex flex-wrap gap-gutter-xs" aria-label={t('حسابي')}>
+        {[
+          { href: '/me/applications', label: t('طلباتي') },
+          { href: '/me/profile', label: t('ملفي') },
+        ].map((l) => (
+          <Link
+            key={l.href}
+            href={l.href}
+            className="inline-flex items-center min-h-[44px] px-4 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md hover:border-light-primary"
+          >
+            {l.label}
+          </Link>
+        ))}
       </nav>
       {!data ? (
         <p className="error" role="alert">
@@ -65,31 +79,42 @@ export default async function Privacy({ searchParams }: { searchParams: Promise<
         </p>
       ) : (
         <>
-          <section className="panel" aria-labelledby="consents">
-            <h2 id="consents">{t('موافقاتي')}</h2>
+          <section
+            className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
+            aria-labelledby="consents"
+          >
+            <h2 id="consents" className="font-headline text-headline-md text-light-on-surface">
+              {t('موافقاتي')}
+            </h2>
             {outcome ? (
-              <p className="notice" role="status">
+              <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
                 {outcome}
               </p>
             ) : null}
-            {data.consents.every((c) => c.withdrawn_at) ? <p className="hint">{t('مفيش موافقات سارية.')}</p> : null}
-            <ul className="rows">
+            {data.consents.every((c) => c.withdrawn_at) ? (
+              <p className="text-light-on-surface-variant">{t('مفيش موافقات سارية.')}</p>
+            ) : null}
+            <ul className="flex flex-col divide-y divide-light-outline-variant">
               {data.consents.map((c) => (
-                <li key={c.id}>
-                  <div className="row-head">
+                <li key={c.id} className="py-4 flex flex-col gap-gutter-sm">
+                  <div className="flex items-start justify-between gap-gutter-md">
                     <div>
-                      <h3>{t(c.purpose_label_ar)}</h3>
-                      <p className="hint">
+                      <h3 className="font-title text-title-md text-light-on-surface">{t(c.purpose_label_ar)}</h3>
+                      <p className="font-label text-label-sm text-light-on-surface-variant">
                         {t('من {date}', { date: dateLabel(c.granted_at, loc) ?? '' })}
                         {c.withdrawn_at ? ` — ${t('اتسحبت {date}', { date: dateLabel(c.withdrawn_at, loc) ?? '' })}` : ''}
                       </p>
                     </div>
-                    <span className={c.withdrawn_at ? 'pill off' : 'pill on'}>{c.withdrawn_at ? t('مسحوبة') : t('مفعّلة')}</span>
+                    <span
+                      className={`px-3 py-1 rounded-full font-label text-label-sm ${c.withdrawn_at ? 'bg-light-surface-container-high text-light-on-surface-variant' : 'bg-light-secondary-container text-light-on-secondary-container'}`}
+                    >
+                      {c.withdrawn_at ? t('مسحوبة') : t('مفعّلة')}
+                    </span>
                   </div>
                   {c.withdrawn_at ? null : (
-                    <form action={withdrawConsentAction} className="inline-form">
+                    <form action={withdrawConsentAction} className="flex flex-wrap items-center gap-gutter-md">
                       <input type="hidden" name="id" value={c.id} />
-                      <label className="choice">
+                      <label className="inline-flex items-center gap-2 min-h-[44px] font-body text-body-md text-light-on-surface">
                         <input type="checkbox" name="confirm" required /> {t('فاهم إن سحب الموافقة نهائي')}
                       </label>
                       <button className="button secondary danger" type="submit">
@@ -102,46 +127,70 @@ export default async function Privacy({ searchParams }: { searchParams: Promise<
             </ul>
           </section>
 
-          <section className="panel" aria-labelledby="viewed">
-            <h2 id="viewed">{t('مين شاف بياناتي')}</h2>
+          <section
+            className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
+            aria-labelledby="viewed"
+          >
+            <h2 id="viewed" className="font-headline text-headline-md text-light-on-surface">
+              {t('مين شاف بياناتي')}
+            </h2>
             {data.access.length === 0 ? (
-              <p className="hint">{t('لسه مفيش شركة فتحت بياناتك.')}</p>
+              <p className="text-light-on-surface-variant">{t('لسه مفيش شركة فتحت بياناتك.')}</p>
             ) : (
-              <ul className="rows table" aria-label={t('مين شاف بياناتي')}>
-                {data.access.map((a, i) => (
-                  <li key={i}>
-                    <strong>{a.company_name}</strong>
-                    <span>{auditActionLabel(a.action)}</span>
-                    <span className="hint">{dateTimeLabel(a.at, loc)}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="overflow-x-auto rounded-lg border border-light-outline-variant">
+                <table className="w-full text-right border-collapse" aria-label={t('مين شاف بياناتي')}>
+                  <tbody className="divide-y divide-light-outline-variant">
+                    {data.access.map((a, i) => (
+                      <tr key={i}>
+                        <td className="px-4 py-3 font-title text-title-md text-light-on-surface">{a.company_name}</td>
+                        <td className="px-4 py-3 font-body text-body-md text-light-on-surface-variant">{auditActionLabel(a.action)}</td>
+                        <td className="px-4 py-3 font-label text-label-sm text-light-on-surface-variant">{dateTimeLabel(a.at, loc)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             )}
           </section>
 
-          <div className="pair">
-            <section className="panel" aria-labelledby="copy">
-              <h2 id="copy">{t('نزّل نسخة من بياناتي')}</h2>
-              <p>{t('ملف فيه بروفايلك وطلباتك وموافقاتك.')}</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <section
+              className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md items-start"
+              aria-labelledby="copy"
+            >
+              <h2 id="copy" className="font-title text-title-lg text-light-on-surface">
+                {t('نزّل نسخة من بياناتي')}
+              </h2>
+              <p className="text-body-md text-light-on-surface-variant">{t('ملف فيه بروفايلك وطلباتك وموافقاتك.')}</p>
               <form action="/me/privacy/export" method="post" className="form">
                 <button className="button secondary" type="submit">
                   {t('نزّل كل بياناتي')}
                 </button>
               </form>
             </section>
-            <section className="panel danger-zone" aria-labelledby="erase">
-              <h2 id="erase">{t('امسح ملفي')}</h2>
-              <p>{t('بيتنفذ خلال 30 يوم، وطلباتك المفتوحة هتتسحب.')}</p>
+            <section
+              className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md items-start border-light-error"
+              aria-labelledby="erase"
+            >
+              <h2 id="erase" className="font-title text-title-lg text-light-error">
+                {t('امسح ملفي')}
+              </h2>
+              <p className="text-body-md text-light-on-surface-variant">{t('بيتنفذ خلال 30 يوم، وطلباتك المفتوحة هتتسحب.')}</p>
               <DeletionForm />
             </section>
           </div>
 
-          <section className="panel" aria-labelledby="appeals">
-            <h2 id="appeals">{t('الاعتراضات')}</h2>
+          <section
+            className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
+            aria-labelledby="appeals"
+          >
+            <h2 id="appeals" className="font-headline text-headline-md text-light-on-surface">
+              {t('الاعتراضات')}
+            </h2>
             {data.appeals.length > 0 ? (
-              <ul className="rows" aria-label={t('اعتراضاتي')}>
+              <ul className="flex flex-col divide-y divide-light-outline-variant" aria-label={t('اعتراضاتي')}>
                 {data.appeals.map((a) => (
-                  <li key={a.id}>
+                  <li key={a.id} className="py-3 font-body text-body-md text-light-on-surface">
                     {appealKindLabel(a.kind)} — {appealStatusLabel(a.status)} — {dateLabel(a.created_at, loc)}
                     {a.resolution_note ? ` — ${a.resolution_note}` : ''}
                   </li>
@@ -151,7 +200,7 @@ export default async function Privacy({ searchParams }: { searchParams: Promise<
             {data.applications.length > 0 ? (
               <AppealForm applications={data.applications.map((a) => ({ id: a.id, title: a.job.title }))} />
             ) : (
-              <p className="hint">{t('الاعتراض بيكون على طلب قدّمته.')}</p>
+              <p className="text-light-on-surface-variant">{t('الاعتراض بيكون على طلب قدّمته.')}</p>
             )}
           </section>
         </>
