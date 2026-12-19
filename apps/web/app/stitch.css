@@ -107,7 +107,7 @@ html body .stitch ::placeholder {
   --tw-contain-size:  ;
   --tw-contain-layout:  ;
   --tw-contain-paint:  ;
-  --tw-contain-style:                 
+  --tw-contain-style:                  
 ;
 }
 
@@ -162,7 +162,7 @@ html body .stitch ::placeholder {
   --tw-contain-size:  ;
   --tw-contain-layout:  ;
   --tw-contain-paint:  ;
-  --tw-contain-style:                 
+  --tw-contain-style:                  
 ;
 }
 
@@ -219,7 +219,7 @@ html body .stitch ::placeholder {
   --tw-contain-size:  ;
   --tw-contain-layout:  ;
   --tw-contain-paint:  ;
-  --tw-contain-style:              
+  --tw-contain-style:               
 ;
 }
 
@@ -274,7 +274,7 @@ html body .stitch ::placeholder {
   --tw-contain-size:  ;
   --tw-contain-layout:  ;
   --tw-contain-paint:  ;
-  --tw-contain-style:              
+  --tw-contain-style:               
 ;
 }
 
@@ -331,7 +331,7 @@ html body .stitch ::placeholder {
   --tw-contain-size:  ;
   --tw-contain-layout:  ;
   --tw-contain-paint:  ;
-  --tw-contain-style:           
+  --tw-contain-style:            
 ;
 }
 
@@ -386,7 +386,7 @@ html body .stitch ::placeholder {
   --tw-contain-size:  ;
   --tw-contain-layout:  ;
   --tw-contain-paint:  ;
-  --tw-contain-style:           
+  --tw-contain-style:            
 ;
 }
 
@@ -443,7 +443,7 @@ html body .stitch ::placeholder {
   --tw-contain-size:  ;
   --tw-contain-layout:  ;
   --tw-contain-paint:  ;
-  --tw-contain-style:        
+  --tw-contain-style:         
 ;
 }
 
@@ -498,7 +498,7 @@ html body .stitch ::placeholder {
   --tw-contain-size:  ;
   --tw-contain-layout:  ;
   --tw-contain-paint:  ;
-  --tw-contain-style:        
+  --tw-contain-style:         
 ;
 }
 
@@ -555,7 +555,7 @@ html body .stitch ::placeholder {
   --tw-contain-size:  ;
   --tw-contain-layout:  ;
   --tw-contain-paint:  ;
-  --tw-contain-style:     
+  --tw-contain-style:      
 ;
 }
 
@@ -610,7 +610,7 @@ html body .stitch ::placeholder {
   --tw-contain-size:  ;
   --tw-contain-layout:  ;
   --tw-contain-paint:  ;
-  --tw-contain-style:     
+  --tw-contain-style:      
 ;
 }
 
@@ -667,7 +667,7 @@ html body .stitch ::placeholder {
   --tw-contain-size:  ;
   --tw-contain-layout:  ;
   --tw-contain-paint:  ;
-  --tw-contain-style:   
+  --tw-contain-style:    
 ;
 }
 
@@ -722,8 +722,116 @@ html body .stitch ::placeholder {
   --tw-contain-size:  ;
   --tw-contain-layout:  ;
   --tw-contain-paint:  ;
-  --tw-contain-style:   
+  --tw-contain-style:    
 ;
+}
+
+*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  
 }
 
 html body .stitch .sr-only {
@@ -735,1389 +843,1386 @@ html body .stitch .sr-only {
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
-  border-width: 0;
+  border-width: 0
 }
 
 html body .stitch .pointer-events-none {
-  pointer-events: none;
+  pointer-events: none
 }
 
 html body .stitch .fixed {
-  position: fixed;
+  position: fixed
 }
 
 html body .stitch .absolute {
-  position: absolute;
+  position: absolute
 }
 
 html body .stitch .relative {
-  position: relative;
+  position: relative
 }
 
 html body .stitch .sticky {
-  position: sticky;
+  position: sticky
 }
 
 html body .stitch .inset-0 {
-  inset: 0px;
+  inset: 0px
 }
 
 html body .stitch .-bottom-4 {
-  bottom: -1rem;
+  bottom: -1rem
 }
 
 html body .stitch .-left-4 {
-  left: -1rem;
+  left: -1rem
 }
 
 html body .stitch .-left-6 {
-  left: -1.5rem;
+  left: -1.5rem
 }
 
 html body .stitch .-top-6 {
-  top: -1.5rem;
+  top: -1.5rem
 }
 
 html body .stitch .left-0 {
-  left: 0px;
+  left: 0px
 }
 
 html body .stitch .left-3 {
-  left: 0.75rem;
+  left: 0.75rem
 }
 
 html body .stitch .top-0 {
-  top: 0px;
+  top: 0px
 }
 
 html body .stitch .top-1\/2 {
-  top: 50%;
+  top: 50%
 }
 
 html body .stitch .z-30 {
-  z-index: 30;
+  z-index: 30
 }
 
 html body .stitch .mx-auto {
   margin-left: auto;
-  margin-right: auto;
+  margin-right: auto
 }
 
 html body .stitch .mb-1 {
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.25rem
 }
 
 html body .stitch .mt-1\.5 {
-  margin-top: 0.375rem;
+  margin-top: 0.375rem
 }
 
 html body .stitch .block {
-  display: block;
+  display: block
 }
 
 html body .stitch .inline-block {
-  display: inline-block;
+  display: inline-block
 }
 
 html body .stitch .inline {
-  display: inline;
+  display: inline
 }
 
 html body .stitch .flex {
-  display: flex;
+  display: flex
 }
 
 html body .stitch .inline-flex {
-  display: inline-flex;
+  display: inline-flex
 }
 
 html body .stitch .table {
-  display: table;
+  display: table
 }
 
 html body .stitch .grid {
-  display: grid;
+  display: grid
 }
 
 html body .stitch .hidden {
-  display: none;
+  display: none
 }
 
 html body .stitch .h-1 {
-  height: 0.25rem;
+  height: 0.25rem
 }
 
 html body .stitch .h-1\.5 {
-  height: 0.375rem;
+  height: 0.375rem
 }
 
 html body .stitch .h-10 {
-  height: 2.5rem;
+  height: 2.5rem
 }
 
 html body .stitch .h-11 {
-  height: 2.75rem;
+  height: 2.75rem
 }
 
 html body .stitch .h-12 {
-  height: 3rem;
+  height: 3rem
 }
 
 html body .stitch .h-16 {
-  height: 4rem;
+  height: 4rem
 }
 
 html body .stitch .h-2 {
-  height: 0.5rem;
+  height: 0.5rem
 }
 
 html body .stitch .h-2\.5 {
-  height: 0.625rem;
+  height: 0.625rem
 }
 
 html body .stitch .h-20 {
-  height: 5rem;
+  height: 5rem
 }
 
 html body .stitch .h-24 {
-  height: 6rem;
+  height: 6rem
 }
 
 html body .stitch .h-36 {
-  height: 9rem;
+  height: 9rem
 }
 
 html body .stitch .h-4 {
-  height: 1rem;
+  height: 1rem
 }
 
 html body .stitch .h-48 {
-  height: 12rem;
+  height: 12rem
 }
 
 html body .stitch .h-6 {
-  height: 1.5rem;
+  height: 1.5rem
 }
 
 html body .stitch .h-7 {
-  height: 1.75rem;
+  height: 1.75rem
 }
 
 html body .stitch .h-8 {
-  height: 2rem;
+  height: 2rem
 }
 
 html body .stitch .h-9 {
-  height: 2.25rem;
+  height: 2.25rem
 }
 
 html body .stitch .h-full {
-  height: 100%;
+  height: 100%
 }
 
 html body .stitch .h-px {
-  height: 1px;
+  height: 1px
 }
 
 html body .stitch .min-h-screen {
-  min-height: 100vh;
+  min-height: 100vh
 }
 
 html body .stitch .w-1\.5 {
-  width: 0.375rem;
+  width: 0.375rem
 }
 
 html body .stitch .w-1\/2 {
-  width: 50%;
+  width: 50%
 }
 
 html body .stitch .w-10 {
-  width: 2.5rem;
+  width: 2.5rem
 }
 
 html body .stitch .w-11 {
-  width: 2.75rem;
+  width: 2.75rem
 }
 
 html body .stitch .w-11\/12 {
-  width: 91.666667%;
+  width: 91.666667%
 }
 
 html body .stitch .w-12 {
-  width: 3rem;
+  width: 3rem
 }
 
 html body .stitch .w-16 {
-  width: 4rem;
+  width: 4rem
 }
 
 html body .stitch .w-2\/5 {
-  width: 40%;
+  width: 40%
 }
 
 html body .stitch .w-20 {
-  width: 5rem;
+  width: 5rem
 }
 
 html body .stitch .w-24 {
-  width: 6rem;
+  width: 6rem
 }
 
 html body .stitch .w-3\/4 {
-  width: 75%;
+  width: 75%
 }
 
 html body .stitch .w-3\/5 {
-  width: 60%;
+  width: 60%
 }
 
 html body .stitch .w-36 {
-  width: 9rem;
+  width: 9rem
 }
 
 html body .stitch .w-4 {
-  width: 1rem;
+  width: 1rem
 }
 
 html body .stitch .w-4\/5 {
-  width: 80%;
+  width: 80%
 }
 
 html body .stitch .w-48 {
-  width: 12rem;
+  width: 12rem
 }
 
 html body .stitch .w-7 {
-  width: 1.75rem;
+  width: 1.75rem
 }
 
 html body .stitch .w-80 {
-  width: 20rem;
+  width: 20rem
 }
 
 html body .stitch .w-9 {
-  width: 2.25rem;
+  width: 2.25rem
 }
 
 html body .stitch .w-96 {
-  width: 24rem;
+  width: 24rem
 }
 
 html body .stitch .w-\[440px\] {
-  width: 440px;
+  width: 440px
 }
 
 html body .stitch .w-\[85\%\] {
-  width: 85%;
+  width: 85%
 }
 
 html body .stitch .w-full {
-  width: 100%;
+  width: 100%
 }
 
 html body .stitch .w-px {
-  width: 1px;
+  width: 1px
 }
 
 html body .stitch .min-w-0 {
-  min-width: 0px;
+  min-width: 0px
 }
 
 html body .stitch .max-w-2xl {
-  max-width: 42rem;
+  max-width: 42rem
 }
 
 html body .stitch .max-w-4xl {
-  max-width: 56rem;
+  max-width: 56rem
 }
 
 html body .stitch .max-w-6xl {
-  max-width: 72rem;
+  max-width: 72rem
 }
 
 html body .stitch .max-w-7xl {
-  max-width: 80rem;
+  max-width: 80rem
 }
 
 html body .stitch .max-w-\[140px\] {
-  max-width: 140px;
+  max-width: 140px
 }
 
 html body .stitch .max-w-md {
-  max-width: 28rem;
+  max-width: 28rem
 }
 
 html body .stitch .max-w-prose {
-  max-width: 65ch;
+  max-width: 65ch
 }
 
 html body .stitch .flex-1 {
-  flex: 1 1 0%;
+  flex: 1 1 0%
 }
 
 html body .stitch .shrink-0 {
-  flex-shrink: 0;
+  flex-shrink: 0
 }
 
 html body .stitch .border-collapse {
-  border-collapse: collapse;
+  border-collapse: collapse
 }
 
 html body .stitch .-translate-y-1\/2 {
   --tw-translate-y: -50%;
-  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x))
-    skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
 }
 
 html body .stitch .cursor-pointer {
-  cursor: pointer;
+  cursor: pointer
 }
 
 html body .stitch .grid-cols-1 {
-  grid-template-columns: repeat(1, minmax(0, 1fr));
+  grid-template-columns: repeat(1, minmax(0, 1fr))
 }
 
 html body .stitch .grid-cols-2 {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr))
 }
 
 html body .stitch .grid-cols-4 {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr))
 }
 
 html body .stitch .flex-row {
-  flex-direction: row;
+  flex-direction: row
 }
 
 html body .stitch .flex-col {
-  flex-direction: column;
+  flex-direction: column
 }
 
 html body .stitch .flex-wrap {
-  flex-wrap: wrap;
+  flex-wrap: wrap
 }
 
 html body .stitch .items-start {
-  align-items: flex-start;
+  align-items: flex-start
 }
 
 html body .stitch .items-end {
-  align-items: flex-end;
+  align-items: flex-end
 }
 
 html body .stitch .items-center {
-  align-items: center;
+  align-items: center
 }
 
 html body .stitch .items-baseline {
-  align-items: baseline;
+  align-items: baseline
 }
 
 html body .stitch .items-stretch {
-  align-items: stretch;
+  align-items: stretch
 }
 
 html body .stitch .justify-end {
-  justify-content: flex-end;
+  justify-content: flex-end
 }
 
 html body .stitch .justify-center {
-  justify-content: center;
+  justify-content: center
 }
 
 html body .stitch .justify-between {
-  justify-content: space-between;
+  justify-content: space-between
 }
 
 html body .stitch .gap-0\.5 {
-  gap: 0.125rem;
+  gap: 0.125rem
 }
 
 html body .stitch .gap-1 {
-  gap: 0.25rem;
+  gap: 0.25rem
 }
 
 html body .stitch .gap-1\.5 {
-  gap: 0.375rem;
+  gap: 0.375rem
 }
 
 html body .stitch .gap-2 {
-  gap: 0.5rem;
+  gap: 0.5rem
 }
 
 html body .stitch .gap-gutter-lg {
-  gap: 24px;
+  gap: 24px
 }
 
 html body .stitch .gap-gutter-md {
-  gap: 16px;
+  gap: 16px
 }
 
 html body .stitch .gap-gutter-sm {
-  gap: 8px;
+  gap: 8px
 }
 
 html body .stitch .gap-gutter-xl {
-  gap: 32px;
+  gap: 32px
 }
 
 html body .stitch .gap-gutter-xs {
-  gap: 4px;
+  gap: 4px
 }
 
 html body .stitch :is(.divide-y > :not([hidden]) ~ :not([hidden])) {
   --tw-divide-y-reverse: 0;
   border-top-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));
-  border-bottom-width: calc(1px * var(--tw-divide-y-reverse));
+  border-bottom-width: calc(1px * var(--tw-divide-y-reverse))
 }
 
 html body .stitch :is(.divide-light-outline-variant > :not([hidden]) ~ :not([hidden])) {
   --tw-divide-opacity: 1;
-  border-color: rgb(191 200 201 / var(--tw-divide-opacity, 1));
+  border-color: rgb(191 200 201 / var(--tw-divide-opacity, 1))
 }
 
 html body .stitch .self-start {
-  align-self: flex-start;
+  align-self: flex-start
 }
 
 html body .stitch .self-center {
-  align-self: center;
+  align-self: center
 }
 
 html body .stitch .overflow-hidden {
-  overflow: hidden;
+  overflow: hidden
 }
 
 html body .stitch .overflow-x-auto {
-  overflow-x: auto;
+  overflow-x: auto
 }
 
 html body .stitch .truncate {
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: nowrap
 }
 
 html body .stitch .whitespace-nowrap {
-  white-space: nowrap;
+  white-space: nowrap
 }
 
 html body .stitch .whitespace-pre-line {
-  white-space: pre-line;
+  white-space: pre-line
 }
 
 html body .stitch .text-balance {
-  text-wrap: balance;
+  text-wrap: balance
 }
 
 html body .stitch .text-pretty {
-  text-wrap: pretty;
+  text-wrap: pretty
 }
 
 html body .stitch .rounded {
-  border-radius: 10px;
+  border-radius: 10px
 }
 
 html body .stitch .rounded-full {
-  border-radius: 9999px;
+  border-radius: 9999px
 }
 
 html body .stitch .rounded-lg {
-  border-radius: 16px;
+  border-radius: 16px
 }
 
 html body .stitch .rounded-md {
-  border-radius: 12px;
+  border-radius: 12px
 }
 
 html body .stitch .rounded-sm {
-  border-radius: 6px;
+  border-radius: 6px
 }
 
 html body .stitch .rounded-xl {
-  border-radius: 24px;
+  border-radius: 24px
 }
 
 html body .stitch .border {
-  border-width: 1px;
+  border-width: 1px
 }
 
 html body .stitch .border-0 {
-  border-width: 0px;
+  border-width: 0px
 }
 
 html body .stitch .border-b {
-  border-bottom-width: 1px;
+  border-bottom-width: 1px
 }
 
 html body .stitch .border-b-2 {
-  border-bottom-width: 2px;
+  border-bottom-width: 2px
 }
 
 html body .stitch .border-t {
-  border-top-width: 1px;
+  border-top-width: 1px
 }
 
 html body .stitch .border-light-outline {
   --tw-border-opacity: 1;
-  border-color: rgb(111 121 121 / var(--tw-border-opacity, 1));
+  border-color: rgb(111 121 121 / var(--tw-border-opacity, 1))
 }
 
 html body .stitch .border-light-outline-variant {
   --tw-border-opacity: 1;
-  border-color: rgb(191 200 201 / var(--tw-border-opacity, 1));
+  border-color: rgb(191 200 201 / var(--tw-border-opacity, 1))
 }
 
 html body .stitch .border-light-primary {
   --tw-border-opacity: 1;
-  border-color: rgb(0 69 73 / var(--tw-border-opacity, 1));
+  border-color: rgb(0 69 73 / var(--tw-border-opacity, 1))
 }
 
 html body .stitch .bg-light-error-container {
   --tw-bg-opacity: 1;
-  background-color: rgb(255 218 214 / var(--tw-bg-opacity, 1));
+  background-color: rgb(255 218 214 / var(--tw-bg-opacity, 1))
 }
 
 html body .stitch .bg-light-outline-variant {
   --tw-bg-opacity: 1;
-  background-color: rgb(191 200 201 / var(--tw-bg-opacity, 1));
+  background-color: rgb(191 200 201 / var(--tw-bg-opacity, 1))
 }
 
 html body .stitch .bg-light-primary {
   --tw-bg-opacity: 1;
-  background-color: rgb(0 69 73 / var(--tw-bg-opacity, 1));
+  background-color: rgb(0 69 73 / var(--tw-bg-opacity, 1))
 }
 
 html body .stitch .bg-light-primary-container {
   --tw-bg-opacity: 1;
-  background-color: rgb(15 94 99 / var(--tw-bg-opacity, 1));
+  background-color: rgb(15 94 99 / var(--tw-bg-opacity, 1))
 }
 
 html body .stitch .bg-light-secondary {
   --tw-bg-opacity: 1;
-  background-color: rgb(0 108 73 / var(--tw-bg-opacity, 1));
+  background-color: rgb(0 108 73 / var(--tw-bg-opacity, 1))
 }
 
 html body .stitch .bg-light-secondary-container {
   --tw-bg-opacity: 1;
-  background-color: rgb(108 248 187 / var(--tw-bg-opacity, 1));
+  background-color: rgb(108 248 187 / var(--tw-bg-opacity, 1))
 }
 
 html body .stitch .bg-light-surface {
   --tw-bg-opacity: 1;
-  background-color: rgb(248 250 249 / var(--tw-bg-opacity, 1));
+  background-color: rgb(248 250 249 / var(--tw-bg-opacity, 1))
 }
 
 html body .stitch .bg-light-surface-container-high {
   --tw-bg-opacity: 1;
-  background-color: rgb(230 232 232 / var(--tw-bg-opacity, 1));
+  background-color: rgb(230 232 232 / var(--tw-bg-opacity, 1))
 }
 
 html body .stitch .bg-light-surface-container-highest {
   --tw-bg-opacity: 1;
-  background-color: rgb(225 227 227 / var(--tw-bg-opacity, 1));
+  background-color: rgb(225 227 227 / var(--tw-bg-opacity, 1))
 }
 
 html body .stitch .bg-light-surface-container-low {
   --tw-bg-opacity: 1;
-  background-color: rgb(242 244 244 / var(--tw-bg-opacity, 1));
+  background-color: rgb(242 244 244 / var(--tw-bg-opacity, 1))
 }
 
 html body .stitch .bg-light-surface-container-lowest {
   --tw-bg-opacity: 1;
-  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1))
 }
 
 html body .stitch .bg-light-surface-variant {
   --tw-bg-opacity: 1;
-  background-color: rgb(219 228 229 / var(--tw-bg-opacity, 1));
+  background-color: rgb(219 228 229 / var(--tw-bg-opacity, 1))
 }
 
 html body .stitch .bg-transparent {
-  background-color: transparent;
+  background-color: transparent
 }
 
 html body .stitch .object-cover {
   -o-object-fit: cover;
-  object-fit: cover;
+     object-fit: cover
 }
 
 html body .stitch .p-0 {
-  padding: 0px;
+  padding: 0px
 }
 
 html body .stitch .p-1 {
-  padding: 0.25rem;
+  padding: 0.25rem
 }
 
 html body .stitch .p-2 {
-  padding: 0.5rem;
+  padding: 0.5rem
 }
 
 html body .stitch .p-3 {
-  padding: 0.75rem;
+  padding: 0.75rem
 }
 
 html body .stitch .p-4 {
-  padding: 1rem;
+  padding: 1rem
 }
 
 html body .stitch .p-gutter-lg {
-  padding: 24px;
+  padding: 24px
 }
 
 html body .stitch .p-gutter-md {
-  padding: 16px;
+  padding: 16px
 }
 
 html body .stitch .p-gutter-xl {
-  padding: 32px;
+  padding: 32px
 }
 
 html body .stitch .px-1 {
   padding-left: 0.25rem;
-  padding-right: 0.25rem;
+  padding-right: 0.25rem
 }
 
 html body .stitch .px-2 {
   padding-left: 0.5rem;
-  padding-right: 0.5rem;
+  padding-right: 0.5rem
 }
 
 html body .stitch .px-2\.5 {
   padding-left: 0.625rem;
-  padding-right: 0.625rem;
+  padding-right: 0.625rem
 }
 
 html body .stitch .px-3 {
   padding-left: 0.75rem;
-  padding-right: 0.75rem;
+  padding-right: 0.75rem
 }
 
 html body .stitch .px-3\.5 {
   padding-left: 0.875rem;
-  padding-right: 0.875rem;
+  padding-right: 0.875rem
 }
 
 html body .stitch .px-4 {
   padding-left: 1rem;
-  padding-right: 1rem;
+  padding-right: 1rem
 }
 
 html body .stitch .px-5 {
   padding-left: 1.25rem;
-  padding-right: 1.25rem;
+  padding-right: 1.25rem
 }
 
 html body .stitch .px-6 {
   padding-left: 1.5rem;
-  padding-right: 1.5rem;
+  padding-right: 1.5rem
 }
 
 html body .stitch .px-gutter-lg {
   padding-left: 24px;
-  padding-right: 24px;
+  padding-right: 24px
 }
 
 html body .stitch .px-gutter-md {
   padding-left: 16px;
-  padding-right: 16px;
+  padding-right: 16px
 }
 
 html body .stitch .px-gutter-xl {
   padding-left: 32px;
-  padding-right: 32px;
+  padding-right: 32px
 }
 
 html body .stitch .px-page-margin {
   padding-left: 24px;
-  padding-right: 24px;
+  padding-right: 24px
 }
 
 html body .stitch .py-0\.5 {
   padding-top: 0.125rem;
-  padding-bottom: 0.125rem;
+  padding-bottom: 0.125rem
 }
 
 html body .stitch .py-1 {
   padding-top: 0.25rem;
-  padding-bottom: 0.25rem;
+  padding-bottom: 0.25rem
 }
 
 html body .stitch .py-1\.5 {
   padding-top: 0.375rem;
-  padding-bottom: 0.375rem;
+  padding-bottom: 0.375rem
 }
 
 html body .stitch .py-10 {
   padding-top: 2.5rem;
-  padding-bottom: 2.5rem;
+  padding-bottom: 2.5rem
 }
 
 html body .stitch .py-12 {
   padding-top: 3rem;
-  padding-bottom: 3rem;
+  padding-bottom: 3rem
 }
 
 html body .stitch .py-2 {
   padding-top: 0.5rem;
-  padding-bottom: 0.5rem;
+  padding-bottom: 0.5rem
 }
 
 html body .stitch .py-2\.5 {
   padding-top: 0.625rem;
-  padding-bottom: 0.625rem;
+  padding-bottom: 0.625rem
 }
 
 html body .stitch .py-3 {
   padding-top: 0.75rem;
-  padding-bottom: 0.75rem;
+  padding-bottom: 0.75rem
 }
 
 html body .stitch .py-3\.5 {
   padding-top: 0.875rem;
-  padding-bottom: 0.875rem;
+  padding-bottom: 0.875rem
 }
 
 html body .stitch .py-4 {
   padding-top: 1rem;
-  padding-bottom: 1rem;
+  padding-bottom: 1rem
 }
 
 html body .stitch .py-5 {
   padding-top: 1.25rem;
-  padding-bottom: 1.25rem;
+  padding-bottom: 1.25rem
 }
 
 html body .stitch .py-6 {
   padding-top: 1.5rem;
-  padding-bottom: 1.5rem;
+  padding-bottom: 1.5rem
 }
 
 html body .stitch .py-8 {
   padding-top: 2rem;
-  padding-bottom: 2rem;
+  padding-bottom: 2rem
 }
 
 html body .stitch .pb-1 {
-  padding-bottom: 0.25rem;
+  padding-bottom: 0.25rem
 }
 
 html body .stitch .pb-3 {
-  padding-bottom: 0.75rem;
+  padding-bottom: 0.75rem
 }
 
 html body .stitch .pb-4 {
-  padding-bottom: 1rem;
+  padding-bottom: 1rem
 }
 
 html body .stitch .pl-6 {
-  padding-left: 1.5rem;
+  padding-left: 1.5rem
 }
 
 html body .stitch .pr-2 {
-  padding-right: 0.5rem;
+  padding-right: 0.5rem
 }
 
 html body .stitch .pt-1 {
-  padding-top: 0.25rem;
+  padding-top: 0.25rem
 }
 
 html body .stitch .pt-12 {
-  padding-top: 3rem;
+  padding-top: 3rem
 }
 
 html body .stitch .pt-2 {
-  padding-top: 0.5rem;
+  padding-top: 0.5rem
 }
 
 html body .stitch .pt-gutter-md {
-  padding-top: 16px;
+  padding-top: 16px
 }
 
 html body .stitch .pt-gutter-sm {
-  padding-top: 8px;
+  padding-top: 8px
 }
 
 html body .stitch .pt-gutter-xs {
-  padding-top: 4px;
+  padding-top: 4px
 }
 
 html body .stitch .text-center {
-  text-align: center;
+  text-align: center
 }
 
 html body .stitch .text-right {
-  text-align: right;
+  text-align: right
 }
 
 html body .stitch .font-body {
-  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  font-family: "IBM Plex Sans Arabic", sans-serif
 }
 
 html body .stitch .font-display {
-  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  font-family: "IBM Plex Sans Arabic", sans-serif
 }
 
 html body .stitch .font-headline {
-  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  font-family: "IBM Plex Sans Arabic", sans-serif
 }
 
 html body .stitch .font-label {
-  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  font-family: "IBM Plex Sans Arabic", sans-serif
 }
 
 html body .stitch .font-mono {
-  font-family: 'Source Code Pro', monospace;
+  font-family: "Source Code Pro", monospace
 }
 
 html body .stitch .font-title {
-  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  font-family: "IBM Plex Sans Arabic", sans-serif
 }
 
 html body .stitch .text-body-lg {
   font-size: 16px;
   line-height: 26px;
-  font-weight: 400;
+  font-weight: 400
 }
 
 html body .stitch .text-body-md {
   font-size: 14px;
   line-height: 22px;
-  font-weight: 400;
+  font-weight: 400
 }
 
 html body .stitch .text-display-lg-mobile {
   font-size: 30px;
   line-height: 40px;
   letter-spacing: -0.25px;
-  font-weight: 700;
+  font-weight: 700
 }
 
 html body .stitch .text-headline-lg {
   font-size: 28px;
   line-height: 38px;
-  font-weight: 700;
+  font-weight: 700
 }
 
 html body .stitch .text-headline-md {
   font-size: 22px;
   line-height: 30px;
-  font-weight: 700;
+  font-weight: 700
 }
 
 html body .stitch .text-label-lg {
   font-size: 14px;
   line-height: 20px;
-  font-weight: 600;
+  font-weight: 600
 }
 
 html body .stitch .text-label-md {
   font-size: 12px;
   line-height: 16px;
-  font-weight: 600;
+  font-weight: 600
 }
 
 html body .stitch .text-label-sm {
   font-size: 12px;
   line-height: 16px;
-  font-weight: 500;
+  font-weight: 500
 }
 
 html body .stitch .text-mono-md {
   font-size: 13px;
   line-height: 18px;
-  font-weight: 600;
+  font-weight: 600
 }
 
 html body .stitch .text-title-lg {
   font-size: 18px;
   line-height: 26px;
-  font-weight: 600;
+  font-weight: 600
 }
 
 html body .stitch .text-title-md {
   font-size: 16px;
   line-height: 24px;
-  font-weight: 600;
+  font-weight: 600
 }
 
 html body .stitch .tabular-nums {
   --tw-numeric-spacing: tabular-nums;
-  font-variant-numeric: var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing)
-    var(--tw-numeric-fraction);
+  font-variant-numeric: var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)
 }
 
 html body .stitch .tracking-tight {
-  letter-spacing: -0.025em;
+  letter-spacing: -0.025em
 }
 
 html body .stitch .text-light-error {
   --tw-text-opacity: 1;
-  color: rgb(186 26 26 / var(--tw-text-opacity, 1));
+  color: rgb(186 26 26 / var(--tw-text-opacity, 1))
 }
 
 html body .stitch .text-light-on-error-container {
   --tw-text-opacity: 1;
-  color: rgb(147 0 10 / var(--tw-text-opacity, 1));
+  color: rgb(147 0 10 / var(--tw-text-opacity, 1))
 }
 
 html body .stitch .text-light-on-primary {
   --tw-text-opacity: 1;
-  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1))
 }
 
 html body .stitch .text-light-on-primary-container {
   --tw-text-opacity: 1;
-  color: rgb(146 213 218 / var(--tw-text-opacity, 1));
+  color: rgb(146 213 218 / var(--tw-text-opacity, 1))
 }
 
 html body .stitch .text-light-on-secondary {
   --tw-text-opacity: 1;
-  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1))
 }
 
 html body .stitch .text-light-on-secondary-container {
   --tw-text-opacity: 1;
-  color: rgb(0 113 77 / var(--tw-text-opacity, 1));
+  color: rgb(0 113 77 / var(--tw-text-opacity, 1))
 }
 
 html body .stitch .text-light-on-surface {
   --tw-text-opacity: 1;
-  color: rgb(25 28 28 / var(--tw-text-opacity, 1));
+  color: rgb(25 28 28 / var(--tw-text-opacity, 1))
 }
 
 html body .stitch .text-light-on-surface-variant {
   --tw-text-opacity: 1;
-  color: rgb(63 72 73 / var(--tw-text-opacity, 1));
+  color: rgb(63 72 73 / var(--tw-text-opacity, 1))
 }
 
 html body .stitch .text-light-primary {
   --tw-text-opacity: 1;
-  color: rgb(0 69 73 / var(--tw-text-opacity, 1));
+  color: rgb(0 69 73 / var(--tw-text-opacity, 1))
 }
 
 html body .stitch .text-light-secondary {
   --tw-text-opacity: 1;
-  color: rgb(0 108 73 / var(--tw-text-opacity, 1));
+  color: rgb(0 108 73 / var(--tw-text-opacity, 1))
 }
 
 html body .stitch .text-light-secondary-container {
   --tw-text-opacity: 1;
-  color: rgb(108 248 187 / var(--tw-text-opacity, 1));
+  color: rgb(108 248 187 / var(--tw-text-opacity, 1))
 }
 
 html body .stitch .antialiased {
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  -moz-osx-font-smoothing: grayscale
 }
 
 html body .stitch .opacity-15 {
-  opacity: 0.15;
+  opacity: 0.15
 }
 
 html body .stitch .opacity-20 {
-  opacity: 0.2;
+  opacity: 0.2
 }
 
 html body .stitch .opacity-25 {
-  opacity: 0.25;
+  opacity: 0.25
 }
 
 html body .stitch .opacity-60 {
-  opacity: 0.6;
+  opacity: 0.6
 }
 
 html body .stitch .opacity-70 {
-  opacity: 0.7;
+  opacity: 0.7
 }
 
 html body .stitch .opacity-80 {
-  opacity: 0.8;
+  opacity: 0.8
 }
 
 html body .stitch .opacity-90 {
-  opacity: 0.9;
+  opacity: 0.9
 }
 
 html body .stitch .shadow-md {
   --tw-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
   --tw-shadow-colored: 0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);
-  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)
 }
 
 html body .stitch .shadow-sm {
   --tw-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color);
-  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)
 }
 
 html body .stitch .filter {
-  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert)
-    var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)
 }
 
 html body .stitch .transition-colors {
   transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 150ms;
+  transition-duration: 150ms
 }
 
 html body .stitch .transition-opacity {
   transition-property: opacity;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 150ms;
+  transition-duration: 150ms
 }
 
 html body .stitch .duration-state-change {
-  transition-duration: 120ms;
+  transition-duration: 120ms
 }
 
 html body .stitch .ease-out {
-  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1)
 }
 
 html body .stitch .ease-state-change {
-  transition-timing-function: ease-out;
+  transition-timing-function: ease-out
 }
 
 html body .stitch :is(.selection\:bg-light-primary *)::-moz-selection {
   --tw-bg-opacity: 1;
-  background-color: rgb(0 69 73 / var(--tw-bg-opacity, 1));
+  background-color: rgb(0 69 73 / var(--tw-bg-opacity, 1))
 }
 
 html body .stitch :is(.selection\:bg-light-primary *)::selection {
   --tw-bg-opacity: 1;
-  background-color: rgb(0 69 73 / var(--tw-bg-opacity, 1));
+  background-color: rgb(0 69 73 / var(--tw-bg-opacity, 1))
 }
 
 html body .stitch :is(.selection\:text-light-on-primary *)::-moz-selection {
   --tw-text-opacity: 1;
-  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1))
 }
 
 html body .stitch :is(.selection\:text-light-on-primary *)::selection {
   --tw-text-opacity: 1;
-  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1))
 }
 
 html body .stitch .selection\:bg-light-primary::-moz-selection {
   --tw-bg-opacity: 1;
-  background-color: rgb(0 69 73 / var(--tw-bg-opacity, 1));
+  background-color: rgb(0 69 73 / var(--tw-bg-opacity, 1))
 }
 
 html body .stitch .selection\:bg-light-primary::selection {
   --tw-bg-opacity: 1;
-  background-color: rgb(0 69 73 / var(--tw-bg-opacity, 1));
+  background-color: rgb(0 69 73 / var(--tw-bg-opacity, 1))
 }
 
 html body .stitch .selection\:text-light-on-primary::-moz-selection {
   --tw-text-opacity: 1;
-  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1))
 }
 
 html body .stitch .selection\:text-light-on-primary::selection {
   --tw-text-opacity: 1;
-  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1))
 }
 
 html body .stitch .placeholder\:text-light-on-surface-variant::-moz-placeholder {
   --tw-text-opacity: 1;
-  color: rgb(63 72 73 / var(--tw-text-opacity, 1));
+  color: rgb(63 72 73 / var(--tw-text-opacity, 1))
 }
 
 html body .stitch .placeholder\:text-light-on-surface-variant::placeholder {
   --tw-text-opacity: 1;
-  color: rgb(63 72 73 / var(--tw-text-opacity, 1));
+  color: rgb(63 72 73 / var(--tw-text-opacity, 1))
 }
 
 html body .stitch .hover\:border-light-primary:hover {
   --tw-border-opacity: 1;
-  border-color: rgb(0 69 73 / var(--tw-border-opacity, 1));
+  border-color: rgb(0 69 73 / var(--tw-border-opacity, 1))
 }
 
 html body .stitch .hover\:bg-light-primary-container:hover {
   --tw-bg-opacity: 1;
-  background-color: rgb(15 94 99 / var(--tw-bg-opacity, 1));
+  background-color: rgb(15 94 99 / var(--tw-bg-opacity, 1))
 }
 
 html body .stitch .hover\:bg-light-surface-container:hover {
   --tw-bg-opacity: 1;
-  background-color: rgb(236 238 238 / var(--tw-bg-opacity, 1));
+  background-color: rgb(236 238 238 / var(--tw-bg-opacity, 1))
 }
 
 html body .stitch .hover\:bg-light-surface-container-low:hover {
   --tw-bg-opacity: 1;
-  background-color: rgb(242 244 244 / var(--tw-bg-opacity, 1));
+  background-color: rgb(242 244 244 / var(--tw-bg-opacity, 1))
 }
 
 html body .stitch .hover\:text-light-primary:hover {
   --tw-text-opacity: 1;
-  color: rgb(0 69 73 / var(--tw-text-opacity, 1));
+  color: rgb(0 69 73 / var(--tw-text-opacity, 1))
 }
 
 html body .stitch .hover\:underline:hover {
-  text-decoration-line: underline;
+  text-decoration-line: underline
 }
 
 html body .stitch .hover\:opacity-95:hover {
-  opacity: 0.95;
+  opacity: 0.95
 }
 
 html body .stitch .hover\:shadow-md:hover {
   --tw-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
   --tw-shadow-colored: 0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);
-  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)
 }
 
 html body .stitch .focus\:border-light-primary:focus {
   --tw-border-opacity: 1;
-  border-color: rgb(0 69 73 / var(--tw-border-opacity, 1));
+  border-color: rgb(0 69 73 / var(--tw-border-opacity, 1))
 }
 
 html body .stitch .focus\:ring-0:focus {
   --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
   --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(0px + var(--tw-ring-offset-width)) var(--tw-ring-color);
-  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)
 }
 
 html body .stitch .focus\:ring-light-primary:focus {
   --tw-ring-opacity: 1;
-  --tw-ring-color: rgb(0 69 73 / var(--tw-ring-opacity, 1));
+  --tw-ring-color: rgb(0 69 73 / var(--tw-ring-opacity, 1))
 }
 
 html body .stitch .focus-visible\:outline-none:focus-visible {
   outline: 2px solid transparent;
-  outline-offset: 2px;
+  outline-offset: 2px
 }
 
 html body .stitch .focus-visible\:ring-2:focus-visible {
   --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
   --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
-  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)
 }
 
 html body .stitch .focus-visible\:ring-light-primary:focus-visible {
   --tw-ring-opacity: 1;
-  --tw-ring-color: rgb(0 69 73 / var(--tw-ring-opacity, 1));
+  --tw-ring-color: rgb(0 69 73 / var(--tw-ring-opacity, 1))
 }
 
 html body .stitch .disabled\:opacity-60:disabled {
-  opacity: 0.6;
+  opacity: 0.6
 }
 
 html body .stitch :is(.group:hover .group-hover\:text-light-primary) {
   --tw-text-opacity: 1;
-  color: rgb(0 69 73 / var(--tw-text-opacity, 1));
+  color: rgb(0 69 73 / var(--tw-text-opacity, 1))
 }
 
 @media (min-width: 640px) {
   html body .stitch .sm\:block {
-    display: block;
+    display: block
   }
 
   html body .stitch .sm\:inline {
-    display: inline;
+    display: inline
   }
 
   html body .stitch .sm\:inline-flex {
-    display: inline-flex;
+    display: inline-flex
   }
 
   html body .stitch .sm\:h-10 {
-    height: 2.5rem;
+    height: 2.5rem
   }
 
   html body .stitch .sm\:w-10 {
-    width: 2.5rem;
+    width: 2.5rem
   }
 
   html body .stitch .sm\:grid-cols-2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr))
   }
 
   html body .stitch .sm\:grid-cols-3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr))
   }
 
   html body .stitch .sm\:grid-cols-4 {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr))
   }
 
   html body .stitch .sm\:flex-row {
-    flex-direction: row;
+    flex-direction: row
   }
 
   html body .stitch .sm\:items-end {
-    align-items: flex-end;
+    align-items: flex-end
   }
 
   html body .stitch .sm\:items-center {
-    align-items: center;
+    align-items: center
   }
 
   html body .stitch .sm\:gap-gutter-lg {
-    gap: 24px;
+    gap: 24px
   }
 
   html body .stitch .sm\:gap-gutter-sm {
-    gap: 8px;
+    gap: 8px
   }
 
   html body .stitch .sm\:self-auto {
-    align-self: auto;
+    align-self: auto
   }
 
   html body .stitch .sm\:p-gutter-xl {
-    padding: 32px;
+    padding: 32px
   }
 
   html body .stitch .sm\:px-3 {
     padding-left: 0.75rem;
-    padding-right: 0.75rem;
+    padding-right: 0.75rem
   }
 
   html body .stitch .sm\:px-gutter-lg {
     padding-left: 24px;
-    padding-right: 24px;
+    padding-right: 24px
   }
 
   html body .stitch .sm\:px-page-margin {
     padding-left: 24px;
-    padding-right: 24px;
+    padding-right: 24px
   }
 
   html body .stitch .sm\:py-2\.5 {
     padding-top: 0.625rem;
-    padding-bottom: 0.625rem;
+    padding-bottom: 0.625rem
   }
 }
 
 @media (min-width: 768px) {
   html body .stitch .md\:flex {
-    display: flex;
+    display: flex
   }
 
   html body .stitch .md\:hidden {
-    display: none;
+    display: none
   }
 
   html body .stitch .md\:grid-cols-2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr))
   }
 
   html body .stitch .md\:grid-cols-3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr))
   }
 
   html body .stitch .md\:flex-row {
-    flex-direction: row;
+    flex-direction: row
   }
 
   html body .stitch .md\:items-end {
-    align-items: flex-end;
+    align-items: flex-end
   }
 }
 
 @media (min-width: 1024px) {
   html body .stitch .lg\:sticky {
-    position: sticky;
+    position: sticky
   }
 
   html body .stitch .lg\:top-24 {
-    top: 6rem;
+    top: 6rem
   }
 
   html body .stitch .lg\:col-span-2 {
-    grid-column: span 2 / span 2;
+    grid-column: span 2 / span 2
   }
 
   html body .stitch .lg\:col-span-3 {
-    grid-column: span 3 / span 3;
+    grid-column: span 3 / span 3
   }
 
   html body .stitch .lg\:col-span-4 {
-    grid-column: span 4 / span 4;
+    grid-column: span 4 / span 4
   }
 
   html body .stitch .lg\:col-span-5 {
-    grid-column: span 5 / span 5;
+    grid-column: span 5 / span 5
   }
 
   html body .stitch .lg\:col-span-7 {
-    grid-column: span 7 / span 7;
+    grid-column: span 7 / span 7
   }
 
   html body .stitch .lg\:col-span-8 {
-    grid-column: span 8 / span 8;
+    grid-column: span 8 / span 8
   }
 
   html body .stitch .lg\:col-span-9 {
-    grid-column: span 9 / span 9;
+    grid-column: span 9 / span 9
   }
 
   html body .stitch .lg\:flex {
-    display: flex;
+    display: flex
   }
 
   html body .stitch .lg\:min-h-screen {
-    min-height: 100vh;
+    min-height: 100vh
   }
 
   html body .stitch .lg\:w-64 {
-    width: 16rem;
+    width: 16rem
   }
 
   html body .stitch .lg\:grid-cols-12 {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-columns: repeat(12, minmax(0, 1fr))
   }
 
   html body .stitch .lg\:grid-cols-3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr))
   }
 
   html body .stitch .lg\:grid-cols-6 {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr))
   }
 
   html body .stitch .lg\:flex-row {
-    flex-direction: row;
+    flex-direction: row
   }
 
   html body .stitch .lg\:flex-col {
-    flex-direction: column;
+    flex-direction: column
   }
 
   html body .stitch .lg\:items-end {
-    align-items: flex-end;
+    align-items: flex-end
   }
 
   html body .stitch .lg\:items-center {
-    align-items: center;
+    align-items: center
   }
 
   html body .stitch .lg\:border-b-0 {
-    border-bottom-width: 0px;
+    border-bottom-width: 0px
   }
 
   html body .stitch .lg\:border-l {
-    border-left-width: 1px;
+    border-left-width: 1px
   }
 
   html body .stitch .lg\:p-12 {
-    padding: 3rem;
+    padding: 3rem
   }
 
   html body .stitch .lg\:py-16 {
     padding-top: 4rem;
-    padding-bottom: 4rem;
+    padding-bottom: 4rem
   }
 
   html body .stitch .lg\:text-display-lg {
     font-size: 44px;
     line-height: 56px;
     letter-spacing: -0.5px;
-    font-weight: 700;
+    font-weight: 700
   }
 }
 html body .stitch-wrap {
