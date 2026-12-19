@@ -11,9 +11,12 @@ interface Props {
   address: string | null;
   lat: number | null;
   lng: number | null;
+  about: string | null;
+  city: string | null;
+  benefits: string[];
 }
 
-export function ContactForm({ phone, email, address, lat, lng }: Props) {
+export function ContactForm({ phone, email, address, lat, lng, about, city, benefits }: Props) {
   const t = useT();
   const [state, action, pending] = useActionState<ContactState, FormData>(saveContactAction, {});
   return (
@@ -43,6 +46,18 @@ export function ContactForm({ phone, email, address, lat, lng }: Props) {
           autoComplete="off"
           placeholder="hr@company.com"
         />
+      </div>
+      <div className="field">
+        <label htmlFor="c-city">{t('المدينة')}</label>
+        <input id="c-city" name="city" type="text" maxLength={60} defaultValue={city ?? ''} autoComplete="off" />
+      </div>
+      <div className="field wide-field">
+        <label htmlFor="c-about">{t('عن الشركة')}</label>
+        <textarea id="c-about" name="about" rows={5} maxLength={1500} defaultValue={about ?? ''} />
+      </div>
+      <div className="field wide-field">
+        <label htmlFor="c-benefits">{t('مزايا العمل (كل ميزة في سطر)')}</label>
+        <textarea id="c-benefits" name="benefits" rows={4} defaultValue={benefits.join('\n')} />
       </div>
       <div className="field wide-field">
         <label htmlFor="c-address">{t('عنوان الشركة')}</label>

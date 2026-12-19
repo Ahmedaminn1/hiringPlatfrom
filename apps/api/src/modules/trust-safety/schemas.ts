@@ -61,6 +61,9 @@ export const CompanyContactInput = z
     address: optionalText(300),
     lat: z.number().min(21.5).max(32).nullable().optional(),
     lng: z.number().min(24.5).max(37).nullable().optional(),
+    about: optionalText(1500),
+    city: optionalText(60),
+    benefits: z.array(z.string().trim().max(120)).max(10).optional(),
   })
   .strict()
   .refine((v) => (v.lat == null) === (v.lng == null), { message: 'lat and lng come together', path: ['lat'] });

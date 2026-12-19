@@ -23,11 +23,22 @@ export default async function ContactPage() {
       ) : (
         <>
           <p className="font-body text-body-md text-light-on-surface-variant">
-            {t('الموبايل والإيميل والعنوان والخريطة بيظهروا للناس على إعلانات وظايفك وصفحة شركتك. الوظايف السرية مابتظهرش فيها أي بيانات.')}
+            {t(
+              'نبذة الشركة والمزايا والموبايل والإيميل والعنوان والخريطة بيظهروا للناس على إعلانات وظايفك وصفحة شركتك. الوظايف السرية مابتظهرش فيها أي بيانات.',
+            )}
           </p>
           {c.can_edit ? (
             <section className="panel">
-              <ContactForm phone={c.phone} email={c.email} address={c.address} lat={c.lat} lng={c.lng} />
+              <ContactForm
+                phone={c.phone}
+                email={c.email}
+                address={c.address}
+                lat={c.lat}
+                lng={c.lng}
+                about={c.about}
+                city={c.city}
+                benefits={c.benefits}
+              />
             </section>
           ) : (
             <section className="panel">

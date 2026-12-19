@@ -12,18 +12,24 @@ interface ContactRow {
   address: string | null;
   lat: number | null;
   lng: number | null;
+  about: string | null;
+  city: string | null;
+  benefits: string[];
 }
 
 /** The contact row is reachable only through the functions of migration 045. */
 class ContactRepository extends BaseRepository {
   async mine(): Promise<ContactRow> {
     return (
-      (await this.maybeOne<ContactRow>('SELECT phone, email, address, lat, lng FROM app.my_company_contact()')) ?? {
+      (await this.maybeOne<ContactRow>('SELECT phone, email, address, lat, lng, about, city, benefits FROM app.my_company_contact()')) ?? {
         phone: null,
         email: null,
         address: null,
         lat: null,
         lng: null,
+        about: null,
+        city: null,
+        benefits: [],
       }
     );
   }
@@ -31,12 +37,15 @@ class ContactRepository extends BaseRepository {
     return (await this.scalar<string | null>('SELECT app.current_staff_role()::text AS v')) === 'company_owner';
   }
   set(i: CompanyContactInput): Promise<void> {
-    return this.exec('SELECT app.company_contact_set($1, $2, $3, $4, $5)', [
+    return this.exec('SELECT app.company_contact_set($1, $2, $3, $4, $5, $6, $7, $8::text[])', [
       i.phone ?? null,
       i.email ?? null,
       i.address ?? null,
       i.lat ?? null,
       i.lng ?? null,
+      i.about ?? null,
+      i.city ?? null,
+      i.benefits ?? [],
     ]);
   }
 }

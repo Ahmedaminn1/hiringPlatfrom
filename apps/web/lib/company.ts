@@ -275,11 +275,23 @@ export interface CompanyContact {
   address: string | null;
   lat: number | null;
   lng: number | null;
+  about: string | null;
+  city: string | null;
+  benefits: string[];
   can_edit: boolean;
 }
 export const getMyContact = (token: string) => call<CompanyContact>('/v1/employer/company/contact', { token });
 export const setMyContact = (
-  body: { phone: string; email: string; address: string; lat: number | null; lng: number | null },
+  body: {
+    phone: string;
+    email: string;
+    address: string;
+    lat: number | null;
+    lng: number | null;
+    about: string;
+    city: string;
+    benefits: string[];
+  },
   token: string,
 ) => call<{ saved: boolean }>('/v1/employer/company/contact', { method: 'PUT', token, body });
 export const getVerification = (token: string) => call<VerificationState>('/v1/employer/verification', { token });

@@ -35,7 +35,7 @@ const jobAlerts = {};
 const savedJobs = {}; // phone -> [job id], newest first
 const JOBS = {
   'synthetic-1': job(1, {
-    company_contact: { phone: '+20 100 123 4567', email: 'hr@example.test', address: 'المعادي، القاهرة', lat: null, lng: null },
+    company_contact: { phone: '+20 100 123 4567', email: 'hr@example.test', address: 'المعادي، القاهرة', lat: null, lng: null, about: 'شركة تجريبية للاختبارات.', city: 'القاهرة', benefits: ['تأمين صحي'] },
     title: 'مندوب مبيعات تجريبي',
     salary: { min: 8000, max: 10000, basis: 'net' },
     typical_response_days: 3,
@@ -1477,12 +1477,21 @@ createServer(async (req, res) => {
       if (req.method === 'PUT') {
         const b = await readBody(req);
         if (b.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(b.email)) return problem(res, 400, 'validation_error', 'الإيميل مش مظبوط.');
-        st.contact = { phone: b.phone || null, email: b.email || null, address: b.address || null, lat: b.lat ?? null, lng: b.lng ?? null };
+        st.contact = {
+          phone: b.phone || null,
+          email: b.email || null,
+          address: b.address || null,
+          lat: b.lat ?? null,
+          lng: b.lng ?? null,
+          about: b.about || null,
+          city: b.city || null,
+          benefits: b.benefits ?? [],
+        };
         return res.end('{"saved":true}');
       }
       return res.end(
         JSON.stringify({
-          ...(st.contact ?? { phone: null, email: null, address: null, lat: null, lng: null }),
+          ...(st.contact ?? { phone: null, email: null, address: null, lat: null, lng: null, about: null, city: null, benefits: [] }),
           can_edit: who !== 'recruiter',
         }),
       );
