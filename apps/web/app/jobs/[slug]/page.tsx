@@ -72,7 +72,7 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
   return (
     <main className="job-page">
       <p className="crumb">
-        <Link href="/jobs">{t('← كل الوظايف')}</Link>
+        <Link href="/jobs">{t('← كل الوظايف')}</Link> <span aria-hidden="true">/</span> <span>{job.title}</span>
       </p>
       <div className="job-layout">
         <div>
@@ -80,7 +80,9 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
             <div className="job-head">
               <CompanyAvatar jobId={job.id} name={job.company_name ?? t('شركة غير معلنة')} hasLogo={job.has_logo} />
               <div>
-                <h1>{job.title}</h1>
+                <h1>
+                  {job.title} <span className="status-chip">{t('متراجعة')}</span>
+                </h1>
                 <p className="company">
                   {job.company_name ? (
                     <Link href={`/jobs/${encodeURIComponent(job.slug)}/company`}>{job.company_name}</Link>
@@ -120,18 +122,7 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
                   </div>
                 </>
               ) : null}
-              {job.applicants !== undefined ? (
-                <>
-                  <div>
-                    <dt>{t('المتقدمين')}</dt>
-                    <dd>
-                      {job.applicants === 0
-                        ? t('كن أول المتقدمين')
-                        : t('{n} قدّموا على الوظيفة دي', { n: numberLabel(job.applicants, loc) })}
-                    </dd>
-                  </div>
-                </>
-              ) : null}
+
               {job.typical_response_days != null ? (
                 <>
                   <div>
@@ -174,6 +165,14 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
           ) : null}
         </div>
         <aside className="apply-box">
+          {job.applicants !== undefined ? (
+            <p className="apply-state">
+              <span>{t('حالة التقديم')}</span>
+              <strong>
+                {job.applicants === 0 ? t('كن أول المتقدمين') : t('{n} قدّموا على الوظيفة دي', { n: numberLabel(job.applicants, loc) })}
+              </strong>
+            </p>
+          ) : null}
           <Link className="button" href={`/jobs/${encodeURIComponent(job.slug)}/apply`}>
             {t('قدّم على الوظيفة')}
           </Link>

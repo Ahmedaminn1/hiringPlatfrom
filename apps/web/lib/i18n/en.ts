@@ -23,6 +23,8 @@ export const EN: Record<string, string> = {
   أو: 'or',
   'نوع الحساب': 'Account type',
   'رواتب السوق': 'Market salaries',
+  متراجعة: 'Reviewed',
+  'حالة التقديم': 'Application status',
   'طلبك بيعدّي بالمراحل دي': 'Your application goes through these stages',
   'بعد ما تقدّم، كل مرحلة بتظهرلك في طلباتي.': 'After you apply, each stage shows up in My applications.',
   'ادخل بكود على موبايلك': 'Sign in with a code on your phone',
