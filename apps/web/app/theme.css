@@ -2007,3 +2007,144 @@ html body .sh-tile-pay svg {
 html body .sh-bars i {
   background: var(--brand-soft);
 }
+
+/* ---------- home: category tiles, salary bars, employer block ---------- */
+html body .cat-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 1rem;
+  margin-block: 2rem 1rem;
+}
+html body .cat-tiles a {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+html body .cat-tiles a:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+html body .cat-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 10px;
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+html body .cat-tiles a.is-intern .cat-ico {
+  background: var(--mint);
+  color: var(--on-mint);
+}
+html body .mk-bar span {
+  display: block;
+  inline-size: 9rem;
+  block-size: 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+html body .mk-bar i {
+  display: block;
+  block-size: 100%;
+  border-radius: 999px;
+  background: var(--brand);
+}
+html body .market-scroll {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow-x: auto;
+}
+html body .cta-eyebrow {
+  display: block;
+  margin-block-end: 0.5rem;
+  color: var(--mint);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+html body .cta .button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+html body ul.latest li.card-job {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  grid-template-areas:
+    'logo title title'
+    'logo company company'
+    'chips chips chips'
+    'salary salary applicants';
+  gap: 0.15rem 1rem;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+}
+html body ul.latest li.card-job > :first-child {
+  grid-area: logo;
+}
+html body ul.latest li.card-job > h3 {
+  grid-area: title;
+  margin: 0;
+}
+html body ul.latest li.card-job > p.company {
+  grid-area: company;
+  margin: 0;
+}
+html body ul.latest li.card-job > p.chips {
+  grid-area: chips;
+  margin: 0.75rem 0;
+}
+html body ul.latest li.card-job > p.salary,
+html body ul.latest li.card-job > .applicants {
+  margin: 0;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid var(--line);
+}
+html body ul.latest li.card-job > p.salary {
+  grid-area: salary;
+  font-weight: 700;
+}
+html body ul.latest li.card-job > .applicants {
+  grid-area: applicants;
+  text-align: end;
+  color: var(--brand);
+  font-weight: 600;
+}
+html body section.cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 2rem;
+  text-align: start;
+}
+html body section.cta > .cta-eyebrow,
+html body section.cta > h2,
+html body section.cta > p {
+  flex: 1 1 100%;
+  max-inline-size: 38rem;
+  margin-block: 0;
+}
+html body section.cta > .button {
+  margin-inline-start: auto;
+}
+
+html body ul.latest li.card-job > p.salary {
+  white-space: normal;
+}
+html body ul.latest li.card-job > .applicants {
+  margin-inline-start: -1rem;
+  padding-inline-start: 1rem;
+}

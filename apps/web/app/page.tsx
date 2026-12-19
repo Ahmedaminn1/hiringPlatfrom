@@ -6,7 +6,7 @@ import { Applicants } from './applicants';
 import { ApiError, listPublicJobs, type PublicJob } from '../lib/api';
 import { CATEGORY_LABELS } from '../lib/job-form';
 import { getLangAndT } from '../lib/i18n/server';
-import { appStatusLabel, employmentLabel, numberLabel, workplaceLabel } from '../lib/labels';
+import { appStatusLabel, employmentLabel, numberLabel, salaryLabel, workplaceLabel } from '../lib/labels';
 
 export const dynamic = 'force-dynamic';
 
@@ -172,6 +172,31 @@ export default async function Home() {
         </aside>
       </section>
 
+      <section className="cat-tiles" aria-label={t('التخصصات')}>
+        {(
+          [
+            ['software_development', 'code', '/jobs?category=software_development'],
+            ['design', 'palette', '/jobs?category=design'],
+            ['marketing', 'campaign', '/jobs?category=marketing'],
+            ['accounting', 'account_balance', '/jobs?category=accounting'],
+            ['ai_automation', 'smart_toy', '/jobs?category=ai_automation'],
+          ] as const
+        ).map(([c, icon, href]) => (
+          <Link key={c} href={href}>
+            <span className="cat-ico">
+              <MIcon name={icon} size={22} />
+            </span>
+            {t(CATEGORY_LABELS[c] ?? c)}
+          </Link>
+        ))}
+        <Link href="/internships" className="is-intern">
+          <span className="cat-ico">
+            <MIcon name="school" size={22} />
+          </span>
+          {t('تدريب مدفوع')}
+        </Link>
+      </section>
+
       {jobs.length > 0 ? (
         <section aria-labelledby="latest">
           <h2 id="latest">{t('أحدث الوظايف')}</h2>
@@ -202,6 +227,7 @@ export default async function Home() {
                     <span key={i}>{x}</span>
                   ))}
                 </p>
+                {salaryLabel(job.salary, loc) ? <p className="salary">{salaryLabel(job.salary, loc)}</p> : null}
                 <Applicants n={job.applicants} />
               </li>
             ))}
@@ -221,6 +247,7 @@ export default async function Home() {
                 <th scope="col">{t('الوظيفة')}</th>
                 <th scope="col">{t('مبتدئ')}</th>
                 <th scope="col">{t('خبرة متوسطة')}</th>
+                <th scope="col">{t('المؤشر')}</th>
                 <th scope="col">{t('المصدر')}</th>
               </tr>
             </thead>
@@ -232,6 +259,11 @@ export default async function Home() {
                   </th>
                   <td>{range(r.junior)}</td>
                   <td>{range(r.mid)}</td>
+                  <td className="mk-bar">
+                    <span>
+                      <i style={{ inlineSize: `${Math.round(((r.mid[0] + r.mid[1]) / 2 / topMid) * 100)}%` }} />
+                    </span>
+                  </td>
                   <td>
                     <a href={r.source.href} target="_blank" rel="noopener noreferrer">
                       {r.source.name}
@@ -269,10 +301,11 @@ export default async function Home() {
       </ol>
 
       <section className="cta">
+        <span className="cta-eyebrow">{t('لأصحاب الأعمال والشركات')}</span>
         <h2>{t('بتوظّف؟ ابعتلنا احتياجك')}</h2>
         <p>{t('سيب بياناتك ونعمل لك حساب تنشر منه وظايفك.')}</p>
         <Link className="button" href="/companies/join">
-          {t('سجّل شركتك')}
+          {t('سجّل شركتك')} <MIcon name="arrow_back" size={20} />
         </Link>
       </section>
     </main>
