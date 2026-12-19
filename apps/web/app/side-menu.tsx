@@ -33,6 +33,10 @@ export async function SideMenu({
     <div className="shell">
       <nav className={`side ${tone}`} aria-label={t(label)}>
         <SideToggle openLabel={t('افتح القايمة')} closeLabel={t('اقفل القايمة')} />
+        <p className="side-brand">
+          <strong>Wuzzafny</strong>
+          <small>{t(tone === 'admin' ? 'لوحة الإدارة' : 'حساب الشركات')}</small>
+        </p>
         {header}
         {groups.map((g) => (
           <div key={g.title} className="side-group">

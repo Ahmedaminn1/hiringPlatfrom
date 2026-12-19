@@ -812,6 +812,8 @@ export const EN: Record<string, string> = {
   'إجمالي المتقدمين': 'Total applicants',
   إجراء: 'Action',
   'عرض الوظيفة': 'View job',
+  'لوحة الإدارة': 'Admin',
+  'حساب الشركات': 'Company account',
   'شركات موثّقة': 'Verified companies',
   'مسار الصفحة': 'Breadcrumb',
   التخصصات: 'Fields',
