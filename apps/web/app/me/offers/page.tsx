@@ -83,31 +83,53 @@ export default async function MyInbox({ searchParams }: { searchParams: Promise<
   const openOffers = offers.filter((o) => o.status === 'sent');
   const pastOffers = offers.filter((o) => o.status !== 'sent');
   return (
-    <main className="wide">
-      <h1>{t('عروضي ومقابلاتي')}</h1>
-      <p className="hint">
-        <Link href="/me/profile">{t('← ملفي')}</Link>
+    <main className="stitch flex-1 max-w-4xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-lg">
+      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('عروضي ومقابلاتي')}</h1>
+      <p>
+        <Link
+          className="inline-flex items-center min-h-[44px] font-label text-label-md text-light-primary hover:underline"
+          href="/me/profile"
+        >
+          {t('← ملفي')}
+        </Link>
       </p>
       {typeof sp.offer === 'string' ? (
-        <p className={sp.offer === 'problem' ? 'error' : 'notice'} role={sp.offer === 'problem' ? 'alert' : 'status'}>
+        <p
+          className={
+            sp.offer === 'problem' ? 'error' : 'rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md'
+          }
+          role={sp.offer === 'problem' ? 'alert' : 'status'}
+        >
           {t(OFFER_ANSWER[sp.offer] ?? OFFER_ANSWER.problem ?? '')}
         </p>
       ) : null}
-      <h2 id="offers" className="inbox-h">
+      <h2 id="offers" className="font-headline text-headline-md text-light-on-surface flex items-center gap-gutter-sm">
         {t('عروض الشغل')}
-        {openOffers.length > 0 ? <span className="acct-count">{openOffers.length}</span> : null}
+        {openOffers.length > 0 ? (
+          <span className="px-2.5 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+            {openOffers.length}
+          </span>
+        ) : null}
       </h2>
       {openOffers.length === 0 ? (
-        <p className="inbox-empty">{t('لسه مفيش عروض مستنية ردّك. لما شركة تبعتلك عرض هيظهر هنا وتقبله أو تعتذر عنه.')}</p>
+        <p className="rounded-lg border border-light-outline-variant p-gutter-lg text-light-on-surface-variant">
+          {t('لسه مفيش عروض مستنية ردّك. لما شركة تبعتلك عرض هيظهر هنا وتقبله أو تعتذر عنه.')}
+        </p>
       ) : null}
       {openOffers.map((o) => (
-        <section key={o.id} className="panel decision" aria-labelledby={`offer-${o.id}`}>
-          <p className="kicker">
+        <section
+          key={o.id}
+          className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md border-light-primary"
+          aria-labelledby={`offer-${o.id}`}
+        >
+          <p className="font-label text-label-md text-light-secondary">
             {t('عرض شغل')}
             {o.expires_at ? ` · ${t('ينتهي {date}', { date: dateLabel(o.expires_at, loc) ?? '' })}` : ''}
           </p>
-          <h2 id={`offer-${o.id}`}>{o.title}</h2>
-          <ul className="terms">
+          <h2 id={`offer-${o.id}`} className="font-headline text-headline-md text-light-on-surface">
+            {o.title}
+          </h2>
+          <ul className="flex flex-col gap-1 font-body text-body-md text-light-on-surface">
             <li>{o.company_name}</li>
             <li>{t('البداية: {date}', { date: dateLabel(o.start_date, loc) ?? '' })}</li>
             <li>
@@ -121,7 +143,9 @@ export default async function MyInbox({ searchParams }: { searchParams: Promise<
             <li>{o.probation_months ? `فترة تجربة ${numberLabel(o.probation_months, loc)} شهور` : t('من غير فترة تجربة')}</li>
             {o.benefits_text ? <li>{o.benefits_text}</li> : null}
           </ul>
-          <p className="hint">{t('خطاب العرض مش عقد عمل. العقد الرسمي بيتعمل مع الشركة.')}</p>
+          <p className="font-label text-label-sm text-light-on-surface-variant">
+            {t('خطاب العرض مش عقد عمل. العقد الرسمي بيتعمل مع الشركة.')}
+          </p>
           <form action={myOfferAction} className="form">
             <input type="hidden" name="offer" value={o.id} />
             <input type="hidden" name="answer" value="accept" />
@@ -129,8 +153,10 @@ export default async function MyInbox({ searchParams }: { searchParams: Promise<
               {t('أقبل العرض')}
             </button>
           </form>
-          <details className="withdraw">
-            <summary>{t('أعتذر عن العرض')}</summary>
+          <details className="border-t border-light-outline-variant pt-gutter-sm">
+            <summary className="cursor-pointer min-h-[44px] inline-flex items-center font-label text-label-md text-light-primary">
+              {t('أعتذر عن العرض')}
+            </summary>
             <form action={myOfferAction} className="form">
               <input type="hidden" name="offer" value={o.id} />
               <input type="hidden" name="answer" value="decline" />
@@ -151,42 +177,60 @@ export default async function MyInbox({ searchParams }: { searchParams: Promise<
         </section>
       ))}
       {pastOffers.length > 0 ? (
-        <section className="panel" aria-labelledby="past-offers">
-          <h2 id="past-offers">{t('عروض سابقة')}</h2>
-          <ul className="rows">
+        <section
+          className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
+          aria-labelledby="past-offers"
+        >
+          <h2 id="past-offers" className="font-headline text-headline-md text-light-on-surface">
+            {t('عروض سابقة')}
+          </h2>
+          <ul className="flex flex-col divide-y divide-light-outline-variant">
             {pastOffers.map((o) => (
-              <li key={o.id}>
-                <h3>{o.title}</h3>
-                <p className="hint">{o.company_name}</p>
-                <p className="status">{t(OFFER_STATUS[o.status] ?? o.status)}</p>
+              <li key={o.id} className="py-3 flex flex-col gap-1">
+                <h3 className="font-title text-title-md text-light-on-surface">{o.title}</h3>
+                <p className="text-body-md text-light-on-surface-variant">{o.company_name}</p>
+                <p className="font-label text-label-sm text-light-secondary">{t(OFFER_STATUS[o.status] ?? o.status)}</p>
               </li>
             ))}
           </ul>
         </section>
       ) : null}
       {typeof sp.iv === 'string' ? (
-        <p className={IV_OK.has(sp.iv) ? 'notice' : 'error'} role={IV_OK.has(sp.iv) ? 'status' : 'alert'}>
+        <p
+          className={IV_OK.has(sp.iv) ? 'rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md' : 'error'}
+          role={IV_OK.has(sp.iv) ? 'status' : 'alert'}
+        >
           {t(IV_ANSWER[sp.iv] ?? IV_ANSWER.problem ?? '')}
         </p>
       ) : null}
-      <h2 id="interviews" className="inbox-h">
+      <h2 id="interviews" className="font-headline text-headline-md text-light-on-surface flex items-center gap-gutter-sm">
         {t('المقابلات')}
         {openInterviews.length + openAbsences.length > 0 ? (
-          <span className="acct-count">{openInterviews.length + openAbsences.length}</span>
+          <span className="px-2.5 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+            {openInterviews.length + openAbsences.length}
+          </span>
         ) : null}
       </h2>
       {openInterviews.length + openAbsences.length === 0 ? (
-        <p className="inbox-empty">{t('لسه مفيش مقابلات مستنية ردّك. لما شركة تقترح مواعيد هتظهر هنا وتختار منها.')}</p>
+        <p className="rounded-lg border border-light-outline-variant p-gutter-lg text-light-on-surface-variant">
+          {t('لسه مفيش مقابلات مستنية ردّك. لما شركة تقترح مواعيد هتظهر هنا وتختار منها.')}
+        </p>
       ) : null}
       {openInterviews.map((iv) => {
         const choosing = iv.status === 'proposed' || iv.status === 'reschedule_requested';
         return (
-          <section key={iv.id} className="panel decision" aria-labelledby={`iv-${iv.id}`}>
-            <p className="kicker">
+          <section
+            key={iv.id}
+            className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md border-light-primary"
+            aria-labelledby={`iv-${iv.id}`}
+          >
+            <p className="font-label text-label-md text-light-secondary">
               {t('مقابلة')} · {t(candidateInterviewStatusLabel(iv.status))}
             </p>
-            <h2 id={`iv-${iv.id}`}>{t('مقابلة: {title}', { title: iv.job_title })}</h2>
-            <p className="company">{iv.company_name}</p>
+            <h2 id={`iv-${iv.id}`} className="font-headline text-headline-md text-light-on-surface">
+              {t('مقابلة: {title}', { title: iv.job_title })}
+            </h2>
+            <p className="font-body text-body-md text-light-on-surface-variant">{iv.company_name}</p>
             <dl className="facts-list">
               <InterviewDetails iv={iv} t={t} />
               {iv.status === 'confirmed' && iv.scheduled ? (
@@ -205,7 +249,9 @@ export default async function MyInbox({ searchParams }: { searchParams: Promise<
             {choosing ? (
               <>
                 {iv.status === 'reschedule_requested' ? (
-                  <p className="hint">{t('طلبت ميعاد تاني والشركة اتبلّغت. لسه تقدر تختار واحد من المواعيد دي.')}</p>
+                  <p className="font-label text-label-sm text-light-on-surface-variant">
+                    {t('طلبت ميعاد تاني والشركة اتبلّغت. لسه تقدر تختار واحد من المواعيد دي.')}
+                  </p>
                 ) : null}
                 <form action={myInterviewAction} className="form" noValidate>
                   <input type="hidden" name="interview" value={iv.id} />
@@ -225,8 +271,10 @@ export default async function MyInbox({ searchParams }: { searchParams: Promise<
                   </button>
                 </form>
                 {iv.status === 'proposed' ? (
-                  <details className="withdraw">
-                    <summary>{t('الميعاد مش مناسب')}</summary>
+                  <details className="border-t border-light-outline-variant pt-gutter-sm">
+                    <summary className="cursor-pointer min-h-[44px] inline-flex items-center font-label text-label-md text-light-primary">
+                      {t('الميعاد مش مناسب')}
+                    </summary>
                     <form action={myInterviewAction} className="form" noValidate>
                       <input type="hidden" name="interview" value={iv.id} />
                       <input type="hidden" name="kind" value="reschedule" />
@@ -241,8 +289,10 @@ export default async function MyInbox({ searchParams }: { searchParams: Promise<
               </>
             ) : null}
             {choosing || iv.can_apologize ? (
-              <details className="withdraw">
-                <summary>{t('مش هقدر أحضر')}</summary>
+              <details className="border-t border-light-outline-variant pt-gutter-sm">
+                <summary className="cursor-pointer min-h-[44px] inline-flex items-center font-label text-label-md text-light-primary">
+                  {t('مش هقدر أحضر')}
+                </summary>
                 <form action={myInterviewAction} className="form" noValidate>
                   <input type="hidden" name="interview" value={iv.id} />
                   <input type="hidden" name="kind" value="decline" />
@@ -259,12 +309,18 @@ export default async function MyInbox({ searchParams }: { searchParams: Promise<
         );
       })}
       {openAbsences.map((a) => (
-        <section key={a.id} className="panel decision" aria-labelledby={`ab-${a.id}`}>
-          <h2 id={`ab-${a.id}`}>{t('الشركة سجلت إنك ماحضرتش المقابلة')}</h2>
-          <p className="company">
+        <section
+          key={a.id}
+          className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md border-light-primary"
+          aria-labelledby={`ab-${a.id}`}
+        >
+          <h2 id={`ab-${a.id}`} className="font-headline text-headline-md text-light-on-surface">
+            {t('الشركة سجلت إنك ماحضرتش المقابلة')}
+          </h2>
+          <p className="font-body text-body-md text-light-on-surface-variant">
             {a.job_title} — {a.company_name}
           </p>
-          <p className="hint">
+          <p className="font-label text-label-sm text-light-on-surface-variant">
             {t('ردّك مش هيأثر على حصة التقديم.')}
             {a.response_due_at ? ` ${t('آخر ميعاد للرد: {date}', { date: candidateDateTimeLabel(a.response_due_at, loc) ?? '' })}` : ''}
           </p>
@@ -289,14 +345,19 @@ export default async function MyInbox({ searchParams }: { searchParams: Promise<
         </section>
       ))}
       {pastInterviews.length > 0 ? (
-        <section className="panel" aria-labelledby="past-interviews">
-          <h2 id="past-interviews">{t('مقابلات سابقة')}</h2>
-          <ul className="rows">
+        <section
+          className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
+          aria-labelledby="past-interviews"
+        >
+          <h2 id="past-interviews" className="font-headline text-headline-md text-light-on-surface">
+            {t('مقابلات سابقة')}
+          </h2>
+          <ul className="flex flex-col divide-y divide-light-outline-variant">
             {pastInterviews.map((iv) => (
-              <li key={iv.id}>
-                <h3>{iv.job_title}</h3>
-                <p className="hint">{iv.company_name}</p>
-                <p className="status">{t(candidateInterviewStatusLabel(iv.status))}</p>
+              <li key={iv.id} className="py-3 flex flex-col gap-1">
+                <h3 className="font-title text-title-md text-light-on-surface">{iv.job_title}</h3>
+                <p className="text-body-md text-light-on-surface-variant">{iv.company_name}</p>
+                <p className="font-label text-label-sm text-light-secondary">{t(candidateInterviewStatusLabel(iv.status))}</p>
               </li>
             ))}
           </ul>
