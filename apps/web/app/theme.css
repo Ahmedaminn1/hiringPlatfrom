@@ -1,34 +1,37 @@
 /*
  * Wuzzafny identity, one token layer and the components built on it. Loaded after design.css, so it replaces its look:
- * a calm neutral page, white work surfaces with a hairline border, one petrol brand colour, one copper accent used sparingly.
- * No gradients, no shadows that float, no coloured card edges. Hierarchy comes from type size, weight, spacing and rules.
+ * a light neutral page, white work surfaces with a hairline border, one deep teal-green brand colour with a mint tag colour,
+ * one copper accent used sparingly. No gradients, no shadows that float, no coloured card edges. Hierarchy comes from type size, weight, spacing and rules.
  */
 
 :root:root {
   color-scheme: light;
-  --bg: #f3f2ef;
+  --bg: #f8f9fa;
   --surface: #ffffff;
-  --surface-2: #f6f5f2;
-  --ink: #1b2328;
-  --muted: #5b6770;
-  --line: #e1ded8;
-  --field: #b9b5ad;
-  --brand: #0e5f73;
-  --brand-dark: #0a4a5b;
-  --brand-soft: #e6f0f3;
+  --surface-2: #f1f4f3;
+  --ink: #191c1d;
+  --muted: #586260;
+  --line: #e1e7e5;
+  --field: #bcc7c4;
+  --brand: #0b4a47;
+  --brand-dark: #063836;
+  --brand-soft: #e1f0ec;
+  --mint: #7be3bd;
+  --on-mint: #054a35;
+  --grad-brand: var(--brand);
   --on-brand: #ffffff;
   --accent: #b8741a;
   --accent-soft: #f8eddc;
   --danger: #b3261e;
   --danger-soft: #fbe9e7;
   --warn-soft: #f8eddc;
-  --focus: #0e5f73;
+  --focus: #0b4a47;
   --hero-a: var(--surface);
   --hero-b: var(--surface);
   --header-bg: #ffffff;
   --shadow: none;
   --shadow-up: 0 6px 18px rgb(27 35 40 / 0.1);
-  --radius: 8px;
+  --radius: 12px;
 }
 html:root[data-theme='dark'] {
   color-scheme: dark;
@@ -39,16 +42,18 @@ html:root[data-theme='dark'] {
   --muted: #9aa7b0;
   --line: #313a41;
   --field: #4a555d;
-  --brand: #5cc0d8;
-  --brand-dark: #8fd5e6;
-  --brand-soft: #1a3640;
-  --on-brand: #0b2530;
+  --brand: #5fd0ae;
+  --brand-dark: #8fe3c8;
+  --brand-soft: #16342e;
+  --mint: #5fd0ae;
+  --on-mint: #06261d;
+  --on-brand: #06261d;
   --accent: #e0a14d;
   --accent-soft: #3a2d17;
   --danger: #ff9a92;
   --danger-soft: #3a1d1b;
   --warn-soft: #3a2d17;
-  --focus: #8fd5e6;
+  --focus: #8fe3c8;
   --hero-a: var(--surface);
   --hero-b: var(--surface);
   --header-bg: #1c2227;
@@ -606,8 +611,8 @@ html body .profile-head-text p {
 html body .status-chip {
   display: inline-block;
   padding: 0.2rem 0.65rem;
-  background: var(--brand-soft);
-  color: var(--brand-dark);
+  background: var(--mint);
+  color: var(--on-mint);
   border-radius: 6px;
   font-size: 0.875rem;
   font-weight: 600;
