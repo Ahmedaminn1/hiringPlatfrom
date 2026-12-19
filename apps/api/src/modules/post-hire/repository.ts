@@ -4,7 +4,8 @@ import type { ExternalEmployee, OfferInput } from './schemas.js';
 // The columns migration 002 lets the application read: never the token hash.
 const OFFER = `id, application_id, title, to_char(start_date, 'YYYY-MM-DD') AS start_date, salary_amount::float8 AS salary_amount,
   salary_basis::text AS salary_basis, commission_text, schedule_text, probation_months, manager_staff_id, benefits_text,
-  targets_text, status::text AS status, sent_at, expires_at, responded_at, decline_reason, created_at`;
+  targets_text, city, workplace::text AS workplace, status::text AS status, sent_at, expires_at, responded_at, decline_reason,
+  created_at`;
 
 export interface OfferRow {
   id: string;
@@ -24,6 +25,8 @@ export interface OfferRow {
   expires_at: Date | string | null;
   responded_at: Date | string | null;
   decline_reason: string | null;
+  city: string | null;
+  workplace: string | null;
   created_at: Date | string;
 }
 
@@ -38,6 +41,8 @@ const offerValues = (i: OfferInput) => [
   i.manager_staff_id ?? null,
   i.benefits_text || null,
   i.targets_text || null,
+  i.city || null,
+  i.workplace ?? null,
 ];
 
 const EMPLOYEE = `e.id, e.full_name, e.job_title, e.source::text AS source, e.status::text AS status,
@@ -80,8 +85,9 @@ export class PostHireRepository extends BaseRepository {
   createOffer(applicationId: string, i: OfferInput): Promise<OfferRow> {
     return this.one<OfferRow>(
       `INSERT INTO app.offer_letters(company_id, application_id, title, start_date, salary_amount, salary_basis, commission_text,
-              schedule_text, probation_months, manager_staff_id, benefits_text, targets_text, created_by)
-       VALUES (app.current_company(), $1, $2, $3, $4, $5::app.salary_basis, $6, $7, $8, $9, $10, $11, app.current_user_id())
+              schedule_text, probation_months, manager_staff_id, benefits_text, targets_text, city, workplace, created_by)
+       VALUES (app.current_company(), $1, $2, $3, $4, $5::app.salary_basis, $6, $7, $8, $9, $10, $11, $12, $13::app.workplace_type,
+               app.current_user_id())
        RETURNING ${OFFER}`,
       [applicationId, ...offerValues(i)],
       'internal_error',
@@ -102,7 +108,7 @@ export class PostHireRepository extends BaseRepository {
     return this.one<OfferRow>(
       `UPDATE app.offer_letters SET title = $2, start_date = $3, salary_amount = $4, salary_basis = $5::app.salary_basis,
               commission_text = $6, schedule_text = $7, probation_months = $8, manager_staff_id = $9, benefits_text = $10,
-              targets_text = $11
+              targets_text = $11, city = $12, workplace = $13::app.workplace_type
         WHERE id = $1 AND status = 'draft'
         RETURNING ${OFFER}`,
       [id, ...offerValues(i)],
@@ -152,9 +158,20 @@ export class PostHireRepository extends BaseRepository {
     >(
       `SELECT id, application_id, company_name, title, to_char(start_date, 'YYYY-MM-DD') AS start_date,
               salary_amount::float8 AS salary_amount, salary_basis::text AS salary_basis, commission_text, schedule_text,
-              probation_months, benefits_text, expires_at, sent_at, status::text AS status
+              probation_months, benefits_text, expires_at, sent_at, status::text AS status, city, workplace::text AS workplace
          FROM app.my_offers()`,
     );
+  }
+
+  /** A question or change request from the candidate on an offer that is still open. */
+  askMine(id: string, body: string): Promise<string> {
+    return this.scalar<string>('SELECT app.ask_my_offer($1, $2) AS v', [id, body]);
+  }
+
+  questionsOf(offerId: string): Promise<{ id: string; body: string; created_at: Date | string }[]> {
+    return this.many('SELECT id, body, created_at FROM app.offer_questions WHERE offer_id = $1 ORDER BY created_at DESC LIMIT 20', [
+      offerId,
+    ]);
   }
 
   /** Answer one of the candidate's own offers; the function checks it is theirs. */

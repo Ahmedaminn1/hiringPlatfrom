@@ -40,6 +40,8 @@ export async function offerAction(_prev: OfferState, form: FormData): Promise<Of
     schedule_text,
     probation_months: Number(text('probation_months') || 3),
     ...optional,
+    ...(text('city') ? { city: text('city') } : {}),
+    ...(['onsite', 'remote', 'hybrid'].includes(text('workplace')) ? { workplace: text('workplace') as OfferInput['workplace'] } : {}),
   };
   const send = form.get('intent') === 'send';
   let outcome = 'saved=1';

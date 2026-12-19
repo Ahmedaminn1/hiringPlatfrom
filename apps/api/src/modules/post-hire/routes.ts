@@ -5,7 +5,7 @@ import { StaffAccess } from '../../shared/staff-access.js';
 import type { Ctx, Router } from '../../types.js';
 import { AuditLog } from '../platform/index.js';
 import { PostHireRepository, type EmployeeRow, type OfferRow } from './repository.js';
-import { EmployeesQuery, ExternalEmployee, OfferInput, OfferResponse, SendInput } from './schemas.js';
+import { EmployeesQuery, ExternalEmployee, OfferInput, OfferQuestionInput, OfferResponse, SendInput } from './schemas.js';
 
 const iso = (v: Date | string | null) => (v === null ? null : new Date(v).toISOString());
 const offerView = (o: OfferRow) => ({
@@ -81,6 +81,15 @@ export function registerPostHireRoutes(app: Router, { db }: ModuleDeps): void {
     return c.json(offerView(await asStaff(c, [...HIRING], (repo) => repo.offer(id))));
   });
 
+  app.get('/employer/offers/:id/questions', async (c) => {
+    const id = idParam(c);
+    const rows = await asStaff(c, [...HIRING], async (repo) => {
+      await repo.offer(id); // 404 before the list
+      return repo.questionsOf(id);
+    });
+    return c.json(rows.map((q) => ({ ...q, created_at: iso(q.created_at) })));
+  });
+
   app.patch('/employer/offers/:id', async (c) => {
     const id = idParam(c);
     const input = await readBody(c, OfferInput);
@@ -122,6 +131,14 @@ export function registerPostHireRoutes(app: Router, { db }: ModuleDeps): void {
     const claims = requireActor(c, 'candidate');
     const rows = await withSession(db, claims, (tx) => new PostHireRepository(tx).myOffers());
     return c.json(rows.map((o) => ({ ...o, expires_at: iso(o.expires_at), sent_at: iso(o.sent_at) })));
+  });
+
+  app.post('/me/offers/:id/question', async (c) => {
+    const claims = requireActor(c, 'candidate');
+    const id = idParam(c);
+    const input = await readBody(c, OfferQuestionInput);
+    await withSession(db, claims, (tx) => new PostHireRepository(tx).askMine(id, input.body));
+    return c.body(null, 204);
   });
 
   app.post('/me/offers/:id/respond', async (c) => {

@@ -2,9 +2,9 @@ import Link from 'next/link';
 import { InboxNav } from '../inbox-nav';
 import { ApiError } from '../../../lib/api';
 import { unwrapForPage } from '../../../lib/candidate';
-import { dateLabel, numberLabel } from '../../../lib/labels';
+import { dateLabel, numberLabel, workplaceLabel } from '../../../lib/labels';
 import { DECLINE_REASONS, listMyOffers, type MyOffer } from '../../../lib/post-hire';
-import { myOfferAction } from '../profile/offer-actions';
+import { askOfferAction, myOfferAction } from '../profile/offer-actions';
 import { getProfile } from '../../../lib/profile';
 import { requireAccessToken } from '../../../lib/session';
 import { msg } from '../../../lib/i18n/lang';
@@ -24,6 +24,8 @@ const OFFER_ANSWER: Record<string, string> = {
   accepted: msg('قبلت العرض. مبروك! الشركة هتتواصل معاك بخطوات الاستلام.'),
   declined: msg('سجّلنا اعتذارك عن العرض.'),
   expired: msg('العرض ده انتهى. كلّم الشركة لو لسه مهتم.'),
+  asked: msg('بعتنا سؤالك للشركة. هتشوفه وترد عليك.'),
+  question_invalid: msg('اكتب سؤالك في سطر أو اتنين (من 3 لـ 500 حرف).'),
   problem: msg('مقدرناش نسجّل ردك. جرّب تاني.'),
 };
 const OFFER_STATUS: Record<string, string> = {
@@ -81,9 +83,11 @@ export default async function MyInbox({ searchParams }: { searchParams: Promise<
       {typeof sp.offer === 'string' ? (
         <p
           className={
-            sp.offer === 'problem' ? 'error' : 'rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md'
+            sp.offer === 'problem' || sp.offer === 'question_invalid'
+              ? 'error'
+              : 'rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md'
           }
-          role={sp.offer === 'problem' ? 'alert' : 'status'}
+          role={sp.offer === 'problem' || sp.offer === 'question_invalid' ? 'alert' : 'status'}
         >
           {t(OFFER_ANSWER[sp.offer] ?? OFFER_ANSWER.problem ?? '')}
         </p>
@@ -130,7 +134,15 @@ export default async function MyInbox({ searchParams }: { searchParams: Promise<
                   </span>
                 </div>
                 <p className="font-body text-body-md text-light-on-surface-variant">
-                  {o.company_name} • {t('البداية: {date}', { date: dateLabel(o.start_date, loc) ?? '' })}
+                  {[
+                    o.company_name,
+                    o.city && o.workplace
+                      ? `${o.city} (${t(workplaceLabel(o.workplace))})`
+                      : (o.city ?? (o.workplace ? t(workplaceLabel(o.workplace)) : null)),
+                  ]
+                    .filter(Boolean)
+                    .join(' • ')}{' '}
+                  • {t('البداية: {date}', { date: dateLabel(o.start_date, loc) ?? '' })}
                 </p>
               </div>
             </div>
@@ -179,6 +191,19 @@ export default async function MyInbox({ searchParams }: { searchParams: Promise<
               {t('أقبل العرض')}
             </button>
           </form>
+          <details className="border-t border-light-outline-variant pt-gutter-sm">
+            <summary className="cursor-pointer min-h-[44px] inline-flex items-center font-label text-label-md text-light-primary">
+              {t('طلب تعديل أو استفسار')}
+            </summary>
+            <form action={askOfferAction} className="form">
+              <input type="hidden" name="offer" value={o.id} />
+              <label htmlFor={`q-${o.id}`}>{t('سؤالك أو التعديل اللي عايزه')}</label>
+              <textarea id={`q-${o.id}`} name="question" rows={3} minLength={3} maxLength={500} required />
+              <button className="button secondary" type="submit">
+                {t('ابعت للشركة')}
+              </button>
+            </form>
+          </details>
           <details className="border-t border-light-outline-variant pt-gutter-sm">
             <summary className="cursor-pointer min-h-[44px] inline-flex items-center font-label text-label-md text-light-primary">
               {t('أعتذر عن العرض')}

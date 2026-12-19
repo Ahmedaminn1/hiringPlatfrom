@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ApiError } from '../../../../../lib/api';
 import { getApplicationForCompany, unwrapForCompanyPage } from '../../../../../lib/company';
-import { dateLabel, numberLabel } from '../../../../../lib/labels';
-import { BASIS, listOffers, type Offer } from '../../../../../lib/post-hire';
+import { dateLabel, numberLabel, workplaceLabel } from '../../../../../lib/labels';
+import { BASIS, listOfferQuestions, listOffers, type Offer } from '../../../../../lib/post-hire';
 import { requireStaffToken } from '../../../../../lib/staff-session';
 import { withdrawOfferAction } from './actions';
 import { OfferForm } from './offer-form';
@@ -51,6 +51,8 @@ export default async function OfferPage({
   // One offer is open at a time; a closed one leaves room for a new one.
   const open = offers?.find((o) => ['draft', 'sent', 'accepted'].includes(o.status)) ?? null;
   const past = offers?.filter((o) => o !== open) ?? [];
+  const questionsResult = open && open.status === 'sent' ? await listOfferQuestions(open.id, token).catch(() => null) : null;
+  const questions = questionsResult?.ok ? questionsResult.data : [];
 
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
@@ -103,11 +105,33 @@ export default async function OfferPage({
                 basis: t(BASIS[open.salary_basis] ?? ''),
               })}
             </li>
+            {open.city || open.workplace ? (
+              <li>
+                {t('المكان: {text}', {
+                  text: [open.city, open.workplace ? t(workplaceLabel(open.workplace)) : null].filter(Boolean).join(' • '),
+                })}
+              </li>
+            ) : null}
             <li>{t('المواعيد: {text}', { text: open.schedule_text })}</li>
             {open.status === 'sent' && open.expires_at ? (
               <li>{t('العرض سارٍ لحد {date}', { date: dateLabel(open.expires_at, loc) ?? '' })}</li>
             ) : null}
           </ul>
+          {questions.length ? (
+            <section aria-labelledby="questions-h" className="flex flex-col gap-gutter-sm">
+              <h3 id="questions-h" className="font-title text-title-md text-light-on-surface">
+                {t('أسئلة المرشح على العرض')}
+              </h3>
+              <ul className="flex flex-col divide-y divide-light-outline-variant">
+                {questions.map((q) => (
+                  <li key={q.id} className="py-3">
+                    <p>{q.body}</p>
+                    <p className="font-label text-label-sm text-light-on-surface-variant">{dateLabel(q.created_at, loc)}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
           {open.status === 'sent' ? (
             <details className="withdraw">
               <summary>{t('سحب العرض')}</summary>

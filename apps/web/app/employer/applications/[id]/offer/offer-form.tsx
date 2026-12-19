@@ -19,6 +19,8 @@ export function OfferForm({ applicationId, name, draft }: { applicationId: strin
     probation_months: String(draft?.probation_months ?? 3),
     benefits_text: draft?.benefits_text ?? '',
     targets_text: draft?.targets_text ?? '',
+    city: draft?.city ?? '',
+    workplace: draft?.workplace ?? '',
     expiry_days: '3',
   });
   const field = (k: keyof typeof v) => ({
@@ -58,6 +60,19 @@ export function OfferForm({ applicationId, name, draft }: { applicationId: strin
             <select {...field('salary_basis')}>
               <option value="net">{t('صافي')}</option>
               <option value="gross">{t('إجمالي')}</option>
+            </select>
+          </div>
+          <div>
+            <label htmlFor="city">{t('مدينة الشغل')}</label>
+            <input {...field('city')} type="text" maxLength={80} />
+          </div>
+          <div>
+            <label htmlFor="workplace">{t('نظام الحضور')}</label>
+            <select {...field('workplace')}>
+              <option value="">{t('اختار')}</option>
+              <option value="onsite">{t('من مقر الشركة')}</option>
+              <option value="hybrid">{t('هجين')}</option>
+              <option value="remote">{t('عن بُعد')}</option>
             </select>
           </div>
           <div>

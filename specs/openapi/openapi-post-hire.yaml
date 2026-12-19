@@ -70,6 +70,28 @@ paths:
         '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Offer' } } } }
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { description: العرض اتبعت ومايتعدلش }
+  /employer/offers/{id}/questions:
+    get:
+      tags: [employer-h90]
+      operationId: listOfferQuestions
+      description: أسئلة وطلبات التعديل اللي المرشح بعتها على العرض (آخر 20).
+      x-roles: [company_owner, recruiter]
+      parameters: [ $ref: '#/components/parameters/Id' ]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required: [id, body, created_at]
+                  properties:
+                    id: { type: string, format: uuid }
+                    body: { type: string }
+                    created_at: { type: string, format: date-time }
+        '404': { $ref: '#/components/responses/NotFound' }
   /employer/offers/{id}/send:
     post:
       tags: [employer-h90]
@@ -127,6 +149,26 @@ paths:
       description: عروض المرشح اللي داخل (اتبعتت أو اتردّ عليها، مش المسودات). بتظهر في ملفه، من غير رسالة.
       responses:
         '200': { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/MyOffer' } } } } }
+  /me/offers/{id}/question:
+    post:
+      tags: [candidate-h90]
+      operationId: askAboutMyOffer
+      x-roles: [candidate]
+      description: سؤال أو طلب تعديل على عرض لسه مفتوح. الشركة بتشوفه في صفحة العرض.
+      parameters: [ $ref: '#/components/parameters/Id' ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [body]
+              properties:
+                body: { type: string, minLength: 3, maxLength: 500 }
+      responses:
+        '204': { description: اتسجّل }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { description: العرض اتقفل قبل كده }
   /me/offers/{id}/respond:
     post:
       tags: [candidate-h90]
@@ -514,6 +556,8 @@ components:
         manager_staff_id: { type: [string, 'null'], format: uuid }
         benefits_text: { type: [string, 'null'] }
         targets_text: { type: [string, 'null'], description: أهداف أول 3 شهور — بتتقاس في قرار التجربة }
+        city: { type: [string, 'null'], maxLength: 80, description: مدينة الشغل }
+        workplace: { type: [string, 'null'], enum: [onsite, remote, hybrid, null] }
     Offer:
       allOf:
         - $ref: '#/components/schemas/OfferInput'
@@ -547,6 +591,8 @@ components:
         expires_at: { type: [string, 'null'], format: date-time }
         sent_at: { type: [string, 'null'], format: date-time }
         status: { $ref: '#/components/schemas/OfferStatus' }
+        city: { type: [string, 'null'] }
+        workplace: { type: [string, 'null'], enum: [onsite, remote, hybrid, null] }
     OfferForCandidate:
       type: object
       required: [company_name, title, start_date, salary_amount, salary_basis, schedule_text, probation_months, status, expires_at]

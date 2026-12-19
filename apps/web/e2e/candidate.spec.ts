@@ -278,6 +278,14 @@ test('an offer from a company shows in the profile, and the candidate answers it
   await expect(page.getByRole('heading', { name: 'عروض سابقة' })).toBeVisible();
 });
 
+test('the candidate sends a question on an open offer and gets the confirmation', async ({ page }) => {
+  await signIn(page, `01097000${digits(3)}`, '/me/offers');
+  await page.getByText('طلب تعديل أو استفسار').click();
+  await page.getByLabel('سؤالك أو التعديل اللي عايزه').fill('ممكن نأجل البداية أسبوع؟');
+  await page.getByRole('button', { name: 'ابعت للشركة' }).click();
+  await expect(page.getByRole('status')).toContainText('بعتنا سؤالك للشركة');
+});
+
 test('an interview proposal shows in the profile: the candidate picks a time there, and can still decline', async ({ page }) => {
   await signIn(page, `01096000${digits(3)}`, '/me/interviews');
   await expect(page.getByRole('heading', { name: 'مقابلة: مندوب مبيعات تجريبي' })).toBeVisible();
