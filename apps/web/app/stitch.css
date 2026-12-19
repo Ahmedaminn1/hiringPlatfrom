@@ -5820,3 +5820,20 @@ html body .stitch nav[aria-label] a[aria-current='page'].bg-light-secondary-cont
   background: #e1e3e2;
   color: #004549;
 }
+
+html body .side .side-brand {
+  display: none;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 10px;
+}
+@media (min-width: 64rem) {
+  html body .side .side-brand {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+  }
+  html body .side .side-brand svg {
+    grid-row: span 2;
+  }
+}

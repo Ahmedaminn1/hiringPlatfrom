@@ -718,6 +718,7 @@ export const EN: Record<string, string> = {
   'ابعت الإرجاع': 'Send the return',
   'الشغل اليومي': 'Daily work',
   'نظرة عامة': 'Overview',
+  'مراجعة الوظايف والشركات الجديدة قبل النشر': 'Review new jobs and companies before they go live',
   البلاغات: 'Reports',
   'مسح البيانات': 'Data deletion',
   الشركات: 'Companies',

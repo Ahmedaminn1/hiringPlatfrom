@@ -65,6 +65,7 @@ export default async function AdminHome() {
       <div className="p-4 sm:p-gutter-xl max-w-6xl w-full mx-auto flex flex-col gap-gutter-xl">
         <header>
           <h1 className="font-headline text-headline-lg text-light-on-surface">{t('نظرة عامة')}</h1>
+          <p className="font-body text-body-md text-light-on-surface-variant">{t('مراجعة الوظايف والشركات الجديدة قبل النشر')}</p>
         </header>
         <section className="flex flex-col gap-gutter-md">
           <h2 className="font-headline text-headline-md text-light-on-surface">{t('مستني قرارك')}</h2>
