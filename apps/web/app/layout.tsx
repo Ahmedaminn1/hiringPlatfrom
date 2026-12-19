@@ -68,7 +68,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                   <NavLink stitch href="/internships">
                     {t('التدريب')}
                   </NavLink>
-                  <NavLink stitch href="/#market">
+                  <NavLink stitch href="/salaries">
                     {t('رواتب السوق')}
                   </NavLink>
                   <NavLink stitch href="/me/applications">
@@ -106,7 +106,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                 <NavLink stitch href="/internships">
                   {t('التدريب')}
                 </NavLink>
-                <NavLink stitch href="/#market">
+                <NavLink stitch href="/salaries">
                   {t('رواتب السوق')}
                 </NavLink>
                 <NavLink stitch href="/me/applications">
