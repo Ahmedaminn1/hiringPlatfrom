@@ -24,7 +24,7 @@ export default async function EditJob({ params }: { params: Promise<{ id: string
   const job = unwrapForCompanyPage(await getCompanyJob(id, token), here);
   const editable = EDITABLE.includes(job.status);
   return (
-    <main>
+    <main className="job-edit">
       <p className="crumb">
         <Link href={`/employer/jobs/${id}`}>{t('← الوظيفة')}</Link>
       </p>

@@ -13,7 +13,7 @@ export default async function NewJob() {
   const { t } = await getLangAndT();
   await requireStaffToken('/employer/jobs/new');
   return (
-    <main>
+    <main className="job-edit">
       <p className="crumb">
         <Link href="/employer">{t('← كل الوظايف')}</Link>
       </p>

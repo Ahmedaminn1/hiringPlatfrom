@@ -1098,3 +1098,47 @@ html body main.edit-profile .edit-nav ul.rows a[aria-current='page'] {
   background: var(--surface-2);
   color: var(--brand);
 }
+
+/* ---------- company side menu and the job form, as in the new design ---------- */
+html body .side a {
+  border-radius: 10px;
+}
+html body .side a[aria-current='page'],
+html body .side a[aria-current='page']:hover {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+html body .side a[aria-current='page'] .icon {
+  color: var(--on-brand);
+}
+html body main.job-edit .crumb {
+  margin: 0 0 0.25rem;
+}
+html body main.job-edit .crumb a {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+html body main.job-edit > form.form {
+  border-radius: 20px;
+}
+html body main.job-edit form.form input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='hidden']),
+html body main.job-edit form.form select {
+  border-radius: 999px;
+  padding-inline: 1.1rem;
+}
+html body main.job-edit form.form textarea {
+  border-radius: 20px;
+  padding-inline: 1.1rem;
+}
+html body main.job-edit form.form label:not(.check) {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+html body main.job-edit form.form h2.step-title {
+  border-block-end: 1px solid var(--line);
+  font-size: 1.125rem;
+}
+html body main.job-edit form.form button.button {
+  border-radius: 999px;
+  padding-inline: 1.6rem;
+}
