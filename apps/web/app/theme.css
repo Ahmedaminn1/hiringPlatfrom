@@ -1340,3 +1340,36 @@ html body .track .hint {
     display: none;
   }
 }
+
+/* ---------- home: the hero and the application stages side by side on wide screens ---------- */
+html body .home-top {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+html body .home-top > .track {
+  margin: 0;
+}
+@media (min-width: 62rem) {
+  html body .home-top {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  html body .home-top ol.track-steps {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+  html body .home-top ol.track-steps li {
+    grid-auto-flow: column;
+    justify-items: start;
+    gap: 0.9rem;
+  }
+  html body .home-top ol.track-steps li:not(:last-child)::before {
+    inset-block-start: 1.1rem;
+    inset-inline-start: 0.5rem;
+    inline-size: 0;
+    block-size: 2.2rem;
+    border-block-start: 0;
+    border-inline-start: 2px solid var(--brand-soft);
+  }
+}

@@ -49,52 +49,53 @@ export default async function Home() {
   const range = ([a, b]: [number, number]) => t('من {a} إلى {b}', { a: numberLabel(a, loc), b: numberLabel(b, loc) });
   return (
     <main className="home">
-      <section className="hero">
-        <span className="skyline" aria-hidden="true" />
-        <h1>{t('قدّم على شغلك الجاي في دقايق، وتابع طلبك خطوة بخطوة')}</h1>
-        <p>{t('وظايف متراجعة قبل النشر، وحالة طلبك قدامك طول الوقت.')}</p>
-        <form action="/jobs" method="get" className="search" role="search">
-          <label htmlFor="home-q">{t('الوظيفة أو المجال')}</label>
-          <div className="search-row">
-            <input id="home-q" name="q" type="search" maxLength={100} placeholder={t('مثلًا: مبيعات، محاسب، محتوى')} autoComplete="off" />
-            <button type="submit" className="button">
-              {t('بحث')}
-            </button>
-          </div>
-        </form>
-        <nav className="popular" aria-label={t('الأكثر بحثًا')}>
-          <span>{t('الأكثر بحثًا:')}</span>
-          {POPULAR.map((c) => (
-            <Link key={c} href={`/jobs?category=${c}`}>
-              {t(CATEGORY_LABELS[c] ?? c)}
-            </Link>
-          ))}
-        </nav>
-        <Link className="button secondary" href="/jobs">
-          {t('شوف الوظايف')}
-        </Link>
-        <ul className="trust" aria-label={t('مميزات')}>
-          <li>{t('وظايف متراجعة')}</li>
-          <li>{t('دخول من غير باسورد')}</li>
-          <li>{t('حالة طلبك قدامك')}</li>
-        </ul>
-        <p className="hero-company">
-          {t('بتوظّف؟')} <Link href="/companies/join">{t('سجّل شركتك')} ←</Link>
-        </p>
-      </section>
-
-      <section className="track" aria-labelledby="track">
-        <h2 id="track">{t('طلبك بيعدّي بالمراحل دي')}</h2>
-        <ol className="track-steps">
-          {['submitted', 'under_review', 'interview_scheduled', 'offer'].map((c) => (
-            <li key={c}>
-              <span aria-hidden="true" />
-              {t(appStatusLabel(c))}
-            </li>
-          ))}
-        </ol>
-        <p className="hint">{t('بعد ما تقدّم، كل مرحلة بتظهرلك في طلباتي.')}</p>
-      </section>
+      <div className="home-top">
+        <section className="hero">
+          <span className="skyline" aria-hidden="true" />
+          <h1>{t('قدّم على شغلك الجاي في دقايق، وتابع طلبك خطوة بخطوة')}</h1>
+          <p>{t('وظايف متراجعة قبل النشر، وحالة طلبك قدامك طول الوقت.')}</p>
+          <form action="/jobs" method="get" className="search" role="search">
+            <label htmlFor="home-q">{t('الوظيفة أو المجال')}</label>
+            <div className="search-row">
+              <input id="home-q" name="q" type="search" maxLength={100} placeholder={t('مثلًا: مبيعات، محاسب، محتوى')} autoComplete="off" />
+              <button type="submit" className="button">
+                {t('بحث')}
+              </button>
+            </div>
+          </form>
+          <nav className="popular" aria-label={t('الأكثر بحثًا')}>
+            <span>{t('الأكثر بحثًا:')}</span>
+            {POPULAR.map((c) => (
+              <Link key={c} href={`/jobs?category=${c}`}>
+                {t(CATEGORY_LABELS[c] ?? c)}
+              </Link>
+            ))}
+          </nav>
+          <Link className="button secondary" href="/jobs">
+            {t('شوف الوظايف')}
+          </Link>
+          <ul className="trust" aria-label={t('مميزات')}>
+            <li>{t('وظايف متراجعة')}</li>
+            <li>{t('دخول من غير باسورد')}</li>
+            <li>{t('حالة طلبك قدامك')}</li>
+          </ul>
+          <p className="hero-company">
+            {t('بتوظّف؟')} <Link href="/companies/join">{t('سجّل شركتك')} ←</Link>
+          </p>
+        </section>
+        <section className="track" aria-labelledby="track">
+          <h2 id="track">{t('طلبك بيعدّي بالمراحل دي')}</h2>
+          <ol className="track-steps">
+            {['submitted', 'under_review', 'interview_scheduled', 'offer'].map((c) => (
+              <li key={c}>
+                <span aria-hidden="true" />
+                {t(appStatusLabel(c))}
+              </li>
+            ))}
+          </ol>
+          <p className="hint">{t('بعد ما تقدّم، كل مرحلة بتظهرلك في طلباتي.')}</p>
+        </section>
+      </div>
 
       {jobs.length > 0 ? (
         <section aria-labelledby="latest">

@@ -22,6 +22,7 @@ export const EN: Record<string, string> = {
   'باحث عن شغل': 'Job seeker',
   أو: 'or',
   'نوع الحساب': 'Account type',
+  'رواتب السوق': 'Market salaries',
   'طلبك بيعدّي بالمراحل دي': 'Your application goes through these stages',
   'بعد ما تقدّم، كل مرحلة بتظهرلك في طلباتي.': 'After you apply, each stage shows up in My applications.',
   'ادخل بكود على موبايلك': 'Sign in with a code on your phone',
