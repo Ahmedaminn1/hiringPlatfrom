@@ -72,7 +72,7 @@ export default async function Home() {
               <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">
                 {t('قدّم على شغلك الجاي في دقايق، وتابع طلبك خطوة بخطوة')}
               </h1>
-              <p className="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+              <p className="hidden sm:block font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
                 {t(
                   'فرص حقيقية في شركات موثوقة بمصر، من غير تقديم في فراغ أو روابط وهمية — حالة طلبك بتفضل قدامك من أول ما تبعت لحد المقابلة.',
                 )}
@@ -100,7 +100,7 @@ export default async function Home() {
                 />
               </div>
               <div className="hidden sm:block w-px h-7 bg-light-outline-variant"></div>
-              <div className="flex items-center gap-gutter-xs px-3">
+              <div className="hidden sm:flex items-center gap-gutter-xs px-3">
                 <MIcon name="location_on" size={16} className="text-light-on-surface-variant" />
                 <select
                   name="city"
@@ -135,7 +135,7 @@ export default async function Home() {
                 </Link>
               ))}
             </div>
-            <div className="pt-gutter-xs flex flex-wrap items-center justify-between gap-gutter-md">
+            <div className="hidden sm:flex pt-gutter-xs flex-wrap items-center justify-between gap-gutter-md">
               <div className="flex flex-wrap items-center gap-gutter-lg text-light-on-surface-variant">
                 <span className="inline-flex items-center gap-1.5 font-label text-label-md">
                   <MIcon name="check_circle" size={16} className="text-light-secondary" />

@@ -76,7 +76,15 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                   </NavLink>
                 </nav>
                 <div className="flex items-center gap-gutter-xs sm:gap-gutter-sm shrink-0">
-                  <ThemeToggle />
+                  <Link
+                    href="/jobs"
+                    className="md:hidden inline-flex items-center min-h-[44px] px-2 font-label text-label-lg text-light-on-surface-variant"
+                  >
+                    {t('الوظايف')}
+                  </Link>
+                  <span className="hidden sm:inline-flex">
+                    <ThemeToggle />
+                  </span>
                   <LangSwitch lang={lang} />
                   {signedIn ? null : (
                     <Link
@@ -99,20 +107,6 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                   {signedIn ? <NotificationBell initial={inbox} /> : null}
                 </div>
               </div>
-              <nav aria-label={t('التنقل')} className="md:hidden flex items-center gap-gutter-lg px-4 pb-3 overflow-x-auto">
-                <NavLink stitch href="/jobs">
-                  {t('الوظايف')}
-                </NavLink>
-                <NavLink stitch href="/internships">
-                  {t('التدريب')}
-                </NavLink>
-                <NavLink stitch href="/salaries">
-                  {t('رواتب السوق')}
-                </NavLink>
-                <NavLink stitch href="/me/applications">
-                  {t('طلباتي')}
-                </NavLink>
-              </nav>
             </header>
           </div>
           {children}
@@ -120,6 +114,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             <nav aria-label={t('روابط تانية')}>
               <Link href="/jobs">{t('كل الوظايف')}</Link>
               <Link href="/internships">{t('التدريب المدفوع')}</Link>
+              <Link href="/salaries">{t('رواتب السوق')}</Link>
+              <Link href="/me/applications">{t('طلباتي')}</Link>
               <Link href="/me/privacy">{t('خصوصيتي')}</Link>
               <Link href="/companies/join">{t('سجّل شركتك')}</Link>
               <Link href="/employer/login">{t('دخول الشركات')}</Link>
