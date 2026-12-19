@@ -1,5 +1,6 @@
 import { toggleSavedAction } from './me/saved/actions';
 import { getLangAndT } from '../lib/i18n/server';
+import { MIcon } from './material-icons';
 
 /** Save / saved toggle for one job. Not signed in: the action sends the visitor to sign in and back to `next`. */
 export async function SaveButton({ jobId, saved, next, corner }: { jobId: string; saved: boolean; next: string; corner?: boolean }) {
@@ -15,9 +16,9 @@ export async function SaveButton({ jobId, saved, next, corner }: { jobId: string
         aria-pressed={saved}
         title={corner ? (saved ? t('محفوظة') : t('احفظ الوظيفة')) : undefined}
       >
-        <svg className="save-star" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 3.2l2.7 5.5 6 .9-4.35 4.25 1.03 6-5.38-2.83-5.38 2.83 1.03-6L3.3 9.6l6-.9z" />
-        </svg>
+        <span className="save-star" aria-hidden="true">
+          <MIcon name="bookmark" fill={saved} size={20} />
+        </span>
         <span className={corner ? 'sr-only' : undefined}>{saved ? t('محفوظة') : t('احفظ الوظيفة')}</span>
       </button>
     </form>

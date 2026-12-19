@@ -64,6 +64,11 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
               <NavLink href="/internships">{t('التدريب')}</NavLink>
               <NavLink href="/#market">{t('رواتب السوق')}</NavLink>
               <NavLink href="/me/applications">{t('طلباتي')}</NavLink>
+              {signedIn ? null : (
+                <Link href="/companies/join" className="header-company">
+                  {t('سجّل شركتك')}
+                </Link>
+              )}
               {signedIn ? (
                 <AccountMenu photo={hasPhoto} offers={inbox.offers} interviews={inbox.interviews + inbox.absences} />
               ) : (

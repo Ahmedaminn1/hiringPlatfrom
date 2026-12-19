@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { MIcon } from '../../material-icons';
 import { CompanyAvatar } from '../../company-avatar';
 import { SaveButton } from '../../save-button';
 import { ShareButtons } from '../../share-buttons';
@@ -174,12 +175,12 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
             </p>
           ) : null}
           <Link className="button" href={`/jobs/${encodeURIComponent(job.slug)}/apply`}>
-            {t('قدّم على الوظيفة')}
+            <MIcon name="send" size={18} /> {t('قدّم على الوظيفة')}
           </Link>
           <SaveButton jobId={job.id} saved={saved} next={jobPath} />
           <ShareButtons title={job.title} path={jobPath} />
           <Link className="report" href={`/jobs/${encodeURIComponent(job.slug)}/report`}>
-            {t('بلّغ عن الوظيفة')}
+            <MIcon name="flag" size={16} /> {t('بلّغ عن الوظيفة')}
           </Link>
         </aside>
       </div>
