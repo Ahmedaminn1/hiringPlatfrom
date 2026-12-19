@@ -789,6 +789,7 @@ export const EN: Record<string, string> = {
   'كل التخصصات': 'All fields',
   'دخول لحسابك': 'Sign in to your account',
   'ادخل بالإيميل أو رقم الموبايل، أو بكود على موبايلك': 'Sign in with your email or phone, or with a code on your phone',
+  'سجّل شركتك على وظفني': 'Register your company on Wuzzafny',
   'شركات موثّقة': 'Verified companies',
   'مسار الصفحة': 'Breadcrumb',
   التخصصات: 'Fields',
