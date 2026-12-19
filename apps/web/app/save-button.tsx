@@ -3,8 +3,37 @@ import { getLangAndT } from '../lib/i18n/server';
 import { MIcon } from './material-icons';
 
 /** Save / saved toggle for one job. Not signed in: the action sends the visitor to sign in and back to `next`. */
-export async function SaveButton({ jobId, saved, next, corner }: { jobId: string; saved: boolean; next: string; corner?: boolean }) {
+export async function SaveButton({
+  jobId,
+  saved,
+  next,
+  corner,
+  variant,
+}: {
+  jobId: string;
+  saved: boolean;
+  next: string;
+  corner?: boolean;
+  variant?: 'stitch';
+}) {
   const { t } = await getLangAndT();
+  if (variant === 'stitch') {
+    return (
+      <form action={toggleSavedAction}>
+        <input type="hidden" name="job" value={jobId} />
+        <input type="hidden" name="saved" value={saved ? 'yes' : 'no'} />
+        <input type="hidden" name="next" value={next} />
+        <button
+          type="submit"
+          aria-pressed={saved}
+          aria-label={saved ? t('محفوظة') : t('احفظ الوظيفة')}
+          className={`w-9 h-9 rounded-md border border-light-outline-variant flex items-center justify-center hover:text-light-primary ${saved ? 'text-light-primary' : 'text-light-on-surface-variant'}`}
+        >
+          <MIcon name={saved ? 'bookmark' : 'bookmark_border'} fill={saved} size={18} />
+        </button>
+      </form>
+    );
+  }
   return (
     <form action={toggleSavedAction} className={corner ? 'save-form corner' : 'save-form'}>
       <input type="hidden" name="job" value={jobId} />

@@ -1,8 +1,5 @@
 import Link from 'next/link';
 import { MIcon } from '../../material-icons';
-import { CompanyAvatar } from '../../company-avatar';
-import { CompanyHover } from '../../company-hover';
-import { Applicants } from '../../applicants';
 import { ApiError, listPublicJobs, type JobsPage, type JobsQuery } from '../../../lib/api';
 import { CATEGORIES, CATEGORY_LABELS } from '../../../lib/job-form';
 import { daysSince, employmentLabel, numberLabel, salaryLabel, workplaceLabel } from '../../../lib/labels';
@@ -88,163 +85,292 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
   };
 
   return (
-    <main className="jobs-page">
-      <header className="jl-head">
-        <div className="jl-title">
-          <div>
-            <h1>{t('الوظايف المتاحة')}</h1>
-            <p className="hint">
-              {t('بتدوّر على تدريب مدفوع؟')} <Link href="/internships">{t('شوف التدريب المدفوع')}</Link>
-            </p>
+    <main id="jobs-list" className="stitch flex-1">
+      <section className="relative overflow-hidden bg-light-surface-container-lowest border-b border-light-outline-variant">
+        <svg
+          className="pointer-events-none absolute top-0 left-0 w-96 h-full opacity-70"
+          viewBox="0 0 400 220"
+          fill="none"
+          aria-hidden="true"
+        >
+          <circle cx="80" cy="40" r="140" fill="#F2F4F4" />
+          <path d="M-20 200C60 120 150 120 230 200" stroke="#6CF8BB" strokeWidth="18" strokeLinecap="round" opacity="0.35" />
+        </svg>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-page-margin py-8 flex flex-col gap-gutter-md">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
+            <div>
+              <h1 className="font-headline text-headline-lg text-light-on-surface">{t('الوظايف المتاحة')}</h1>
+              <p className="font-body text-body-md text-light-on-surface-variant">
+                {t('بتدوّر على تدريب مدفوع؟')}{' '}
+                <Link href="/internships" className="text-light-primary font-label hover:underline">
+                  {t('شوف التدريب المدفوع')}
+                </Link>
+              </p>
+            </div>
+            {page && page.items.length > 0 ? (
+              <span
+                className="px-3.5 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md self-start"
+                aria-live="polite"
+              >
+                {t('{n} وظيفة', { n: numberLabel(page.total ?? page.items.length, loc) })}
+              </span>
+            ) : null}
           </div>
-          {page && page.items.length > 0 ? (
-            <span className="jl-count" aria-live="polite">
-              {t('{n} وظيفة', { n: numberLabel(page.total ?? page.items.length, loc) })}
-            </span>
-          ) : null}
+          <form
+            action="/jobs"
+            method="get"
+            role="search"
+            className="w-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-2 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm"
+          >
+            {Object.entries(chosen)
+              .filter(([k]) => k !== 'q' && k !== 'city')
+              .map(([k, v]) => (
+                <input key={k} type="hidden" name={k} value={v} />
+              ))}
+            <div className="flex-1 flex items-center gap-gutter-sm px-3">
+              <MIcon name="search" size={18} className="text-light-on-surface-variant" />
+              <input
+                id="q"
+                name="q"
+                type="search"
+                defaultValue={q ?? ''}
+                maxLength={100}
+                autoComplete="off"
+                placeholder={t('دوّر على وظيفة، شركة، أو مهارة...')}
+                aria-label={t('دوّر على وظيفة')}
+                className="w-full border-0 bg-transparent text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:ring-0 py-2"
+              />
+            </div>
+            {cities.length > 0 || query.city ? (
+              <>
+                <div className="hidden sm:block w-px h-7 bg-light-outline-variant"></div>
+                <select
+                  name="city"
+                  defaultValue={query.city ?? ''}
+                  aria-label={t('المدينة')}
+                  className="border-0 bg-transparent text-light-on-surface font-label text-label-lg focus:ring-0 py-2 px-3"
+                >
+                  <option value="">{t('كل المدن')}</option>
+                  {(query.city && !cities.includes(query.city) ? [query.city, ...cities] : cities).map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+              </>
+            ) : null}
+            <button
+              type="submit"
+              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container"
+            >
+              <span>{t('بحث')}</span>
+            </button>
+          </form>
         </div>
-        <form action="/jobs" method="get" className="sh-search" role="search">
-          {Object.entries(chosen)
-            .filter(([k]) => k !== 'q' && k !== 'city')
-            .map(([k, v]) => (
-              <input key={k} type="hidden" name={k} value={v} />
-            ))}
-          <label className="sh-q">
-            <MIcon name="search" size={24} />
-            <span className="sr-only">{t('دوّر على وظيفة')}</span>
-            <input
-              id="q"
-              name="q"
-              type="search"
-              defaultValue={q ?? ''}
-              maxLength={100}
-              autoComplete="off"
-              placeholder={t('دوّر على وظيفة')}
-            />
-          </label>
-          {cities.length > 0 || query.city ? (
-            <label className="sh-city">
-              <MIcon name="location_on" size={22} />
-              <select name="city" defaultValue={query.city ?? ''} aria-label={t('المدينة')}>
-                <option value="">{t('كل المدن')}</option>
-                {(query.city && !cities.includes(query.city) ? [query.city, ...cities] : cities).map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                ))}
-              </select>
-            </label>
-          ) : null}
-          <button type="submit" className="sh-go">
-            <MIcon name="search" size={22} />
-            {t('بحث')}
-          </button>
-        </form>
-      </header>
-
-      {filtered ? (
-        <ul className="active-filters" aria-label={t('الفلاتر المختارة')}>
-          {Object.entries(chosen).map(([k, v]) => (
-            <li key={k}>
-              <Link href={href({ [k]: undefined })} aria-label={t('شيل الفلتر {name}', { name: activeLabel(k, v) })}>
-                {activeLabel(k, v)} <span aria-hidden="true">×</span>
+      </section>
+      <div className="max-w-7xl mx-auto px-4 sm:px-page-margin py-8 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <aside
+          className="lg:col-span-3 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg"
+          aria-label={t('نوع الشغل')}
+        >
+          <div className="flex items-center justify-between">
+            <h2 className="font-title text-title-lg text-light-on-surface">{t('فلترة')}</h2>
+            {filtered ? (
+              <Link href="/jobs" className="font-label text-label-md text-light-primary hover:underline">
+                {t('مسح الكل')}
               </Link>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-
-      <div className="browse">
-        <nav className="browse-filters" aria-label={t('نوع الشغل')}>
-          <div className="filter-head">
-            <strong>{t('فلترة')}</strong>
-            {filtered ? <Link href="/jobs">{t('مسح الكل')}</Link> : null}
+            ) : null}
           </div>
-          {groups.map((g) => (
-            <div key={g.key} className="filter-group">
-              <p>{g.title}</p>
-              <div>
-                {g.values.map((v) => {
+          {groups.map((g, gi) => (
+            <div
+              key={g.key}
+              className={`flex flex-col gap-gutter-sm ${gi > 0 ? 'border-t border-light-outline-variant pt-gutter-md' : ''}`}
+            >
+              <h3 className="font-label text-label-md text-light-on-surface-variant">{g.title}</h3>
+              {g.key === 'category' ? (
+                <div className="flex flex-wrap gap-gutter-xs">
+                  {g.values.slice(0, 8).map((v) => {
+                    const on = query[g.key] === v;
+                    return (
+                      <Link
+                        key={v}
+                        href={href({ [g.key]: on ? undefined : v })}
+                        aria-current={on ? 'true' : undefined}
+                        className={`px-3 py-1 rounded-full font-label text-label-sm ${on ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary hover:text-light-primary'}`}
+                      >
+                        {t(g.label(v))}
+                      </Link>
+                    );
+                  })}
+                  <details className="w-full" open={query.category ? !g.values.slice(0, 8).includes(query.category) : undefined}>
+                    <summary className="cursor-pointer font-label text-label-md text-light-primary">{t('كل التخصصات')}</summary>
+                    <div className="flex flex-wrap gap-gutter-xs pt-gutter-sm">
+                      {g.values.slice(8).map((v) => {
+                        const on = query[g.key] === v;
+                        return (
+                          <Link
+                            key={v}
+                            href={href({ [g.key]: on ? undefined : v })}
+                            aria-current={on ? 'true' : undefined}
+                            className={`px-3 py-1 rounded-full font-label text-label-sm ${on ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary hover:text-light-primary'}`}
+                          >
+                            {t(g.label(v))}
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </details>
+                </div>
+              ) : (
+                g.values.map((v) => {
                   const on = query[g.key] === v;
                   return (
-                    <Link key={v} href={href({ [g.key]: on ? undefined : v })} aria-current={on ? 'true' : undefined}>
-                      {t(g.label(v), g.params?.(v))}
+                    <Link
+                      key={v}
+                      href={href({ [g.key]: on ? undefined : v })}
+                      aria-current={on ? 'true' : undefined}
+                      className={`flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface ${g.key === 'min_salary' ? 'tabular-nums' : ''}`}
+                    >
+                      <span
+                        className={`w-4 h-4 rounded-sm border flex items-center justify-center shrink-0 ${on ? 'bg-light-primary border-light-primary text-light-on-primary' : 'border-light-outline'}`}
+                      >
+                        {on ? <MIcon name="check" size={12} /> : null}
+                      </span>
+                      {t(g.label(v), (g as { params?: (v: string) => Record<string, string> }).params?.(v))}
                     </Link>
                   );
-                })}
-              </div>
+                })
+              )}
             </div>
           ))}
-        </nav>
-        <div className="results">
+        </aside>
+        <div className="lg:col-span-9 flex flex-col gap-gutter-md">
+          {filtered ? (
+            <ul className="flex flex-wrap gap-gutter-xs" aria-label={t('الفلاتر المختارة')}>
+              {Object.entries(chosen).map(([k, v]) => (
+                <li key={k}>
+                  <Link
+                    href={href({ [k]: undefined })}
+                    aria-label={t('شيل الفلتر {name}', { name: activeLabel(k, v) })}
+                    className="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-light-surface-variant text-light-primary font-label text-label-md"
+                  >
+                    {activeLabel(k, v)} <span aria-hidden="true">×</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : null}
           {failed ? (
-            <section className="state" role="alert">
-              <p>{t('مقدرناش نحمّل الوظايف دلوقتي. جرّب تاني.')}</p>
-              <Link className="button" href={here}>
+            <section
+              className="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col items-start gap-gutter-md"
+              role="alert"
+            >
+              <p className="font-body text-body-md text-light-on-surface">{t('مقدرناش نحمّل الوظايف دلوقتي. جرّب تاني.')}</p>
+              <Link
+                className="inline-flex items-center px-gutter-lg py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg"
+                href={here}
+              >
                 {t('حاول تاني')}
               </Link>
             </section>
           ) : page && page.items.length > 0 ? (
             <>
-              <ul className="jobs" aria-label={t('نتايج البحث')}>
-                {page.items.map((job) => {
-                  const salary = salaryLabel(job.salary, loc);
-                  const days = daysSince(job.published_at);
-                  const posted =
-                    days === null
-                      ? null
-                      : days === 0
-                        ? t('اتنشرت النهارده')
-                        : days === 1
-                          ? t('اتنشرت امبارح')
-                          : days < 30
-                            ? t('اتنشرت من {n} يوم', { n: numberLabel(days, loc) })
-                            : t('اتنشرت من أكتر من شهر');
-                  return (
-                    <li key={job.id} className="job card-job">
-                      {job.company_name ? (
-                        <CompanyHover slug={job.slug} name={job.company_name}>
-                          <CompanyAvatar jobId={job.id} name={job.company_name} hasLogo={job.has_logo} />
-                        </CompanyHover>
-                      ) : (
-                        <CompanyAvatar jobId={job.id} name={t('شركة غير معلنة')} hasLogo={job.has_logo} />
-                      )}
-                      <h2>
-                        <Link href={`/jobs/${encodeURIComponent(job.slug)}`}>{job.title}</Link>
-                      </h2>
-                      <p className="company">
-                        {job.company_name ? (
-                          <CompanyHover slug={job.slug} name={job.company_name}>
-                            <span className="company-name">{job.company_name}</span>
-                          </CompanyHover>
+              {page.items.map((job) => {
+                const salary = salaryLabel(job.salary, loc);
+                const days = daysSince(job.published_at);
+                const posted =
+                  days === null
+                    ? null
+                    : days === 0
+                      ? t('اتنشرت النهارده')
+                      : days === 1
+                        ? t('اتنشرت امبارح')
+                        : days < 30
+                          ? t('اتنشرت من {n} يوم', { n: numberLabel(days, loc) })
+                          : t('اتنشرت من أكتر من شهر');
+                const company = job.company_name ?? t('شركة غير معلنة');
+                return (
+                  <article
+                    key={job.id}
+                    className="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md hover:border-light-primary hover:shadow-md transition-colors duration-state-change"
+                  >
+                    <div className="flex items-start justify-between gap-gutter-md">
+                      <Link href={`/jobs/${encodeURIComponent(job.slug)}`} className="flex items-center gap-gutter-md group">
+                        {job.has_logo ? (
+                          <img
+                            src={`/logo/${job.id}`}
+                            alt=""
+                            width={48}
+                            height={48}
+                            loading="lazy"
+                            className="w-12 h-12 rounded-md object-cover shrink-0"
+                          />
                         ) : (
-                          t('شركة غير معلنة')
+                          <span className="w-12 h-12 rounded-md bg-light-surface-variant text-light-primary flex items-center justify-center font-headline text-title-lg shrink-0">
+                            {company.trim().charAt(0)}
+                          </span>
                         )}
-                      </p>
-                      {days !== null && days <= 2 ? <span className="badge-new">{t('جديدة')}</span> : null}
-                      <p className="facts chips">
-                        {[job.city, t(employmentLabel(job.employment_type)), t(workplaceLabel(job.workplace))].map((x, i) => (
-                          <span key={i}>{x}</span>
-                        ))}
-                      </p>
-                      {salary ? <p className="salary">{salary}</p> : null}
-                      {posted ? <p className="posted">{posted}</p> : null}
-                      <Applicants n={job.applicants} />
-                      <SaveButton jobId={job.id} saved={saved.has(job.id)} next={here} corner />
-                    </li>
-                  );
-                })}
-              </ul>
+                        <div>
+                          <h2 className="font-title text-title-lg text-light-on-surface group-hover:text-light-primary">{job.title}</h2>
+                          <p className="font-body text-body-md text-light-on-surface-variant">
+                            {company}
+                            {posted ? ` • ${posted}` : ''}
+                          </p>
+                        </div>
+                      </Link>
+                      <div className="flex items-center gap-gutter-sm">
+                        {days !== null && days <= 2 ? (
+                          <span className="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                            {t('جديدة')}
+                          </span>
+                        ) : null}
+                        <SaveButton jobId={job.id} saved={saved.has(job.id)} next={here} variant="stitch" />
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-gutter-sm">
+                      {[job.city, t(employmentLabel(job.employment_type)), t(workplaceLabel(job.workplace))].filter(Boolean).map((x, i) => (
+                        <span
+                          key={i}
+                          className={`px-3 py-1 rounded-full font-label text-label-md ${i === 2 && job.workplace !== 'onsite' ? 'bg-light-surface-variant text-light-primary' : 'bg-light-surface-container-low text-light-on-surface-variant'}`}
+                        >
+                          {x}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+                      <span className="font-label text-label-lg text-light-on-surface tabular-nums">{salary ?? t('المرتب غير معلن')}</span>
+                      <span
+                        className={`font-label text-label-sm ${(job.applicants ?? 0) > 0 ? 'text-light-on-surface-variant' : 'text-light-secondary'}`}
+                      >
+                        {(job.applicants ?? 0) > 0
+                          ? t('{n} قدّموا على الوظيفة دي', { n: numberLabel(job.applicants ?? 0, loc) })
+                          : t('كن أول المتقدمين')}
+                      </span>
+                    </div>
+                  </article>
+                );
+              })}
               {page.next_cursor ? (
-                <Link className="button secondary" href={href({ cursor: page.next_cursor })}>
+                <Link
+                  className="self-center inline-flex items-center px-gutter-lg py-2.5 rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low"
+                  href={href({ cursor: page.next_cursor })}
+                >
                   {t('شوف وظايف أكتر')}
                 </Link>
               ) : null}
             </>
           ) : (
-            <section className="state" aria-live="polite">
-              <p>{filtered ? t('مفيش وظايف بتطابق بحثك. جرّب كلمة تانية.') : t('مفيش وظايف متاحة دلوقتي. ارجع تاني قريب.')}</p>
-              <Link className="button secondary" href={filtered ? '/jobs' : '/'}>
+            <section
+              className="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col items-start gap-gutter-md"
+              aria-live="polite"
+            >
+              <p className="font-body text-body-md text-light-on-surface">
+                {filtered ? t('مفيش وظايف بتطابق بحثك. جرّب كلمة تانية.') : t('مفيش وظايف متاحة دلوقتي. ارجع تاني قريب.')}
+              </p>
+              <Link
+                className="inline-flex items-center px-gutter-lg py-2.5 rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg"
+                href={filtered ? '/jobs' : '/'}
+              >
                 {filtered ? t('شوف كل الوظايف') : t('الرئيسية')}
               </Link>
             </section>

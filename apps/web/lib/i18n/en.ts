@@ -785,6 +785,8 @@ export const EN: Record<string, string> = {
   'لوحة تحكم واضحة لإدارة الطلبات، القائمة المختصرة، وتوثيق حساب شركتك بدون تعقيد.':
     'A clear dashboard for applications, shortlists and verifying your company account, without the hassle.',
   'سجّل شركتك دلوقتي': 'Register your company now',
+  'دوّر على وظيفة، شركة، أو مهارة...': 'Search for a job, company or skill...',
+  'كل التخصصات': 'All fields',
   'شركات موثّقة': 'Verified companies',
   التخصصات: 'Fields',
   المؤشر: 'Level',
