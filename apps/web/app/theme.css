@@ -1273,3 +1273,13 @@ html body main.auth .auth-alt {
   max-inline-size: 28rem;
   margin-inline: auto;
 }
+
+/* ---------- fields across the site: pill shaped, as in the new design ---------- */
+html body input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='hidden']):not([type='range']),
+html body select {
+  border-radius: 999px;
+  padding-inline: 1.1rem;
+}
+html body .pw input:not([type='checkbox']):not([type='hidden']) {
+  padding-inline: 3rem;
+}
