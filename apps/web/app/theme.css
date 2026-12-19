@@ -1403,9 +1403,20 @@ html body .results ul.jobs > li.card-job > p.company {
   margin: 0;
 }
 html body .results ul.jobs > li.card-job > .badge-new {
-  grid-area: badge;
-  justify-self: end;
-  margin-inline-end: 2.75rem;
+  position: absolute;
+  inset-block-start: 1.75rem;
+  inset-inline-end: 4.6rem;
+  margin: 0;
+}
+html body .results ul.jobs > li.card-job .save-form.corner {
+  inset-block-start: 1.1rem;
+  inset-inline-end: 1.25rem;
+}
+html body .results ul.jobs > li.card-job .save-form.corner .save-button {
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 12px;
+  box-shadow: none;
 }
 html body .results ul.jobs > li.card-job > p.chips {
   grid-area: chips;
