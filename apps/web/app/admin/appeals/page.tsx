@@ -18,20 +18,25 @@ export default async function Appeals({ searchParams }: { searchParams: Promise<
   const all = await loadForAdmin('/admin/appeals', getAppeals);
   const open = all?.filter((a) => a.status === 'submitted' || a.status === 'in_review') ?? [];
   return (
-    <main>
-      <h1>{t('الاعتراضات')}</h1>
+    <main className="stitch flex flex-col gap-gutter-lg py-8">
+      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('الاعتراضات')}</h1>
       <Outcome sp={sp} done={t('الرد اتسجّل.')} />
       {!all ? (
         <p className="error" role="alert">
           {t('مقدرناش نحمّل الاعتراضات دلوقتي. جرّب تاني.')}
         </p>
       ) : open.length === 0 ? (
-        <p className="hint">{t('مفيش اعتراضات مفتوحة.')}</p>
+        <p className="rounded-lg border border-light-outline-variant p-gutter-lg text-light-on-surface-variant">
+          {t('مفيش اعتراضات مفتوحة.')}
+        </p>
       ) : (
-        <ul className="plain">
+        <ul className="grid grid-cols-1 gap-gutter-md">
           {open.map((a) => (
-            <li key={a.id} className="job">
-              <h2>{t(appealKindLabel(a.kind))}</h2>
+            <li
+              key={a.id}
+              className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
+            >
+              <h2 className="font-title text-title-lg text-light-on-surface">{t(appealKindLabel(a.kind))}</h2>
               <p>
                 {a.overdue ? `${t('متأخر')} — ` : ''}
                 {t('آخر ميعاد للرد {date}', { date: dateLabel(a.due_at, loc) ?? '' })}

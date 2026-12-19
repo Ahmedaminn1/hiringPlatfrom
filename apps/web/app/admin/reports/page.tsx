@@ -21,20 +21,25 @@ export default async function Reports({ searchParams }: { searchParams: Promise<
   const all = await loadForAdmin('/admin/reports', getReports);
   const open = all?.filter((r) => r.status !== 'decided') ?? [];
   return (
-    <main>
-      <h1>{t('البلاغات')}</h1>
+    <main className="stitch flex flex-col gap-gutter-lg py-8">
+      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('البلاغات')}</h1>
       <Outcome sp={sp} done={t('القرار اتسجّل.')} />
       {!all ? (
         <p className="error" role="alert">
           {t('مقدرناش نحمّل البلاغات دلوقتي. جرّب تاني.')}
         </p>
       ) : open.length === 0 ? (
-        <p className="hint">{t('مفيش بلاغات مفتوحة.')}</p>
+        <p className="rounded-lg border border-light-outline-variant p-gutter-lg text-light-on-surface-variant">
+          {t('مفيش بلاغات مفتوحة.')}
+        </p>
       ) : (
-        <ul className="plain">
+        <ul className="grid grid-cols-1 gap-gutter-md">
           {open.map((r) => (
-            <li key={r.id} className="job">
-              <h2>
+            <li
+              key={r.id}
+              className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
+            >
+              <h2 className="font-title text-title-lg text-light-on-surface">
                 {t(TARGETS[r.target_kind] ?? r.target_kind)}: {t(reportReasonLabel(r.reason_code))}
               </h2>
               <p>
@@ -44,7 +49,7 @@ export default async function Reports({ searchParams }: { searchParams: Promise<
               </p>
               {r.body ? <p>{r.body}</p> : null}
               {/* The API gives only ids for what was reported. */}
-              <p className="hint" dir="ltr">
+              <p className="font-label text-label-sm text-light-on-surface-variant" dir="ltr">
                 {r.job_id ?? r.company_id ?? ''}
               </p>
               <form action={decideReportAction} className="form">
