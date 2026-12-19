@@ -787,6 +787,8 @@ export const EN: Record<string, string> = {
   'سجّل شركتك دلوقتي': 'Register your company now',
   'دوّر على وظيفة، شركة، أو مهارة...': 'Search for a job, company or skill...',
   'كل التخصصات': 'All fields',
+  'دخول لحسابك': 'Sign in to your account',
+  'ادخل بالإيميل أو رقم الموبايل، أو بكود على موبايلك': 'Sign in with your email or phone, or with a code on your phone',
   'شركات موثّقة': 'Verified companies',
   'مسار الصفحة': 'Breadcrumb',
   التخصصات: 'Fields',
