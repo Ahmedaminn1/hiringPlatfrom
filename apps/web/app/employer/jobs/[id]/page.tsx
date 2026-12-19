@@ -4,7 +4,17 @@ import { notFound } from 'next/navigation';
 import { ApiError } from '../../../../lib/api';
 import { getCompanyJob, listJobApplications, listRejectionReasons, unwrapForCompanyPage, type ApplicantRow } from '../../../../lib/company';
 import { EMPLOYER_PROBLEMS } from '../../../../lib/employer-problems';
-import { appStatusLabel, dateLabel, employmentLabel, jobReturnReasonLabel, jobStatusLabel, workplaceLabel } from '../../../../lib/labels';
+import {
+  appStatusLabel,
+  dateLabel,
+  employmentLabel,
+  numberLabel,
+  jobReturnReasonLabel,
+  jobStatusLabel,
+  workplaceLabel,
+} from '../../../../lib/labels';
+import { MIcon } from '../../../material-icons';
+import { SelectAll } from './select-all';
 import { requireStaffToken } from '../../../../lib/staff-session';
 import { bulkMoveAction, jobAction, undoBulkAction } from '../../actions';
 import { getLangAndT } from '../../../../lib/i18n/server';
@@ -49,14 +59,59 @@ export default async function EmployerJob({
 
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
-      <p>
-        <Link href="/employer">{t('← كل الوظايف')}</Link>
-      </p>
-      <h1 className="font-headline text-headline-lg text-light-on-surface">{job.title}</h1>
-      <p className="status">{t(jobStatusLabel(job.status))}</p>
-      <p className="facts">
-        {job.city} · {t(employmentLabel(job.employment_type))} · {t(workplaceLabel(job.workplace))}
-      </p>
+      <header className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <div className="flex flex-col gap-1">
+          <div className="flex items-center gap-gutter-sm">
+            <Link
+              href="/employer"
+              className="inline-flex items-center min-h-[44px] font-label text-label-md text-light-primary hover:underline"
+            >
+              {t('← كل الوظايف')}
+            </Link>
+            <span className="status px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+              {t(jobStatusLabel(job.status))}
+            </span>
+          </div>
+          <h1 className="font-headline text-headline-lg text-light-on-surface">{job.title}</h1>
+          <p className="facts font-body text-body-md text-light-on-surface-variant">
+            {job.city} · {t(employmentLabel(job.employment_type))} · {t(workplaceLabel(job.workplace))}
+          </p>
+        </div>
+        <div className="flex flex-wrap items-start gap-gutter-sm">
+          {['draft', 'pending_review', 'published', 'paused'].includes(job.status) ? (
+            <Link
+              className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-label text-label-md"
+              href={`/employer/jobs/${job.id}/edit`}
+            >
+              <MIcon name="edit" size={16} />
+              {t('تعديل الوظيفة')}
+            </Link>
+          ) : null}
+          <Link
+            className="inline-flex items-center min-h-[44px] px-4 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-label text-label-md"
+            href={`${here}/shortlist`}
+          >
+            {t('القايمة المختصرة')}
+          </Link>
+          {job.status === 'published' || job.status === 'paused' ? (
+            <details className="withdraw relative">
+              <summary className="inline-flex items-center min-h-[44px] px-4 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-error font-label text-label-md cursor-pointer">
+                {t('قفل الوظيفة')}
+              </summary>
+              <div className="absolute z-10 mt-2 w-72 end-0 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm shadow-sm">
+                <p>{t('كل الطلبات المفتوحة هتتردّ عليها إن الوظيفة اتقفلت. متأكد؟')}</p>
+                <form action={jobAction}>
+                  <input type="hidden" name="id" value={job.id} />
+                  <input type="hidden" name="op" value="close" />
+                  <button className="button secondary" type="submit">
+                    {t('أيوه، اقفل الوظيفة')}
+                  </button>
+                </form>
+              </div>
+            </details>
+          ) : null}
+        </div>
+      </header>
       {sp.created ? (
         <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('حفظنا الوظيفة كمسودة.')}
@@ -114,13 +169,6 @@ export default async function EmployerJob({
         </section>
       ) : null}
 
-      {['draft', 'pending_review', 'published', 'paused'].includes(job.status) ? (
-        <p>
-          <Link className="button secondary" href={`/employer/jobs/${job.id}/edit`}>
-            {t('تعديل الوظيفة')}
-          </Link>
-        </p>
-      ) : null}
       {job.status === 'draft' ? (
         <form action={jobAction}>
           <input type="hidden" name="id" value={job.id} />
@@ -130,26 +178,6 @@ export default async function EmployerJob({
           </button>
         </form>
       ) : null}
-      {job.status === 'published' || job.status === 'paused' ? (
-        <details className="withdraw">
-          <summary>{t('قفل الوظيفة')}</summary>
-          <p>{t('كل الطلبات المفتوحة هتتردّ عليها إن الوظيفة اتقفلت. متأكد؟')}</p>
-          <form action={jobAction}>
-            <input type="hidden" name="id" value={job.id} />
-            <input type="hidden" name="op" value="close" />
-            <button className="button secondary" type="submit">
-              {t('أيوه، اقفل الوظيفة')}
-            </button>
-          </form>
-        </details>
-      ) : null}
-
-      <p>
-        <Link className="button secondary" href={`${here}/shortlist`}>
-          {t('القايمة المختصرة')}
-        </Link>
-      </p>
-      <h2 className="font-title text-title-lg text-light-on-surface">{t('المتقدمين')}</h2>
       {!rows ? (
         <section className="state" role="alert">
           <p>{t('مقدرناش نحمّل المتقدمين دلوقتي. جرّب تاني.')}</p>
@@ -162,60 +190,89 @@ export default async function EmployerJob({
           <p>{t('لسه محدش قدّم على الوظيفة دي.')}</p>
         </section>
       ) : (
-        <>
-          <p className="font-body text-body-md text-light-on-surface-variant">{t('الدرجات لسه مش محسوبة، فالترتيب بالأحدث.')}</p>
-          <form action={bulkMoveAction} className="form split-form">
-            <input type="hidden" name="job_id" value={job.id} />
-            <ul className="grid grid-cols-1 gap-gutter-md" aria-label={t('المتقدمين')}>
+        <form action={bulkMoveAction} className="form split-form grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-start">
+          <input type="hidden" name="job_id" value={job.id} />
+          <section className="lg:col-span-2 flex flex-col gap-gutter-md" aria-labelledby="applicants-h">
+            <div className="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 id="applicants-h" className="font-headline text-headline-md text-light-on-surface flex items-center gap-gutter-sm">
+                  {t('المتقدمين')}
+                  <span className="px-2.5 py-0.5 rounded-full bg-light-surface-container-high text-light-on-surface-variant font-label text-label-sm tabular-nums">
+                    {t('{n} متقدمين', { n: numberLabel(rows.items.length, loc) })}
+                  </span>
+                </h2>
+                <p className="font-body text-body-md text-light-on-surface-variant">{t('الدرجات لسه مش محسوبة، فالترتيب بالأحدث.')}</p>
+              </div>
+              <SelectAll />
+            </div>
+            <ul className="flex flex-col gap-gutter-sm" aria-label={t('المتقدمين')}>
               {rows.items.map((a) => (
-                <li key={a.application_id} className="job applicant">
-                  <span className="avatar" aria-hidden="true">
+                <li
+                  key={a.application_id}
+                  className="job applicant rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center gap-gutter-md"
+                >
+                  <span
+                    className="avatar w-12 h-12 rounded-full bg-light-surface-variant text-light-primary flex items-center justify-center font-headline text-title-md shrink-0"
+                    aria-hidden="true"
+                  >
                     {a.candidate_display_name.trim().charAt(0)}
                   </span>
-                  <label className="check">
-                    <input type="checkbox" name="ids" value={a.application_id} />
-                    <span>{t('علّم {name}', { name: a.candidate_display_name })}</span>
+                  <div className="flex-1 min-w-0 flex flex-col gap-1">
+                    <div className="flex flex-wrap items-center gap-gutter-sm">
+                      <h3 className="font-title text-title-md text-light-on-surface">
+                        <Link href={`/employer/applications/${a.application_id}`}>{a.candidate_display_name}</Link>
+                      </h3>
+                      <span className="status px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                        {t(appStatusLabel(a.status))}
+                      </span>
+                    </div>
+                    <p className="facts font-body text-body-md text-light-on-surface-variant">
+                      {a.city ?? t('مدينة غير محددة')} · إجابات الأسئلة: {a.answered} · قدّم {dateLabel(a.applied_at, loc)}
+                    </p>
+                  </div>
+                  <Link
+                    href={`/employer/applications/${a.application_id}`}
+                    className="inline-flex items-center min-h-[44px] font-label text-label-md text-light-primary hover:underline shrink-0"
+                  >
+                    {t('عرض الملف')}
+                  </Link>
+                  <label className="check inline-flex items-center justify-center min-w-[44px] min-h-[44px]">
+                    <input type="checkbox" name="ids" value={a.application_id} className="w-5 h-5" />
+                    <span className="sr-only">{t('علّم {name}', { name: a.candidate_display_name })}</span>
                   </label>
-                  <h3 className="font-title text-title-md text-light-on-surface">
-                    <Link href={`/employer/applications/${a.application_id}`}>{a.candidate_display_name}</Link>
-                  </h3>
-                  <p className="status">{t(appStatusLabel(a.status))}</p>
-                  <p className="facts">
-                    {a.city ?? t('مدينة غير محددة')} · إجابات الأسئلة: {a.answered} · قدّم {dateLabel(a.applied_at, loc)}
-                  </p>
                 </li>
               ))}
             </ul>
-            <fieldset>
-              <legend>{t('نقل المعلَّمين')}</legend>
-              <label htmlFor="bulk_to">{t('انقلهم لـ')}</label>
-              <select id="bulk_to" name="to" defaultValue="under_review">
-                <option value="under_review">{t('المراجعة')}</option>
-                <option value="shortlisted">{t('القايمة المختصرة')}</option>
-                <option value="rejected">{t('استبعاد')}</option>
-              </select>
-              <label htmlFor="bulk_reason">{t('سبب الاستبعاد (للاستبعاد بس)')}</label>
-              <select id="bulk_reason" name="reason_code" defaultValue="">
-                <option value="">{t('اختار السبب')}</option>
-                {reasons.map((r) => (
-                  <option key={r.code} value={r.code}>
-                    {t(r.label_ar)}
-                  </option>
-                ))}
-              </select>
-              <label htmlFor="bulk_note">{t('ملاحظة (اختياري)')}</label>
-              <textarea id="bulk_note" name="note" maxLength={1000} rows={2} />
-              <button className="button" type="submit">
-                {t('انقل المعلَّمين')}
-              </button>
-            </fieldset>
-          </form>
-          {rows.next_cursor ? (
-            <Link className="button secondary" href={`${here}?cursor=${encodeURIComponent(rows.next_cursor)}`}>
-              {t('اعرض أكتر')}
-            </Link>
-          ) : null}
-        </>
+            {rows.next_cursor ? (
+              <Link className="button secondary" href={`${here}?cursor=${encodeURIComponent(rows.next_cursor)}`}>
+                {t('اعرض أكتر')}
+              </Link>
+            ) : null}
+          </section>
+          <fieldset className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <legend className="px-2 font-title text-title-md text-light-on-surface">{t('نقل المعلَّمين')}</legend>
+            <label htmlFor="bulk_to">{t('انقلهم لـ')}</label>
+            <select id="bulk_to" name="to" defaultValue="under_review">
+              <option value="under_review">{t('المراجعة')}</option>
+              <option value="shortlisted">{t('القايمة المختصرة')}</option>
+              <option value="rejected">{t('استبعاد')}</option>
+            </select>
+            <label htmlFor="bulk_reason">{t('سبب الاستبعاد (للاستبعاد بس)')}</label>
+            <select id="bulk_reason" name="reason_code" defaultValue="">
+              <option value="">{t('اختار السبب')}</option>
+              {reasons.map((r) => (
+                <option key={r.code} value={r.code}>
+                  {t(r.label_ar)}
+                </option>
+              ))}
+            </select>
+            <label htmlFor="bulk_note">{t('ملاحظة (اختياري)')}</label>
+            <textarea id="bulk_note" name="note" maxLength={1000} rows={3} />
+            <button className="button" type="submit">
+              {t('انقل المعلَّمين')}
+            </button>
+          </fieldset>
+        </form>
       )}
     </main>
   );
