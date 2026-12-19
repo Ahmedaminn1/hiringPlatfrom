@@ -88,14 +88,16 @@ export default async function EmployerJob({
             </Link>
           ) : null}
           <Link
-            className="inline-flex items-center min-h-[44px] px-4 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-label text-label-md"
+            className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-label text-label-md"
             href={`${here}/shortlist`}
           >
+            <MIcon name="star" size={16} />
             {t('القايمة المختصرة')}
           </Link>
           {job.status === 'published' || job.status === 'paused' ? (
             <details className="withdraw relative">
-              <summary className="inline-flex items-center min-h-[44px] px-4 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-error font-label text-label-md cursor-pointer">
+              <summary className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-error font-label text-label-md cursor-pointer">
+                <MIcon name="lock" size={16} />
                 {t('قفل الوظيفة')}
               </summary>
               <div className="absolute z-10 mt-2 w-72 end-0 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm shadow-sm">
