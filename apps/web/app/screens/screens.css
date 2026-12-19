@@ -1,0 +1,10 @@
+.design-screen a {
+  color: #0f766e;
+  text-decoration: none;
+}
+.design-screen a:hover {
+  color: #115e59;
+}
+.design-screen p {
+  color: inherit;
+}
