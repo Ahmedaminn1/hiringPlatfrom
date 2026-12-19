@@ -55,33 +55,66 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             <span>{t('ملحق الوظايف')}</span>
             <span>{t('الطبعة: حديثة على الويب')}</span>
           </div>
-          <header className="site">
-            <nav aria-label={t('التنقل')}>
-              <Link href="/" className="brand" aria-label={t('الرئيسية')}>
-                <Wordmark />
-                <LogoMark />
-              </Link>
-              <NavLink href="/jobs">{t('الوظايف')}</NavLink>
-              <NavLink href="/internships">{t('التدريب')}</NavLink>
-              <NavLink href="/#market">{t('رواتب السوق')}</NavLink>
-              <NavLink href="/me/applications">{t('طلباتي')}</NavLink>
-              {signedIn ? null : (
-                <Link href="/companies/join" className="header-company">
-                  {t('سجّل شركتك')}
+          <div className="stitch stitch-wrap">
+            <header className="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+              <div className="max-w-7xl mx-auto px-4 sm:px-page-margin py-3 flex items-center justify-between gap-gutter-sm sm:gap-gutter-lg">
+                <Link href="/" className="flex items-center gap-gutter-sm px-1 min-w-0" aria-label={t('الرئيسية')}>
+                  <Wordmark />
                 </Link>
-              )}
-              {signedIn ? (
-                <AccountMenu photo={hasPhoto} offers={inbox.offers} interviews={inbox.interviews + inbox.absences} />
-              ) : (
-                <NavLink href="/login" exact>
-                  {t('دخول')}
+                <nav aria-label={t('التنقل')} className="hidden md:flex items-center gap-gutter-lg">
+                  <NavLink stitch href="/jobs">
+                    {t('الوظايف')}
+                  </NavLink>
+                  <NavLink stitch href="/internships">
+                    {t('التدريب')}
+                  </NavLink>
+                  <NavLink stitch href="/#market">
+                    {t('رواتب السوق')}
+                  </NavLink>
+                  <NavLink stitch href="/me/applications">
+                    {t('طلباتي')}
+                  </NavLink>
+                </nav>
+                <div className="flex items-center gap-gutter-xs sm:gap-gutter-sm shrink-0">
+                  <ThemeToggle />
+                  <LangSwitch lang={lang} />
+                  {signedIn ? null : (
+                    <Link
+                      href="/companies/join"
+                      className="hidden sm:inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change"
+                    >
+                      {t('سجّل شركتك')}
+                    </Link>
+                  )}
+                  {signedIn ? (
+                    <AccountMenu photo={hasPhoto} offers={inbox.offers} interviews={inbox.interviews + inbox.absences} />
+                  ) : (
+                    <Link
+                      href="/login"
+                      className="inline-flex items-center justify-center gap-gutter-sm px-gutter-md sm:px-gutter-lg py-2 sm:py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change"
+                    >
+                      {t('دخول')}
+                    </Link>
+                  )}
+                  {signedIn ? <NotificationBell initial={inbox} /> : null}
+                </div>
+              </div>
+              <nav aria-label={t('التنقل')} className="md:hidden flex items-center gap-gutter-lg px-4 pb-3 overflow-x-auto">
+                <NavLink stitch href="/jobs">
+                  {t('الوظايف')}
                 </NavLink>
-              )}
-              {signedIn ? <NotificationBell initial={inbox} /> : null}
-              <LangSwitch lang={lang} />
-              <ThemeToggle />
-            </nav>
-          </header>
+                <NavLink stitch href="/internships">
+                  {t('التدريب')}
+                </NavLink>
+                <NavLink stitch href="/#market">
+                  {t('رواتب السوق')}
+                </NavLink>
+                <NavLink stitch href="/me/applications">
+                  {t('طلباتي')}
+                </NavLink>
+              </nav>
+            </header>
+          </div>
           {children}
           <footer className="foot">
             <nav aria-label={t('روابط تانية')}>
