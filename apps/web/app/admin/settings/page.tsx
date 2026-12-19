@@ -17,18 +17,21 @@ export default async function Settings({ searchParams }: { searchParams: Promise
   const all = await loadForAdmin('/admin/settings', getSettings);
   const numbers = Object.entries(all ?? {}).filter((e): e is [string, number] => typeof e[1] === 'number');
   return (
-    <main>
-      <h1>{t('إعدادات المنصة')}</h1>
-      <p className="hint">{t('التعديل لمشرف أول بس، وبيتسجل في سجل العمليات.')}</p>
+    <main className="stitch flex flex-col gap-gutter-lg py-8">
+      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('إعدادات المنصة')}</h1>
+      <p className="font-body text-body-md text-light-on-surface-variant">{t('التعديل لمشرف أول بس، وبيتسجل في سجل العمليات.')}</p>
       <Outcome sp={sp} done={t('الإعداد اتحفظ.')} />
       {!all ? (
         <p className="error" role="alert">
           {t('مقدرناش نحمّل الإعدادات دلوقتي. جرّب تاني.')}
         </p>
       ) : (
-        <ul className="plain">
+        <ul className="grid grid-cols-1 gap-gutter-md">
           {numbers.map(([key, value]) => (
-            <li key={key} className="job">
+            <li
+              key={key}
+              className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
+            >
               <form action={saveSettingAction} className="form">
                 <input type="hidden" name="key" value={key} />
                 <label htmlFor={key}>{t(SETTING_LABELS[key] ?? key)}</label>

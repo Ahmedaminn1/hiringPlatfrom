@@ -47,15 +47,15 @@ export default async function ProbationPage({
   const p = unwrapForCompanyPage(await getProbation(id, token), here);
 
   return (
-    <main className="wide">
-      <p className="crumb">
+    <main className="stitch flex flex-col gap-gutter-lg py-8">
+      <p>
         <Link href="/employer/employees">{t('← الموظفين الجداد')}</Link>
       </p>
-      <h1>
+      <h1 className="font-headline text-headline-lg text-light-on-surface">
         {t('فترة تجربة {name}', { name: employee.full_name })} · {employee.job_title}
       </h1>
       {employee.probation_day ? <p>{t('يوم {n} من التجربة', { n: numberLabel(employee.probation_day, loc) })}</p> : null}
-      <p className="crumb">
+      <p>
         <Link href={`/employer/employees/${id}/onboarding`}>{t('قايمة الاستلام')}</Link>
       </p>
       <EmployeeFlash sp={sp} done={t('اتسجّل.')} />
@@ -69,7 +69,9 @@ export default async function ProbationPage({
             {p.reviews.map((r) => (
               <section key={r.id} className="panel" aria-label={t('تقييم يوم {n}', { n: r.day_no })}>
                 <div className="row-head">
-                  <h2>{t('تقييم يوم {n}', { n: numberLabel(r.day_no, loc) })}</h2>
+                  <h2 className="font-title text-title-lg text-light-on-surface">
+                    {t('تقييم يوم {n}', { n: numberLabel(r.day_no, loc) })}
+                  </h2>
                   {r.rating ? <span className={`pill ${r.rating === 'on_track' ? 'on' : 'off'}`}>{t(RATINGS[r.rating] ?? '')}</span> : null}
                 </div>
                 {r.rating ? (
@@ -78,7 +80,9 @@ export default async function ProbationPage({
                   <form action={reviewAction} className="form">
                     <input type="hidden" name="employee" value={id} />
                     <input type="hidden" name="review" value={r.id} />
-                    <p className="hint">{t('ميعاده {date}', { date: dateLabel(r.due_on, loc) ?? '' })}</p>
+                    <p className="font-body text-body-md text-light-on-surface-variant">
+                      {t('ميعاده {date}', { date: dateLabel(r.due_on, loc) ?? '' })}
+                    </p>
                     <label htmlFor={`rating-${r.id}`}>{t('ماشي إزاي؟')}</label>
                     <select id={`rating-${r.id}`} name="rating" defaultValue="">
                       <option value="">{t('اختار')}</option>
@@ -97,15 +101,17 @@ export default async function ProbationPage({
 
           {employee.targets_text ? (
             <section className="panel">
-              <h2>{t('الأهداف المتفق عليها في العرض')}</h2>
+              <h2 className="font-title text-title-lg text-light-on-surface">{t('الأهداف المتفق عليها في العرض')}</h2>
               <p>{employee.targets_text}</p>
             </section>
           ) : null}
 
           <section className="panel decision" aria-labelledby="decision">
-            <h2 id="decision">{t('القرار النهائي')}</h2>
+            <h2 id="decision" className="font-title text-title-lg text-light-on-surface">
+              {t('القرار النهائي')}
+            </h2>
             {p.decision ? (
-              <p className="notice">
+              <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md">
                 {p.decision.outcome === 'confirm' ? t('اتثبّت') : t('التجربة انتهت')} يوم {dateLabel(p.decision.decided_at, loc)}. الأهداف:{' '}
                 {t(TARGETS_MET[p.decision.targets_met] ?? '')}.
               </p>
@@ -116,7 +122,9 @@ export default async function ProbationPage({
                     {t('لازم قبل آخر يوم في التجربة: {date}', { date: dateLabel(p.probation_end_date, loc) ?? '' })}
                   </p>
                 ) : null}
-                <p className="hint">{t('القرار مرة واحدة ومايتعدلش. مفيش «تمديد» للتجربة.')}</p>
+                <p className="font-body text-body-md text-light-on-surface-variant">
+                  {t('القرار مرة واحدة ومايتعدلش. مفيش «تمديد» للتجربة.')}
+                </p>
                 <form action={decisionAction} className="form">
                   <input type="hidden" name="employee" value={id} />
                   <label htmlFor="targets_met">{t('الأهداف اتحققت؟')}</label>

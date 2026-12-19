@@ -33,10 +33,10 @@ export default async function Unsubscribe({ searchParams }: { searchParams: Prom
   const s = typeof sp.s === 'string' ? sp.s : '';
   const done = sp.done;
   return (
-    <main className="auth">
-      <h1>{t('تنبيهات الوظايف')}</h1>
+    <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
+      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('تنبيهات الوظايف')}</h1>
       {done === 'yes' ? (
-        <p className="notice" role="status">
+        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('وقّفنا التنبيهات. مش هيوصلك إيميلات وظايف تاني.')}
         </p>
       ) : done === 'no' ? (

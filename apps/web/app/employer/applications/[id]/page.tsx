@@ -61,8 +61,8 @@ export default async function EmployerApplication({
   const problem = problemKey ? t(problemKey) : undefined;
 
   return (
-    <main className="wide">
-      <p className="crumb">
+    <main className="stitch flex flex-col gap-gutter-lg py-8">
+      <p>
         <Link href="/employer">{t('← كل الوظايف')}</Link>
       </p>
       <section className="panel job-head">
@@ -70,7 +70,7 @@ export default async function EmployerApplication({
           {a.candidate_display_name.trim().charAt(0)}
         </span>
         <div>
-          <h1>{a.candidate_display_name}</h1>
+          <h1 className="font-headline text-headline-lg text-light-on-surface">{a.candidate_display_name}</h1>
           <p className="status">{t(appStatusLabel(a.status))}</p>
           <p className="facts">
             {a.city ?? t('مدينة غير محددة')} · قدّم {dateLabel(a.applied_at, loc)}
@@ -79,27 +79,27 @@ export default async function EmployerApplication({
         </div>
       </section>
       {sp.moved ? (
-        <p className="notice" role="status">
+        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('اتنقل الطلب.')}
         </p>
       ) : null}
       {sp.interview ? (
-        <p className="notice" role="status">
+        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('المواعيد ظهرت في ملف المرشح على وظفني، وهيختار ويرد من هناك.')}
         </p>
       ) : null}
       {sp.cancelled ? (
-        <p className="notice" role="status">
+        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('الغينا المقابلة.')}
         </p>
       ) : null}
       {sp.attendance ? (
-        <p className="notice" role="status">
+        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('سجّلنا الحضور.')}
         </p>
       ) : null}
       {sp.decided ? (
-        <p className="notice" role="status">
+        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('سجّلنا القرار.')}
         </p>
       ) : null}
@@ -126,7 +126,7 @@ export default async function EmployerApplication({
           ) : null}
           {moves.length ? (
             <section aria-label={t('نقل الطلب')}>
-              <h2>{t('نقل الطلب')}</h2>
+              <h2 className="font-title text-title-lg text-light-on-surface">{t('نقل الطلب')}</h2>
               {moves
                 .filter((m) => m !== 'rejected')
                 .map((m) => (
@@ -157,7 +157,9 @@ export default async function EmployerApplication({
                     </select>
                     <label htmlFor="note">{t('ملاحظة (اختياري)')}</label>
                     <textarea id="note" name="note" maxLength={1000} rows={3} />
-                    <p className="hint">{t('المتقدم بيشوف إنه اتستبعد، مش السبب ولا الملاحظة.')}</p>
+                    <p className="font-body text-body-md text-light-on-surface-variant">
+                      {t('المتقدم بيشوف إنه اتستبعد، مش السبب ولا الملاحظة.')}
+                    </p>
                     <button className="button secondary" type="submit">
                       {t('أكّد الاستبعاد')}
                     </button>
@@ -171,14 +173,14 @@ export default async function EmployerApplication({
             <>
               <ContactBox id={a.application_id} unlocked={a.contact_unlocked} />
               <section aria-label={t('السيرة الذاتية')}>
-                <h2>{t('السيرة الذاتية')}</h2>
+                <h2 className="font-title text-title-lg text-light-on-surface">{t('السيرة الذاتية')}</h2>
                 {sp.cv ? (
                   <p className="error" role="alert">
                     {sp.cv === 'none' ? t('المرشح ما رفعش سيرة ذاتية.') : t('مقدرناش نفتح الملف دلوقتي. جرّب تاني.')}
                   </p>
                 ) : null}
                 <form action={`/employer/applications/${a.application_id}/cv`} method="post">
-                  <p className="hint">{t('فتحها بيتسجل، والمرشح بيشوف إنكم فتحتوها.')}</p>
+                  <p className="font-body text-body-md text-light-on-surface-variant">{t('فتحها بيتسجل، والمرشح بيشوف إنكم فتحتوها.')}</p>
                   <button className="button secondary" type="submit">
                     {t('نزّل السيرة الذاتية')}
                   </button>
@@ -189,7 +191,7 @@ export default async function EmployerApplication({
 
           {['shortlisted', 'interview_scheduled'].includes(a.status) || (interviews ?? []).length > 0 ? (
             <section aria-label={t('المقابلات')}>
-              <h2>{t('المقابلات')}</h2>
+              <h2 className="font-title text-title-lg text-light-on-surface">{t('المقابلات')}</h2>
               {interviews === null ? (
                 <p className="error" role="alert">
                   {t('مقدرناش نحمّل المقابلات دلوقتي.')}
@@ -197,7 +199,7 @@ export default async function EmployerApplication({
               ) : interviews.length === 0 ? (
                 <p>{t('لسه مفيش مقابلات.')}</p>
               ) : (
-                <ul className="jobs">
+                <ul className="grid grid-cols-1 gap-gutter-md">
                   {interviews.map((i) => (
                     <li key={i.id} className="job interview-card" data-status={i.status}>
                       <p className="status">{t(interviewStatusLabel(i.status))}</p>
@@ -248,7 +250,7 @@ export default async function EmployerApplication({
                   <summary>{t('اقترح مواعيد مقابلة')}</summary>
                   <form action={proposeInterviewAction} className="form">
                     <input type="hidden" name="id" value={a.application_id} />
-                    <p className="hint">
+                    <p className="font-body text-body-md text-light-on-surface-variant">
                       {t(
                         'حدّد المواعيد اللي تناسبك (لحد 6 بتوقيت القاهرة، والميعاد لحد 24 ساعة). لو ما كتبتش النهاية الميعاد بيبقى ساعة. المرشح بيختار ويأكد من ملفه على وظفني (مفيش رسالة بتتبعت).',
                       )}
@@ -317,7 +319,9 @@ export default async function EmployerApplication({
                 <summary>{t('قرار نهائي')}</summary>
                 <form action={decisionAction} className="form">
                   <input type="hidden" name="id" value={a.application_id} />
-                  <p className="hint">{t('التعيين بيجدول تقييم الـ 90 يوم تلقائيًا (داخلي).')}</p>
+                  <p className="font-body text-body-md text-light-on-surface-variant">
+                    {t('التعيين بيجدول تقييم الـ 90 يوم تلقائيًا (داخلي).')}
+                  </p>
                   <label htmlFor="decision">{t('القرار')}</label>
                   <select id="decision" name="decision" defaultValue="hired">
                     <option value="hired">{t('تعيين')}</option>
@@ -347,12 +351,17 @@ export default async function EmployerApplication({
         </div>
         <div className="split-main">
           <section aria-label={t('الشروط')}>
-            <h2>{t('الشروط')}</h2>
-            <p className="hint">{t('الدرجات لسه مش محسوبة. ده اللي المتقدم قاله عن نفسه.')}</p>
+            <h2 className="font-title text-title-lg text-light-on-surface">{t('الشروط')}</h2>
+            <p className="font-body text-body-md text-light-on-surface-variant">
+              {t('الدرجات لسه مش محسوبة. ده اللي المتقدم قاله عن نفسه.')}
+            </p>
             {a.checks?.length ? (
-              <ul className="jobs">
+              <ul className="grid grid-cols-1 gap-gutter-md">
                 {a.checks.map((c) => (
-                  <li key={c.requirement} className="job">
+                  <li
+                    key={c.requirement}
+                    className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
+                  >
                     <p>
                       {c.requirement} ({c.kind === 'must' ? t('أساسي') : t('مفضّل')})
                     </p>
@@ -367,7 +376,7 @@ export default async function EmployerApplication({
           </section>
 
           <section aria-label={t('الإجابات')}>
-            <h2>{t('الإجابات')}</h2>
+            <h2 className="font-title text-title-lg text-light-on-surface">{t('الإجابات')}</h2>
             {a.answers?.length ? (
               <dl>
                 {a.answers.map((x) => (
@@ -383,7 +392,7 @@ export default async function EmployerApplication({
           </section>
 
           <section aria-label={t('السجل')}>
-            <h2>{t('السجل')}</h2>
+            <h2 className="font-title text-title-lg text-light-on-surface">{t('السجل')}</h2>
             <ol>
               {(a.history ?? []).map((h) => (
                 <li key={`${h.changed_at}-${h.to_status}`}>

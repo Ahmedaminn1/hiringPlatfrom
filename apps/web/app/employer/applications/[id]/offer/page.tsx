@@ -53,13 +53,15 @@ export default async function OfferPage({
   const past = offers?.filter((o) => o !== open) ?? [];
 
   return (
-    <main className="wide">
-      <p className="crumb">
+    <main className="stitch flex flex-col gap-gutter-lg py-8">
+      <p>
         <Link href={`/employer/applications/${id}`}>{t('← ملف المتقدم')}</Link>
       </p>
-      <h1>{t('خطاب عرض — {name}', { name: application.candidate_display_name })}</h1>
+      <h1 className="font-headline text-headline-lg text-light-on-surface">
+        {t('خطاب عرض — {name}', { name: application.candidate_display_name })}
+      </h1>
       {sp.saved ? (
-        <p className="notice" role="status">
+        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('حفظنا المسودة.')}
         </p>
       ) : null}
@@ -71,7 +73,7 @@ export default async function OfferPage({
         </p>
       ) : null}
       {sp.withdrawn ? (
-        <p className="notice" role="status">
+        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('سحبنا العرض.')}
         </p>
       ) : null}
@@ -90,7 +92,7 @@ export default async function OfferPage({
       ) : (
         <section className="panel">
           <div className="row-head">
-            <h2>{open.title}</h2>
+            <h2 className="font-title text-title-lg text-light-on-surface">{open.title}</h2>
             <span className="pill on">{t(STATUS[open.status])}</span>
           </div>
           <ul className="terms">
@@ -123,8 +125,10 @@ export default async function OfferPage({
 
       {past.length ? (
         <section className="panel" aria-labelledby="past">
-          <h2 id="past">{t('عروض سابقة')}</h2>
-          <ul className="rows">
+          <h2 id="past" className="font-title text-title-lg text-light-on-surface">
+            {t('عروض سابقة')}
+          </h2>
+          <ul className="flex flex-col divide-y divide-light-outline-variant">
             {past.map((o) => (
               <li key={o.id}>
                 {o.title} — {t(STATUS[o.status])}

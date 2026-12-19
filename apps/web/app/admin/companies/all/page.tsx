@@ -84,7 +84,7 @@ async function Verification({ c, documents }: { c: AdminCompany; documents: Comp
   return (
     <details className="withdraw">
       <summary>{msg('مراجعة التوثيق')}</summary>
-      {documents.length === 0 ? <p className="hint">{msg('مفيش مستندات.')}</p> : null}
+      {documents.length === 0 ? <p className="font-body text-body-md text-light-on-surface-variant">{msg('مفيش مستندات.')}</p> : null}
       {newestByType(documents).latest.map((d) => (
         <DocumentButton key={d.id} d={d} />
       ))}
@@ -183,9 +183,9 @@ export default async function AllCompanies({ searchParams }: { searchParams: Pro
   const plans = companies ? await plansOrNone() : [];
   const documents = companies ? await documentsOf(companies) : new Map<string, CompanyDocument[]>();
   return (
-    <main>
-      <h1>{t('كل الشركات')}</h1>
-      <p className="crumb">
+    <main className="stitch flex flex-col gap-gutter-lg py-8">
+      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('كل الشركات')}</h1>
+      <p>
         <Link href="/admin/companies">{t('شركة جديدة وطلبات الشركات')}</Link>
       </p>
       <Outcome sp={sp} done={t('اتسجّل.')} />
@@ -214,12 +214,14 @@ export default async function AllCompanies({ searchParams }: { searchParams: Pro
           {t('مقدرناش نحمّل الشركات دلوقتي. جرّب تاني.')}
         </p>
       ) : companies.length === 0 ? (
-        <p className="hint">{q || show ? t('مفيش شركات بالبحث ده.') : t('لسه مفيش شركات.')}</p>
+        <p className="font-body text-body-md text-light-on-surface-variant">
+          {q || show ? t('مفيش شركات بالبحث ده.') : t('لسه مفيش شركات.')}
+        </p>
       ) : (
-        <ul className="plain">
+        <ul className="grid grid-cols-1 gap-gutter-md">
           {companies.map((c) => (
             <li key={c.id} className="job" aria-label={c.name}>
-              <h2>{c.name}</h2>
+              <h2 className="font-title text-title-lg text-light-on-surface">{c.name}</h2>
               {c.owner_email ? (
                 <p>
                   {c.owner_name} — <span dir="ltr">{c.owner_email}</span>

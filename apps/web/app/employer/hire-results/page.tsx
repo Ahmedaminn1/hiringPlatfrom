@@ -21,9 +21,11 @@ export default async function HireResults({ searchParams }: { searchParams: Prom
   const sp = await searchParams;
   const { data, forbidden, notReady } = await loadForPage(listHireResults(token), here, { missingIsNotReady: true });
   return (
-    <main>
-      <h1>{t('نتايج التعيين')}</h1>
-      <p className="hint">{t('النتيجة بتتحسب في المنصة بتعريف واحد. اللي كمّل مش بالضرورة ناجح، وإحنا مش بنخمّن النجاح.')}</p>
+    <main className="stitch flex flex-col gap-gutter-lg py-8">
+      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('نتايج التعيين')}</h1>
+      <p className="font-body text-body-md text-light-on-surface-variant">
+        {t('النتيجة بتتحسب في المنصة بتعريف واحد. اللي كمّل مش بالضرورة ناجح، وإحنا مش بنخمّن النجاح.')}
+      </p>
       <Flash sp={sp} done={{ saved: t('سجّلنا تقييم الـ 90 يوم.') }} />
       {notReady ? (
         <NotReady what={t('نتايج التعيين')} />
@@ -48,9 +50,12 @@ export default async function HireResults({ searchParams }: { searchParams: Prom
               </li>
             ))}
           </ul>
-          <ul className="jobs" aria-label={t('التعيينات')}>
+          <ul className="grid grid-cols-1 gap-gutter-md" aria-label={t('التعيينات')}>
             {data.items.map((h) => (
-              <li key={h.decision_id} className="job">
+              <li
+                key={h.decision_id}
+                className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
+              >
                 <p className="status">{t(hireResultLabel(h.result))}</p>
                 <p className="facts">{t('ميعاد تقييم الـ 90 يوم: {date}', { date: dateLabel(h.due_at, loc) ?? '' })}</p>
                 {h.result === 'pending' ? (
@@ -67,7 +72,7 @@ export default async function HireResults({ searchParams }: { searchParams: Prom
                           <input type="radio" name="still_employed" value="no" /> {t('لأ')}
                         </label>
                       </fieldset>
-                      <p className="hint">{t('لو لسه شغّال:')}</p>
+                      <p className="font-body text-body-md text-light-on-surface-variant">{t('لو لسه شغّال:')}</p>
                       <label htmlFor={`pp-${h.decision_id}`}>{t('عدّى فترة التجربة؟')}</label>
                       <select id={`pp-${h.decision_id}`} name="passed_probation" defaultValue="">
                         <option value="">—</option>
@@ -83,7 +88,7 @@ export default async function HireResults({ searchParams }: { searchParams: Prom
                         <option value="no">{t('لأ')}</option>
                         <option value="no_targets">{t('مفيش أهداف متفق عليها')}</option>
                       </select>
-                      <p className="hint">{t('لو مشي:')}</p>
+                      <p className="font-body text-body-md text-light-on-surface-variant">{t('لو مشي:')}</p>
                       <label htmlFor={`lb-${h.decision_id}`}>{t('مين اللي أنهى الشغل؟')}</label>
                       <select id={`lb-${h.decision_id}`} name="left_by" defaultValue="">
                         <option value="">—</option>

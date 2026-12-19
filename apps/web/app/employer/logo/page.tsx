@@ -20,16 +20,18 @@ export default async function LogoPage({ searchParams }: { searchParams: Promise
   // A new address on every render: the browser otherwise keeps showing the picture it already has after an upload.
   const shown = Date.now();
   return (
-    <main>
-      <h1>{t('شعار الشركة')}</h1>
+    <main className="stitch flex flex-col gap-gutter-lg py-8">
+      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('شعار الشركة')}</h1>
       <Flash sp={sp} done={{ removed: t('شلنا الشعار.') }} />
       {!logo ? (
         <Unavailable here={here} forbidden={forbidden} what={t('الشعار')} />
       ) : (
         <>
-          <p className="hint">{t('الشعار بيظهر على إعلانات وظايفك وصفحة الوظيفة.')}</p>
+          <p className="font-body text-body-md text-light-on-surface-variant">{t('الشعار بيظهر على إعلانات وظايفك وصفحة الوظيفة.')}</p>
           <section className="panel logo-panel" aria-labelledby="logo-now">
-            <h2 id="logo-now">{t('الشعار الحالي')}</h2>
+            <h2 id="logo-now" className="font-title text-title-lg text-light-on-surface">
+              {t('الشعار الحالي')}
+            </h2>
             {logo.has_logo ? (
               <>
                 <img className="logo-preview" src={`/employer/logo/file?v=${shown}`} alt={t('شعار الشركة')} width={96} height={96} />
@@ -48,12 +50,16 @@ export default async function LogoPage({ searchParams }: { searchParams: Promise
           </section>
           {logo.can_edit ? (
             <section className="panel" aria-labelledby="logo-up">
-              <h2 id="logo-up">{logo.has_logo ? t('غيّر الشعار') : t('ارفع شعار')}</h2>
-              <p className="hint">{t('صورة مربعة وواضحة أحسن حاجة. صاحب الشركة بس هو اللي يقدر يغيّره.')}</p>
+              <h2 id="logo-up" className="font-title text-title-lg text-light-on-surface">
+                {logo.has_logo ? t('غيّر الشعار') : t('ارفع شعار')}
+              </h2>
+              <p className="font-body text-body-md text-light-on-surface-variant">
+                {t('صورة مربعة وواضحة أحسن حاجة. صاحب الشركة بس هو اللي يقدر يغيّره.')}
+              </p>
               <LogoForm />
             </section>
           ) : (
-            <p className="hint">{t('صاحب الشركة بس هو اللي يقدر يرفع الشعار أو يغيّره.')}</p>
+            <p className="font-body text-body-md text-light-on-surface-variant">{t('صاحب الشركة بس هو اللي يقدر يرفع الشعار أو يغيّره.')}</p>
           )}
         </>
       )}

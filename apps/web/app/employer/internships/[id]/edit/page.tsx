@@ -27,11 +27,11 @@ export default async function EditInternship({ params }: { params: Promise<{ id:
   const programs = unwrapForCompanyPage(await listOpenPrograms(token), here);
   const mentors = unwrapForCompanyPage(await listMentors(token), here);
   return (
-    <main>
-      <p className="crumb">
+    <main className="stitch flex flex-col gap-gutter-lg py-8">
+      <p>
         <Link href={`/employer/internships/${id}`}>← {item.title}</Link>
       </p>
-      <h1>{t('تعديل التدريب')}</h1>
+      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('تعديل التدريب')}</h1>
       <p>{t('ده لسه مسودة، فتقدر تعدّل أي حاجة. بعد النشر الشروط بتتثبّت.')}</p>
       <SetupForm programs={programs} mentors={mentors} initial={item} />
     </main>

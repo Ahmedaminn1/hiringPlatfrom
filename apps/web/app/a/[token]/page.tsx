@@ -40,8 +40,8 @@ export default async function AbsencePage({ params, searchParams }: { params: Pr
 
   if (!view) {
     return (
-      <main>
-        <h1>ردّك على الغياب</h1>
+      <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
+        <h1 className="font-headline text-headline-lg text-light-on-surface">ردّك على الغياب</h1>
         <section className="state" role="alert">
           <p>مقدرناش نحمّل الصفحة دلوقتي. جرّب تاني.</p>
           <Link className="button" href={here}>
@@ -54,8 +54,8 @@ export default async function AbsencePage({ params, searchParams }: { params: Pr
 
   const problem = typeof sp.problem === 'string' ? (PROBLEMS[sp.problem] ?? PROBLEMS.failed) : undefined;
   return (
-    <main>
-      <h1>ردّك على الغياب عن المقابلة</h1>
+    <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
+      <h1 className="font-headline text-headline-lg text-light-on-surface">ردّك على الغياب عن المقابلة</h1>
       <p className="company">
         {view.job_title} — {view.company_name}
       </p>
@@ -80,15 +80,17 @@ export default async function AbsencePage({ params, searchParams }: { params: Pr
       ) : null}
 
       {view.answered ? (
-        <p className="notice" role="status">
+        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           ردّك اتسجّل. شكرًا.
         </p>
       ) : !view.open ? (
-        <p className="hint">الوقت المتاح للرد خلص.</p>
+        <p className="font-body text-body-md text-light-on-surface-variant">الوقت المتاح للرد خلص.</p>
       ) : (
         <form action={absenceAnswer} className="form" noValidate>
           <input type="hidden" name="token" value={token} />
-          <p className="hint">الشركة سجلت إنك ماحضرتش المقابلة. ردّك مش هيأثر على حصة التقديم.</p>
+          <p className="font-body text-body-md text-light-on-surface-variant">
+            الشركة سجلت إنك ماحضرتش المقابلة. ردّك مش هيأثر على حصة التقديم.
+          </p>
           <fieldset>
             <legend>إيه اللي حصل؟</legend>
             <div className="choices stacked">

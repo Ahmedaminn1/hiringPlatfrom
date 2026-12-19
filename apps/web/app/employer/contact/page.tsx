@@ -16,13 +16,13 @@ export default async function ContactPage() {
   const token = await requireStaffToken(here);
   const { data: c, forbidden } = await loadForPage(getMyContact(token), here);
   return (
-    <main>
-      <h1>{t('بيانات الشركة والموقع')}</h1>
+    <main className="stitch flex flex-col gap-gutter-lg py-8">
+      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('بيانات الشركة والموقع')}</h1>
       {!c ? (
         <Unavailable here={here} forbidden={forbidden} what={t('بيانات الشركة')} />
       ) : (
         <>
-          <p className="hint">
+          <p className="font-body text-body-md text-light-on-surface-variant">
             {t('الموبايل والإيميل والعنوان والخريطة بيظهروا للناس على إعلانات وظايفك وصفحة شركتك. الوظايف السرية مابتظهرش فيها أي بيانات.')}
           </p>
           {c.can_edit ? (
@@ -51,7 +51,7 @@ export default async function ContactPage() {
                   </div>
                 ) : null}
               </dl>
-              <p className="hint">{t('صاحب الشركة بس هو اللي يقدر يغيّر البيانات دي.')}</p>
+              <p className="font-body text-body-md text-light-on-surface-variant">{t('صاحب الشركة بس هو اللي يقدر يغيّر البيانات دي.')}</p>
             </section>
           )}
         </>

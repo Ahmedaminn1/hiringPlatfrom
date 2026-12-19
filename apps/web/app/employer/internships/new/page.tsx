@@ -19,11 +19,11 @@ export default async function NewInternship() {
   const programs = unwrapForCompanyPage(await listOpenPrograms(token), HERE);
   const mentors = unwrapForCompanyPage(await listMentors(token), HERE);
   return (
-    <main>
-      <p className="crumb">
+    <main className="stitch flex flex-col gap-gutter-lg py-8">
+      <p>
         <Link href="/employer/internships">{t('← التدريب المدفوع')}</Link>
       </p>
-      <h1>{t('تدريب جديد')}</h1>
+      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('تدريب جديد')}</h1>
       <p>{t('التدريب مش وظيفة: ليه مكافأة ومدرب وخطة تعلّم. مايتنشرش غير لما كل البنود تكمل.')}</p>
       {programs.length === 0 ? (
         <section className="state">

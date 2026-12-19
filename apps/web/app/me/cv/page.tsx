@@ -36,7 +36,7 @@ export default async function MyCv() {
   })();
   if (!profile) {
     return (
-      <main className="wide">
+      <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
         <p className="error" role="alert">
           {t('مقدرناش نحمّل ملفك دلوقتي. جرّب تاني.')}
         </p>
@@ -57,15 +57,15 @@ export default async function MyCv() {
   const others = profile.facts.filter((f) => f.fact_type !== 'experience' && usable(f));
   const place = [profile.area, profile.city].filter(Boolean).join('، ');
   return (
-    <main className="wide cv-page">
+    <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
       <div className="cv-actions">
-        <h1>{t('الـ CV بتاعي')}</h1>
-        <p className="hint">{t('بنعمله من بيانات ملفك. غيّر في الملف وهو يتحدّث لوحده.')}</p>
+        <h1 className="font-headline text-headline-lg text-light-on-surface">{t('الـ CV بتاعي')}</h1>
+        <p className="font-body text-body-md text-light-on-surface-variant">{t('بنعمله من بيانات ملفك. غيّر في الملف وهو يتحدّث لوحده.')}</p>
         <PrintButton /> <Link href="/me/profile#experience">{t('ضيف خبرة')}</Link>
       </div>
       <article className="cv-sheet" aria-label={t('الـ CV بتاعي')}>
         <header>
-          <h2>{profile.full_name}</h2>
+          <h2 className="font-title text-title-lg text-light-on-surface">{profile.full_name}</h2>
           <p>
             {place ? <span>{place}</span> : null}
             <span dir="ltr">{profile.phone_e164}</span>
@@ -76,9 +76,9 @@ export default async function MyCv() {
           ) : null}
         </header>
         <section>
-          <h3>{t('الخبرات العملية')}</h3>
+          <h3 className="font-title text-title-md text-light-on-surface">{t('الخبرات العملية')}</h3>
           {experiences.length === 0 ? (
-            <p className="hint">{t('لسه مضفتش خبرات.')}</p>
+            <p className="font-body text-body-md text-light-on-surface-variant">{t('لسه مضفتش خبرات.')}</p>
           ) : (
             <ol>
               {experiences.map((e) => (
@@ -86,7 +86,7 @@ export default async function MyCv() {
                   <p className="cv-role">
                     <strong>{e.title}</strong> — {e.company}
                   </p>
-                  <p className="hint">
+                  <p className="font-body text-body-md text-light-on-surface-variant">
                     {monthLabel(e.from, lang)} — {e.to ? monthLabel(e.to, lang) : t('لحد دلوقتي')}
                   </p>
                   {e.description ? <p>{e.description}</p> : null}
@@ -97,7 +97,7 @@ export default async function MyCv() {
         </section>
         {others.length > 0 ? (
           <section>
-            <h3>{t('معلومات إضافية')}</h3>
+            <h3 className="font-title text-title-md text-light-on-surface">{t('معلومات إضافية')}</h3>
             <ul>
               {others.map((f) => (
                 <li key={f.id}>

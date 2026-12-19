@@ -48,22 +48,22 @@ export default async function EmployerJob({
   const problem = problemKey ? t(problemKey) : undefined;
 
   return (
-    <main className="wide">
-      <p className="crumb">
+    <main className="stitch flex flex-col gap-gutter-lg py-8">
+      <p>
         <Link href="/employer">{t('← كل الوظايف')}</Link>
       </p>
-      <h1>{job.title}</h1>
+      <h1 className="font-headline text-headline-lg text-light-on-surface">{job.title}</h1>
       <p className="status">{t(jobStatusLabel(job.status))}</p>
       <p className="facts">
         {job.city} · {t(employmentLabel(job.employment_type))} · {t(workplaceLabel(job.workplace))}
       </p>
       {sp.created ? (
-        <p className="notice" role="status">
+        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('حفظنا الوظيفة كمسودة.')}
         </p>
       ) : null}
       {sp.saved ? (
-        <p className="notice" role="status">
+        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('حفظنا التعديل.')}
         </p>
       ) : null}
@@ -85,17 +85,17 @@ export default async function EmployerJob({
         </section>
       ) : null}
       {sp.undone !== undefined ? (
-        <p className="notice" role="status">
+        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('رجّعنا {n} طلب لحالته.', { n: String(sp.undone) })}
         </p>
       ) : null}
       {sp.submitted ? (
-        <p className="notice" role="status">
+        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('بعتنا الوظيفة للمراجعة.')}
         </p>
       ) : null}
       {sp.closed ? (
-        <p className="notice" role="status">
+        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('قفلنا الوظيفة والطلبات المفتوحة اتردّ عليها.')}
         </p>
       ) : null}
@@ -149,7 +149,7 @@ export default async function EmployerJob({
           {t('القايمة المختصرة')}
         </Link>
       </p>
-      <h2>{t('المتقدمين')}</h2>
+      <h2 className="font-title text-title-lg text-light-on-surface">{t('المتقدمين')}</h2>
       {!rows ? (
         <section className="state" role="alert">
           <p>{t('مقدرناش نحمّل المتقدمين دلوقتي. جرّب تاني.')}</p>
@@ -163,10 +163,10 @@ export default async function EmployerJob({
         </section>
       ) : (
         <>
-          <p className="hint">{t('الدرجات لسه مش محسوبة، فالترتيب بالأحدث.')}</p>
+          <p className="font-body text-body-md text-light-on-surface-variant">{t('الدرجات لسه مش محسوبة، فالترتيب بالأحدث.')}</p>
           <form action={bulkMoveAction} className="form split-form">
             <input type="hidden" name="job_id" value={job.id} />
-            <ul className="jobs" aria-label={t('المتقدمين')}>
+            <ul className="grid grid-cols-1 gap-gutter-md" aria-label={t('المتقدمين')}>
               {rows.items.map((a) => (
                 <li key={a.application_id} className="job applicant">
                   <span className="avatar" aria-hidden="true">
@@ -176,7 +176,7 @@ export default async function EmployerJob({
                     <input type="checkbox" name="ids" value={a.application_id} />
                     <span>{t('علّم {name}', { name: a.candidate_display_name })}</span>
                   </label>
-                  <h3>
+                  <h3 className="font-title text-title-md text-light-on-surface">
                     <Link href={`/employer/applications/${a.application_id}`}>{a.candidate_display_name}</Link>
                   </h3>
                   <p className="status">{t(appStatusLabel(a.status))}</p>

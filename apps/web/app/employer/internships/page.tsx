@@ -20,23 +20,23 @@ export default async function Internships({ searchParams }: { searchParams: Prom
   const sp = await searchParams;
   const { data, forbidden } = await loadForPage(listInternships(await requireStaffToken(HERE)), HERE);
   return (
-    <main className="wide">
+    <main className="stitch flex flex-col gap-gutter-lg py-8">
       <div className="page-head">
-        <h1>{t('التدريب المدفوع')}</h1>
+        <h1 className="font-headline text-headline-lg text-light-on-surface">{t('التدريب المدفوع')}</h1>
         <Link className="button" href={`${HERE}/new`}>
           {t('+ تدريب جديد')}
         </Link>
       </div>
-      <p className="crumb">
+      <p>
         <Link href={`${HERE}/tracker`}>{t('متابعة المتدربين')}</Link>
       </p>
       {sp.published ? (
-        <p className="notice" role="status">
+        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('نشرنا التدريب.')}
         </p>
       ) : null}
       {sp.saved ? (
-        <p className="notice" role="status">
+        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('حفظنا التدريب كمسودة.')}
         </p>
       ) : null}
@@ -51,12 +51,12 @@ export default async function Internships({ searchParams }: { searchParams: Prom
           {data.map((i) => (
             <li key={i.id} className="row-head">
               <div>
-                <h2>
+                <h2 className="font-title text-title-lg text-light-on-surface">
                   <Link className="tap" href={`${HERE}/${i.id}`}>
                     {i.title}
                   </Link>
                 </h2>
-                <p className="hint">
+                <p className="font-body text-body-md text-light-on-surface-variant">
                   {t('يبدأ {date}', { date: dateLabel(i.starts_on, loc) ?? '' })} · {t('{n} أسابيع', { n: numberLabel(i.weeks, loc) })} ·{' '}
                   {t('{n} أماكن', { n: numberLabel(i.seats, loc) })} · {t('{n} جنيه في الشهر', { n: numberLabel(i.stipend_monthly, loc) })}
                 </p>

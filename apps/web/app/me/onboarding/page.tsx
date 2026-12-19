@@ -29,11 +29,11 @@ export default async function MyOnboarding() {
   const items = await load(await requireAccessToken(HERE));
   const documents = items?.filter((i) => i.kind === 'document') ?? [];
   return (
-    <main className="card-page">
-      <p className="crumb">
+    <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
+      <p>
         <Link href="/me/applications">{t('← طلباتي')}</Link>
       </p>
-      <h1>{t('استلامي')}</h1>
+      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('استلامي')}</h1>
       {!items ? (
         <p className="error" role="alert">
           {t('مقدرناش نحمّل الصفحة دلوقتي. جرّب تاني.')}
@@ -50,8 +50,8 @@ export default async function MyOnboarding() {
               <li key={i.id} className="panel">
                 <div className="row-head">
                   <div>
-                    <h2>{i.title}</h2>
-                    <p className="hint">{i.company_name}</p>
+                    <h2 className="font-title text-title-lg text-light-on-surface">{i.title}</h2>
+                    <p className="font-body text-body-md text-light-on-surface-variant">{i.company_name}</p>
                   </div>
                   <span className={`pill ${i.status === 'accepted' ? 'on' : 'off'}`}>
                     {i.status === 'uploaded' ? t('مستني المراجعة') : ITEM_STATUS[i.status]}

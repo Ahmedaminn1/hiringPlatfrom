@@ -25,8 +25,8 @@ export default async function TalentPool({ searchParams }: { searchParams: Promi
   const { data, forbidden } = await loadForPage(getPool(await requireStaffToken(HERE), { q, folder }), HERE);
 
   return (
-    <main className="wide">
-      <h1>{t('بنك المواهب')}</h1>
+    <main className="stitch flex flex-col gap-gutter-lg py-8">
+      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('بنك المواهب')}</h1>
       <p>{t('مرشحين وافقوا يتحفظوا في بنك شركتك، ومش متشاركين مع أي شركة تانية. اللي بياناته أقدم من 6 شهور بيتعلّم «محتاج تحديث».')}</p>
       <EmployeeFlash sp={sp} done={t('اتسجّل.')} />
       {!data ? (
@@ -72,8 +72,8 @@ export default async function TalentPool({ searchParams }: { searchParams: Promi
                       {e.candidate_name.trim().charAt(0)}
                     </span>
                     <div>
-                      <h2>{e.candidate_name}</h2>
-                      <p className="hint">{e.city ?? t('مدينة غير محددة')}</p>
+                      <h2 className="font-title text-title-lg text-light-on-surface">{e.candidate_name}</h2>
+                      <p className="font-body text-body-md text-light-on-surface-variant">{e.city ?? t('مدينة غير محددة')}</p>
                     </div>
                     {e.needs_update ? <span className="pill off">{t('محتاج تحديث')}</span> : null}
                   </div>

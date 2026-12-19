@@ -52,10 +52,10 @@ export default async function ReviewQueue({ searchParams }: { searchParams: Prom
   const problem = typeof sp.problem === 'string' ? t(PROBLEMS[sp.problem] ?? PROBLEMS.failed ?? '') : undefined;
 
   return (
-    <main>
-      <h1>{t('مراجعة الوظايف')}</h1>
+    <main className="stitch flex flex-col gap-gutter-lg py-8">
+      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('مراجعة الوظايف')}</h1>
       {done ? (
-        <p className="notice" role="status">
+        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {done}
         </p>
       ) : null}
@@ -74,7 +74,9 @@ export default async function ReviewQueue({ searchParams }: { searchParams: Prom
         </section>
       ) : (
         <>
-          <p className="hint">{t('{n} مستنية، الأقدم الأول.', { n: numberLabel(jobs.length, loc) })}</p>
+          <p className="font-body text-body-md text-light-on-surface-variant">
+            {t('{n} مستنية، الأقدم الأول.', { n: numberLabel(jobs.length, loc) })}
+          </p>
           {jobs.map((j) => (
             <Job key={j.id} job={j} />
           ))}
@@ -106,7 +108,11 @@ async function Job({ job: j }: { job: ReviewItem }) {
       <p className="company">
         {j.company_name} — {t(verificationLabel(j.company_verification))}
       </p>
-      {j.times_returned > 0 ? <p className="hint">{t('رجعت للشركة قبل كده {n} مرة.', { n: numberLabel(j.times_returned, loc) })}</p> : null}
+      {j.times_returned > 0 ? (
+        <p className="font-body text-body-md text-light-on-surface-variant">
+          {t('رجعت للشركة قبل كده {n} مرة.', { n: numberLabel(j.times_returned, loc) })}
+        </p>
+      ) : null}
       {j.flags.length > 0 ? (
         <ul className="error" aria-label={msg('حاجات تتراجع')}>
           {j.flags.map((f) => (
@@ -124,11 +130,11 @@ async function Job({ job: j }: { job: ReviewItem }) {
           ) : null,
         )}
       </dl>
-      <h3>{msg('الوصف')}</h3>
+      <h3 className="font-title text-title-md text-light-on-surface">{msg('الوصف')}</h3>
       <p className="description">{j.description}</p>
       {j.requirements.length > 0 ? (
         <>
-          <h3>{msg('الشروط')}</h3>
+          <h3 className="font-title text-title-md text-light-on-surface">{msg('الشروط')}</h3>
           <ul>
             {j.requirements.map((r, i) => (
               <li key={i}>

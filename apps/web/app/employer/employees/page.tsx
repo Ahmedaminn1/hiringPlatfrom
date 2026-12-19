@@ -43,15 +43,15 @@ export default async function Employees({ searchParams }: { searchParams: Promis
   const rows = data?.items.filter((e) => !show || e.status === show) ?? [];
 
   return (
-    <main className="wide">
+    <main className="stitch flex flex-col gap-gutter-lg py-8">
       <p className="kicker">{t('من التعيين لأول 90 يوم')}</p>
-      <h1>{t('الموظفين الجداد')}</h1>
+      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('الموظفين الجداد')}</h1>
       <p>{t('كل اللي اتعيّنوا من المنصة، من خطاب العرض لحد قرار التثبيت.')}</p>
-      <p className="crumb">
+      <p>
         <Link href="/employer/employees/template">{t('قالب الاستلام')}</Link>
       </p>
       {sp.added ? (
-        <p className="notice" role="status">
+        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('أضفنا الموظف.')}
         </p>
       ) : null}
@@ -89,18 +89,18 @@ export default async function Employees({ searchParams }: { searchParams: Promis
                     {e.full_name.trim().charAt(0)}
                   </span>
                   <div>
-                    <h2>
+                    <h2 className="font-title text-title-lg text-light-on-surface">
                       <Link href={`/employer/employees/${e.id}/${e.status === 'onboarding' ? 'onboarding' : 'probation'}`}>
                         {e.full_name}
                       </Link>
                     </h2>
-                    <p className="hint">
+                    <p className="font-body text-body-md text-light-on-surface-variant">
                       {e.job_title}
                       {e.source === 'external' ? ` · ${t('من بره المنصة')}` : ''}
                     </p>
                   </div>
                   <span className={`pill ${e.status === 'confirmed' ? 'on' : 'off'}`}>{t(EMPLOYEE_STATUS[e.status])}</span>
-                  <p className="hint">
+                  <p className="font-body text-body-md text-light-on-surface-variant">
                     {e.probation_day ? t('يوم {n} من التجربة', { n: numberLabel(e.probation_day, loc) }) : dateLabel(e.start_date, loc)}
                   </p>
                   <p>{nextStep(e, loc)}</p>

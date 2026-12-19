@@ -68,12 +68,12 @@ export default async function Tracker({ searchParams }: { searchParams: Promise<
   const back = p ? <input type="hidden" name="back" value={`intern=${encodeURIComponent(p.id)}&tab=${tab}`} /> : null;
 
   return (
-    <main className="wide">
-      <p className="crumb">
+    <main className="stitch flex flex-col gap-gutter-lg py-8">
+      <p>
         <Link href="/employer/internships">{t('← التدريب المدفوع')}</Link>
       </p>
       <div className="page-head">
-        <h1>{t('متابعة المتدربين')}</h1>
+        <h1 className="font-headline text-headline-lg text-light-on-surface">{t('متابعة المتدربين')}</h1>
         <Link className="button secondary" href="/employer/internships/new">
           {t('+ تدريب جديد')}
         </Link>
@@ -99,10 +99,10 @@ export default async function Tracker({ searchParams }: { searchParams: Promise<
               {numberLabel(index + 1, loc)}
             </span>
             <div>
-              <h2>
+              <h2 className="font-title text-title-lg text-light-on-surface">
                 {t('متدرب {n}', { n: numberLabel(index + 1, loc) })} · {p.title}
               </h2>
-              <p className="hint">
+              <p className="font-body text-body-md text-light-on-surface-variant">
                 {t('من {a} لـ {b}', { a: dateLabel(p.starts_on, loc) ?? '', b: dateLabel(p.ends_on, loc) ?? '' })} ·{' '}
                 {t(PLACEMENT_STATUS[p.status])}
               </p>
@@ -143,9 +143,11 @@ export default async function Tracker({ searchParams }: { searchParams: Promise<
                   ))}
                 </ul>
               ) : null}
-              <h3>{t('التسليمات')}</h3>
-              {p.deliverables.length === 0 ? <p className="hint">{t('لسه مفيش تسليمات.')}</p> : null}
-              <ul className="rows">
+              <h3 className="font-title text-title-md text-light-on-surface">{t('التسليمات')}</h3>
+              {p.deliverables.length === 0 ? (
+                <p className="font-body text-body-md text-light-on-surface-variant">{t('لسه مفيش تسليمات.')}</p>
+              ) : null}
+              <ul className="flex flex-col divide-y divide-light-outline-variant">
                 {p.deliverables.map((d) => (
                   <li key={d.id}>
                     <div className="row-head">
@@ -182,8 +184,10 @@ export default async function Tracker({ searchParams }: { searchParams: Promise<
 
           {tab === 'mentor' ? (
             <section className="panel" aria-label={t('تقييمات المدرب')}>
-              {p.mentor_reviews.length === 0 ? <p className="hint">{t('مفيش تقييمات مجدولة.')}</p> : null}
-              <ul className="rows">
+              {p.mentor_reviews.length === 0 ? (
+                <p className="font-body text-body-md text-light-on-surface-variant">{t('مفيش تقييمات مجدولة.')}</p>
+              ) : null}
+              <ul className="flex flex-col divide-y divide-light-outline-variant">
                 {p.mentor_reviews.map((r) => (
                   <li key={r.id}>
                     <p>
@@ -220,7 +224,7 @@ export default async function Tracker({ searchParams }: { searchParams: Promise<
 
           {tab === 'pay' ? (
             <section className="panel" aria-label={t('المكافآت')}>
-              <ul className="rows">
+              <ul className="flex flex-col divide-y divide-light-outline-variant">
                 {p.stipends.map((s) => (
                   <li key={s.id} className="row-head">
                     <p>

@@ -18,8 +18,8 @@ export default async function StaffSetup({ params }: { params: Promise<{ token: 
   // The API has no way to look at a link without using it, so only its shape is checked here; the rest on save.
   if (!isLinkToken(token)) notFound();
   return (
-    <main>
-      <h1>{t('اعمل الباسورد بتاعك')}</h1>
+    <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
+      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('اعمل الباسورد بتاعك')}</h1>
       <p>{t('هتدخل بيه بعد كده مع إيميل الشغل. اللينك ده بيشتغل مرة واحدة.')}</p>
       <SetupForm token={token} />
     </main>

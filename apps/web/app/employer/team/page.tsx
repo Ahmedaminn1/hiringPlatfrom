@@ -31,14 +31,16 @@ export default async function Team() {
   const { data: team, forbidden } = await loadForPage(listTeam(token), here);
   const jobs = team ? await loadForPage(listCompanyJobs(token), here) : { data: null };
   return (
-    <main className="wide">
-      <h1>{t('الفريق والصلاحيات')}</h1>
+    <main className="stitch flex flex-col gap-gutter-lg py-8">
+      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('الفريق والصلاحيات')}</h1>
       {!team ? (
         <Unavailable here={here} forbidden={forbidden} what={t('الفريق')} />
       ) : (
         <>
           <section className="panel" aria-labelledby="members">
-            <h2 id="members">{t('أعضاء الفريق ({n})', { n: numberLabel(team.length, loc) })}</h2>
+            <h2 id="members" className="font-title text-title-lg text-light-on-surface">
+              {t('أعضاء الفريق ({n})', { n: numberLabel(team.length, loc) })}
+            </h2>
             <ul className="rows people team" aria-label={t('أعضاء الفريق')}>
               {team.map((m) => (
                 <li key={m.id}>
@@ -46,8 +48,8 @@ export default async function Team() {
                     {m.name.trim().charAt(0)}
                   </span>
                   <div>
-                    <h3>{m.name}</h3>
-                    <p className="hint" dir="ltr">
+                    <h3 className="font-title text-title-md text-light-on-surface">{m.name}</h3>
+                    <p className="font-body text-body-md text-light-on-surface-variant" dir="ltr">
                       {m.email}
                     </p>
                   </div>
@@ -61,11 +63,15 @@ export default async function Team() {
           </section>
           <div className="pair">
             <section className="panel" aria-labelledby="invite">
-              <h2 id="invite">{t('ادعو عضو جديد')}</h2>
+              <h2 id="invite" className="font-title text-title-lg text-light-on-surface">
+                {t('ادعو عضو جديد')}
+              </h2>
               <InviteForm jobs={jobs.data ?? []} />
             </section>
             <section className="panel" aria-labelledby="perms">
-              <h2 id="perms">{t('الصلاحيات')}</h2>
+              <h2 id="perms" className="font-title text-title-lg text-light-on-surface">
+                {t('الصلاحيات')}
+              </h2>
               <table className="perms">
                 <thead>
                   <tr>

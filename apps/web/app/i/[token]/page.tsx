@@ -56,8 +56,8 @@ export default async function InterviewPage({
 
   if (!view) {
     return (
-      <main>
-        <h1>مقابلتك</h1>
+      <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
+        <h1 className="font-headline text-headline-lg text-light-on-surface">مقابلتك</h1>
         <section className="state" role="alert">
           <p>مقدرناش نحمّل بيانات المقابلة دلوقتي. جرّب تاني.</p>
           <Link className="button" href={here}>
@@ -73,12 +73,12 @@ export default async function InterviewPage({
   const problem = typeof sp.problem === 'string' ? (PROBLEMS[sp.problem] ?? PROBLEMS.failed) : undefined;
 
   return (
-    <main className="card-page">
-      <h1>مقابلة: {view.job_title}</h1>
+    <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
+      <h1 className="font-headline text-headline-lg text-light-on-surface">مقابلة: {view.job_title}</h1>
       <p className="company">{view.company_name}</p>
       <p className="status">{candidateInterviewStatusLabel(view.status)}</p>
       {done ? (
-        <p className="notice" role="status">
+        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {done}
         </p>
       ) : null}
@@ -106,7 +106,9 @@ export default async function InterviewPage({
       {open ? (
         <>
           {view.status === 'reschedule_requested' ? (
-            <p className="hint">طلبت ميعاد تاني والشركة اتبلّغت. لسه تقدر تختار واحد من المواعيد دي.</p>
+            <p className="font-body text-body-md text-light-on-surface-variant">
+              طلبت ميعاد تاني والشركة اتبلّغت. لسه تقدر تختار واحد من المواعيد دي.
+            </p>
           ) : null}
           <form action={interviewAction} className="form" noValidate>
             <input type="hidden" name="token" value={token} />
@@ -173,7 +175,9 @@ export default async function InterviewPage({
             </form>
           </details>
         ) : (
-          <p className="hint">الاعتذار من اللينك اتقفل لقرب الميعاد. لو مش هتقدر تحضر كلّم الشركة مباشرة.</p>
+          <p className="font-body text-body-md text-light-on-surface-variant">
+            الاعتذار من اللينك اتقفل لقرب الميعاد. لو مش هتقدر تحضر كلّم الشركة مباشرة.
+          </p>
         )
       ) : null}
     </main>

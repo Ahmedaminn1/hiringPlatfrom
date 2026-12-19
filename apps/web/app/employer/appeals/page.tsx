@@ -19,8 +19,8 @@ export default async function Appeals({ searchParams }: { searchParams: Promise<
   const { data: list, forbidden } = await loadForPage(listAppeals(token), here);
   const sp = await searchParams;
   return (
-    <main>
-      <h1>{t('اعتراضات المرشحين')}</h1>
+    <main className="stitch flex flex-col gap-gutter-lg py-8">
+      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('اعتراضات المرشحين')}</h1>
       <Flash sp={sp} done={{ resolved: t('سجّلنا ردك على الاعتراض.') }} />
       {!list ? (
         <Unavailable here={here} forbidden={forbidden} what={t('الاعتراضات')} />
@@ -29,9 +29,12 @@ export default async function Appeals({ searchParams }: { searchParams: Promise<
           <p>{t('مفيش اعتراضات.')}</p>
         </section>
       ) : (
-        <ul className="jobs" aria-label={t('الاعتراضات')}>
+        <ul className="grid grid-cols-1 gap-gutter-md" aria-label={t('الاعتراضات')}>
           {list.map((a) => (
-            <li key={a.id} className="job">
+            <li
+              key={a.id}
+              className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
+            >
               <p className="status">
                 {t(appealStatusLabel(a.status))}
                 {a.overdue ? ` — ${t('عدّى ميعاد الرد')}` : ''}

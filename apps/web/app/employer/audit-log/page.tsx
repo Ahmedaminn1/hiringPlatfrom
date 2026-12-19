@@ -21,9 +21,11 @@ export default async function AuditLog({ searchParams }: { searchParams: Promise
   const token = await requireStaffToken(here);
   const { data: rows, forbidden } = await loadForPage(getAuditLog(token, cursor), here);
   return (
-    <main>
-      <h1>{t('سجل المراجعة')}</h1>
-      <p className="hint">{t('كل فتح لبيانات مرشح وكل نقل وتعديل بيتسجل هنا باسم اللي عمله.')}</p>
+    <main className="stitch flex flex-col gap-gutter-lg py-8">
+      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('سجل المراجعة')}</h1>
+      <p className="font-body text-body-md text-light-on-surface-variant">
+        {t('كل فتح لبيانات مرشح وكل نقل وتعديل بيتسجل هنا باسم اللي عمله.')}
+      </p>
       {!rows ? (
         <Unavailable here={here} forbidden={forbidden} what={t('السجل')} />
       ) : rows.length === 0 ? (
