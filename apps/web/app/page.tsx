@@ -5,7 +5,7 @@ import { Applicants } from './applicants';
 import { ApiError, listPublicJobs, type PublicJob } from '../lib/api';
 import { CATEGORY_LABELS } from '../lib/job-form';
 import { getLangAndT } from '../lib/i18n/server';
-import { employmentLabel, numberLabel, workplaceLabel } from '../lib/labels';
+import { appStatusLabel, employmentLabel, numberLabel, workplaceLabel } from '../lib/labels';
 
 export const dynamic = 'force-dynamic';
 
@@ -81,6 +81,19 @@ export default async function Home() {
         <p className="hero-company">
           {t('بتوظّف؟')} <Link href="/companies/join">{t('سجّل شركتك')} ←</Link>
         </p>
+      </section>
+
+      <section className="track" aria-labelledby="track">
+        <h2 id="track">{t('طلبك بيعدّي بالمراحل دي')}</h2>
+        <ol className="track-steps">
+          {['submitted', 'under_review', 'interview_scheduled', 'offer'].map((c) => (
+            <li key={c}>
+              <span aria-hidden="true" />
+              {t(appStatusLabel(c))}
+            </li>
+          ))}
+        </ol>
+        <p className="hint">{t('بعد ما تقدّم، كل مرحلة بتظهرلك في طلباتي.')}</p>
       </section>
 
       {jobs.length > 0 ? (

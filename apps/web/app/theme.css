@@ -1283,3 +1283,60 @@ html body select {
 html body .pw input:not([type='checkbox']):not([type='hidden']) {
   padding-inline: 3rem;
 }
+
+/* ---------- home: the stages of an application ---------- */
+html body .track {
+  margin-block: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+}
+html body .track h2 {
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+}
+html body ol.track-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html body ol.track-steps li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  text-align: center;
+}
+html body ol.track-steps li > span {
+  position: relative;
+  z-index: 1;
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  border-radius: 50%;
+  background: var(--brand);
+  box-shadow: 0 0 0 4px var(--brand-soft);
+}
+html body ol.track-steps li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 50%;
+  inline-size: 100%;
+  border-block-start: 2px solid var(--brand-soft);
+}
+html body .track .hint {
+  margin: 1rem 0 0;
+}
+@media (max-width: 40rem) {
+  html body ol.track-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 0;
+  }
+  html body ol.track-steps li::before {
+    display: none;
+  }
+}
