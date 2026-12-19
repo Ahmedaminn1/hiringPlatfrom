@@ -108,13 +108,13 @@ export default async function Login({ searchParams }: { searchParams: Promise<Re
             <nav aria-label={t('نوع الحساب')} className="grid grid-cols-2 gap-gutter-xs p-1 rounded-md bg-light-surface-container-low">
               <span
                 aria-current="page"
-                className="py-2 text-center rounded-sm bg-light-surface-container-lowest text-light-primary font-label text-label-lg shadow-sm"
+                className="min-h-[44px] inline-flex items-center justify-center py-2 text-center rounded-sm bg-light-surface-container-lowest text-light-primary font-label text-label-lg shadow-sm"
               >
                 {t('باحث عن شغل')}
               </span>
               <Link
                 href="/employer/login"
-                className="py-2 text-center rounded-sm text-light-on-surface-variant font-label text-label-lg hover:text-light-primary"
+                className="min-h-[44px] inline-flex items-center justify-center py-2 text-center rounded-sm text-light-on-surface-variant font-label text-label-lg hover:text-light-primary"
               >
                 {t('شركة')}
               </Link>
@@ -135,7 +135,10 @@ export default async function Login({ searchParams }: { searchParams: Promise<Re
           </section>
           <p className="text-center font-body text-body-md text-light-on-surface-variant">
             {t('لسه معندكش حساب؟')}{' '}
-            <Link href={`/login?new=1&${q}`} className="font-label text-light-primary hover:underline">
+            <Link
+              href={`/login?new=1&${q}`}
+              className="inline-flex items-center min-h-[44px] font-label text-light-primary hover:underline"
+            >
               {t('سجّل برقم موبايلك')}
             </Link>
           </p>

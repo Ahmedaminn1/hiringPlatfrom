@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 
 test('JS1 the list says how many jobs match and offers a city, a posted-time and a salary filter', async ({ page }) => {
   await page.goto('/jobs');
-  await expect(page.getByText(/٧ وظيفة/)).toBeVisible();
+  await expect(page.getByText(/٧ وظيفة/).first()).toBeVisible();
   await expect(page.getByLabel('المدينة')).toBeVisible();
   const nav = page.getByRole('navigation', { name: 'نوع الشغل' });
   await expect(nav.getByRole('link', { name: 'آخر أسبوع' })).toBeVisible();
@@ -24,5 +24,5 @@ test('JS2 chosen filters show as chips that each remove one filter, and the city
 
 test('JS3 each job card says how long ago the job was posted', async ({ page }) => {
   await page.goto('/jobs');
-  await expect(page.locator('li.card-job p.posted').first()).toContainText('اتنشرت');
+  await expect(page.locator('main article').first()).toContainText('اتنشرت');
 });

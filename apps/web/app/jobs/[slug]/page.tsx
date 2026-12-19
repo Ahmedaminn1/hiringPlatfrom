@@ -76,7 +76,7 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
           aria-label={t('مسار الصفحة')}
           className="flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant"
         >
-          <Link href="/jobs" className="inline-flex items-center gap-1 hover:text-light-primary">
+          <Link href="/jobs" className="inline-flex items-center gap-1 min-h-[44px] hover:text-light-primary">
             <MIcon name="arrow_forward" size={16} />
             {t('كل الوظايف')}
           </Link>
@@ -113,7 +113,10 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
                     </div>
                     <p className="font-title text-title-md text-light-primary">
                       {job.company_name ? (
-                        <Link href={`/jobs/${encodeURIComponent(job.slug)}/company`} className="hover:underline">
+                        <Link
+                          href={`/jobs/${encodeURIComponent(job.slug)}/company`}
+                          className="inline-flex items-center min-h-[44px] hover:underline"
+                        >
                           {job.company_name}
                         </Link>
                       ) : (
@@ -225,7 +228,7 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
             <div className="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-center">
               <Link
                 href={`/jobs/${encodeURIComponent(job.slug)}/report`}
-                className="inline-flex items-center gap-1.5 font-label text-label-md text-light-error hover:underline"
+                className="inline-flex items-center gap-1.5 min-h-[44px] font-label text-label-md text-light-error hover:underline"
               >
                 <MIcon name="flag" size={16} />
                 {t('بلّغ عن الوظيفة')}

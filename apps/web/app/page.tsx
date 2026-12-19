@@ -115,7 +115,7 @@ export default async function Home() {
                   maxLength={100}
                   autoComplete="off"
                   placeholder={t('مثال: مبيعات، محاسبة، Frontend، محتوى...')}
-                  className="w-full border-0 bg-transparent text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:ring-0 py-2.5"
+                  className="w-full border-0 bg-transparent text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:ring-0 py-2.5 min-h-[44px]"
                 />
               </div>
               <div className="hidden sm:block w-px h-7 bg-light-outline-variant"></div>
@@ -124,7 +124,7 @@ export default async function Home() {
                 <select
                   name="city"
                   aria-label={t('اختر المدينة')}
-                  className="border-0 bg-transparent text-light-on-surface font-label text-label-lg focus:ring-0 py-2 pl-6 pr-2"
+                  className="border-0 bg-transparent text-light-on-surface font-label text-label-lg focus:ring-0 py-2 pl-6 pr-2 min-h-[44px]"
                 >
                   <option value="">{t('كل المدن')}</option>
                   {cities.map((c) => (
@@ -148,7 +148,7 @@ export default async function Home() {
                 <Link
                   key={c}
                   href={`/jobs?category=${c}`}
-                  className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors duration-state-change"
+                  className="inline-flex items-center min-h-[44px] px-3.5 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors duration-state-change"
                 >
                   <span>{t(CATEGORY_LABELS[c] ?? c)}</span>
                 </Link>
@@ -169,7 +169,10 @@ export default async function Home() {
                   {t('شركات موثّقة')}
                 </span>
               </div>
-              <Link href="/jobs" className="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:underline">
+              <Link
+                href="/jobs"
+                className="inline-flex items-center gap-1.5 min-h-[44px] font-label text-label-lg text-light-primary hover:underline"
+              >
                 {t('شوف كل الوظايف')}
                 <MIcon name="arrow_back" size={16} />
               </Link>
@@ -313,7 +316,7 @@ export default async function Home() {
             </div>
             <Link
               href="/jobs"
-              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change self-start sm:self-auto"
+              className="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-2.5 rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change self-start sm:self-auto"
             >
               <span>{t('شوف الوظايف')}</span>
               <MIcon name="arrow_back" size={16} />
@@ -438,7 +441,12 @@ export default async function Home() {
                     </div>
                   </td>
                   <td className="px-gutter-lg py-3.5 font-label text-label-md text-light-primary">
-                    <a href={r.source.href} target="_blank" rel="noopener noreferrer">
+                    <a
+                      className="inline-flex items-center min-h-[44px] underline"
+                      href={r.source.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       {r.source.name}
                     </a>
                   </td>

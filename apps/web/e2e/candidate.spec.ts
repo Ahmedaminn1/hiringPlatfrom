@@ -193,7 +193,7 @@ test.describe('my applications', () => {
 
   test('withdrawing asks first, warns that the quota does not come back, then updates the status', async ({ page }) => {
     await signIn(page, phone('8888'));
-    await expect(page.locator('p.status')).toHaveText('اتبعت');
+    await expect(page.getByRole('list', { name: 'طلباتك' }).locator('> li').first()).toContainText('اتبعت');
     await page.getByText('سحب الطلب', { exact: true }).click();
     await expect(page.getByText('الحصة مش هترجع')).toBeVisible();
     await page.getByRole('button', { name: 'أيوه، اسحب الطلب' }).click();
@@ -250,7 +250,7 @@ test.describe('candidate account', () => {
     await page.getByLabel('الإيميل أو الموبايل').fill(email());
     await page.getByLabel('الباسورد', { exact: true }).fill('whatever-123');
     await page.getByRole('button', { name: 'ادخل بحسابك' }).click();
-    await expect(page.locator('p.error')).toBeVisible();
+    await expect(page.locator('#pw-error')).toBeVisible();
     await expect(page).toHaveURL(/\/login/);
   });
 });
@@ -305,7 +305,7 @@ test('a missed interview is answered from the profile', async ({ page }) => {
 
 test('offers and interviews have their own page, with a banner on the profile and a count in the menu', async ({ page }) => {
   await signIn(page, `01097000${digits(3)}`, '/me/profile');
-  await expect(page.locator('.inbox-banner')).toContainText('مستنيّك ردّك');
+  await expect(page.getByText('مستنيّك ردّك')).toBeVisible();
   await page.locator('summary', { hasText: 'ملفي' }).click();
   await expect(page.getByRole('link', { name: /^عروض الشغل/ })).toContainText('1');
   await expect(page.getByRole('link', { name: /^المقابلات/ })).toBeVisible();

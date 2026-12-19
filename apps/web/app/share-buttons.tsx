@@ -26,7 +26,7 @@ export function ShareButtons({ title, path }: { title: string; path: string }) {
       </a>
       <button
         type="button"
-        className="font-label text-label-md text-light-on-surface-variant hover:text-light-primary self-center"
+        className="min-h-[44px] font-label text-label-md text-light-on-surface-variant hover:text-light-primary self-center"
         onClick={async () => {
           try {
             if (navigator.share) await navigator.share({ title, url: url() });

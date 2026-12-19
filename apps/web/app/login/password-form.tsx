@@ -41,7 +41,7 @@ export function PasswordForm({ next }: { next: string }) {
           </label>
           <Link
             href={`/login?reset=1&next=${encodeURIComponent(next)}`}
-            className="font-label text-label-sm text-light-primary hover:underline"
+            className="inline-flex items-center min-h-[44px] font-label text-label-sm text-light-primary hover:underline"
           >
             {t('نسيت الباسورد؟')}
           </Link>
@@ -61,7 +61,7 @@ export function PasswordForm({ next }: { next: string }) {
             aria-label={shown ? t('إخفاء') : t('إظهار')}
             aria-pressed={shown}
             onClick={() => setShown((v) => !v)}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-light-on-surface-variant hover:text-light-primary"
+            className="absolute left-0 top-1/2 -translate-y-1/2 w-11 h-11 inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-primary"
           >
             <MIcon name="visibility" size={16} />
           </button>

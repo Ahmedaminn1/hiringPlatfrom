@@ -102,7 +102,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
               <h1 className="font-headline text-headline-lg text-light-on-surface">{t('الوظايف المتاحة')}</h1>
               <p className="font-body text-body-md text-light-on-surface-variant">
                 {t('بتدوّر على تدريب مدفوع؟')}{' '}
-                <Link href="/internships" className="text-light-primary font-label hover:underline">
+                <Link href="/internships" className="inline-flex items-center min-h-[44px] text-light-primary font-label hover:underline">
                   {t('شوف التدريب المدفوع')}
                 </Link>
               </p>
@@ -138,7 +138,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
                 autoComplete="off"
                 placeholder={t('دوّر على وظيفة، شركة، أو مهارة...')}
                 aria-label={t('دوّر على وظيفة')}
-                className="w-full border-0 bg-transparent text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:ring-0 py-2"
+                className="w-full border-0 bg-transparent text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:ring-0 py-2 min-h-[44px]"
               />
             </div>
             {cities.length > 0 || query.city ? (
@@ -148,7 +148,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
                   name="city"
                   defaultValue={query.city ?? ''}
                   aria-label={t('المدينة')}
-                  className="border-0 bg-transparent text-light-on-surface font-label text-label-lg focus:ring-0 py-2 px-3"
+                  className="border-0 bg-transparent text-light-on-surface font-label text-label-lg focus:ring-0 py-2 px-3 min-h-[44px]"
                 >
                   <option value="">{t('كل المدن')}</option>
                   {(query.city && !cities.includes(query.city) ? [query.city, ...cities] : cities).map((c) => (
@@ -161,7 +161,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
             ) : null}
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container"
+              className="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-xl py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container"
             >
               <span>{t('بحث')}</span>
             </button>
@@ -169,7 +169,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
         </div>
       </section>
       <div className="max-w-7xl mx-auto px-4 sm:px-page-margin py-8 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-        <aside
+        <nav
           className="lg:col-span-3 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg"
           aria-label={t('نوع الشغل')}
         >
@@ -196,7 +196,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
                         key={v}
                         href={href({ [g.key]: on ? undefined : v })}
                         aria-current={on ? 'true' : undefined}
-                        className={`px-3 py-1 rounded-full font-label text-label-sm ${on ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary hover:text-light-primary'}`}
+                        className={`inline-flex items-center min-h-[44px] px-3 py-1 rounded-full font-label text-label-sm ${on ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary hover:text-light-primary'}`}
                       >
                         {t(g.label(v))}
                       </Link>
@@ -212,7 +212,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
                             key={v}
                             href={href({ [g.key]: on ? undefined : v })}
                             aria-current={on ? 'true' : undefined}
-                            className={`px-3 py-1 rounded-full font-label text-label-sm ${on ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary hover:text-light-primary'}`}
+                            className={`inline-flex items-center min-h-[44px] px-3 py-1 rounded-full font-label text-label-sm ${on ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary hover:text-light-primary'}`}
                           >
                             {t(g.label(v))}
                           </Link>
@@ -229,7 +229,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
                       key={v}
                       href={href({ [g.key]: on ? undefined : v })}
                       aria-current={on ? 'true' : undefined}
-                      className={`flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface ${g.key === 'min_salary' ? 'tabular-nums' : ''}`}
+                      className={`flex items-center gap-gutter-sm min-h-[44px] font-body text-body-md text-light-on-surface ${g.key === 'min_salary' ? 'tabular-nums' : ''}`}
                     >
                       <span
                         className={`w-4 h-4 rounded-sm border flex items-center justify-center shrink-0 ${on ? 'bg-light-primary border-light-primary text-light-on-primary' : 'border-light-outline'}`}
@@ -243,7 +243,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
               )}
             </div>
           ))}
-        </aside>
+        </nav>
         <div className="lg:col-span-9 flex flex-col gap-gutter-md">
           {filtered ? (
             <ul className="flex flex-wrap gap-gutter-xs" aria-label={t('الفلاتر المختارة')}>
@@ -352,7 +352,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
               })}
               {page.next_cursor ? (
                 <Link
-                  className="self-center inline-flex items-center px-gutter-lg py-2.5 rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low"
+                  className="self-center inline-flex items-center min-h-[44px] px-gutter-lg py-2.5 rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low"
                   href={href({ cursor: page.next_cursor })}
                 >
                   {t('شوف وظايف أكتر')}
