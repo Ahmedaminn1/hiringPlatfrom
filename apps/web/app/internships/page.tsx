@@ -103,7 +103,10 @@ export default async function PublicInternships() {
                     </span>
                     <div>
                       <h2 className="font-title text-title-lg text-light-on-surface">{i.title}</h2>
-                      <p className="font-body text-body-md text-light-on-surface-variant">{i.company_name}</p>
+                      <p className="font-body text-body-md text-light-on-surface-variant">
+                        {i.company_name}
+                        {i.program_title ? ` • ${i.program_title}` : ''}
+                      </p>
                     </div>
                   </div>
                   <span className="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">

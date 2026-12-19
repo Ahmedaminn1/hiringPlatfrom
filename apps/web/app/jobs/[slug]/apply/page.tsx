@@ -73,7 +73,7 @@ export default async function Apply({ params }: { params: Promise<{ slug: string
           <Link href={`/jobs/${encodeURIComponent(slug)}`}>{t('← الوظيفة')}</Link>
         </p>
         <h1 className="font-headline text-headline-lg text-light-on-surface">{t('قبل ما تقدّم: ارفع سيرتك الذاتية')}</h1>
-        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
+        <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('عشان تقدّم على «{title}» لازم يكون عندك سيرة ذاتية (CV) مرفوعة. بعد الرفع هترجع لصفحة التقديم على طول.', { title })}
         </p>
         <CvBox has={false} next={here} />

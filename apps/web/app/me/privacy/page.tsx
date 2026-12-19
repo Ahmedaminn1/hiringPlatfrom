@@ -87,7 +87,7 @@ export default async function Privacy({ searchParams }: { searchParams: Promise<
               {t('موافقاتي')}
             </h2>
             {outcome ? (
-              <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
+              <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
                 {outcome}
               </p>
             ) : null}

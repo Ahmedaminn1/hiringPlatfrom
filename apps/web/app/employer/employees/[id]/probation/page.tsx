@@ -111,7 +111,7 @@ export default async function ProbationPage({
               {t('القرار النهائي')}
             </h2>
             {p.decision ? (
-              <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md">
+              <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md">
                 {p.decision.outcome === 'confirm' ? t('اتثبّت') : t('التجربة انتهت')} يوم {dateLabel(p.decision.decided_at, loc)}. الأهداف:{' '}
                 {t(TARGETS_MET[p.decision.targets_met] ?? '')}.
               </p>

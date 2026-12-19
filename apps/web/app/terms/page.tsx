@@ -7,7 +7,7 @@ export default function Page() {
   return (
     <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md [&_ul]:list-disc [&_ul]:ps-6">
       <h1 className="font-headline text-headline-lg text-light-on-surface">شروط الاستخدام</h1>
-      <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md">
+      <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md">
         دي مسودة لسه تحت المراجعة القانونية.
       </p>
       <h2 className="font-title text-title-lg text-light-on-surface">للمرشح</h2>

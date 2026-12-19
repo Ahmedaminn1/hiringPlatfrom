@@ -80,7 +80,7 @@ export default async function OfferByLink({
         </p>
       ) : null}
       {offer.status !== 'sent' ? (
-        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
+        <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {CLOSED[offer.status] ?? 'العرض ده مقفول.'}
         </p>
       ) : (

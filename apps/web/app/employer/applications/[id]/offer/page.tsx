@@ -61,7 +61,7 @@ export default async function OfferPage({
         {t('خطاب عرض — {name}', { name: application.candidate_display_name })}
       </h1>
       {sp.saved ? (
-        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
+        <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('حفظنا المسودة.')}
         </p>
       ) : null}
@@ -73,7 +73,7 @@ export default async function OfferPage({
         </p>
       ) : null}
       {sp.withdrawn ? (
-        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
+        <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('سحبنا العرض.')}
         </p>
       ) : null}

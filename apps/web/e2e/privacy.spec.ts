@@ -16,7 +16,7 @@ async function enterCode(page: Page, number: string) {
 test('E53-E56 who saw my data, a copy of it, an appeal and a deletion request', async ({ page }, info) => {
   await page.goto('/login?new=1&next=%2Fme%2Fprivacy');
   await enterCode(page, phone(info.project.name, 1));
-  await expect(page.getByRole('list', { name: 'مين شاف بياناتي' })).toContainText('شركة تجريبية');
+  await expect(page.getByRole('table', { name: 'مين شاف بياناتي' })).toContainText('شركة تجريبية');
 
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: 'نزّل كل بياناتي' }).click();

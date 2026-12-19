@@ -495,7 +495,9 @@ test.describe('E26-E32 the rest of the company screens', () => {
     await input.setInputFiles({ name: 'a.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4 synthetic') });
     await form.getByRole('button', { name: 'ارفع السجل التجاري' }).click();
     await expect(form.getByRole('status')).toContainText('اترفع');
-    await expect(page.getByText(/السجل التجاري: مستني المراجعة/).first()).toBeVisible();
+    await expect(
+      page.getByRole('listitem').filter({ hasText: 'السجل التجاري' }).filter({ hasText: 'مستني المراجعة' }).first(),
+    ).toBeVisible();
   });
   test('E29 a hidden job: the count of reports is shown, a short reply is refused, a reply is sent', async ({ page }, info) => {
     await signIn(page, ownerOf(info.project.name));

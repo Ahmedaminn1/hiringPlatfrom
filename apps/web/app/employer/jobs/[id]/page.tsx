@@ -58,12 +58,12 @@ export default async function EmployerJob({
         {job.city} · {t(employmentLabel(job.employment_type))} · {t(workplaceLabel(job.workplace))}
       </p>
       {sp.created ? (
-        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
+        <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('حفظنا الوظيفة كمسودة.')}
         </p>
       ) : null}
       {sp.saved ? (
-        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
+        <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('حفظنا التعديل.')}
         </p>
       ) : null}
@@ -85,17 +85,17 @@ export default async function EmployerJob({
         </section>
       ) : null}
       {sp.undone !== undefined ? (
-        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
+        <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('رجّعنا {n} طلب لحالته.', { n: String(sp.undone) })}
         </p>
       ) : null}
       {sp.submitted ? (
-        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
+        <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('بعتنا الوظيفة للمراجعة.')}
         </p>
       ) : null}
       {sp.closed ? (
-        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
+        <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('قفلنا الوظيفة والطلبات المفتوحة اتردّ عليها.')}
         </p>
       ) : null}

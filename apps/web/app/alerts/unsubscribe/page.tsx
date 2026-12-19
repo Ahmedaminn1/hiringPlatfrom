@@ -36,7 +36,7 @@ export default async function Unsubscribe({ searchParams }: { searchParams: Prom
     <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
       <h1 className="font-headline text-headline-lg text-light-on-surface">{t('تنبيهات الوظايف')}</h1>
       {done === 'yes' ? (
-        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
+        <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('وقّفنا التنبيهات. مش هيوصلك إيميلات وظايف تاني.')}
         </p>
       ) : done === 'no' ? (

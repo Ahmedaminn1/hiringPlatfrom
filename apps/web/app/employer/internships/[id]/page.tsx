@@ -44,12 +44,12 @@ export default async function InternApplicants({
       </div>
       <EmployeeFlash sp={sp} done={t('اتسجّل.')} />
       {sp.saved ? (
-        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
+        <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('حفظنا التعديل.')}
         </p>
       ) : null}
       {sp.published ? (
-        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
+        <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('التدريب اتنشر.')}
         </p>
       ) : null}

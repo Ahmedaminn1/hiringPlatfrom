@@ -79,27 +79,27 @@ export default async function EmployerApplication({
         </div>
       </section>
       {sp.moved ? (
-        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
+        <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('اتنقل الطلب.')}
         </p>
       ) : null}
       {sp.interview ? (
-        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
+        <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('المواعيد ظهرت في ملف المرشح على وظفني، وهيختار ويرد من هناك.')}
         </p>
       ) : null}
       {sp.cancelled ? (
-        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
+        <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('الغينا المقابلة.')}
         </p>
       ) : null}
       {sp.attendance ? (
-        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
+        <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('سجّلنا الحضور.')}
         </p>
       ) : null}
       {sp.decided ? (
-        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
+        <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('سجّلنا القرار.')}
         </p>
       ) : null}

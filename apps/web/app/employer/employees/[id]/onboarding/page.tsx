@@ -160,7 +160,7 @@ export default async function Onboarding({
           </form>
         </section>
       </div>
-      <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md">
+      <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md">
         {t('لما الاستلام يكمل، الموظف بيدخل فترة التجربة أوتوماتيك.')}{' '}
         <Link href={`/employer/employees/${id}/probation`}>{t('شوف فترة التجربة')}</Link>
       </p>

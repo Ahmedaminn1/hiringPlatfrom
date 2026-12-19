@@ -47,7 +47,7 @@ export default async function JoinPool({
         </p>
       ) : offer.granted ? (
         <>
-          <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
+          <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
             {t('إنت موافق إن الشركة دي تحتفظ بملفك.')}
           </p>
           <p>

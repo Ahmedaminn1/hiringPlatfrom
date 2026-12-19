@@ -78,7 +78,7 @@ export default async function InterviewPage({
       <p className="company">{view.company_name}</p>
       <p className="status">{candidateInterviewStatusLabel(view.status)}</p>
       {done ? (
-        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
+        <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {done}
         </p>
       ) : null}

@@ -51,7 +51,7 @@ export default async function SubscriptionPage({ searchParams }: { searchParams:
           </section>
           <div className="lg:col-span-2 flex flex-col gap-gutter-lg">
             {lapsed ? (
-              <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
+              <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
                 {t('الاشتراك انتهى. الوظايف المنشورة بتفضل ظاهرة، لكن مينفعش تنشر جديد لحد ما تجدد. كلّم فريق الدعم للتجديد.')}
               </p>
             ) : null}

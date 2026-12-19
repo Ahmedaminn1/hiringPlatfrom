@@ -31,12 +31,12 @@ export default async function Internships({ searchParams }: { searchParams: Prom
         <Link href={`${HERE}/tracker`}>{t('متابعة المتدربين')}</Link>
       </p>
       {sp.published ? (
-        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
+        <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('نشرنا التدريب.')}
         </p>
       ) : null}
       {sp.saved ? (
-        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
+        <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('حفظنا التدريب كمسودة.')}
         </p>
       ) : null}

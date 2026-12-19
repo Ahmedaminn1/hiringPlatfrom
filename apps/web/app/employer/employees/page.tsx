@@ -51,7 +51,7 @@ export default async function Employees({ searchParams }: { searchParams: Promis
         <Link href="/employer/employees/template">{t('قالب الاستلام')}</Link>
       </p>
       {sp.added ? (
-        <p className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
+        <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('أضفنا الموظف.')}
         </p>
       ) : null}
