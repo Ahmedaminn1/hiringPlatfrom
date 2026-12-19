@@ -114,26 +114,55 @@ export default async function Home() {
             </Link>
           </div>
         </div>
-        <aside className="sh-track" aria-labelledby="track">
-          <h2 id="track">{t('طلبك بيعدّي بالمراحل دي')}</h2>
-          <ol>
-            {(
-              [
-                ['submitted', 'check'],
-                ['under_review', 'manage_search'],
-                ['interview_scheduled', 'groups'],
-                ['offer', 'handshake'],
-              ] as const
-            ).map(([c, icon], i) => (
-              <li key={c} className={i === 1 ? 'is-now' : i === 0 ? 'is-done' : undefined}>
-                <span className="sh-dot">
-                  <MIcon name={icon} size={18} />
-                </span>
-                <span className="sh-step">{t(appStatusLabel(c))}</span>
-              </li>
-            ))}
-          </ol>
-          <p className="hint">{t('بعد ما تقدّم، كل مرحلة بتظهرلك في طلباتي.')}</p>
+        <aside className="sh-side" aria-label={t('طلبك بيعدّي بالمراحل دي')}>
+          <span className="sh-shape" aria-hidden="true" />
+          <article className="sh-track">
+            <header>
+              <span className="sh-logo">{(jobs[0]?.company_name ?? 'W').trim().charAt(0).toUpperCase()}</span>
+              <div>
+                <h2>{jobs[0]?.title ?? t('طلبك بيعدّي بالمراحل دي')}</h2>
+                <p>
+                  {jobs[0]?.company_name ? `${jobs[0].company_name} • ` : ''}
+                  {t('متابعة الطلب')}
+                </p>
+              </div>
+              <span className="sh-seen">{t(appStatusLabel('under_review'))}</span>
+            </header>
+            <ol>
+              {(
+                [
+                  ['submitted', 'check'],
+                  ['under_review', 'manage_search'],
+                  ['interview_scheduled', 'groups'],
+                ] as const
+              ).map(([c, icon], i) => (
+                <li key={c} className={i === 1 ? 'is-now' : i === 0 ? 'is-done' : undefined}>
+                  <span className="sh-dot">
+                    <MIcon name={icon} size={18} />
+                  </span>
+                  <span className="sh-step">{t(appStatusLabel(c))}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="hint">{t('مثال على شكل متابعة طلبك في طلباتي.')}</p>
+          </article>
+          <div className="sh-tiles">
+            <Link href="/#market" className="sh-tile sh-tile-pay">
+              <MIcon name="trending_up" size={20} />
+              <span className="sh-bars" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+                <i />
+              </span>
+              <span>{t('رواتب السوق')}</span>
+            </Link>
+            <div className="sh-tile sh-tile-ok">
+              <MIcon name="verified_user" size={24} />
+              <strong dir="ltr">{t('١٠٠٪')}</strong>
+              <span>{t('وظايف متراجعة يدويًا')}</span>
+            </div>
+          </div>
           <p className="sh-company">
             {t('بتوظّف؟')} <Link href="/companies/join">{t('سجّل شركتك')} ←</Link>
           </p>
