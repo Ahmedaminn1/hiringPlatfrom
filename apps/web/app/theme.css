@@ -19,6 +19,8 @@
   --mint: #6cf8bb;
   --on-mint: #00714d;
   --grad-brand: var(--brand);
+  --grad-cool: var(--brand);
+  --grad-warm: var(--brand);
   --on-brand: #ffffff;
   --accent: #5e330f;
   --accent-soft: #ffdcc2;
@@ -1484,4 +1486,28 @@ html body .apply-box .apply-state strong {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+/* ---------- company sign-up: flat icon tiles, no lift on hover ---------- */
+html body .join-benefits li:nth-child(n) .join-icon,
+html body .join-steps li:nth-child(n) .step {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+html body .join-steps li:nth-child(n) .step {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.2rem;
+  block-size: 2.2rem;
+  border-radius: 50%;
+  font-weight: 700;
+}
+html body .join-steps li:hover,
+html body .join-benefits li:hover {
+  transform: none;
+  box-shadow: none;
+}
+html body .join-steps li,
+html body .join-benefits li {
+  border-radius: 16px;
 }
