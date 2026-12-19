@@ -1,6 +1,7 @@
-import { getVerification, loadForPage } from '../../../lib/company';
+import Link from 'next/link';
+import { getSubscription, getVerification, loadForPage } from '../../../lib/company';
 import { DOCUMENT_STATUS, DOCUMENT_TYPES } from '../../../lib/documents';
-import { dateLabel, verificationLabel } from '../../../lib/labels';
+import { dateLabel, numberLabel, subscriptionStatusLabel, verificationLabel } from '../../../lib/labels';
 import { Flash, Unavailable } from '../../../lib/page-state';
 import { requireStaffToken } from '../../../lib/staff-session';
 import { requestVerificationAction } from '../account-actions';
@@ -22,9 +23,11 @@ export default async function VerificationPage({ searchParams }: { searchParams:
   const token = await requireStaffToken(here);
   const { data: v, forbidden } = await loadForPage(getVerification(token), here);
   const sp = await searchParams;
+  const sub = (await loadForPage(getSubscription(token), here)).data;
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
       <h1 className="font-headline text-headline-lg text-light-on-surface">{t('توثيق الشركة')}</h1>
+      <p className="font-body text-body-md text-light-on-surface-variant">{t('حالة التوثيق القانوني وباقة النشر الحالية')}</p>
       <Flash sp={sp} done={{ requested: t('بعتنا طلب التوثيق للمراجعة.') }} />
       {!v ? (
         <Unavailable here={here} forbidden={forbidden} what={t('حالة التوثيق')} />
@@ -39,6 +42,28 @@ export default async function VerificationPage({ searchParams }: { searchParams:
               </p>
             ) : null}
           </section>
+          {sub ? (
+            <section className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+              <p className="font-label text-label-md text-light-on-surface-variant">{t('الباقة الحالية')}</p>
+              <h2 className="font-headline text-headline-md text-light-on-surface">
+                {sub.plan.name_ar} — {t(subscriptionStatusLabel(sub.status))}
+              </h2>
+              {sub.plan.max_open_jobs !== undefined ? (
+                <p className="font-body text-body-md text-light-on-surface-variant">
+                  {t('وظايف مفتوحة: {n}', { n: numberLabel(sub.plan.max_open_jobs, loc) })}
+                </p>
+              ) : null}
+              <p className="font-label text-label-sm text-light-on-surface-variant">
+                {t('الفترة بتخلص: {date}', { date: dateLabel(sub.current_period_end, loc) ?? '' })}
+              </p>
+              <Link
+                href="/employer/subscription"
+                className="inline-flex items-center min-h-[44px] font-label text-label-md text-light-primary hover:underline"
+              >
+                {t('إدارة الاشتراك')}
+              </Link>
+            </section>
+          ) : null}
           <div className="lg:col-span-2 flex flex-col gap-gutter-lg">
             <section className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
               <h2 className="font-headline text-headline-md text-light-on-surface">{t('المستندات')}</h2>
