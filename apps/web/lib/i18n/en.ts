@@ -796,6 +796,7 @@ export const EN: Record<string, string> = {
     'Every internship on Wuzzafny comes with a clear monthly stipend and a real supervision plan at trusted companies in Egypt.',
   'تفاصيل التدريب': 'Internship details',
   'تابع حالة كل طلب قدّمت عليه لحظة بلحظة': 'Follow the status of every application you sent, moment by moment',
+  الحالة: 'Status',
   'شركات موثّقة': 'Verified companies',
   'مسار الصفحة': 'Breadcrumb',
   التخصصات: 'Fields',
