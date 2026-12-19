@@ -757,18 +757,19 @@ html:root[data-theme='dark'] body main .actions-list a {
 }
 .bell-count {
   position: absolute;
-  inset-block-start: -0.35rem;
-  inset-inline-end: -0.35rem;
-  min-inline-size: 1.25rem;
-  block-size: 1.25rem;
-  padding-inline: 0.3rem;
+  inset-block-start: 0.15rem;
+  inset-inline-end: 0.2rem;
+  min-inline-size: 1.05rem;
+  block-size: 1.05rem;
+  padding-inline: 0.2rem;
   border-radius: 999px;
   background: var(--danger);
   color: #fff;
-  font-size: 0.75rem;
+  font-size: 0.65rem;
   font-weight: 700;
-  line-height: 1.25rem;
+  line-height: 1.05rem;
   text-align: center;
+  box-shadow: 0 0 0 2px var(--surface);
 }
 html:root[data-theme='dark'] .bell-count {
   color: #1a0505;

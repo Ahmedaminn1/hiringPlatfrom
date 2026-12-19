@@ -163,7 +163,16 @@ export default async function EmployerJobs({ searchParams }: { searchParams: Pro
                       )}
                     </td>
                     <td className="px-gutter-lg py-4 font-body text-body-md tabular-nums">
-                      {numberLabel(j.counts?.shortlisted ?? 0, loc)}
+                      {(j.counts?.shortlisted ?? 0) > 0 ? (
+                        <Link
+                          href={`/employer/jobs/${j.id}/shortlist`}
+                          className="inline-flex items-center min-h-[44px] min-w-[44px] justify-center font-label text-label-lg text-light-primary underline"
+                        >
+                          {numberLabel(j.counts?.shortlisted ?? 0, loc)}
+                        </Link>
+                      ) : (
+                        numberLabel(0, loc)
+                      )}
                     </td>
                     <td className="px-gutter-lg py-4">
                       <Link
@@ -172,6 +181,14 @@ export default async function EmployerJobs({ searchParams }: { searchParams: Pro
                       >
                         {['draft', 'pending_review'].includes(j.status) ? t('تعديل') : t('عرض الوظيفة')}
                       </Link>
+                      {['draft', 'pending_review'].includes(j.status) ? null : (
+                        <Link
+                          href={`/employer/jobs/${j.id}/shortlist`}
+                          className="ms-gutter-md inline-flex items-center min-h-[44px] font-label text-label-md text-light-primary hover:underline"
+                        >
+                          {t('القايمة المختصرة')}
+                        </Link>
+                      )}
                     </td>
                   </tr>
                 ))}
