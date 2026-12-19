@@ -4,6 +4,8 @@ import { getMyQuota, listMyApplications, unwrapForPage, type MyApplication } fro
 import { dateLabel, numberLabel } from '../../../lib/labels';
 import { requireAccessToken } from '../../../lib/session';
 import { logout, withdraw } from './actions';
+import { BASIS, listMyOffers, type MyOffer } from '../../../lib/post-hire';
+import { myOfferAction } from '../profile/offer-actions';
 import { Progress } from './progress';
 import { msg } from '../../../lib/i18n/lang';
 import { getLangAndT } from '../../../lib/i18n/server';
@@ -38,6 +40,9 @@ export default async function MyApplications({ searchParams }: { searchParams: P
     if (!(e instanceof ApiError)) throw e;
     console.error(JSON.stringify({ event: 'applications_load_failed', reason: e.message, status: e.status }));
   }
+
+  const offersResult = items?.some((a) => a.status === 'offer') ? await listMyOffers(token).catch(() => null) : null;
+  const sentOffers: MyOffer[] = offersResult?.ok ? offersResult.data.filter((o) => o.status === 'sent') : [];
 
   const problemKey = typeof sp.problem === 'string' ? PROBLEMS[sp.problem] : undefined;
   const problem = problemKey ? t(problemKey) : undefined;
@@ -178,12 +183,44 @@ export default async function MyApplications({ searchParams }: { searchParams: P
                   <Progress status={a.status} />
                   <div className="flex flex-wrap items-center gap-gutter-md">
                     {a.status === 'offer' ? (
-                      <Link
-                        className="inline-flex items-center px-gutter-lg py-2.5 rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low"
-                        href="/me/offers"
-                      >
-                        {t('شوف العرض واردّ عليه')}
-                      </Link>
+                      <>
+                        {sentOffers
+                          .filter((o) => o.application_id === a.id)
+                          .map((o) => (
+                            <div
+                              key={o.id}
+                              className="w-full rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm"
+                            >
+                              <p className="font-title text-title-md text-light-on-surface">{o.title}</p>
+                              <ul className="font-body text-body-md text-light-on-surface flex flex-col gap-1">
+                                <li>
+                                  {t('المرتب: {amount} جنيه ({basis})', {
+                                    amount: numberLabel(o.salary_amount, loc),
+                                    basis: t(BASIS[o.salary_basis] ?? ''),
+                                  })}
+                                </li>
+                                <li>{t('البداية: {date}', { date: dateLabel(o.start_date, loc) ?? '' })}</li>
+                                {o.expires_at ? <li>{t('ينتهي {date}', { date: dateLabel(o.expires_at, loc) ?? '' })}</li> : null}
+                              </ul>
+                              <form action={myOfferAction}>
+                                <input type="hidden" name="offer" value={o.id} />
+                                <input type="hidden" name="answer" value="accept" />
+                                <button
+                                  className="inline-flex items-center min-h-[44px] px-gutter-lg rounded-md bg-light-primary text-light-on-primary font-label text-label-lg"
+                                  type="submit"
+                                >
+                                  {t('أقبل العرض')}
+                                </button>
+                              </form>
+                            </div>
+                          ))}
+                        <Link
+                          className="inline-flex items-center px-gutter-lg py-2.5 rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low"
+                          href="/me/offers"
+                        >
+                          {t('شوف العرض واردّ عليه')}
+                        </Link>
+                      </>
                     ) : null}
                     {a.status === 'interview_scheduled' ? (
                       <Link

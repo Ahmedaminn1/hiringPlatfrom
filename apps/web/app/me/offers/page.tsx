@@ -1,8 +1,9 @@
 import Link from 'next/link';
+import { InboxNav } from '../inbox-nav';
 import { ApiError } from '../../../lib/api';
 import { unwrapForPage } from '../../../lib/candidate';
 import { dateLabel, numberLabel } from '../../../lib/labels';
-import { BASIS, DECLINE_REASONS, listMyOffers, type MyOffer } from '../../../lib/post-hire';
+import { DECLINE_REASONS, listMyOffers, type MyOffer } from '../../../lib/post-hire';
 import { myOfferAction } from '../profile/offer-actions';
 import { getProfile } from '../../../lib/profile';
 import { requireAccessToken } from '../../../lib/session';
@@ -16,6 +17,8 @@ export async function generateMetadata() {
 }
 
 const HERE = '/me/offers';
+
+const daysLeft = (iso: string | null) => (iso ? Math.max(0, Math.ceil((new Date(iso).getTime() - Date.now()) / 86_400_000)) : 0);
 
 const OFFER_ANSWER: Record<string, string> = {
   accepted: msg('قبلت العرض. مبروك! الشركة هتتواصل معاك بخطوات الاستلام.'),
@@ -48,15 +51,24 @@ export default async function MyInbox({ searchParams }: { searchParams: Promise<
   // Offers the companies sent to this candidate. A failed load only hides the section.
   const offersResult = await listMyOffers(token).catch(() => null);
   const offers: MyOffer[] = offersResult?.ok ? offersResult.data : [];
+  const offersFailed = !offersResult?.ok;
   const openOffers = offers.filter((o) => o.status === 'sent');
   const pastOffers = offers.filter((o) => o.status !== 'sent');
   return (
     <main className="stitch flex-1 max-w-4xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-lg">
-      <header>
-        <h1 className="font-headline text-headline-lg text-light-on-surface">{t('العروض الوظيفية')}</h1>
-        <p className="font-body text-body-md text-light-on-surface-variant">
-          {t('راجع تفاصيل المرتب والمزايا لكل عرض رسمي وصلك من الشركات')}
-        </p>
+      <InboxNav current="offers" />
+      <header className="flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-md">
+        <div>
+          <h1 className="font-headline text-headline-lg text-light-on-surface">{t('العروض الوظيفية')}</h1>
+          <p className="font-body text-body-md text-light-on-surface-variant">
+            {t('راجع تفاصيل المرتب والمزايا لكل عرض رسمي وصلك من الشركات')}
+          </p>
+        </div>
+        {openOffers.length > 0 ? (
+          <span className="px-3.5 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md self-start tabular-nums">
+            {t('عروض بانتظار قرارك: {n}', { n: numberLabel(openOffers.length, loc) })}
+          </span>
+        ) : null}
       </header>
       <p>
         <Link
@@ -84,6 +96,11 @@ export default async function MyInbox({ searchParams }: { searchParams: Promise<
           </span>
         ) : null}
       </h2>
+      {offersFailed ? (
+        <p className="error" role="alert">
+          {t('مقدرناش نحمّل العروض دلوقتي. جرّب تاني.')}
+        </p>
+      ) : null}
       {openOffers.length === 0 ? (
         <p className="rounded-lg border border-light-outline-variant p-gutter-lg text-light-on-surface-variant">
           {t('لسه مفيش عروض مستنية ردّك. لما شركة تبعتلك عرض هيظهر هنا وتقبله أو تعتذر عنه.')}
@@ -95,7 +112,7 @@ export default async function MyInbox({ searchParams }: { searchParams: Promise<
           className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md border-light-primary"
           aria-labelledby={`offer-${o.id}`}
         >
-          <div className="flex items-start justify-between gap-gutter-md">
+          <div className="flex flex-col-reverse sm:flex-row sm:items-start justify-between gap-gutter-md">
             <div className="flex items-center gap-gutter-sm">
               <span
                 aria-hidden="true"
@@ -113,25 +130,45 @@ export default async function MyInbox({ searchParams }: { searchParams: Promise<
                   </span>
                 </div>
                 <p className="font-body text-body-md text-light-on-surface-variant">
-                  {o.company_name}
-                  {o.expires_at ? ` · ${t('ينتهي {date}', { date: dateLabel(o.expires_at, loc) ?? '' })}` : ''}
+                  {o.company_name} • {t('البداية: {date}', { date: dateLabel(o.start_date, loc) ?? '' })}
                 </p>
               </div>
             </div>
+            <div className="sm:text-end">
+              <p className="font-label text-label-sm text-light-on-surface-variant">
+                {t(o.salary_basis === 'gross' ? 'إجمالي شهري' : 'صافي شهري')}
+              </p>
+              <p className="font-headline text-headline-lg text-light-primary tabular-nums">
+                {numberLabel(o.salary_amount, loc)} {t('ج.م')}
+              </p>
+              {o.commission_text ? <p className="font-label text-label-sm text-light-on-surface-variant">+ {o.commission_text}</p> : null}
+            </div>
           </div>
-          <ul className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm font-body text-body-md text-light-on-surface">
-            <li>{t('البداية: {date}', { date: dateLabel(o.start_date, loc) ?? '' })}</li>
-            <li>
-              {t('المرتب: {amount} جنيه ({basis})', {
-                amount: numberLabel(o.salary_amount, loc),
-                basis: t(BASIS[o.salary_basis] ?? ''),
-              })}
-              {o.commission_text ? ` + ${o.commission_text}` : ''}
-            </li>
-            <li>{o.schedule_text}</li>
-            <li>{o.probation_months ? `فترة تجربة ${numberLabel(o.probation_months, loc)} شهور` : t('من غير فترة تجربة')}</li>
-            {o.benefits_text ? <li>{o.benefits_text}</li> : null}
-          </ul>
+          <dl className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <div>
+              <dt className="font-label text-label-sm text-light-on-surface-variant">{t('نظام العمل')}</dt>
+              <dd className="font-label text-label-md text-light-on-surface">
+                {o.schedule_text}
+                <span className="block text-light-on-surface-variant">
+                  {o.probation_months ? t('فترة تجربة {n} شهور', { n: numberLabel(o.probation_months, loc) }) : t('من غير فترة تجربة')}
+                </span>
+              </dd>
+            </div>
+            <div>
+              <dt className="font-label text-label-sm text-light-on-surface-variant">{t('المزايا الإضافية')}</dt>
+              <dd className="font-label text-label-md text-light-on-surface">{o.benefits_text || '—'}</dd>
+            </div>
+            <div>
+              <dt className="font-label text-label-sm text-light-on-surface-variant">{t('صلاحية العرض')}</dt>
+              <dd className={`font-label text-label-md ${daysLeft(o.expires_at) <= 2 ? 'text-light-error' : 'text-light-on-surface'}`}>
+                {o.expires_at
+                  ? daysLeft(o.expires_at) <= 0
+                    ? t('ينتهي النهارده')
+                    : t('ينتهي خلال {n} أيام', { n: numberLabel(daysLeft(o.expires_at), loc) })
+                  : '—'}
+              </dd>
+            </div>
+          </dl>
           <p className="font-label text-label-sm text-light-on-surface-variant">
             {t('خطاب العرض مش عقد عمل. العقد الرسمي بيتعمل مع الشركة.')}
           </p>

@@ -61,7 +61,7 @@ export function OfferForm({ applicationId, name, draft }: { applicationId: strin
             </select>
           </div>
           <div>
-            <label htmlFor="schedule_text">{t('المواعيد')}</label>
+            <label htmlFor="schedule_text">{t('نظام العمل والمواعيد')}</label>
             <input {...field('schedule_text')} type="text" maxLength={300} placeholder={t('الأحد–الخميس · 9 ص – 5 م')} />
           </div>
           <div>
@@ -86,7 +86,7 @@ export function OfferForm({ applicationId, name, draft }: { applicationId: strin
             </select>
           </div>
         </div>
-        <label htmlFor="benefits_text">{t('مزايا أو ملاحظات (اختياري)')}</label>
+        <label htmlFor="benefits_text">{t('المزايا الإضافية (اختياري)')}</label>
         <textarea {...field('benefits_text')} rows={2} maxLength={1000} />
         <label htmlFor="targets_text">{t('أهداف أول 3 شهور (اختياري)')}</label>
         <textarea {...field('targets_text')} rows={2} maxLength={1000} />

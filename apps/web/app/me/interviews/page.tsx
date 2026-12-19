@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { InboxNav } from '../inbox-nav';
 import { ApiError } from '../../../lib/api';
 import { unwrapForPage } from '../../../lib/candidate';
 import { myAbsenceAction, myInterviewAction } from '../profile/interview-actions';
@@ -63,6 +64,7 @@ export default async function MyInterviews({ searchParams }: { searchParams: Pro
   const openAbsences = absences.filter((a) => a.open);
   return (
     <main className="stitch flex-1 max-w-4xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-lg">
+      <InboxNav current="interviews" />
       <header>
         <h1 className="font-headline text-headline-lg text-light-on-surface">{t('مقابلاتي')}</h1>
         <p className="font-body text-body-md text-light-on-surface-variant">

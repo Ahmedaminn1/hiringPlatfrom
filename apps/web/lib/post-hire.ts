@@ -25,6 +25,7 @@ export interface OfferForCandidate extends OfferInput {
 /** One of the signed-in candidate's own offers, shown in their profile. */
 export interface MyOffer extends OfferInput {
   id: string;
+  application_id?: string;
   company_name: string;
   expires_at: string | null;
   sent_at: string | null;
