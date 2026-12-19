@@ -1056,3 +1056,45 @@ html body .experience-list > li > p.hint {
     grid-row: auto;
   }
 }
+
+/* ---------- edit profile screen, as in the new design: pill fields and buttons, shaded section menu ---------- */
+html body main.edit-profile .back-link {
+  margin: 0 0 0.25rem;
+}
+html body main.edit-profile .back-link a {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+html body main.edit-profile .panel {
+  border-radius: 20px;
+}
+html body main.edit-profile .panel form.form input:not([type='checkbox']):not([type='file']):not([type='hidden']),
+html body main.edit-profile .panel form.form select {
+  border-radius: 999px;
+  padding-inline: 1.1rem;
+}
+html body main.edit-profile .panel form.form textarea {
+  border-radius: 20px;
+  padding-inline: 1.1rem;
+}
+html body main.edit-profile .panel form.form label:not(.check) {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+html body main.edit-profile .button,
+html body main.edit-profile button.button {
+  border-radius: 999px;
+  padding-inline: 1.4rem;
+}
+html body main.edit-profile .edit-nav {
+  padding: 0.5rem;
+}
+html body main.edit-profile .edit-nav ul.rows a {
+  border-inline-start: 0;
+  border-radius: 999px;
+  padding-inline: 1rem;
+}
+html body main.edit-profile .edit-nav ul.rows a[aria-current='page'] {
+  background: var(--surface-2);
+  color: var(--brand);
+}

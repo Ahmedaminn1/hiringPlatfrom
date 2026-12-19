@@ -44,11 +44,11 @@ export default async function EditProfile({ searchParams }: { searchParams: Prom
   const photo = tab === 'general' ? await getMyPhoto(token).catch(() => null) : null;
   const one = (k: string) => (typeof sp[k] === 'string' ? (sp[k] as string) : undefined);
   return (
-    <main className="wide">
-      <h1>{t('عدّل ملفك')}</h1>
-      <p className="hint">
+    <main className="wide edit-profile">
+      <p className="hint back-link">
         <Link href="/me/profile">{t('← رجوع لملفي')}</Link>
       </p>
+      <h1>{t('عدّل ملفك')}</h1>
       {!profile ? (
         <p className="error" role="alert">
           {t('مقدرناش نحمّل ملفك دلوقتي. جرّب تاني.')}
