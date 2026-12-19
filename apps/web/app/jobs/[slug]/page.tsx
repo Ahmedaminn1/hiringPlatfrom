@@ -70,7 +70,7 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
   const hours =
     job.schedule.start_time && job.schedule.end_time ? t('من {a} إلى {b}', { a: job.schedule.start_time, b: job.schedule.end_time }) : null;
   return (
-    <main className="stitch">
+    <main className="stitch max-lg:pb-20">
       <div className="max-w-7xl w-full mx-auto px-4 sm:px-page-margin py-8 flex flex-col gap-gutter-lg">
         <nav
           aria-label={t('مسار الصفحة')}
@@ -218,11 +218,19 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
             ) : null}
             <Link
               href={`/jobs/${encodeURIComponent(job.slug)}/apply`}
-              className="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container"
+              className="max-lg:hidden w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container"
             >
               <MIcon name="send" size={18} />
               <span>{t('قدّم على الوظيفة')}</span>
             </Link>
+            <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-4 py-3 flex items-center justify-end">
+              <Link
+                href={`/jobs/${encodeURIComponent(job.slug)}/apply`}
+                className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg shrink-0"
+              >
+                {t('قدّم على الوظيفة')}
+              </Link>
+            </div>
             <SaveButton jobId={job.id} saved={saved} next={jobPath} variant="stitch-wide" />
             <ShareButtons title={job.title} path={jobPath} />
             <div className="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-center">
