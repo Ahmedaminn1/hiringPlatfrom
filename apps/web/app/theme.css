@@ -755,6 +755,21 @@ html body dl.kv dd a {
   color: var(--brand);
   font-weight: 600;
 }
+html body dl.kv dd:has(> .kv-action) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+}
+html body dl.kv dd .kv-action {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline-start: 1rem;
+  border-inline-start: 1px solid var(--line);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 html body .kv-title {
   margin: 1rem 0 0;
   font-size: 1rem;
