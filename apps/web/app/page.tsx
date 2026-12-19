@@ -33,20 +33,24 @@ const MARKET_SALARIES: { title: string; junior: [number, number]; mid: [number, 
 const POPULAR = ['social_media', 'content', 'design', 'sales', 'accounting', 'customer_service'];
 
 /** The newest jobs. The home page still works when they cannot be loaded. */
-async function latestJobs(): Promise<PublicJob[]> {
+async function latestJobs(): Promise<{ items: PublicJob[]; total: number }> {
   try {
-    return (await listPublicJobs({})).items.slice(0, 6);
+    const page = await listPublicJobs({});
+    return { items: page.items.slice(0, 6), total: page.total ?? page.items.length };
   } catch (e) {
     if (!(e instanceof ApiError)) throw e;
     console.error(JSON.stringify({ event: 'home_jobs_load_failed', reason: e.message, status: e.status }));
-    return [];
+    return { items: [], total: 0 };
   }
 }
 
 export default async function Home() {
   const loc = await getLangAndT();
   const { t } = loc;
-  const jobs = await latestJobs();
+  const { items: jobs, total } = await latestJobs();
+  const featured = jobs[Math.floor(Math.random() * jobs.length)];
+  const mids = MARKET_SALARIES.map((r) => (r.mid[0] + r.mid[1]) / 2);
+  const topMid = Math.max(...mids);
   const cities = [...new Set(jobs.map((j) => j.city).filter((c): c is string => Boolean(c)))];
   const range = ([a, b]: [number, number]) => t('من {a} إلى {b}', { a: numberLabel(a, loc), b: numberLabel(b, loc) });
   return (
@@ -118,11 +122,11 @@ export default async function Home() {
           <span className="sh-shape" aria-hidden="true" />
           <article className="sh-track">
             <header>
-              <span className="sh-logo">{(jobs[0]?.company_name ?? 'W').trim().charAt(0).toUpperCase()}</span>
+              <span className="sh-logo">{(featured?.company_name ?? 'W').trim().charAt(0).toUpperCase()}</span>
               <div>
-                <h2>{jobs[0]?.title ?? t('طلبك بيعدّي بالمراحل دي')}</h2>
+                <h2>{featured?.title ?? t('طلبك بيعدّي بالمراحل دي')}</h2>
                 <p>
-                  {jobs[0]?.company_name ? `${jobs[0].company_name} • ` : ''}
+                  {featured?.company_name ? `${featured.company_name} • ` : ''}
                   {t('متابعة الطلب')}
                 </p>
               </div>
@@ -150,17 +154,16 @@ export default async function Home() {
             <Link href="/#market" className="sh-tile sh-tile-pay">
               <MIcon name="trending_up" size={20} />
               <span className="sh-bars" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-                <i />
+                {mids.slice(0, 4).map((m, i) => (
+                  <i key={i} style={{ blockSize: `${Math.round((m / topMid) * 100)}%` }} />
+                ))}
               </span>
               <span>{t('رواتب السوق')}</span>
             </Link>
             <div className="sh-tile sh-tile-ok">
               <MIcon name="verified_user" size={24} />
-              <strong dir="ltr">{t('١٠٠٪')}</strong>
-              <span>{t('وظايف متراجعة يدويًا')}</span>
+              <strong>{numberLabel(total, loc)}</strong>
+              <span>{t('وظيفة متراجعة يدويًا ومتاحة دلوقتي')}</span>
             </div>
           </div>
           <p className="sh-company">

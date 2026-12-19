@@ -2003,3 +2003,7 @@ html body .sh-bars i:nth-child(4) {
 html body .sh-tile-pay svg {
   color: var(--on-mint);
 }
+
+html body .sh-bars i {
+  background: var(--brand-soft);
+}
