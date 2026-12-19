@@ -192,7 +192,7 @@ export default async function EmployerJob({
       ) : (
         <form action={bulkMoveAction} className="form split-form grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-start">
           <input type="hidden" name="job_id" value={job.id} />
-          <section className="lg:col-span-2 flex flex-col gap-gutter-md" aria-labelledby="applicants-h">
+          <section className="min-w-0 flex flex-col gap-gutter-md" aria-labelledby="applicants-h">
             <div className="flex items-center justify-between gap-gutter-sm">
               <div>
                 <h2 id="applicants-h" className="font-headline text-headline-md text-light-on-surface flex items-center gap-gutter-sm">
