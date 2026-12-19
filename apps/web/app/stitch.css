@@ -5681,3 +5681,103 @@ html body .stitch p > a:only-child {
   align-items: center;
   min-height: 44px;
 }
+
+/* The job form: a card per step with a numbered heading, fields in a grid as in the design. */
+html body .stitch form.job-form {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  gap: 20px;
+}
+html body .stitch form.job-form .jf-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid #bfc8c9;
+  border-radius: 16px;
+  background: #fff;
+}
+html body .stitch form.job-form .step-title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #191c1c;
+}
+html body .stitch form.job-form .jf-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: start;
+}
+@media (min-width: 40rem) {
+  html body .stitch form.job-form .jf-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  html body .stitch form.job-form .jf-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  html body .stitch form.job-form .jf-grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+html body .stitch form.job-form .jf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+html body .stitch form.job-form .jf-field > label {
+  margin: 0;
+}
+html body .stitch form.job-form fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid #bfc8c9;
+  border-radius: 12px;
+  background: #f8faf9;
+}
+html body .stitch form.job-form legend {
+  padding-inline: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #191c1c;
+}
+html body .stitch form.job-form select {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #bfc8c9;
+  border-radius: 12px;
+  background: #fff;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+html body .stitch form.job-form input[type='text'] {
+  min-height: 44px;
+}
+html body .stitch form.job-form label.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 500;
+}
+html body .stitch form.job-form input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  accent-color: #004549;
+}
+html body .stitch form.job-form fieldset.days {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+html body .stitch form.job-form button.button {
+  min-height: 48px;
+}
