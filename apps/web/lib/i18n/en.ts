@@ -788,6 +788,7 @@ export const EN: Record<string, string> = {
   'دوّر على وظيفة، شركة، أو مهارة...': 'Search for a job, company or skill...',
   'كل التخصصات': 'All fields',
   'شركات موثّقة': 'Verified companies',
+  'مسار الصفحة': 'Breadcrumb',
   التخصصات: 'Fields',
   المؤشر: 'Level',
   'لأصحاب الأعمال والشركات': 'For employers',

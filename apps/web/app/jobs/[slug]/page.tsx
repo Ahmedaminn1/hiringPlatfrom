@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { MIcon } from '../../material-icons';
-import { CompanyAvatar } from '../../company-avatar';
 import { SaveButton } from '../../save-button';
 import { ShareButtons } from '../../share-buttons';
 import { CompanyContact } from '../../company-contact';
@@ -71,118 +70,169 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
   const hours =
     job.schedule.start_time && job.schedule.end_time ? t('من {a} إلى {b}', { a: job.schedule.start_time, b: job.schedule.end_time }) : null;
   return (
-    <main className="job-page">
-      <p className="crumb">
-        <Link href="/jobs">{t('← كل الوظايف')}</Link> <span aria-hidden="true">/</span> <span>{job.title}</span>
-      </p>
-      <div className="job-layout">
-        <div>
-          <section className="panel">
-            <div className="job-head">
-              <CompanyAvatar jobId={job.id} name={job.company_name ?? t('شركة غير معلنة')} hasLogo={job.has_logo} />
-              <div>
-                <h1>
-                  {job.title} <span className="status-chip">{t('متراجعة')}</span>
-                </h1>
-                <p className="company">
-                  {job.company_name ? (
-                    <Link href={`/jobs/${encodeURIComponent(job.slug)}/company`}>{job.company_name}</Link>
+    <main className="stitch">
+      <div className="max-w-7xl w-full mx-auto px-4 sm:px-page-margin py-8 flex flex-col gap-gutter-lg">
+        <nav
+          aria-label={t('مسار الصفحة')}
+          className="flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant"
+        >
+          <Link href="/jobs" className="inline-flex items-center gap-1 hover:text-light-primary">
+            <MIcon name="arrow_forward" size={16} />
+            {t('كل الوظايف')}
+          </Link>
+          <span>/</span>
+          <span className="text-light-on-surface">{job.title}</span>
+        </nav>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div className="lg:col-span-8 flex flex-col gap-gutter-lg">
+            <section className="relative overflow-hidden rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+              <svg
+                className="pointer-events-none absolute top-0 left-0 w-48 h-48 opacity-60"
+                viewBox="0 0 200 200"
+                fill="none"
+                aria-hidden="true"
+              >
+                <circle cx="20" cy="20" r="110" fill="#F2F4F4" />
+                <circle cx="20" cy="20" r="70" stroke="#6CF8BB" strokeWidth="4" opacity="0.5" />
+              </svg>
+              <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                <div className="flex items-center gap-gutter-md">
+                  {job.has_logo ? (
+                    <img src={`/logo/${job.id}`} alt="" width={64} height={64} className="w-16 h-16 rounded-lg object-cover shrink-0" />
                   ) : (
-                    t('شركة غير معلنة')
+                    <span className="w-16 h-16 rounded-lg bg-light-surface-variant text-light-primary flex items-center justify-center font-headline text-headline-md shrink-0">
+                      {(job.company_name ?? 'W').trim().charAt(0)}
+                    </span>
                   )}
-                </p>
-              </div>
-            </div>
-            <dl className="facts-list">
-              <div>
-                <dt>{t('المكان')}</dt>
-                <dd>{[job.city, job.area].filter(Boolean).join(commaSep(loc))}</dd>
-              </div>
-              <div>
-                <dt>{t('نوع الشغل')}</dt>
-                <dd>{[t(employmentLabel(job.employment_type)), t(workplaceLabel(job.workplace))].join(' · ')}</dd>
-              </div>
-              <div>
-                <dt>{t('أيام العمل')}</dt>
-                <dd>
-                  {[
-                    workDaysLabel(job.schedule.work_days, loc),
-                    hours,
-                    shift,
-                    job.schedule.weekly_hours ? t('{n} ساعة في الأسبوع', { n: numberLabel(job.schedule.weekly_hours, loc) }) : null,
-                  ]
-                    .filter(Boolean)
-                    .join(' · ')}
-                </dd>
-              </div>
-              {salary ? (
-                <>
-                  <div>
-                    <dt>{t('المرتب')}</dt>
-                    <dd>{salary}</dd>
+                  <div className="flex flex-col gap-1">
+                    <div className="flex flex-wrap items-center gap-gutter-sm">
+                      <h1 className="font-headline text-headline-lg text-light-on-surface">{job.title}</h1>
+                      <span className="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                        {t('متراجعة')}
+                      </span>
+                    </div>
+                    <p className="font-title text-title-md text-light-primary">
+                      {job.company_name ? (
+                        <Link href={`/jobs/${encodeURIComponent(job.slug)}/company`} className="hover:underline">
+                          {job.company_name}
+                        </Link>
+                      ) : (
+                        t('شركة غير معلنة')
+                      )}
+                      {job.city ? ` • ${job.city}` : ''}
+                    </p>
                   </div>
-                </>
-              ) : null}
-
-              {job.typical_response_days != null ? (
-                <>
-                  <div>
-                    <dt>{t('الرد')}</dt>
-                    <dd>
+                </div>
+              </div>
+              <dl className="relative grid grid-cols-2 sm:grid-cols-4 gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+                <div className="rounded-md bg-light-surface-container-low p-3 flex flex-col gap-1">
+                  <dt className="font-label text-label-sm text-light-on-surface-variant">{t('المكان')}</dt>
+                  <dd className="font-label text-label-lg text-light-on-surface">
+                    {[job.city, job.area].filter(Boolean).join(commaSep(loc))}
+                  </dd>
+                </div>
+                <div className="rounded-md bg-light-surface-container-low p-3 flex flex-col gap-1">
+                  <dt className="font-label text-label-sm text-light-on-surface-variant">{t('نوع الشغل')}</dt>
+                  <dd className="font-label text-label-lg text-light-on-surface">
+                    {[t(employmentLabel(job.employment_type)), t(workplaceLabel(job.workplace))].join(' • ')}
+                  </dd>
+                </div>
+                <div className="rounded-md bg-light-surface-container-low p-3 flex flex-col gap-1">
+                  <dt className="font-label text-label-sm text-light-on-surface-variant">{t('أيام العمل')}</dt>
+                  <dd className="font-label text-label-lg text-light-on-surface">
+                    {[
+                      workDaysLabel(job.schedule.work_days, loc),
+                      hours,
+                      shift,
+                      job.schedule.weekly_hours ? t('{n} ساعة في الأسبوع', { n: numberLabel(job.schedule.weekly_hours, loc) }) : null,
+                    ]
+                      .filter(Boolean)
+                      .join(' • ')}
+                  </dd>
+                </div>
+                {salary ? (
+                  <div className="rounded-md bg-light-surface-variant p-3 flex flex-col gap-1">
+                    <dt className="font-label text-label-sm text-light-primary">{t('المرتب')}</dt>
+                    <dd className="font-label text-label-lg text-light-primary tabular-nums">{salary}</dd>
+                  </div>
+                ) : null}
+                {job.typical_response_days != null ? (
+                  <div className="rounded-md bg-light-surface-container-low p-3 flex flex-col gap-1">
+                    <dt className="font-label text-label-sm text-light-on-surface-variant">{t('الرد')}</dt>
+                    <dd className="font-label text-label-lg text-light-on-surface">
                       {t('الشركة بترد غالبًا خلال {n} يوم', { n: numberLabel(Math.max(1, Math.round(job.typical_response_days)), loc) })}
                     </dd>
                   </div>
-                </>
-              ) : null}
-            </dl>
-          </section>
-          {job.description ? (
-            <section className="panel" aria-labelledby="desc">
-              <h2 id="desc">{t('عن الوظيفة')}</h2>
-              <p className="prose">{job.description}</p>
+                ) : null}
+              </dl>
             </section>
-          ) : null}
-          <CompanyContact contact={job.company_contact} t={t} />
-          {similar.length > 0 ? (
-            <section className="panel" aria-labelledby="similar">
-              <h2 id="similar">{t('وظايف مشابهة')}</h2>
-              <ul className="jobs" aria-label={t('وظايف مشابهة')}>
-                {similar.map((j) => (
-                  <li key={j.id} className="job card-job">
-                    <CompanyAvatar jobId={j.id} name={j.company_name ?? t('شركة غير معلنة')} hasLogo={j.has_logo} />
-                    <h3>
-                      <Link href={`/jobs/${encodeURIComponent(j.slug)}`}>{j.title}</Link>
-                    </h3>
-                    <p className="company">{j.company_name ?? t('شركة غير معلنة')}</p>
-                    <p className="facts chips">
-                      {[j.city, t(employmentLabel(j.employment_type)), t(workplaceLabel(j.workplace))].map((x, i) => (
-                        <span key={i}>{x}</span>
-                      ))}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
+            {job.description ? (
+              <section
+                className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-md"
+                aria-labelledby="desc"
+              >
+                <h2 id="desc" className="font-headline text-headline-md text-light-on-surface">
+                  {t('عن الوظيفة')}
+                </h2>
+                <p className="font-body text-body-lg text-light-on-surface-variant max-w-prose whitespace-pre-line">{job.description}</p>
+              </section>
+            ) : null}
+            <CompanyContact contact={job.company_contact} t={t} />
+            {similar.length > 0 ? (
+              <section className="flex flex-col gap-gutter-md" aria-labelledby="similar">
+                <h2 id="similar" className="font-headline text-headline-md text-light-on-surface">
+                  {t('وظايف مشابهة')}
+                </h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  {similar.map((j) => {
+                    const pay = salaryLabel(j.salary, loc);
+                    return (
+                      <Link
+                        key={j.id}
+                        href={`/jobs/${encodeURIComponent(j.slug)}`}
+                        className="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm hover:border-light-primary"
+                      >
+                        <h3 className="font-title text-title-md text-light-on-surface">{j.title}</h3>
+                        <p className="font-body text-body-md text-light-on-surface-variant">
+                          {[j.company_name ?? t('شركة غير معلنة'), j.city].filter(Boolean).join(' • ')}
+                        </p>
+                        {pay ? <span className="font-label text-label-md text-light-primary tabular-nums">{pay}</span> : null}
+                      </Link>
+                    );
+                  })}
+                </div>
+              </section>
+            ) : null}
+          </div>
+          <aside className="lg:col-span-4 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md lg:sticky lg:top-24 shadow-sm">
+            {job.applicants !== undefined ? (
+              <div className="rounded-lg bg-light-surface-container-low p-gutter-md flex items-center justify-between">
+                <span className="font-label text-label-md text-light-on-surface-variant">{t('حالة التقديم')}</span>
+                <span className="font-label text-label-md text-light-secondary">
+                  {job.applicants === 0 ? t('كن أول المتقدمين') : t('{n} قدّموا على الوظيفة دي', { n: numberLabel(job.applicants, loc) })}
+                </span>
+              </div>
+            ) : null}
+            <Link
+              href={`/jobs/${encodeURIComponent(job.slug)}/apply`}
+              className="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container"
+            >
+              <MIcon name="send" size={18} />
+              <span>{t('قدّم على الوظيفة')}</span>
+            </Link>
+            <SaveButton jobId={job.id} saved={saved} next={jobPath} variant="stitch-wide" />
+            <ShareButtons title={job.title} path={jobPath} />
+            <div className="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-center">
+              <Link
+                href={`/jobs/${encodeURIComponent(job.slug)}/report`}
+                className="inline-flex items-center gap-1.5 font-label text-label-md text-light-error hover:underline"
+              >
+                <MIcon name="flag" size={16} />
+                {t('بلّغ عن الوظيفة')}
+              </Link>
+            </div>
+          </aside>
         </div>
-        <aside className="apply-box">
-          {job.applicants !== undefined ? (
-            <p className="apply-state">
-              <span>{t('حالة التقديم')}</span>
-              <strong>
-                {job.applicants === 0 ? t('كن أول المتقدمين') : t('{n} قدّموا على الوظيفة دي', { n: numberLabel(job.applicants, loc) })}
-              </strong>
-            </p>
-          ) : null}
-          <Link className="button" href={`/jobs/${encodeURIComponent(job.slug)}/apply`}>
-            <MIcon name="send" size={18} /> {t('قدّم على الوظيفة')}
-          </Link>
-          <SaveButton jobId={job.id} saved={saved} next={jobPath} />
-          <ShareButtons title={job.title} path={jobPath} />
-          <Link className="report" href={`/jobs/${encodeURIComponent(job.slug)}/report`}>
-            <MIcon name="flag" size={16} /> {t('بلّغ عن الوظيفة')}
-          </Link>
-        </aside>
       </div>
     </main>
   );

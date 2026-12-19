@@ -14,9 +14,26 @@ export async function SaveButton({
   saved: boolean;
   next: string;
   corner?: boolean;
-  variant?: 'stitch';
+  variant?: 'stitch' | 'stitch-wide';
 }) {
   const { t } = await getLangAndT();
+  if (variant === 'stitch-wide') {
+    return (
+      <form action={toggleSavedAction}>
+        <input type="hidden" name="job" value={jobId} />
+        <input type="hidden" name="saved" value={saved ? 'yes' : 'no'} />
+        <input type="hidden" name="next" value={next} />
+        <button
+          type="submit"
+          aria-pressed={saved}
+          className="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low"
+        >
+          <MIcon name={saved ? 'bookmark' : 'bookmark_border'} fill={saved} size={18} />
+          <span>{saved ? t('محفوظة') : t('احفظ الوظيفة')}</span>
+        </button>
+      </form>
+    );
+  }
   if (variant === 'stitch') {
     return (
       <form action={toggleSavedAction}>
