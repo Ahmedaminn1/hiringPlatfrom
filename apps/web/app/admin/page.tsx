@@ -25,6 +25,7 @@ const HERE = '/admin';
 /** A number to act on. null: its list could not be loaded, which is not the same as zero. */
 async function Card({ href, label, count, urgent }: { href: string; label: string; count: number | null; urgent?: boolean }) {
   const loc = await getLangAndT();
+  const { t } = loc;
   return (
     <li>
       <Link
@@ -33,10 +34,11 @@ async function Card({ href, label, count, urgent }: { href: string; label: strin
       >
         <span className="font-label text-label-md text-light-on-surface-variant">{label}</span>
         <span
-          className={`font-headline text-display-lg-mobile tabular-nums ${urgent && count ? 'text-light-error' : 'text-light-primary'}`}
+          className={`font-headline text-display-lg-mobile leading-none tabular-nums ${urgent && count ? 'text-light-error' : 'text-light-primary'}`}
         >
           {count === null ? '—' : numberLabel(count, loc)}
         </span>
+        {count === 0 ? <span className="font-label text-label-sm text-light-on-surface-variant">{t('مفيش حاجة مستنية')}</span> : null}
       </Link>
     </li>
   );

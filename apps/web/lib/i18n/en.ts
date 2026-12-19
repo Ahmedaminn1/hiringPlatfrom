@@ -797,6 +797,7 @@ export const EN: Record<string, string> = {
   'تفاصيل التدريب': 'Internship details',
   'تابع حالة كل طلب قدّمت عليه لحظة بلحظة': 'Follow the status of every application you sent, moment by moment',
   الحالة: 'Status',
+  'مفيش حاجة مستنية': 'Nothing waiting',
   'شركات موثّقة': 'Verified companies',
   'مسار الصفحة': 'Breadcrumb',
   التخصصات: 'Fields',
