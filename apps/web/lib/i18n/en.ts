@@ -806,6 +806,12 @@ export const EN: Record<string, string> = {
   'بالجنيه في الشهر': 'EGP per month',
   'المصدرين مش على نفس الأساس: CVProMaker صافي بعد الضرايب، و mafeshsho8l قبل الضرايب والتأمينات.':
     'The two sources use different bases: CVProMaker is take-home pay, mafeshsho8l is before tax and insurance.',
+  'الوظايف النشطة والمتقدمين وحالة كل وظيفة.': 'Active jobs, applicants and the status of each job.',
+  'الوظايف النشطة': 'Active jobs',
+  '{n} قيد المراجعة': '{n} under review',
+  'إجمالي المتقدمين': 'Total applicants',
+  إجراء: 'Action',
+  'عرض الوظيفة': 'View job',
   'شركات موثّقة': 'Verified companies',
   'مسار الصفحة': 'Breadcrumb',
   التخصصات: 'Fields',
