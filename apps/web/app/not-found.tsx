@@ -19,7 +19,10 @@ export default async function NotFound() {
         </Link>
       }
     >
-      <Link href="/jobs" className="button">
+      <Link
+        href="/jobs"
+        className="inline-flex items-center justify-center min-h-[44px] px-gutter-lg rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container"
+      >
         {t('شوف الوظايف')}
       </Link>
     </AuthShell>
