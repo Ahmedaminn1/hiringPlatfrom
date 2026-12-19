@@ -1373,3 +1373,76 @@ html body .home-top > .track {
     border-inline-start: 2px solid var(--brand-soft);
   }
 }
+
+/* ---------- jobs list: card laid out as in the new design ---------- */
+html body .results ul.jobs > li.card-job {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  grid-template-areas:
+    'logo title badge'
+    'logo company badge'
+    'chips chips chips'
+    'salary salary applicants'
+    'posted posted posted';
+  align-items: center;
+  gap: 0.15rem 1rem;
+  padding: 1.25rem 1.5rem;
+}
+html body .results ul.jobs > li.card-job > .avatar,
+html body .results ul.jobs > li.card-job > a,
+html body .results ul.jobs > li.card-job > span:first-child {
+  grid-area: logo;
+}
+html body .results ul.jobs > li.card-job > h2 {
+  grid-area: title;
+  margin: 0;
+}
+html body .results ul.jobs > li.card-job > p.company {
+  grid-area: company;
+  margin: 0;
+}
+html body .results ul.jobs > li.card-job > .badge-new {
+  grid-area: badge;
+  justify-self: end;
+  margin-inline-end: 2.75rem;
+}
+html body .results ul.jobs > li.card-job > p.chips {
+  grid-area: chips;
+  margin: 0.75rem 0;
+}
+html body .results ul.jobs > li.card-job > p.salary,
+html body .results ul.jobs > li.card-job > .applicants {
+  margin: 0;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid var(--line);
+}
+html body .results ul.jobs > li.card-job > p.salary {
+  grid-area: salary;
+  font-weight: 700;
+}
+html body .results ul.jobs > li.card-job > p.posted {
+  grid-area: posted;
+  padding-block-start: 0.25rem;
+  border-block-start: 0;
+}
+html body .results ul.jobs > li.card-job > :last-child:not(p) {
+  position: absolute;
+  inset-block-start: 1.1rem;
+  inset-inline-end: 1.25rem;
+}
+html body .results ul.jobs > li.card-job > p.applicants {
+  grid-area: applicants;
+  justify-self: stretch;
+  color: var(--brand);
+  font-weight: 600;
+  text-align: end;
+}
+html body .results ul.jobs > li.card-job > h2,
+html body .results ul.jobs > li.card-job > p.company {
+  justify-self: start;
+  text-align: start;
+}
+html body .results ul.jobs > li.card-job > p.chips {
+  justify-content: flex-start;
+}
