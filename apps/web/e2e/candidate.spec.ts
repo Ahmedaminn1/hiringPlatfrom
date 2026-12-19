@@ -279,7 +279,7 @@ test('an offer from a company shows in the profile, and the candidate answers it
 });
 
 test('an interview proposal shows in the profile: the candidate picks a time there, and can still decline', async ({ page }) => {
-  await signIn(page, `01096000${digits(3)}`, '/me/offers');
+  await signIn(page, `01096000${digits(3)}`, '/me/interviews');
   await expect(page.getByRole('heading', { name: 'مقابلة: مندوب مبيعات تجريبي' })).toBeVisible();
   await expect(page.getByText('شارع التحرير')).toBeVisible();
   await page.getByRole('button', { name: 'أكّد الميعاد' }).click();
@@ -293,7 +293,7 @@ test('an interview proposal shows in the profile: the candidate picks a time the
 });
 
 test('a missed interview is answered from the profile', async ({ page }) => {
-  await signIn(page, `01096001${digits(3)}`, '/me/offers');
+  await signIn(page, `01096001${digits(3)}`, '/me/interviews');
   await expect(page.getByRole('heading', { name: 'الشركة سجلت إنك ماحضرتش المقابلة' })).toBeVisible();
   await page.getByRole('button', { name: 'ابعت ردّي' }).click();
   await expect(page.locator('p.error')).toContainText('اختار إيه اللي حصل');
@@ -311,6 +311,7 @@ test('offers and interviews have their own page, with a banner on the profile an
   await expect(page.getByRole('link', { name: /^المقابلات/ })).toBeVisible();
   await page.goto('/me/offers');
   await expect(page.getByRole('heading', { name: /^عروض الشغل/ })).toBeVisible();
+  await page.goto('/me/interviews');
   await expect(page.getByRole('heading', { name: /^المقابلات/ })).toBeVisible();
   await expect(page.getByText('لسه مفيش مقابلات مستنية ردّك')).toBeVisible();
 });
@@ -318,5 +319,6 @@ test('offers and interviews have their own page, with a banner on the profile an
 test('a candidate with nothing waiting sees the two sections empty, not missing', async ({ page }) => {
   await signIn(page, phone(), '/me/offers');
   await expect(page.getByText('لسه مفيش عروض مستنية ردّك')).toBeVisible();
+  await page.goto('/me/interviews');
   await expect(page.getByText('لسه مفيش مقابلات مستنية ردّك')).toBeVisible();
 });

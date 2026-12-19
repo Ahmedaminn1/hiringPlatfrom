@@ -180,7 +180,7 @@ export default async function MyApplications({ searchParams }: { searchParams: P
                     {a.status === 'offer' ? (
                       <Link
                         className="inline-flex items-center px-gutter-lg py-2.5 rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low"
-                        href="/me/offers#offers"
+                        href="/me/offers"
                       >
                         {t('شوف العرض واردّ عليه')}
                       </Link>
@@ -188,7 +188,7 @@ export default async function MyApplications({ searchParams }: { searchParams: P
                     {a.status === 'interview_scheduled' ? (
                       <Link
                         className="inline-flex items-center px-gutter-lg py-2.5 rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low"
-                        href="/me/offers#interviews"
+                        href="/me/interviews"
                       >
                         {t('شوف المقابلات')}
                       </Link>

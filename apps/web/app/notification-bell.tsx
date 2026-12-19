@@ -91,9 +91,9 @@ export function NotificationBell({ initial }: { initial: Counts }) {
   }
 
   const items = [
-    { n: counts.offers, href: '/me/offers#offers', text: t('عروض شغل مستنياك') },
-    { n: counts.interviews, href: '/me/offers#interviews', text: t('مقابلات مستنية ردك') },
-    { n: counts.absences, href: '/me/offers#interviews', text: t('مقابلات فاتتك محتاجة رد') },
+    { n: counts.offers, href: '/me/offers', text: t('عروض شغل مستنياك') },
+    { n: counts.interviews, href: '/me/interviews', text: t('مقابلات مستنية ردك') },
+    { n: counts.absences, href: '/me/interviews', text: t('مقابلات فاتتك محتاجة رد') },
   ].filter((i) => i.n > 0);
 
   return (
