@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { MIcon } from './material-icons';
 import { CompanyAvatar } from './company-avatar';
 import { CompanyHover } from './company-hover';
 import { Applicants } from './applicants';
@@ -46,24 +47,45 @@ export default async function Home() {
   const loc = await getLangAndT();
   const { t } = loc;
   const jobs = await latestJobs();
+  const cities = [...new Set(jobs.map((j) => j.city).filter((c): c is string => Boolean(c)))];
   const range = ([a, b]: [number, number]) => t('من {a} إلى {b}', { a: numberLabel(a, loc), b: numberLabel(b, loc) });
   return (
     <main className="home">
-      <div className="home-top">
-        <section className="hero">
-          <span className="skyline" aria-hidden="true" />
+      <section className="sh">
+        <div className="sh-main">
+          <div className="sh-chips">
+            <span className="sh-chip sh-chip-green">
+              <MIcon name="verified" size={18} />
+              {t('وظايف متراجعة قبل النشر')}
+            </span>
+          </div>
           <h1>{t('قدّم على شغلك الجاي في دقايق، وتابع طلبك خطوة بخطوة')}</h1>
-          <p>{t('وظايف متراجعة قبل النشر، وحالة طلبك قدامك طول الوقت.')}</p>
-          <form action="/jobs" method="get" className="search" role="search">
-            <label htmlFor="home-q">{t('الوظيفة أو المجال')}</label>
-            <div className="search-row">
-              <input id="home-q" name="q" type="search" maxLength={100} placeholder={t('مثلًا: مبيعات، محاسب، محتوى')} autoComplete="off" />
-              <button type="submit" className="button">
-                {t('بحث')}
-              </button>
-            </div>
+          <p className="sh-lead">{t('وظايف متراجعة قبل النشر، وحالة طلبك قدامك طول الوقت.')}</p>
+          <form action="/jobs" method="get" className="sh-search" role="search">
+            <label className="sh-q">
+              <MIcon name="search" size={24} />
+              <span className="sr-only">{t('الوظيفة أو المجال')}</span>
+              <input name="q" type="search" maxLength={100} placeholder={t('مثلًا: مبيعات، محاسب، محتوى')} autoComplete="off" />
+            </label>
+            {cities.length > 0 ? (
+              <label className="sh-city">
+                <MIcon name="location_on" size={22} />
+                <select name="city" aria-label={t('المدينة')} defaultValue="">
+                  <option value="">{t('كل المدن')}</option>
+                  {cities.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ) : null}
+            <button type="submit" className="sh-go">
+              <MIcon name="search" size={22} />
+              {t('بحث')}
+            </button>
           </form>
-          <nav className="popular" aria-label={t('الأكثر بحثًا')}>
+          <nav className="sh-popular" aria-label={t('الأكثر بحثًا')}>
             <span>{t('الأكثر بحثًا:')}</span>
             {POPULAR.map((c) => (
               <Link key={c} href={`/jobs?category=${c}`}>
@@ -71,31 +93,52 @@ export default async function Home() {
               </Link>
             ))}
           </nav>
-          <Link className="button secondary" href="/jobs">
-            {t('شوف الوظايف')}
-          </Link>
-          <ul className="trust" aria-label={t('مميزات')}>
-            <li>{t('وظايف متراجعة')}</li>
-            <li>{t('دخول من غير باسورد')}</li>
-            <li>{t('حالة طلبك قدامك')}</li>
-          </ul>
-          <p className="hero-company">
-            {t('بتوظّف؟')} <Link href="/companies/join">{t('سجّل شركتك')} ←</Link>
-          </p>
-        </section>
-        <section className="track" aria-labelledby="track">
+          <div className="sh-foot">
+            <ul className="sh-trust" aria-label={t('مميزات')}>
+              <li>
+                <MIcon name="check_circle" size={20} />
+                {t('دخول من غير باسورد')}
+              </li>
+              <li>
+                <MIcon name="visibility" size={20} />
+                {t('حالة طلبك قدامك')}
+              </li>
+              <li>
+                <MIcon name="shield" size={20} />
+                {t('وظايف متراجعة')}
+              </li>
+            </ul>
+            <Link className="sh-all" href="/jobs">
+              {t('شوف الوظايف')}
+              <MIcon name="arrow_back" size={20} />
+            </Link>
+          </div>
+        </div>
+        <aside className="sh-track" aria-labelledby="track">
           <h2 id="track">{t('طلبك بيعدّي بالمراحل دي')}</h2>
-          <ol className="track-steps">
-            {['submitted', 'under_review', 'interview_scheduled', 'offer'].map((c) => (
-              <li key={c}>
-                <span aria-hidden="true" />
-                {t(appStatusLabel(c))}
+          <ol>
+            {(
+              [
+                ['submitted', 'check'],
+                ['under_review', 'manage_search'],
+                ['interview_scheduled', 'groups'],
+                ['offer', 'handshake'],
+              ] as const
+            ).map(([c, icon], i) => (
+              <li key={c} className={i === 1 ? 'is-now' : i === 0 ? 'is-done' : undefined}>
+                <span className="sh-dot">
+                  <MIcon name={icon} size={18} />
+                </span>
+                <span className="sh-step">{t(appStatusLabel(c))}</span>
               </li>
             ))}
           </ol>
           <p className="hint">{t('بعد ما تقدّم، كل مرحلة بتظهرلك في طلباتي.')}</p>
-        </section>
-      </div>
+          <p className="sh-company">
+            {t('بتوظّف؟')} <Link href="/companies/join">{t('سجّل شركتك')} ←</Link>
+          </p>
+        </aside>
+      </section>
 
       {jobs.length > 0 ? (
         <section aria-labelledby="latest">

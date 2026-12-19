@@ -1536,3 +1536,283 @@ html body .theme-toggle svg {
   inline-size: 22px;
   block-size: 22px;
 }
+
+/* ---------- home hero, rebuilt on the design: copy and search on one side, application stages on the other ---------- */
+html body .sh {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  padding-block: 2.5rem 1rem;
+}
+@media (min-width: 62rem) {
+  html body .sh {
+    grid-template-columns: 7fr 5fr;
+    gap: 3rem;
+    padding-block: 3.5rem 1.5rem;
+  }
+}
+html body .sh-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-inline-size: 0;
+}
+html body .sh-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+html body .sh-chip svg {
+  color: var(--on-mint);
+}
+html body .sh h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4.2vw, 2.75rem);
+  line-height: 1.27;
+  font-weight: 700;
+  text-wrap: balance;
+}
+html body .sh-lead {
+  margin: 0;
+  max-inline-size: 38rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+html body .sh-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgb(25 28 28 / 8%);
+}
+html body .sh-q,
+html body .sh-city {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-inline: 0.75rem;
+  color: var(--muted);
+}
+html body .sh-q {
+  flex: 1 1 14rem;
+}
+html body .sh-city {
+  border-inline-start: 1px solid var(--line);
+}
+html body .sh-search input,
+html body .sh-search select {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  min-block-size: 44px;
+  padding-inline: 0;
+  color: var(--ink);
+  font: inherit;
+  inline-size: 100%;
+  outline: none;
+}
+html body .sh-search select {
+  inline-size: auto;
+  font-weight: 600;
+}
+html body .sh-go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: 46px;
+  padding-inline: 1.6rem;
+  border: 0;
+  border-radius: 12px;
+  background: var(--brand);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+html body .sh-go:hover {
+  background: var(--brand-dark);
+}
+html body .sh-popular {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+html body .sh-popular a {
+  padding: 0.3rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  text-decoration: none;
+}
+html body .sh-popular a:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+html body .sh-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+html body .sh-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+html body .sh-trust li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+html body .sh-trust li::before {
+  content: none;
+}
+html body .sh-trust svg {
+  color: var(--on-mint);
+}
+html body .sh-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--brand);
+  font-weight: 600;
+  text-decoration: none;
+}
+html body .sh-all:hover {
+  text-decoration: underline;
+}
+html body .sh-track {
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: 0 4px 12px rgb(25 28 28 / 8%);
+}
+html body .sh-track h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.1rem;
+}
+html body .sh-track ol {
+  display: flex;
+  align-items: flex-start;
+  margin: 0 0 1.25rem;
+  padding: 1rem 0.5rem;
+  border-radius: 16px;
+  background: var(--surface-2);
+  list-style: none;
+}
+html body .sh-track li {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+html body .sh-track li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 14px;
+  inset-inline-start: calc(50% + 20px);
+  inline-size: calc(100% - 40px);
+  block-size: 4px;
+  border-radius: 4px;
+  background: var(--line);
+}
+html body .sh-track li.is-done::after {
+  background: var(--on-mint);
+}
+html body .sh-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 30px;
+  block-size: 30px;
+  border-radius: 50%;
+  background: #e1e3e3;
+  color: var(--muted);
+}
+html body .sh-track li.is-done .sh-dot {
+  background: var(--on-mint);
+  color: #fff;
+}
+html body .sh-track li.is-now .sh-dot {
+  background: var(--brand);
+  color: #fff;
+}
+html body .sh-step {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+html body .sh-track li.is-now .sh-step {
+  color: var(--brand);
+}
+html body .sh-track .hint {
+  margin: 0 0 0.75rem;
+}
+html body .sh-company {
+  margin: 0;
+  font-weight: 600;
+}
+html body .sh-company a {
+  color: var(--brand);
+  text-decoration: none;
+}
+html body .sh-search .sh-q input,
+html body .sh-search .sh-city select {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding-inline: 0;
+}
+html body header.site nav a.header-company {
+  border-radius: 999px;
+  border: 1px solid var(--field);
+}
+html body .sh-search .sh-q input,
+html body .sh-search .sh-city select {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding-inline: 0 !important;
+}
+html body .site nav a.header-company:not(.brand):not([href='/login']) {
+  border: 1px solid var(--field);
+  border-radius: 999px;
+}
+html body .site nav a.header-company {
+  border-radius: 999px !important;
+}
+html body .sh-q {
+  flex: 1 1 8rem;
+}
+html body .sh-search {
+  flex-wrap: nowrap;
+}
