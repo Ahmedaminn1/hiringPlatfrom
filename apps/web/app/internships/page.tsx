@@ -74,21 +74,14 @@ export default async function PublicInternships() {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
           <span className="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md self-start">
             <MIcon name="school" size={16} />
-            {t('تدريب مدفوع')}
+            {t('تدريب مدفوع الأجر فقط')}
           </span>
           <h1 className="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface">
-            {program?.title ?? t('التدريب المدفوع')}
+            {t('فرص تدريب مدفوع للطلبة وحديثي التخرج')}
           </h1>
           <p className="font-body text-body-lg text-light-on-surface-variant max-w-prose">
-            {t('تدريب بمكافأة شهرية في شركة حقيقية، مع مدرب شغال في المجال. مش محتاج خبرة سابقة.')}
+            {t('كل فرص التدريب على وظفني بمكافأة شهرية واضحة وخطة إشراف حقيقية داخل شركات موثوقة في مصر.')}
           </p>
-          {program ? (
-            <p className="font-label text-label-lg text-light-primary">
-              {t('{n} أسابيع', { n: numberLabel(program.weeks, loc) })} •{' '}
-              {t('تبدأ {date}', { date: dateLabel(program.starts_on, loc) ?? '' })}
-              {program.shared_session ? ` • ${program.shared_session}` : ''}
-            </p>
-          ) : null}
         </div>
       </section>
       <section className="max-w-7xl mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-lg">
@@ -114,7 +107,7 @@ export default async function PublicInternships() {
                     </div>
                   </div>
                   <span className="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
-                    {t('{n} أماكن', { n: numberLabel(i.seats_left, loc) })}
+                    {program ? t('{n} أسابيع', { n: numberLabel(program.weeks, loc) }) : ''}
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-gutter-sm">
@@ -124,16 +117,13 @@ export default async function PublicInternships() {
                   <span className="px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md">
                     {t(workplaceLabel(i.workplace))}
                   </span>
-                  <span className="px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md">
-                    {t('الإجمالي طول التدريب: {n} جنيه', { n: numberLabel(i.stipend_total, loc) })}
-                  </span>
                 </div>
                 <div className="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
                   <span className="font-label text-label-lg text-light-on-surface tabular-nums">
                     {t('{n} جنيه/شهر', { n: numberLabel(i.stipend_monthly, loc) })}
                   </span>
                   <Link href={`/internships/${i.id}/apply`} className="font-label text-label-lg text-light-primary hover:underline">
-                    {t('قدّم')}
+                    {t('تفاصيل التدريب')}
                   </Link>
                 </div>
               </article>

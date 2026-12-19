@@ -22,7 +22,7 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
-      className="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-md bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container hover:text-light-primary transition-colors duration-state-change"
+      className="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container hover:text-light-primary transition-colors duration-state-change"
       onClick={flip}
       aria-label={theme === 'dark' ? t('الوضع الفاتح') : t('الوضع الداكن')}
     >

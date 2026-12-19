@@ -58,7 +58,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           <div className="stitch stitch-wrap">
             <header className="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
               <div className="max-w-7xl mx-auto px-4 sm:px-page-margin py-3 flex items-center justify-between gap-gutter-sm sm:gap-gutter-lg">
-                <Link href="/" className="flex items-center gap-gutter-sm px-1 min-w-0" aria-label={t('الرئيسية')}>
+                <Link href="/" className="flex items-center gap-gutter-sm px-1 min-w-0 min-h-[44px]" aria-label={t('الرئيسية')}>
                   <Wordmark />
                 </Link>
                 <nav aria-label={t('التنقل')} className="hidden md:flex items-center gap-gutter-lg">
@@ -81,7 +81,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                   {signedIn ? null : (
                     <Link
                       href="/companies/join"
-                      className="hidden sm:inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change"
+                      className="hidden sm:inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 min-h-[44px] rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change"
                     >
                       {t('سجّل شركتك')}
                     </Link>
@@ -91,7 +91,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                   ) : (
                     <Link
                       href="/login"
-                      className="inline-flex items-center justify-center gap-gutter-sm px-gutter-md sm:px-gutter-lg py-2 sm:py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change"
+                      className="inline-flex items-center justify-center gap-gutter-sm px-gutter-md sm:px-gutter-lg py-2 sm:py-2.5 min-h-[44px] rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change"
                     >
                       {t('دخول')}
                     </Link>

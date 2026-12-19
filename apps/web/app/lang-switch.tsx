@@ -10,7 +10,7 @@ export function LangSwitch({ lang }: { lang: Lang }) {
       <button
         type="submit"
         lang={other}
-        className="inline-flex items-center justify-center h-9 sm:h-10 px-2.5 sm:px-3 rounded-md bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-mono text-mono-md hover:text-light-primary transition-colors duration-state-change"
+        className="inline-flex items-center justify-center h-11 min-w-[44px] px-2.5 sm:px-3 rounded-md bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-mono text-mono-md hover:text-light-primary transition-colors duration-state-change"
         aria-label={other === 'en' ? 'Switch to English' : 'التبديل إلى العربية'}
       >
         {other === 'en' ? 'EN' : 'عربي'}

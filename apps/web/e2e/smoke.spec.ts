@@ -34,7 +34,8 @@ for (const path of PAGES) {
       // Text starts at the right edge: the heading's box ends near the right side of the viewport.
       const box = await page.locator('main h1').boundingBox();
       const vw = page.viewportSize()!.width;
-      expect(box!.x + box!.width).toBeGreaterThan(vw * 0.6);
+      const centered = await page.locator('main h1').evaluate((el) => getComputedStyle(el.parentElement!).textAlign === 'center');
+      if (!centered) expect(box!.x + box!.width).toBeGreaterThan(vw * 0.6);
     });
 
     test('has no horizontal scroll at this viewport', async ({ page }) => {

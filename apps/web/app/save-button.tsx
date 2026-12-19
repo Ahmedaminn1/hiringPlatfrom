@@ -44,7 +44,7 @@ export async function SaveButton({
           type="submit"
           aria-pressed={saved}
           aria-label={saved ? t('محفوظة') : t('احفظ الوظيفة')}
-          className={`w-9 h-9 rounded-md border border-light-outline-variant flex items-center justify-center hover:text-light-primary ${saved ? 'text-light-primary' : 'text-light-on-surface-variant'}`}
+          className={`w-11 h-11 rounded-md border border-light-outline-variant flex items-center justify-center hover:text-light-primary ${saved ? 'text-light-primary' : 'text-light-on-surface-variant'}`}
         >
           <MIcon name={saved ? 'bookmark' : 'bookmark_border'} fill={saved} size={18} />
         </button>
