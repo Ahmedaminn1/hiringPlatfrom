@@ -7515,3 +7515,50 @@ html body .shell-main > .stitch {
     padding-inline: 32px;
   }
 }
+
+/* Job page: the close button is a plain button, its box opens below it; applicants and the move panel sit side by side. */
+html body .stitch header details.withdraw {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+html body .stitch header details.withdraw > summary {
+  display: inline-flex;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #bfc8c9;
+  border-radius: 6px;
+  background: #fff;
+  color: #ba1a1a;
+  font-size: 14px;
+}
+html body .stitch form.split-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+@media (min-width: 64rem) {
+  html body .stitch form.split-form {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+html body .stitch form.split-form > fieldset {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid #bfc8c9;
+  border-radius: 12px;
+  padding: 24px;
+  background: #fff;
+}
+html body .stitch form.split-form > fieldset > legend {
+  float: none;
+  padding: 0;
+  margin: 0 0 8px;
+  border: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+html body .stitch form.split-form > fieldset > legend + * {
+  margin-top: 0;
+}
