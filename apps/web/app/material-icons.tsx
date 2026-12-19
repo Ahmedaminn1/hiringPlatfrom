@@ -163,7 +163,7 @@ export function MIcon({
   fill,
   size = 24,
   ...rest
-}: { name: MIconName; fill?: boolean; size?: number } & Omit<SVGProps<SVGSVGElement>, 'name'>) {
+}: { name: MIconName; fill?: boolean; size?: number } & Omit<SVGProps<SVGSVGElement>, 'name' | 'fill'>) {
   const entry = PATHS[name];
   if (!entry) return null;
   const [line, solid] = entry;
