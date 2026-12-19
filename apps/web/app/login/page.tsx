@@ -41,7 +41,17 @@ export default async function Login({ searchParams }: { searchParams: Promise<Re
     <main className="auth">
       <h1>{t('دخول')}</h1>
       <p>{t('ادخل بالإيميل أو الموبايل والباسورد.')}</p>
+      <nav className="auth-tabs" aria-label={t('نوع الحساب')}>
+        <span aria-current="page">{t('باحث عن شغل')}</span>
+        <Link href="/employer/login">{t('شركة')}</Link>
+      </nav>
       <PasswordForm next={next} />
+      <p className="auth-or" role="separator">
+        <span>{t('أو')}</span>
+      </p>
+      <Link className="button secondary auth-alt" href={`/login?new=1&${q}`}>
+        {t('ادخل بكود على موبايلك')}
+      </Link>
       <p className="hint">
         {t('لسه معندكش حساب؟')} <Link href={`/login?new=1&${q}`}>{t('سجّل برقم موبايلك')}</Link>
       </p>

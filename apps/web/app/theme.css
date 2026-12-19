@@ -1225,3 +1225,51 @@ html body main.auth form.form input:not([type='checkbox']):not([type='hidden']) 
   border-radius: 999px;
   padding-inline: 1.1rem;
 }
+
+/* sign-in: account tabs, the "or" divider and the second way in, as in the new design */
+html body main.auth form.form .pw input:not([type='checkbox']):not([type='hidden']) {
+  padding-inline: 3rem;
+}
+html body main.auth .auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-inline-size: 28rem;
+  margin: 0 auto 1rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+html body main.auth .auth-tabs > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+}
+html body main.auth .auth-tabs > [aria-current='page'] {
+  background: var(--surface);
+  color: var(--brand);
+}
+html body main.auth .auth-or {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-inline-size: 28rem;
+  margin: 1.25rem auto;
+}
+html body main.auth .auth-or::before,
+html body main.auth .auth-or::after {
+  content: '';
+  flex: 1;
+  border-block-start: 1px solid var(--line);
+}
+html body main.auth .auth-alt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-inline-size: 28rem;
+  margin-inline: auto;
+}
