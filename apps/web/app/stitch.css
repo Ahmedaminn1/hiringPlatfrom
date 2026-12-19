@@ -5781,3 +5781,42 @@ html body .stitch form.job-form fieldset.days {
 html body .stitch form.job-form button.button {
   min-height: 48px;
 }
+
+/* Profile edit: cards with two-column fields, as in the design. */
+html body .stitch form.profile-cards .panel,
+html body .stitch form.experience-form,
+html body .stitch .panel:has(> form) {
+  border-radius: 12px;
+  padding: 24px;
+}
+html body .stitch form.profile-cards .panel {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+html body .stitch form.profile-cards .panel > h2,
+html body .stitch form.profile-cards .panel > .hint {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+@media (min-width: 40rem) {
+  html body .stitch form.profile-cards .panel {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+html body .stitch form.profile-cards .field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+html body .stitch form.profile-cards :is(input, select) {
+  min-height: 44px;
+  border: 1px solid #bfc8c9;
+  border-radius: 6px;
+  background: #fff;
+  padding: 10px 14px;
+}
+html body .stitch nav[aria-label] a[aria-current='page'].bg-light-secondary-container {
+  background: #e1e3e2;
+  color: #004549;
+}
