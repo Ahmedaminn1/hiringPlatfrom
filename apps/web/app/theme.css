@@ -1142,3 +1142,43 @@ html body main.job-edit form.form button.button {
   border-radius: 999px;
   padding-inline: 1.6rem;
 }
+
+/* ---------- job cards and buttons across the site, as in the new design ---------- */
+html body ul.jobs,
+html body ul.latest {
+  gap: 1rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+html body ul.jobs {
+  display: grid;
+}
+html body li.card-job {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+html body li.card-job:last-child {
+  border-block-end: 1px solid var(--line);
+}
+html body li.card-job:hover {
+  border-color: var(--brand);
+  background: var(--surface);
+}
+html body .badge-new {
+  padding: 0.1rem 0.65rem;
+  border-radius: 999px;
+  background: var(--mint);
+  color: var(--on-mint);
+}
+html body .button,
+html body button.button,
+html body .site nav a[href='/login'] {
+  border-radius: 999px;
+}
+html body .hero,
+html body .cta {
+  border-radius: 20px;
+}
