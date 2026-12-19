@@ -91,41 +91,55 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
               </div>
             </div>
             <dl className="facts-list">
-              <dt>{t('المكان')}</dt>
-              <dd>{[job.city, job.area].filter(Boolean).join(commaSep(loc))}</dd>
-              <dt>{t('نوع الشغل')}</dt>
-              <dd>{[t(employmentLabel(job.employment_type)), t(workplaceLabel(job.workplace))].join(' · ')}</dd>
-              <dt>{t('أيام العمل')}</dt>
-              <dd>
-                {[
-                  workDaysLabel(job.schedule.work_days, loc),
-                  hours,
-                  shift,
-                  job.schedule.weekly_hours ? t('{n} ساعة في الأسبوع', { n: numberLabel(job.schedule.weekly_hours, loc) }) : null,
-                ]
-                  .filter(Boolean)
-                  .join(' · ')}
-              </dd>
+              <div>
+                <dt>{t('المكان')}</dt>
+                <dd>{[job.city, job.area].filter(Boolean).join(commaSep(loc))}</dd>
+              </div>
+              <div>
+                <dt>{t('نوع الشغل')}</dt>
+                <dd>{[t(employmentLabel(job.employment_type)), t(workplaceLabel(job.workplace))].join(' · ')}</dd>
+              </div>
+              <div>
+                <dt>{t('أيام العمل')}</dt>
+                <dd>
+                  {[
+                    workDaysLabel(job.schedule.work_days, loc),
+                    hours,
+                    shift,
+                    job.schedule.weekly_hours ? t('{n} ساعة في الأسبوع', { n: numberLabel(job.schedule.weekly_hours, loc) }) : null,
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
+                </dd>
+              </div>
               {salary ? (
                 <>
-                  <dt>{t('المرتب')}</dt>
-                  <dd>{salary}</dd>
+                  <div>
+                    <dt>{t('المرتب')}</dt>
+                    <dd>{salary}</dd>
+                  </div>
                 </>
               ) : null}
               {job.applicants !== undefined ? (
                 <>
-                  <dt>{t('المتقدمين')}</dt>
-                  <dd>
-                    {job.applicants === 0 ? t('كن أول المتقدمين') : t('{n} قدّموا على الوظيفة دي', { n: numberLabel(job.applicants, loc) })}
-                  </dd>
+                  <div>
+                    <dt>{t('المتقدمين')}</dt>
+                    <dd>
+                      {job.applicants === 0
+                        ? t('كن أول المتقدمين')
+                        : t('{n} قدّموا على الوظيفة دي', { n: numberLabel(job.applicants, loc) })}
+                    </dd>
+                  </div>
                 </>
               ) : null}
               {job.typical_response_days != null ? (
                 <>
-                  <dt>{t('الرد')}</dt>
-                  <dd>
-                    {t('الشركة بترد غالبًا خلال {n} يوم', { n: numberLabel(Math.max(1, Math.round(job.typical_response_days)), loc) })}
-                  </dd>
+                  <div>
+                    <dt>{t('الرد')}</dt>
+                    <dd>
+                      {t('الشركة بترد غالبًا خلال {n} يوم', { n: numberLabel(Math.max(1, Math.round(job.typical_response_days)), loc) })}
+                    </dd>
+                  </div>
                 </>
               ) : null}
             </dl>
