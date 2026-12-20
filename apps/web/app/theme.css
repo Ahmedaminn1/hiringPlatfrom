@@ -2166,3 +2166,81 @@ html body ul.latest li.card-job > .applicants {
   margin-inline-start: -1rem;
   padding-inline-start: 1rem;
 }
+
+/* Open-reports count beside a menu link. */
+html body .side a .side-badge {
+  margin-inline-start: auto;
+  min-inline-size: 1.5rem;
+  padding: 0.0625rem 0.5rem;
+  border-radius: 999px;
+  background: #ffdad6;
+  color: #93000a;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* The menu and, under it and outside it, the sign-out button: one column that stays in view while the page scrolls. */
+html body .side-exit form {
+  margin: 0;
+}
+html body .side-exit .button {
+  inline-size: 100%;
+}
+html body .side-exit {
+  padding: 0.5rem;
+}
+@media (min-width: 64rem) {
+  html body .shell > .side-col {
+    flex: 0 0 15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    position: sticky;
+    inset-block-start: 5.5rem;
+    align-self: flex-start;
+    max-block-size: calc(100vh - 6.5rem);
+    transition: flex-basis 0.25s ease;
+  }
+  html body .shell[data-collapsed='true'] > .side-col {
+    flex-basis: 4.25rem;
+  }
+  html body .shell .side-col > .side,
+  html body .shell[data-collapsed='true'] .side-col > .side {
+    position: static;
+    flex: 0 1 auto;
+    min-block-size: 0;
+    max-block-size: none;
+    overflow-y: auto;
+  }
+  html body .side-exit {
+    flex: none;
+    padding: 0;
+  }
+  html body .shell[data-collapsed='true'] .side-exit .button {
+    padding-inline: 0;
+  }
+}
+
+/* Sign-out: red, with its icon. */
+html body .side-exit .button.logout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: #ba1a1a;
+  border-color: #ba1a1a;
+  color: #fff;
+}
+html body .side-exit .button.logout:hover {
+  background: #93000a;
+  border-color: #93000a;
+}
+html body .side-exit .button.logout .icon {
+  color: #fff;
+  flex: none;
+}
+html body .shell[data-collapsed='true'] .side-exit .button.logout span {
+  display: none;
+}

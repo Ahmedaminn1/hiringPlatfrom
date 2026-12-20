@@ -51,7 +51,7 @@ function fakeJobs(start: JobRow, lock: { status: string; salary_at_interview?: b
     insert: async () => { calls.push('insert'); return ID; },
     update: async (_id: string, j: typeof input) => { calls.push('update'); current = { ...current, title: j.title }; },
     replaceChildren: async () => { calls.push('replaceChildren'); },
-    sendToReview: async () => { calls.push('sendToReview'); current = { ...current, status: 'pending_review' }; },
+    publish: async () => { calls.push('publish'); current = { ...current, status: 'published' }; },
     close: async () => 3,
   } as unknown as JobRepository;
   const audit = { staffAction: async (a: string) => { calls.push(`audit:${a}`); } } as unknown as AuditLog;
@@ -81,11 +81,11 @@ test('S3 requirements are locked once anyone applied', async () => {
   assert.deepEqual(f.calls, []);
 });
 
-test('S4 a content change to a published job sends it back to review and is audited', async () => {
+test('S4 a content change to a published job keeps it published and is audited', async () => {
   const f = fakeJobs(row({ status: 'published' }), { status: 'published' });
   const out = await new CompanyJobService(f.repo, writer, f.audit).update(ID, { ...input, title: 'Senior sales rep' });
-  assert.equal(out.status, 'pending_review');
-  assert.deepEqual(f.calls, ['update', 'sendToReview', 'audit:job.update']);
+  assert.equal(out.status, 'published');
+  assert.deepEqual(f.calls, ['update', 'audit:job.update']);
 });
 
 test('S5 an edit that changes nothing writes no audit row and keeps the status', async () => {
@@ -95,14 +95,14 @@ test('S5 an edit that changes nothing writes no audit row and keeps the status',
   assert.deepEqual(f.calls, ['update']);
 });
 
-test('S6 only a draft goes to review, and never with salary to be set at the interview', async () => {
+test('S6 only a draft is published by the company, and never with salary to be set at the interview', async () => {
   const pub = fakeJobs(row({ status: 'published' }), { status: 'published' });
   await assert.rejects(new CompanyJobService(pub.repo, writer, pub.audit).submitForReview(ID), (e) => code(e) === 'job_not_draft');
   const sal = fakeJobs(row(), { status: 'draft', salary_at_interview: true });
   await assert.rejects(new CompanyJobService(sal.repo, writer, sal.audit).submitForReview(ID), (e) => code(e) === 'salary_exception_required');
   const ok = fakeJobs(row(), { status: 'draft' });
-  assert.equal((await new CompanyJobService(ok.repo, writer, ok.audit).submitForReview(ID)).status, 'pending_review');
-  assert.deepEqual(ok.calls, ['sendToReview', 'audit:job.submit']);
+  assert.equal((await new CompanyJobService(ok.repo, writer, ok.audit).submitForReview(ID)).status, 'published');
+  assert.deepEqual(ok.calls, ['publish', 'audit:job.submit']);
 });
 
 test('S7 returning a job to the company needs a reason, checked before the database', async () => {

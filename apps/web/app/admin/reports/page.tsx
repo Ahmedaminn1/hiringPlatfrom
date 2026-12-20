@@ -141,9 +141,15 @@ export default async function Reports({ searchParams }: { searchParams: Promise<
               </p>
               <form action={decideReportAction} className="form">
                 <input type="hidden" name="id" value={r.id} />
+                {r.job_id ? <input type="hidden" name="job_id" value={r.job_id} /> : null}
                 <label htmlFor={`n-${r.id}`}>{t('سبب القرار')}</label>
                 <textarea id={`n-${r.id}`} name="note" rows={3} required minLength={10} maxLength={2000} />
-                <button className="button" type="submit" name="decision" value="upheld">
+                {r.job_id ? (
+                  <button className="button" type="submit" name="decision" value="remove_job">
+                    {t('امسح الوظيفة')}
+                  </button>
+                ) : null}
+                <button className={r.job_id ? 'button secondary' : 'button'} type="submit" name="decision" value="upheld">
                   {t('البلاغ صحيح')}
                 </button>
                 <button className="button secondary" type="submit" name="decision" value="dismissed">

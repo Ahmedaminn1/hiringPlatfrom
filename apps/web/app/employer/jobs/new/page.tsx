@@ -23,7 +23,9 @@ export default async function NewJob() {
         </Link>
       </p>
       <h1 className="font-headline text-headline-lg text-light-on-surface">{t('وظيفة جديدة')}</h1>
-      <p className="text-body-md text-light-on-surface-variant">{t('الوظيفة بتتحفظ مسودة. بعد كده تبعتها للمراجعة قبل ما تتنشر.')}</p>
+      <p className="text-body-md text-light-on-surface-variant">
+        {t('الوظيفة بتتحفظ مسودة. لما تخلّصها دوس «انشر الوظيفة» وتظهر للمتقدمين.')}
+      </p>
       <JobForm initial={{ shift: 'none', salary_basis: 'net', salary_structure: 'fixed', shortlist_size: '5' }} />
     </main>
   );

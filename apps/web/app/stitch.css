@@ -9846,7 +9846,8 @@ html[data-theme='dark'] body .side a:hover {
 
 /* Company and admin dashboards: the side menu does the navigating, so the top bar keeps only the logo, theme and language. */
 html body:has(.side) .site-main-nav,
-html body:has(.side) .visitor-cta {
+html body:has(.side) .visitor-cta,
+html body:has(.shell > .side-col) footer.foot {
   display: none !important;
 }
 
@@ -9909,6 +9910,7 @@ html[data-theme='dark'] body .stitch form.job-form input[type='checkbox'] {
     box-shadow: 0 12px 32px -12px rgb(0 69 73 / 0.28);
     max-block-size: 18rem;
     font-family: inherit;
+    scrollbar-width: none;
     opacity: 0;
     transform: translateY(-4px);
     transition:

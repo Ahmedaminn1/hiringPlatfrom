@@ -7,7 +7,7 @@ import { SideToggle } from './side-toggle';
 
 export interface MenuGroup {
   title: string;
-  links: { href: string; label: string; exact?: boolean; icon?: IconName }[];
+  links: { href: string; label: string; exact?: boolean; icon?: IconName; badge?: number }[];
 }
 
 /**
@@ -32,26 +32,33 @@ export async function SideMenu({
   const { t } = await getLangAndT();
   return (
     <div className="shell">
-      <nav className={`side ${tone}`} aria-label={t(label)}>
-        <SideToggle openLabel={t('افتح القايمة')} closeLabel={t('اقفل القايمة')} />
-        <p className="side-brand">
-          <Wordmark height={26} />
-          <small>{t(tone === 'admin' ? 'لوحة الإدارة' : 'حساب الشركات')}</small>
-        </p>
-        {header}
-        {groups.map((g) => (
-          <div key={g.title} className="side-group">
-            <p aria-hidden="true">{t(g.title)}</p>
-            {g.links.map((l) => (
-              <NavLink key={l.href} href={l.href} exact={l.exact}>
-                {l.icon ? <Icon name={l.icon} /> : null}
-                <span>{t(l.label)}</span>
-              </NavLink>
-            ))}
-          </div>
-        ))}
-        {footer}
-      </nav>
+      <div className="side-col">
+        <nav className={`side ${tone}`} aria-label={t(label)}>
+          <SideToggle openLabel={t('افتح القايمة')} closeLabel={t('اقفل القايمة')} />
+          <p className="side-brand">
+            <Wordmark height={26} />
+            <small>{t(tone === 'admin' ? 'لوحة الإدارة' : 'حساب الشركات')}</small>
+          </p>
+          {header}
+          {groups.map((g) => (
+            <div key={g.title} className="side-group">
+              <p aria-hidden="true">{t(g.title)}</p>
+              {g.links.map((l) => (
+                <NavLink key={l.href} href={l.href} exact={l.exact}>
+                  {l.icon ? <Icon name={l.icon} /> : null}
+                  <span>{t(l.label)}</span>
+                  {l.badge ? (
+                    <b className="side-badge" aria-label={t('{n} جديد', { n: String(l.badge) })}>
+                      {l.badge}
+                    </b>
+                  ) : null}
+                </NavLink>
+              ))}
+            </div>
+          ))}
+        </nav>
+        {footer ? <div className="side-exit">{footer}</div> : null}
+      </div>
       <div className="shell-main">{children}</div>
     </div>
   );

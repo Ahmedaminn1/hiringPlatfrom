@@ -1,6 +1,9 @@
 import Link from 'next/link';
+import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
 import { AuthShell, authLink } from '../../auth-shell';
 import { safeEmployerNext } from '../../../lib/safe-path';
+import { STAFF_ACCESS_COOKIE, STAFF_REFRESH_COOKIE, staffSessionOver } from '../../../lib/staff-session';
 import { StaffLoginForm } from './login-form';
 import { getLangAndT } from '../../../lib/i18n/server';
 
@@ -14,6 +17,10 @@ export default async function EmployerLogin({ searchParams }: { searchParams: Pr
   const { t } = await getLangAndT();
   const sp = await searchParams;
   const next = safeEmployerNext(sp.next);
+  // Already signed in: the sign-in page has nothing to offer (and would show the company menu around it).
+  const jar = await cookies();
+  const signedIn = Boolean(jar.get(STAFF_ACCESS_COOKIE)?.value || jar.get(STAFF_REFRESH_COOKIE)?.value);
+  if (signedIn && !(await staffSessionOver())) redirect(next);
   return (
     <AuthShell
       title={t('دخول الشركات')}

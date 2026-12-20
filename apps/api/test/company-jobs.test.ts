@@ -71,11 +71,13 @@ const create = async (who = 'ownerA', over: Record<string, unknown> = {}) => {
 const publicSlugs = async () => ((await call('GET', '/public/jobs', null)).json().items as Array<{ slug: string }>).map((j) => j.slug);
 const auditCount = async (action: string, id: string) =>
   ((await raw.query<{ n: number }>('SELECT count(*)::int AS n FROM app.audit_log WHERE action = $1 AND entity_id = $2', [action, id])).rows[0]!.n);
+// The company publishes its own job; the admin queue only holds jobs that were already waiting for review.
 const publishAsAdmin = async (id: string) => {
-  assert.equal((await call('POST', `/company/jobs/${id}/submit-for-review`, 'ownerA')).statusCode, 200);
-  const r = await call('POST', `/admin/jobs/${id}/review`, 'admin', { decision: 'publish' });
+  const r = await call('POST', `/company/jobs/${id}/submit-for-review`, 'ownerA');
   assert.equal(r.statusCode, 200, r.body);
+  assert.equal(r.json().status, 'published');
 };
+const putInReview = (id: string) => raw.query(`UPDATE app.jobs SET status = 'pending_review' WHERE id = $1`, [id]);
 
 test('J1 only owner and recruiter write company jobs; only an active admin reviews; no token is 401', async () => {
   assert.equal((await call('POST', '/company/jobs', null, input())).statusCode, 401);
@@ -149,7 +151,7 @@ test('J5 the list is newest first, filters by status, counts applications; a man
   assert.equal(list[1]!.id, one.id);
   assert.deepEqual(list[0]!.counts, {});
   await call('POST', `/company/jobs/${one.id}/submit-for-review`, 'ownerA');
-  const inReview = (await call('GET', '/company/jobs?status=pending_review', 'ownerA')).json() as Array<{ id: string }>;
+  const inReview = (await call('GET', '/company/jobs?status=published', 'ownerA')).json() as Array<{ id: string }>;
   assert.ok(inReview.some((j) => j.id === one.id) && !inReview.some((j) => j.id === two.id));
   assert.equal((await call('GET', '/company/jobs?status=nonsense', 'ownerA')).statusCode, 400);
 
@@ -177,7 +179,7 @@ test('J6 edit replaces content and children, keeps the slug and a draft status; 
   assert.equal((await call('PATCH', `/company/jobs/${job.id}`, 'managerA', input())).statusCode, 403);
 });
 
-test('J6 editing a published job sends it back to review and off the public list; unchanged stays published', async () => {
+test('J6 editing a published job keeps it published and on the public list', async () => {
   const job = await create();
   await publishAsAdmin(job.id);
   assert.ok((await publicSlugs()).includes(job.slug));
@@ -185,8 +187,8 @@ test('J6 editing a published job sends it back to review and off the public list
   assert.equal(same.json().status, 'published', 'the same content keeps it published');
   const changed = await call('PATCH', `/company/jobs/${job.id}`, 'ownerA', input({ salary: { min: 6000, max: 7000, basis: 'net' } }));
   assert.equal(changed.statusCode, 200, changed.body);
-  assert.equal(changed.json().status, 'pending_review');
-  assert.ok(!(await publicSlugs()).includes(job.slug), 'out of the public list until an admin publishes it again');
+  assert.equal(changed.json().status, 'published');
+  assert.ok((await publicSlugs()).includes(job.slug), 'still on the public list after the edit');
 });
 
 test('J6 requirements and questions are locked once candidates applied; closed jobs are not editable', async () => {
@@ -211,11 +213,11 @@ test('J6 requirements and questions are locked once candidates applied; closed j
   assert.equal(edit.json().code, 'job_not_editable');
 });
 
-test('J7 only a draft goes to review; a salary-at-interview job goes through its exception request', async () => {
+test('J7 only a draft is published by the company; a salary-at-interview job goes through its exception request', async () => {
   const job = await create();
   const r = await call('POST', `/company/jobs/${job.id}/submit-for-review`, 'ownerA');
   assert.equal(r.statusCode, 200);
-  assert.equal(r.json().status, 'pending_review');
+  assert.equal(r.json().status, 'published');
   assert.equal(await auditCount('job.submit', job.id), 1);
   const again = await call('POST', `/company/jobs/${job.id}/submit-for-review`, 'ownerA');
   assert.equal(again.statusCode, 409);
@@ -250,9 +252,9 @@ test('J8 closing answers the open applications and says how many; closing twice 
 
 test('J9 the queue shows every company in review, oldest first, with flags', async () => {
   const first = await create('ownerA', { title: 'قديمة', schedule: { work_days: [0, 1], weekly_hours: 16 }, requirements: [], salary: { min: 5000, max: 6000, basis: 'gross' } });
-  await call('POST', `/company/jobs/${first.id}/submit-for-review`, 'ownerA');
+  await putInReview(first.id);
   const fromD = await create('ownerD');
-  await call('POST', `/company/jobs/${fromD.id}/submit-for-review`, 'ownerD');
+  await putInReview(fromD.id);
   const r = await call('GET', '/admin/jobs/review-queue', 'admin');
   assert.equal(r.statusCode, 200);
   const queue = r.json() as Array<{ id: string; company_name: string; company_verification: string; flags: string[] }>;
@@ -267,7 +269,7 @@ test('J9 the queue shows every company in review, oldest first, with flags', asy
 
 test('J10 publish puts a job on the public list; return needs a reason the company reads; rules still hold', async () => {
   const job = await create();
-  await call('POST', `/company/jobs/${job.id}/submit-for-review`, 'ownerA');
+  await putInReview(job.id);
   const noReason = await call('POST', `/admin/jobs/${job.id}/review`, 'admin', { decision: 'return_to_company' });
   assert.equal(noReason.statusCode, 400);
   const back = await call('POST', `/admin/jobs/${job.id}/review`, 'admin', { decision: 'return_to_company', reason_code: 'missing_hours', note: 'حدد مواعيد العمل' });
@@ -281,7 +283,7 @@ test('J10 publish puts a job on the public list; return needs a reason the compa
   assert.equal(notInReview.statusCode, 409);
   assert.equal(notInReview.json().code, 'job_not_pending_review');
 
-  await call('POST', `/company/jobs/${job.id}/submit-for-review`, 'ownerA');
+  await putInReview(job.id);
   const ok = await call('POST', `/admin/jobs/${job.id}/review`, 'admin', { decision: 'publish' });
   assert.equal(ok.json().status, 'published');
   assert.ok(ok.json().published_at);
@@ -291,8 +293,11 @@ test('J10 publish puts a job on the public list; return needs a reason the compa
   assert.equal((await call('POST', '/admin/jobs/00000000-0000-0000-0000-000000000000/review', 'admin', { decision: 'publish' })).statusCode, 404);
 
   const fromD = await create('ownerD');
-  await call('POST', `/company/jobs/${fromD.id}/submit-for-review`, 'ownerD');
+  await putInReview(fromD.id);
   const unverified = await call('POST', `/admin/jobs/${fromD.id}/review`, 'admin', { decision: 'publish' });
+  const selfPublish = await call('POST', `/company/jobs/${fromD.id}/submit-for-review`, 'ownerD');
+  assert.equal(selfPublish.statusCode, 403, 'an unverified company cannot publish on its own either');
+  assert.equal(selfPublish.json().code, 'company_not_verified');
   assert.equal(unverified.statusCode, 403);
   assert.equal(unverified.json().code, 'company_not_verified');
 });
@@ -302,11 +307,10 @@ test('J10 a full plan cannot get one more published job', async () => {
   const open = (await raw.query<{ n: number }>(`SELECT count(*)::int AS n FROM app.jobs WHERE company_id = '${A}' AND status = 'published'`)).rows[0]!.n;
   for (let i = open; i < 2; i++) await publishAsAdmin((await create()).id);
   const job = await create();
-  await call('POST', `/company/jobs/${job.id}/submit-for-review`, 'ownerA');
-  const r = await call('POST', `/admin/jobs/${job.id}/review`, 'admin', { decision: 'publish' });
+  const r = await call('POST', `/company/jobs/${job.id}/submit-for-review`, 'ownerA');
   assert.equal(r.statusCode, 409);
   assert.equal(r.json().code, 'plan_open_jobs_limit');
-  assert.equal((await call('GET', `/company/jobs/${job.id}`, 'ownerA')).json().status, 'pending_review', 'nothing changed');
+  assert.equal((await call('GET', `/company/jobs/${job.id}`, 'ownerA')).json().status, 'draft', 'nothing changed');
 });
 
 test('J11 every write leaves an audit row naming the actor', async () => {

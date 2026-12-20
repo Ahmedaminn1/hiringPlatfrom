@@ -151,12 +151,12 @@ test.describe('E44-E52 admin screens', () => {
     await page.getByRole('button', { name: 'دخول' }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('نظرة عامة');
     const waiting = page.getByRole('list', { name: 'مستني قرارك' });
-    await expect(waiting.getByRole('link')).toHaveCount(6);
+    await expect(waiting.getByRole('link')).toHaveCount(5);
     const menu = page.getByRole('navigation', { name: 'قايمة الإدارة' });
     await expect(menu.getByRole('link', { name: 'نظرة عامة' })).toHaveAttribute('aria-current', 'page');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
-    await waiting.getByRole('link', { name: /وظايف للمراجعة/ }).click();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('مراجعة الوظايف');
+    await waiting.getByRole('link', { name: /بلاغات مفتوحة/ }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('البلاغات');
   });
   test('E73 the company list is searched by name and filtered by verification', async ({ page }, info) => {
     await signIn(page, adminOf(info.project.name));

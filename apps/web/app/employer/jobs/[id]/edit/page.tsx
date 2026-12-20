@@ -36,7 +36,6 @@ export default async function EditJob({ params }: { params: Promise<{ id: string
       <h1 className="font-headline text-headline-lg text-light-on-surface">{t('تعديل: {title}', { title: job.title })}</h1>
       {editable ? (
         <>
-          {job.status === 'published' ? <p className="notice">{t('لو غيّرت الشروط أو المرتب، الوظيفة المنشورة بترجع للمراجعة.')}</p> : null}
           <JobForm id={job.id} initial={jobToValues(job)} />
         </>
       ) : (

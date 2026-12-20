@@ -1,14 +1,5 @@
 import Link from 'next/link';
-import {
-  getAdminAudit,
-  getAdminCompanies,
-  getAppeals,
-  getCompanyLeads,
-  getDeletions,
-  getJobRuns,
-  getReports,
-  getReviewQueue,
-} from '../../lib/admin';
+import { getAdminAudit, getAdminCompanies, getAppeals, getCompanyLeads, getDeletions, getJobRuns, getReports } from '../../lib/admin';
 import { loadForAdmin } from '../../lib/admin-page';
 import { auditActionLabel } from '../../lib/audit-labels';
 import { dateTimeLabel, numberLabel } from '../../lib/labels';
@@ -47,8 +38,7 @@ async function Card({ href, label, count, urgent }: { href: string; label: strin
 export default async function AdminHome() {
   const loc = await getLangAndT();
   const { t } = loc;
-  const [jobs, reports, appeals, deletions, leads, companies, runs, audit] = await Promise.all([
-    loadForAdmin(HERE, getReviewQueue),
+  const [reports, appeals, deletions, leads, companies, runs, audit] = await Promise.all([
     loadForAdmin(HERE, getReports),
     loadForAdmin(HERE, getAppeals),
     loadForAdmin(HERE, getDeletions),
@@ -65,12 +55,11 @@ export default async function AdminHome() {
       <div className="p-4 sm:p-gutter-xl max-w-6xl w-full mx-auto flex flex-col gap-gutter-xl">
         <header>
           <h1 className="font-headline text-headline-lg text-light-on-surface">{t('نظرة عامة')}</h1>
-          <p className="font-body text-body-md text-light-on-surface-variant">{t('مراجعة الوظايف والشركات الجديدة قبل النشر')}</p>
+          <p className="font-body text-body-md text-light-on-surface-variant">{t('بلاغات الوظايف والشركات الجديدة اللي مستنية قرار')}</p>
         </header>
         <section className="flex flex-col gap-gutter-md">
           <h2 className="font-headline text-headline-md text-light-on-surface">{t('مستني قرارك')}</h2>
           <ul className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md" aria-label={t('مستني قرارك')}>
-            <Card href="/admin/jobs" label={t('وظايف للمراجعة')} count={count(jobs)} />
             <Card
               href="/admin/companies/all?show=pending"
               label={t('شركات مستنية توثيق')}

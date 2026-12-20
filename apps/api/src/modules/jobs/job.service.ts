@@ -66,13 +66,8 @@ export class CompanyJobService {
     if (childrenChanged && submittedCount(before) > 0) throw fail('job_requirements_locked');
     await this.jobs.update(id, input);
     if (childrenChanged) await this.jobs.replaceChildren(id, input);
-    let after = await this.get(id);
+    const after = await this.get(id);
     const changed = contentKey(before) !== contentKey(after);
-    // A live job whose content changed is checked again by an admin before candidates see it (OpenAPI updateJob).
-    if (changed && (status === 'published' || status === 'paused')) {
-      await this.jobs.sendToReview(id);
-      after = await this.get(id);
-    }
     if (changed) await this.audit.staffAction('job.update', 'job', id, { status: after.status });
     return after;
   }
@@ -80,9 +75,9 @@ export class CompanyJobService {
   async submitForReview(id: string): Promise<Job> {
     await this.requireWriter();
     const j = await this.jobs.lockForUpdate(id);
-    if (j.status !== 'draft') throw fail('job_not_draft');
+    if (j.status !== 'draft' && j.status !== 'pending_review') throw fail('job_not_draft');
     if (j.salary_at_interview) throw fail('salary_exception_required');
-    await this.jobs.sendToReview(id);
+    await this.jobs.publish(id);
     await this.audit.staffAction('job.submit', 'job', id);
     return this.get(id);
   }

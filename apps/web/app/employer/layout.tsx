@@ -2,10 +2,12 @@ import { msg } from '../../lib/i18n/lang';
 import type { ReactNode } from 'react';
 import { cookies } from 'next/headers';
 import { STAFF_ACCESS_COOKIE, STAFF_REFRESH_COOKIE } from '../../lib/staff-session';
+import { Icon } from '../icons';
 import { SideMenu, type MenuGroup } from '../side-menu';
 import { getMyLogo } from '../../lib/company';
 import { staffAccessTokenOrNull } from '../../lib/staff-session';
 import { getLangAndT } from '../../lib/i18n/server';
+import { staffLogoutAction } from './actions';
 
 const GROUPS: MenuGroup[] = [
   {
@@ -63,7 +65,20 @@ export default async function EmployerLayout({ children }: { children: ReactNode
       </div>
     ) : null;
   return (
-    <SideMenu label={t('قايمة الشركة')} tone="company" groups={GROUPS} header={header}>
+    <SideMenu
+      label={t('قايمة الشركة')}
+      tone="company"
+      groups={GROUPS}
+      header={header}
+      footer={
+        <form action={staffLogoutAction}>
+          <button className="button secondary logout" type="submit" aria-label={t('خروج')}>
+            <Icon name="logout" />
+            <span>{t('خروج')}</span>
+          </button>
+        </form>
+      }
+    >
       {children}
     </SideMenu>
   );

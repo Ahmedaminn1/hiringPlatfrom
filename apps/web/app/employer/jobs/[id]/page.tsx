@@ -148,7 +148,7 @@ export default async function EmployerJob({
       ) : null}
       {sp.submitted ? (
         <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
-          {t('بعتنا الوظيفة للمراجعة.')}
+          {t('نشرنا الوظيفة.')}
         </p>
       ) : null}
       {sp.closed ? (
@@ -176,7 +176,7 @@ export default async function EmployerJob({
           <input type="hidden" name="id" value={job.id} />
           <input type="hidden" name="op" value="submit" />
           <button className="button" type="submit">
-            {t('ابعت للمراجعة')}
+            {t('انشر الوظيفة')}
           </button>
         </form>
       ) : null}

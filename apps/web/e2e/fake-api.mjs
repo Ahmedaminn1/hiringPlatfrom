@@ -1714,7 +1714,7 @@ createServer(async (req, res) => {
       if (!write) return problem(res, 403, 'forbidden', 'مش من صلاحياتك.');
       if (cj[2] === '/submit-for-review') {
         if (j.status !== 'draft') return problem(res, 409, 'job_state_invalid', 'مش مسموح.');
-        j.status = 'pending_review';
+        j.status = 'published';
         return res.end('{}');
       }
       if (cj[2] === '/close') {
