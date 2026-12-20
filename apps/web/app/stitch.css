@@ -9550,3 +9550,10 @@ html body:has(.side) .site-main-nav,
 html body:has(.side) .visitor-cta {
   display: none !important;
 }
+
+/* A summary that looks like a button must not shift under the pointer: the hover lift made clicks on it miss. */
+html body details > summary.button,
+html body details > summary.button:hover,
+html body details > summary.button:active {
+  transform: none;
+}
