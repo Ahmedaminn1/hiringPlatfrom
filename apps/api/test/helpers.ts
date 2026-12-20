@@ -28,6 +28,8 @@ export const CAND = 'c0000000-0000-0000-0000-000000000010';
 export async function makeTestDb(): Promise<{ db: Db; raw: PGlite }> {
   const raw = new PGlite({ extensions: { citext, pgcrypto } });
   for (const f of fs.readdirSync(dir).filter((f) => f.endsWith('.sql')).sort()) await raw.exec(fs.readFileSync(path.join(dir, f), 'utf8'));
+  // A consent text a migration seeds is published "now" and would outrank the versions the tests create.
+  await raw.exec("DELETE FROM app.consent_texts WHERE version = 'cv-v1'");
   await raw.exec(`
     CREATE ROLE tester LOGIN; GRANT app_user TO tester;
     INSERT INTO app.environment_marker(env) VALUES ('local');
