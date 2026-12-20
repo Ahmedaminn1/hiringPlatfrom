@@ -39,19 +39,26 @@ export default async function Deletions({ searchParams }: { searchParams: Promis
               key={d.id}
               className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
             >
-              <h2 className="font-title text-title-lg text-light-on-surface">
-                {t('مرشح')} <span dir="ltr">{d.candidate_id.slice(0, 8)}</span>
-              </h2>
-              <p>
-                {d.overdue ? `${t('متأخر')} — ` : ''}
-                {t('آخر ميعاد {date}', { date: dateLabel(d.due_at, loc) ?? '' })}
-              </p>
-              <form action={executeDeletionAction} className="form">
+              <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <h2 className="font-title text-title-lg text-light-on-surface">
+                  {t('مرشح')} <span dir="ltr">{d.candidate_id.slice(0, 8)}</span>
+                </h2>
+                <span
+                  className={`px-3 py-1 rounded-full font-label text-label-sm ${d.overdue ? 'bg-light-error-container text-light-on-error-container' : 'bg-light-surface-container text-light-on-surface-variant'}`}
+                >
+                  {d.overdue ? `${t('متأخر')} — ` : ''}
+                  {t('آخر ميعاد {date}', { date: dateLabel(d.due_at, loc) ?? '' })}
+                </span>
+              </div>
+              <form
+                action={executeDeletionAction}
+                className="flex flex-wrap items-center justify-between gap-gutter-md border-t border-light-outline-variant pt-gutter-md"
+              >
                 <input type="hidden" name="id" value={d.id} />
-                <label className="choice">
+                <label className="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface">
                   <input type="checkbox" name="confirm" required /> {t('متأكد إني عايز أمسح البيانات نهائيًا')}
                 </label>
-                <button className="button secondary" type="submit">
+                <button className="button secondary danger" type="submit">
                   {t('امسح البيانات')}
                 </button>
               </form>

@@ -186,13 +186,25 @@ export default async function AllCompanies({ searchParams }: { searchParams: Pro
     <main className="stitch flex flex-col gap-gutter-lg py-8">
       <h1 className="font-headline text-headline-lg text-light-on-surface">{t('كل الشركات')}</h1>
       <p>
-        <Link href="/admin/companies">{t('شركة جديدة وطلبات الشركات')}</Link>
+        <Link href="/admin/companies" className="font-label text-label-lg text-light-primary hover:underline">
+          {t('شركة جديدة وطلبات الشركات')}
+        </Link>
       </p>
       <Outcome sp={sp} done={t('اتسجّل.')} />
-      <form action="/admin/companies/all" method="get" className="search" role="search">
-        <label htmlFor="q">{t('دوّر باسم الشركة أو صاحبها')}</label>
-        <div className="search-row">
-          <input id="q" name="q" type="search" defaultValue={q} maxLength={100} autoComplete="off" />
+      <form action="/admin/companies/all" method="get" className="flex flex-col gap-gutter-xs" role="search">
+        <label htmlFor="q" className="font-label text-label-md text-light-on-surface">
+          {t('دوّر باسم الشركة أو صاحبها')}
+        </label>
+        <div className="flex items-center gap-gutter-sm">
+          <input
+            id="q"
+            name="q"
+            type="search"
+            defaultValue={q}
+            maxLength={100}
+            autoComplete="off"
+            className="flex-1 rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5"
+          />
           {show ? <input type="hidden" name="show" value={show} /> : null}
           <button type="submit" className="button">
             {t('بحث')}
@@ -220,22 +232,34 @@ export default async function AllCompanies({ searchParams }: { searchParams: Pro
       ) : (
         <ul className="grid grid-cols-1 gap-gutter-md">
           {companies.map((c) => (
-            <li key={c.id} className="job" aria-label={c.name}>
-              <h2 className="font-title text-title-lg text-light-on-surface">{c.name}</h2>
-              {c.owner_email ? (
-                <p>
-                  {c.owner_name} — <span dir="ltr">{c.owner_email}</span>
-                </p>
-              ) : null}
-              <p className="status">{t(VERIFICATION_LABELS[c.verification] ?? c.verification)}</p>
-              <p>
+            <li
+              key={c.id}
+              aria-label={c.name}
+              className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm"
+            >
+              <div className="flex flex-wrap items-start justify-between gap-gutter-sm">
+                <div className="flex flex-col gap-gutter-xs">
+                  <h2 className="font-title text-title-lg text-light-on-surface">{c.name}</h2>
+                  {c.owner_email ? (
+                    <p className="font-body text-body-md text-light-on-surface-variant">
+                      {c.owner_name} — <span dir="ltr">{c.owner_email}</span>
+                    </p>
+                  ) : null}
+                </div>
+                <span className="status px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                  {t(VERIFICATION_LABELS[c.verification] ?? c.verification)}
+                </span>
+              </div>
+              <p className="font-body text-body-md text-light-on-surface-variant">
                 {c.subscription_status
                   ? `${t('الاشتراك: {status}', { status: t(SUBSCRIPTION_LABELS[c.subscription_status] ?? c.subscription_status) })}${c.current_period_end ? ` ${t('لحد {date}', { date: dateLabel(c.current_period_end, loc) ?? '' })}` : ''}`
                   : t('مفيش اشتراك')}
               </p>
-              {c.verification === 'pending' ? <Verification c={c} documents={documents.get(c.id) ?? []} /> : null}
-              <Subscription c={c} plans={plans} />
-              {c.owner_staff_id && c.owner_email ? <SetupLinkForm staffId={c.owner_staff_id} email={c.owner_email} /> : null}
+              <div className="flex flex-col gap-gutter-sm border-t border-light-outline-variant pt-gutter-md">
+                {c.verification === 'pending' ? <Verification c={c} documents={documents.get(c.id) ?? []} /> : null}
+                <Subscription c={c} plans={plans} />
+                {c.owner_staff_id && c.owner_email ? <SetupLinkForm staffId={c.owner_staff_id} email={c.owner_email} /> : null}
+              </div>
             </li>
           ))}
         </ul>

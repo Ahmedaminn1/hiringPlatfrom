@@ -47,7 +47,7 @@ export default async function AdminCompanies({ searchParams }: { searchParams: P
       ) : open.length === 0 ? (
         <p className="font-body text-body-md text-light-on-surface-variant">{t('مفيش طلبات مستنية.')}</p>
       ) : (
-        <ul className="plain" aria-label={t('طلبات الشركات')}>
+        <ul className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md" aria-label={t('طلبات الشركات')}>
           {open.map((l) => (
             <li
               key={l.id}
