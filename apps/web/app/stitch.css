@@ -9750,3 +9750,19 @@ html[data-theme='dark'] body .stitch form.job-form input[type='checkbox'] {
     line-height: 72px;
   }
 }
+
+/* Admin company rows: small action buttons in one row; the verification review is the filled one. */
+html body .stitch .admin-actions .button,
+html body .stitch .admin-actions details > summary.button {
+  min-block-size: 38px;
+  min-inline-size: 0;
+  padding-inline: 14px;
+  font-size: 14px;
+  border-radius: 10px;
+}
+
+/* A filled green summary (the verification review) has light text and a green background, like the other filled buttons. */
+html body main details > summary.button:not(.secondary) {
+  background-color: #004549;
+  color: #fff;
+}

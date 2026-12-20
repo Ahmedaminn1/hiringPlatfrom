@@ -158,6 +158,12 @@ export const EN: Record<string, string> = {
   'اكتب رقم موبايلك مرة واحدة، هنبعتلك كود، وبعدها تعمل حسابك بالإيميل والباسورد.':
     'Enter your mobile number once, we will send you a code, then you create your account with an email and a password.',
   'عندك حساب؟': 'Already have an account?',
+  'مراجعة طلبات توثيق الشركات، متابعة الاشتراكات، وإرسال روابط استعادة كلمة المرور.':
+    'Review company verification requests, follow subscriptions, and send password reset links.',
+  'شركة واحدة': '1 company',
+  شركتين: '2 companies',
+  '{n} شركات': '{n} companies',
+  '{n} شركة': '{n} companies',
   'اكتب كود تطبيق التحقق.': 'Enter the verification app code.',
   'كود تطبيق التحقق عند دخول الأدمن': 'Verification app code when an admin signs in',
   'أوافق صراحةً إن سيرتي الذاتية (CV) وبيانات ملفي من خبرة ومهارات وتعليم تتشاف للشركة دي':
