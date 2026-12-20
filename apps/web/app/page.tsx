@@ -381,7 +381,7 @@ export default async function Home() {
           </span>
         </div>
         <div className="w-full overflow-x-auto rounded-lg border border-light-outline-variant bg-light-surface-container-lowest shadow-sm">
-          <table className="w-full text-right border-collapse">
+          <table className="salary-table w-full text-right border-collapse">
             <thead className="bg-light-surface-container-low border-b border-light-outline-variant">
               <tr>
                 <th scope="col" className="px-gutter-lg py-3.5 text-light-on-surface-variant font-label text-label-md">

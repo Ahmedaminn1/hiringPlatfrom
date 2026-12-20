@@ -9263,3 +9263,16 @@ html body .acct > summary span,
 html body .acct > summary svg {
   color: #fff !important;
 }
+
+/* Phones: job results come before the filter box, and the salary table scrolls sideways instead of wrapping numbers. */
+@media (max-width: 63.99rem) {
+  html body .stitch .jobs-filters {
+    order: 2;
+  }
+}
+html body .stitch .salary-table {
+  min-width: 40rem;
+}
+html body .stitch .salary-table td {
+  white-space: nowrap;
+}
