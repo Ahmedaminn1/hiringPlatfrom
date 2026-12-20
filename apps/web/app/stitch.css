@@ -9253,7 +9253,8 @@ html body main.stitch p.status {
     grid-column: 2;
     grid-row: 1 / span 6;
     position: sticky;
-    inset-block-start: 1rem;
+    /* below the sticky site header (about 4.25rem), so the card is never hidden under it */
+    inset-block-start: 6rem;
   }
 }
 
@@ -9556,4 +9557,32 @@ html body details > summary.button,
 html body details > summary.button:hover,
 html body details > summary.button:active {
   transform: none;
+}
+
+/* dark mode: the job form (cards, fieldsets, labels) */
+html[data-theme='dark'] body .stitch form.job-form .jf-card {
+  background: #2d3434;
+  border-color: #4f5a5b;
+}
+html[data-theme='dark'] body .stitch form.job-form fieldset {
+  background: #323a3a;
+  border-color: #4f5a5b;
+}
+html[data-theme='dark'] body .stitch form.job-form legend,
+html[data-theme='dark'] body .stitch form.job-form label,
+html[data-theme='dark'] body .stitch form.job-form .step-title,
+html[data-theme='dark'] body .stitch form.job-form h2,
+html[data-theme='dark'] body .stitch form.job-form p {
+  color: #f0f2f2;
+}
+html[data-theme='dark'] body .stitch form.job-form .hint,
+html[data-theme='dark'] body .stitch form.job-form .muted {
+  color: #d0d8d9;
+}
+html[data-theme='dark'] body .stitch form.job-form label.check {
+  background: #384040;
+  border-color: #4f5a5b;
+}
+html[data-theme='dark'] body .stitch form.job-form input[type='checkbox'] {
+  accent-color: #8fd2d7;
 }
