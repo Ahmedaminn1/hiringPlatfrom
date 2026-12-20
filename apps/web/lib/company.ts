@@ -265,7 +265,7 @@ export interface VerificationState {
   documents: { doc_type: string; status: string; reason_code: string | null; note: string | null; uploaded_at: string }[];
 }
 export const getMyLogo = (token: string) =>
-  call<{ has_logo: boolean; verified: boolean; can_edit: boolean }>('/v1/employer/company/logo', { token });
+  call<{ has_logo: boolean; verified: boolean; can_edit: boolean; name?: string | null }>('/v1/employer/company/logo', { token });
 export const setMyLogo = (form: FormData, token: string) =>
   call<{ has_logo: boolean }>('/v1/employer/company/logo', { method: 'PUT', token, form });
 export const removeMyLogo = (token: string) => call<{ has_logo: boolean }>('/v1/employer/company/logo', { method: 'DELETE', token });

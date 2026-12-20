@@ -18,6 +18,9 @@ class LogoRepository extends BaseRepository {
   async mine(): Promise<LogoRow | null> {
     return this.maybeOne<LogoRow>('SELECT storage_key, content_type, verified FROM app.my_company_logo()');
   }
+  name(): Promise<string | null> {
+    return this.scalar<string | null>('SELECT app.my_company_name() AS v');
+  }
   async canEdit(): Promise<boolean> {
     return (await this.scalar<string | null>('SELECT app.current_staff_role()::text AS v')) === 'company_owner';
   }
@@ -49,11 +52,11 @@ export function registerLogoRoutes(app: Router, { db, files }: ModuleDeps): void
 
   app.get('/employer/company/logo', async (c) => {
     const claims = requireActor(c, 'staff');
-    const { row, can_edit } = await withSession(db, claims, async (tx) => {
+    const { row, can_edit, name } = await withSession(db, claims, async (tx) => {
       const repo = new LogoRepository(tx);
-      return { row: await repo.mine(), can_edit: await repo.canEdit() };
+      return { row: await repo.mine(), can_edit: await repo.canEdit(), name: await repo.name() };
     });
-    return c.json({ has_logo: Boolean(row?.storage_key), verified: row?.verified ?? false, can_edit });
+    return c.json({ has_logo: Boolean(row?.storage_key), verified: row?.verified ?? false, can_edit, name });
   });
 
   /** The company sees its own logo even before it is verified. */

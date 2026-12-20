@@ -9586,3 +9586,167 @@ html[data-theme='dark'] body .stitch form.job-form label.check {
 html[data-theme='dark'] body .stitch form.job-form input[type='checkbox'] {
   accent-color: #8fd2d7;
 }
+
+/* Dropdowns: where the browser supports customizable selects (Chrome and Edge), the list is a rounded card with roomy rows instead of the system menu. Other browsers keep their own menu. */
+@supports (appearance: base-select) {
+  html body select,
+  html body select::picker(select) {
+    appearance: base-select;
+  }
+  html body select::picker-icon {
+    color: var(--ink, #191c1c);
+    transition: rotate 0.15s ease;
+  }
+  html body select:open::picker-icon {
+    rotate: 180deg;
+  }
+  html body select::picker(select) {
+    box-sizing: border-box;
+    margin-block: 6px;
+    padding: 6px;
+    border: 1px solid var(--line, #bfc8c9);
+    border-radius: 14px;
+    background: var(--surface, #fff);
+    color: var(--ink, #191c1c);
+    box-shadow: 0 12px 32px -12px rgb(0 69 73 / 0.28);
+    max-block-size: 18rem;
+    font-family: inherit;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease,
+      overlay 0.15s ease allow-discrete,
+      display 0.15s ease allow-discrete;
+  }
+  html body select:open::picker(select) {
+    opacity: 1;
+    transform: none;
+  }
+  @starting-style {
+    html body select:open::picker(select) {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+  html body select option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-block-size: 40px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ink, #191c1c);
+    font: inherit;
+    cursor: pointer;
+  }
+  html body select option::checkmark {
+    order: 2;
+    margin-inline-start: auto;
+    color: var(--brand, #004549);
+  }
+  html body select option:focus-visible {
+    outline: none;
+  }
+  html body select option:hover,
+  html body select option:focus-visible {
+    background: var(--surface-2, #f2f4f4);
+  }
+  html body select option:checked {
+    background: var(--brand-soft, #dbe4e5);
+    font-weight: 600;
+  }
+  html body select option:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+/* Company and admin side menu on wide screens: it follows the page while scrolling and is only as tall as its items (no empty space under them). */
+@media (min-width: 64rem) {
+  html body .shell {
+    align-items: flex-start;
+  }
+  html body .shell > .side {
+    position: sticky;
+    inset-block-start: 5.5rem;
+    align-self: flex-start;
+    max-block-size: calc(100vh - 6.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+}
+
+/* Wide screens: bigger type and a wider page (the root size also grows every rem-based width and gap). Phones keep the sizes they had. */
+@media (min-width: 64rem) {
+  html {
+    font-size: 112.5%;
+  }
+  html body .stitch .text-display-lg,
+  html body .stitch.text-display-lg {
+    font-size: 56px;
+    line-height: 68px;
+  }
+  html body .stitch .text-display-lg-mobile,
+  html body .stitch.text-display-lg-mobile {
+    font-size: 38px;
+    line-height: 48px;
+  }
+  html body .stitch .text-headline-lg,
+  html body .stitch.text-headline-lg {
+    font-size: 34px;
+    line-height: 46px;
+  }
+  html body .stitch .text-headline-md,
+  html body .stitch.text-headline-md {
+    font-size: 26px;
+    line-height: 36px;
+  }
+  html body .stitch .text-title-lg,
+  html body .stitch.text-title-lg {
+    font-size: 21px;
+    line-height: 30px;
+  }
+  html body .stitch .text-title-md,
+  html body .stitch.text-title-md {
+    font-size: 18px;
+    line-height: 27px;
+  }
+  html body .stitch .text-body-lg,
+  html body .stitch.text-body-lg {
+    font-size: 18px;
+    line-height: 30px;
+  }
+  html body .stitch .text-body-md,
+  html body .stitch.text-body-md {
+    font-size: 16px;
+    line-height: 26px;
+  }
+  html body .stitch .text-label-lg,
+  html body .stitch.text-label-lg {
+    font-size: 16px;
+    line-height: 23px;
+  }
+  html body .stitch .text-label-md,
+  html body .stitch.text-label-md {
+    font-size: 14px;
+    line-height: 20px;
+  }
+  html body .stitch .text-label-sm,
+  html body .stitch.text-label-sm {
+    font-size: 13px;
+    line-height: 19px;
+  }
+  html body .stitch .text-mono-md,
+  html body .stitch.text-mono-md {
+    font-size: 15px;
+    line-height: 21px;
+  }
+  html body .stitch .lg\:text-display-lg,
+  html body .stitch.lg\:text-display-lg {
+    font-size: 60px;
+    line-height: 72px;
+  }
+}

@@ -42,19 +42,26 @@ export default async function EmployerLayout({ children }: { children: ReactNode
   const jar = await cookies();
   const signedIn = Boolean(jar.get(STAFF_ACCESS_COOKIE)?.value || jar.get(STAFF_REFRESH_COOKIE)?.value);
   if (!signedIn) return <>{children}</>;
-  // The company's own logo at the top of its menu, when it uploaded one. A failure only hides it.
+  // The company's own name and logo (if it uploaded one) at the top of its menu. A failure only hides them.
   const token = await staffAccessTokenOrNull();
-  const hasLogo = token
+  const me = token
     ? await getMyLogo(token).then(
-        (r) => r.ok && r.data.has_logo,
-        () => false,
+        (r) => (r.ok ? r.data : null),
+        () => null,
       )
-    : false;
-  const header = hasLogo ? (
-    <span className="side-logo">
-      <img src="/employer/logo/file" alt="" width={64} height={64} />
-    </span>
-  ) : null;
+    : null;
+  const name = me?.name?.trim() || null;
+  const header =
+    me?.has_logo || name ? (
+      <div className="side-company">
+        {me?.has_logo ? (
+          <span className="side-logo">
+            <img src="/employer/logo/file" alt="" width={64} height={64} />
+          </span>
+        ) : null}
+        {name ? <strong>{name}</strong> : null}
+      </div>
+    ) : null;
   return (
     <SideMenu label={t('قايمة الشركة')} tone="company" groups={GROUPS} header={header}>
       {children}

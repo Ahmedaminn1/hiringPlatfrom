@@ -508,6 +508,24 @@ html body .side-logo img {
   block-size: 100%;
   object-fit: contain;
 }
+html body .side-company {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0 0.5rem 0.75rem;
+  padding-block-end: 0.75rem;
+  border-block-end: 1px solid rgb(255 255 255 / 0.18);
+  text-align: center;
+}
+html body .side-company .side-logo {
+  margin: 0.25rem auto 0;
+}
+html body .side-company strong {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
 
 /* ---------- profile: forms read like forms ---------- */
 html body .panel form.form {
