@@ -21,6 +21,7 @@ export default defineConfig({
     locale: 'ar-EG',
     timezoneId: 'Africa/Cairo',
     trace: 'retain-on-failure',
+    screenshot: 'only-on-failure',
   },
   projects: [
     // The pilot audience is on ordinary Android phones: 360 px wide is the reference size (rule G3).
