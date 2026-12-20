@@ -2091,5 +2091,10 @@ export const EN: Record<string, string> = {
   'اللينك مش صالح. افتح ملفك على وظفني ووقّف التنبيهات من هناك.':
     'This link is not valid. Open your profile on Wuzzafny and stop the alerts there.',
   'عايز توقّف تنبيهات الوظايف على الإيميل؟': 'Do you want to stop job alerts by email?',
+  'الجلسة خلصت — وظفني': 'Session expired — Wuzzafny',
+  'الجلسة خلصت': 'Session expired',
+  'عشان أمان حسابك بنقفل الجلسة بعد 45 دقيقة. سجّل دخولك تاني وكمّل من مكانك.':
+    "For your account's safety we end the session after 45 minutes. Sign in again and carry on where you left off.",
+  'سجّل دخول تاني': 'Sign in again',
   'أيوه، وقّفها': 'Yes, stop them',
 };

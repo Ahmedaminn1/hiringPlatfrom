@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation';
 import type { NextRequest } from 'next/server';
-import { clearAdminSession, readAdminRefreshToken, setAdminSession } from '../../../../lib/admin-session';
+import { endPath } from '../../../../lib/session-limit';
+import { adminSessionOver, clearAdminSession, readAdminRefreshToken, setAdminSession } from '../../../../lib/admin-session';
 import { ApiError } from '../../../../lib/api';
 import { staffRefresh } from '../../../../lib/company';
 import { safeAdminNext } from '../../../../lib/safe-path';
@@ -10,6 +11,7 @@ export const dynamic = 'force-dynamic';
 
 export async function GET(request: NextRequest) {
   const next = safeAdminNext(request.nextUrl.searchParams.get('next'));
+  if (await adminSessionOver()) redirect(endPath('admin', next));
   const rt = await readAdminRefreshToken();
   let target = `/admin/login?next=${encodeURIComponent(next)}`;
   if (rt) {

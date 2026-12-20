@@ -46,6 +46,6 @@ export async function signInAdmin(_prev: AdminLoginState, form: FormData): Promi
     if (e instanceof ApiError) return { error: t(NETWORK), email };
     throw e;
   }
-  await setAdminSession(tokens);
+  await setAdminSession(tokens, true);
   redirect(safeAdminNext(String(form.get('next') ?? '')));
 }
