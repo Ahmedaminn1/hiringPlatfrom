@@ -23,12 +23,14 @@ export default async function AdminInternships({ searchParams }: { searchParams:
   const items = await loadForAdmin(here, listAdminInternships);
   const launched = settings?.internships_public_enabled === true;
   return (
-    <main>
-      <h1>{t('دفعات التدريب')}</h1>
+    <main className="stitch flex flex-col gap-gutter-lg py-8">
+      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('دفعات التدريب')}</h1>
       <p>{t('افتح دفعة جديدة، والشركات تضيف تدريباتها جواها. الصفحة العامة بتظهر بس لما الإطلاق يتفعّل.')}</p>
       <Outcome sp={sp} done={t('تمام، اتسجّل.')} />
       <section className="panel" aria-labelledby="launch">
-        <h2 id="launch">{t('الإطلاق للجمهور')}</h2>
+        <h2 id="launch" className="font-title text-title-lg text-light-on-surface">
+          {t('الإطلاق للجمهور')}
+        </h2>
         <p>
           {launched
             ? t('التدريب المدفوع ظاهر للجمهور. الدفعة بتظهر لما يبقى فيها شركات منشورة كفاية.')
@@ -40,10 +42,12 @@ export default async function AdminInternships({ searchParams }: { searchParams:
             {launched ? t('اقفل التدريب عن الجمهور') : t('افتح التدريب للجمهور')}
           </button>
         </form>
-        <p className="hint">{t('لمشرف أول بس، وبيتسجل في سجل العمليات.')}</p>
+        <p className="font-body text-body-md text-light-on-surface-variant">{t('لمشرف أول بس، وبيتسجل في سجل العمليات.')}</p>
       </section>
       <section aria-labelledby="all">
-        <h2 id="all">{t('كل التدريبات')}</h2>
+        <h2 id="all" className="font-title text-title-lg text-light-on-surface">
+          {t('كل التدريبات')}
+        </h2>
         {!items ? (
           <p className="error" role="alert">
             {t('مقدرناش نحمّل التدريبات دلوقتي. جرّب تاني.')}
@@ -57,8 +61,8 @@ export default async function AdminInternships({ searchParams }: { searchParams:
             {items.map((i) => (
               <li key={i.id} className="row-head">
                 <div>
-                  <h3>{i.title}</h3>
-                  <p className="hint">
+                  <h3 className="font-title text-title-md text-light-on-surface">{i.title}</h3>
+                  <p className="font-body text-body-md text-light-on-surface-variant">
                     {i.company_name} · {i.program_title ?? t('من غير دفعة')} · يبدأ {dateLabel(i.starts_on, loc)} ·{' '}
                     {numberLabel(i.seats, loc)} أماكن · {t('{n} جنيه في الشهر', { n: numberLabel(i.stipend_monthly, loc) })}
                   </p>
@@ -68,11 +72,11 @@ export default async function AdminInternships({ searchParams }: { searchParams:
             ))}
           </ul>
         )}
-        <p className="hint">
+        <p className="font-body text-body-md text-light-on-surface-variant">
           {t('الصفحة اللي الجمهور هيشوفها:')} <Link href="/internships">{t('التدريب المدفوع')}</Link>
         </p>
       </section>
-      <h2>{t('افتح دفعة جديدة')}</h2>
+      <h2 className="font-title text-title-lg text-light-on-surface">{t('افتح دفعة جديدة')}</h2>
       <form action={programAction} className="form">
         <label htmlFor="title">{t('اسم الدفعة')}</label>
         <input id="title" name="title" type="text" maxLength={120} required />

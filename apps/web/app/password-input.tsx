@@ -9,7 +9,7 @@ export function PasswordInput(props: Omit<InputHTMLAttributes<HTMLInputElement>,
   const t = useT();
   const [shown, setShown] = useState(false);
   return (
-    <span className="pw">
+    <span className="pw" dir={props.dir}>
       <input {...props} type={shown ? 'text' : 'password'} />
       <button
         type="button"

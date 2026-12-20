@@ -116,8 +116,14 @@ export class PublicJobRepository extends BaseRepository {
     address: string | null;
     lat: number | null;
     lng: number | null;
+    about: string | null;
+    city: string | null;
+    benefits: string[];
+    size_band: string | null;
   } | null> {
-    return this.maybeOne('SELECT phone, email, address, lat, lng FROM app.public_job_contact($1::uuid)', [jobId]);
+    return this.maybeOne('SELECT phone, email, address, lat, lng, about, city, benefits, size_band FROM app.public_job_contact($1::uuid)', [
+      jobId,
+    ]);
   }
 
   /** How many applications each listed job has (a number only, no names). Jobs that are not listed are left out. */

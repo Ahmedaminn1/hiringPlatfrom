@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ApiError } from '../../../../../lib/api';
 import { getApplicationForCompany, unwrapForCompanyPage } from '../../../../../lib/company';
-import { dateLabel, numberLabel } from '../../../../../lib/labels';
-import { BASIS, listOffers, type Offer } from '../../../../../lib/post-hire';
+import { dateLabel, numberLabel, workplaceLabel } from '../../../../../lib/labels';
+import { BASIS, listOfferQuestions, listOffers, type Offer } from '../../../../../lib/post-hire';
 import { requireStaffToken } from '../../../../../lib/staff-session';
 import { withdrawOfferAction } from './actions';
 import { OfferForm } from './offer-form';
@@ -51,15 +51,19 @@ export default async function OfferPage({
   // One offer is open at a time; a closed one leaves room for a new one.
   const open = offers?.find((o) => ['draft', 'sent', 'accepted'].includes(o.status)) ?? null;
   const past = offers?.filter((o) => o !== open) ?? [];
+  const questionsResult = open && open.status === 'sent' ? await listOfferQuestions(open.id, token).catch(() => null) : null;
+  const questions = questionsResult?.ok ? questionsResult.data : [];
 
   return (
-    <main className="wide">
-      <p className="crumb">
+    <main className="stitch flex flex-col gap-gutter-lg py-8">
+      <p>
         <Link href={`/employer/applications/${id}`}>{t('← ملف المتقدم')}</Link>
       </p>
-      <h1>{t('خطاب عرض — {name}', { name: application.candidate_display_name })}</h1>
+      <h1 className="font-headline text-headline-lg text-light-on-surface">
+        {t('خطاب عرض — {name}', { name: application.candidate_display_name })}
+      </h1>
       {sp.saved ? (
-        <p className="notice" role="status">
+        <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('حفظنا المسودة.')}
         </p>
       ) : null}
@@ -71,7 +75,7 @@ export default async function OfferPage({
         </p>
       ) : null}
       {sp.withdrawn ? (
-        <p className="notice" role="status">
+        <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('سحبنا العرض.')}
         </p>
       ) : null}
@@ -90,7 +94,7 @@ export default async function OfferPage({
       ) : (
         <section className="panel">
           <div className="row-head">
-            <h2>{open.title}</h2>
+            <h2 className="font-title text-title-lg text-light-on-surface">{open.title}</h2>
             <span className="pill on">{t(STATUS[open.status])}</span>
           </div>
           <ul className="terms">
@@ -101,11 +105,33 @@ export default async function OfferPage({
                 basis: t(BASIS[open.salary_basis] ?? ''),
               })}
             </li>
+            {open.city || open.workplace ? (
+              <li>
+                {t('المكان: {text}', {
+                  text: [open.city, open.workplace ? t(workplaceLabel(open.workplace)) : null].filter(Boolean).join(' • '),
+                })}
+              </li>
+            ) : null}
             <li>{t('المواعيد: {text}', { text: open.schedule_text })}</li>
             {open.status === 'sent' && open.expires_at ? (
               <li>{t('العرض سارٍ لحد {date}', { date: dateLabel(open.expires_at, loc) ?? '' })}</li>
             ) : null}
           </ul>
+          {questions.length ? (
+            <section aria-labelledby="questions-h" className="flex flex-col gap-gutter-sm">
+              <h3 id="questions-h" className="font-title text-title-md text-light-on-surface">
+                {t('أسئلة المرشح على العرض')}
+              </h3>
+              <ul className="flex flex-col divide-y divide-light-outline-variant">
+                {questions.map((q) => (
+                  <li key={q.id} className="py-3">
+                    <p>{q.body}</p>
+                    <p className="font-label text-label-sm text-light-on-surface-variant">{dateLabel(q.created_at, loc)}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
           {open.status === 'sent' ? (
             <details className="withdraw">
               <summary>{t('سحب العرض')}</summary>
@@ -123,8 +149,10 @@ export default async function OfferPage({
 
       {past.length ? (
         <section className="panel" aria-labelledby="past">
-          <h2 id="past">{t('عروض سابقة')}</h2>
-          <ul className="rows">
+          <h2 id="past" className="font-title text-title-lg text-light-on-surface">
+            {t('عروض سابقة')}
+          </h2>
+          <ul className="flex flex-col divide-y divide-light-outline-variant">
             {past.map((o) => (
               <li key={o.id}>
                 {o.title} — {t(STATUS[o.status])}

@@ -16,9 +16,13 @@ export const OfferInput = z
     manager_staff_id: z.string().uuid().nullish(),
     benefits_text: optional(1000),
     targets_text: optional(1000),
+    city: optional(80),
+    workplace: z.enum(['onsite', 'remote', 'hybrid']).nullish(),
   })
   .strict();
 export type OfferInput = z.infer<typeof OfferInput>;
+
+export const OfferQuestionInput = z.object({ body: text(500).min(3) }).strict();
 
 export const SendInput = z.object({ expiry_days: z.union([z.literal(3), z.literal(5), z.literal(7)]).default(3) }).strict();
 

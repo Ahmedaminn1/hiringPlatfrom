@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { AuthShell, authLink } from '../../auth-shell';
 import { safeEmployerNext } from '../../../lib/safe-path';
 import { StaffLoginForm } from './login-form';
 import { getLangAndT } from '../../../lib/i18n/server';
@@ -14,21 +15,32 @@ export default async function EmployerLogin({ searchParams }: { searchParams: Pr
   const sp = await searchParams;
   const next = safeEmployerNext(sp.next);
   return (
-    <main className="auth">
-      <h1>{t('دخول الشركات')}</h1>
+    <AuthShell
+      title={t('دخول الشركات')}
+      lead={t('ادخل بالإيميل والباسورد بتوعك عشان تتابع وظايفك والمتقدمين.')}
+      below={
+        <>
+          <Link className={authLink} href="/employer/forgot">
+            {t('نسيت الباسورد؟')}
+          </Link>
+          <p>
+            {t('لسه مالكش حساب؟')}{' '}
+            <Link className={authLink} href="/companies/join">
+              {t('سجّل شركتك')}
+            </Link>
+          </p>
+        </>
+      }
+    >
       {sp.setup === '1' ? (
-        <p className="notice" role="status">
+        <p
+          className="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md font-label text-label-md"
+          role="status"
+        >
           {t('الباسورد اتعمل. ادخل بيه دلوقتي.')}
         </p>
       ) : null}
-      <p>{t('ادخل بالإيميل والباسورد بتوعك عشان تتابع وظايفك والمتقدمين.')}</p>
       <StaffLoginForm next={next} />
-      <p className="crumb">
-        <Link href="/employer/forgot">{t('نسيت الباسورد؟')}</Link>
-      </p>
-      <p className="crumb">
-        {t('لسه مالكش حساب؟')} <Link href="/companies/join">{t('سجّل شركتك')}</Link>
-      </p>
-    </main>
+    </AuthShell>
   );
 }

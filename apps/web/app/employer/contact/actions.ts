@@ -29,11 +29,22 @@ export async function saveContactAction(_prev: ContactState, form: FormData): Pr
   const address = String(form.get('address') ?? '').trim();
   const lat = num(form.get('lat'));
   const lng = num(form.get('lng'));
+  const about = String(form.get('about') ?? '').trim();
+  const city = String(form.get('city') ?? '').trim();
+  const benefits = String(form.get('benefits') ?? '')
+    .split('\n')
+    .map((x) => x.trim())
+    .filter(Boolean);
   if (phone && !/^\+?[0-9 ()-]{7,20}$/.test(phone)) return { error: t('رقم الموبايل مش مظبوط. اكتب أرقام بس (ينفع + في الأول).') };
   if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { error: t('الإيميل مش مظبوط.') };
   if (address.length > 300) return { error: t('العنوان طويل (300 حرف بالكتير).') };
+  if (about.length > 1500) return { error: t('نبذة الشركة طويلة (1500 حرف بالكتير).') };
+  if (city.length > 60) return { error: t('اسم المدينة طويل (60 حرف بالكتير).') };
+  if (benefits.length > 10 || benefits.some((b) => b.length > 120)) {
+    return { error: t('المزايا لحد 10 سطور، وكل سطر لحد 120 حرف.') };
+  }
   try {
-    const r = await setMyContact({ phone, email, address, lat, lng }, token);
+    const r = await setMyContact({ phone, email, address, lat, lng, about, city, benefits }, token);
     if (!r.ok) {
       if (r.problem.status === 401) redirect(`/employer/session/refresh?next=${encodeURIComponent(HERE)}`);
       if (r.problem.status === 403) return { error: t('صاحب الشركة بس هو اللي يقدر يغيّر البيانات دي.') };

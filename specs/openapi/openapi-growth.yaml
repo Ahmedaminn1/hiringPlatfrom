@@ -365,7 +365,7 @@ paths:
       operationId: getMyCompanyContact
       summary: بيانات تواصل الشركة وموقعها على الخريطة (لأي عضو في الفريق)
       x-roles: [company_owner, recruiter, dept_manager]
-      responses: { '200': { description: OK, content: { application/json: { schema: { type: object, required: [can_edit], properties: { phone: { type: [string, 'null'] }, email: { type: [string, 'null'] }, address: { type: [string, 'null'] }, lat: { type: [number, 'null'] }, lng: { type: [number, 'null'] }, can_edit: { type: boolean } } } } } } }
+      responses: { '200': { description: OK, content: { application/json: { schema: { type: object, required: [can_edit], properties: { phone: { type: [string, 'null'] }, email: { type: [string, 'null'] }, address: { type: [string, 'null'] }, lat: { type: [number, 'null'] }, lng: { type: [number, 'null'] }, about: { type: [string, 'null'] }, city: { type: [string, 'null'] }, benefits: { type: array, items: { type: string } }, can_edit: { type: boolean } } } } } } }
     put:
       tags: [verification]
       operationId: setMyCompanyContact
@@ -373,7 +373,7 @@ paths:
       x-roles: [company_owner]
       requestBody:
         required: true
-        content: { application/json: { schema: { type: object, additionalProperties: false, properties: { phone: { type: string }, email: { type: string }, address: { type: string, maxLength: 300 }, lat: { type: [number, 'null'], minimum: 21.5, maximum: 32 }, lng: { type: [number, 'null'], minimum: 24.5, maximum: 37 } } } } }
+        content: { application/json: { schema: { type: object, additionalProperties: false, properties: { phone: { type: string }, email: { type: string }, address: { type: string, maxLength: 300 }, lat: { type: [number, 'null'], minimum: 21.5, maximum: 32 }, lng: { type: [number, 'null'], minimum: 24.5, maximum: 37 }, about: { type: string, maxLength: 1500 }, city: { type: string, maxLength: 60 }, benefits: { type: array, maxItems: 10, items: { type: string, maxLength: 120 } } } } } }
       responses: { '200': { description: اتحفظ, content: { application/json: { schema: { type: object, required: [saved], properties: { saved: { type: boolean } } } } } } }
   /employer/verification:
     get:

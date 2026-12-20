@@ -46,12 +46,12 @@ export function AccountMenu({ offers = 0, interviews = 0, photo = false }: { off
           <span className="acct-head-title">{t('ملفي')}</span>
           <span className="acct-head-sub">{t('السيرة الذاتية والمعلومات')}</span>
         </Link>
-        <Link href="/me/offers#offers" className="acct-row">
+        <Link href="/me/offers" className="acct-row">
           <Icon name="award" />
           <span>{t('عروض الشغل')}</span>
           {offers > 0 ? <span className="acct-count">{offers}</span> : null}
         </Link>
-        <Link href="/me/offers#interviews" className="acct-row">
+        <Link href="/me/interviews" className="acct-row">
           <Icon name="clock" />
           <span>{t('المقابلات')}</span>
           {interviews > 0 ? <span className="acct-count">{interviews}</span> : null}

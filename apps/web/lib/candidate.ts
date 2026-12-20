@@ -103,7 +103,17 @@ export interface JobDetail {
   // fit_hint is deliberately not typed: the candidate screens never show a match percentage (rule C1).
 }
 export interface CompanyPage {
-  contact?: { phone?: string | null; email?: string | null; address?: string | null; lat?: number | null; lng?: number | null } | null;
+  contact?: {
+    phone?: string | null;
+    email?: string | null;
+    address?: string | null;
+    lat?: number | null;
+    lng?: number | null;
+    about?: string | null;
+    city?: string | null;
+    benefits?: string[];
+    size_band?: string | null;
+  } | null;
   name: string;
   industry: string | null;
   verified: boolean;

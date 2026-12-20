@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { MIcon } from '../../../material-icons';
 import { ApiError } from '../../../../lib/api';
 import { unwrapForPage } from '../../../../lib/candidate';
 import { getMyCv } from '../../../../lib/cv';
@@ -44,31 +45,37 @@ export default async function EditProfile({ searchParams }: { searchParams: Prom
   const photo = tab === 'general' ? await getMyPhoto(token).catch(() => null) : null;
   const one = (k: string) => (typeof sp[k] === 'string' ? (sp[k] as string) : undefined);
   return (
-    <main className="wide">
-      <h1>{t('عدّل ملفك')}</h1>
-      <p className="hint">
-        <Link href="/me/profile">{t('← رجوع لملفي')}</Link>
-      </p>
+    <main className="stitch flex-1 max-w-6xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-lg">
+      <Link
+        href="/me/profile"
+        className="inline-flex items-center gap-1 min-h-[44px] self-start font-label text-label-md text-light-primary hover:underline"
+      >
+        <MIcon name="arrow_forward" size={16} />
+        {t('← رجوع لملفي')}
+      </Link>
+      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('عدّل ملفك')}</h1>
       {!profile ? (
         <p className="error" role="alert">
           {t('مقدرناش نحمّل ملفك دلوقتي. جرّب تاني.')}
         </p>
       ) : (
-        <div className="split">
-          <div className="split-side">
-            <nav className="panel edit-nav" aria-label={t('أقسام الملف')}>
-              <ul className="rows">
-                {TABS.map((x) => (
-                  <li key={x.id}>
-                    <Link href={`/me/profile/edit?tab=${x.id}`} aria-current={x.id === tab ? 'page' : undefined}>
-                      {t(x.label)}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </div>
-          <div className="split-main">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-gutter-lg items-start">
+          <nav
+            aria-label={t('أقسام الملف')}
+            className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-2 flex lg:flex-col gap-1 overflow-x-auto"
+          >
+            {TABS.map((x) => (
+              <Link
+                key={x.id}
+                href={`/me/profile/edit?tab=${x.id}`}
+                aria-current={x.id === tab ? 'page' : undefined}
+                className={`inline-flex items-center min-h-[44px] px-4 rounded-md whitespace-nowrap font-label text-label-lg ${x.id === tab ? 'bg-light-secondary-container text-light-on-secondary-container' : 'text-light-on-surface-variant hover:text-light-primary'}`}
+              >
+                {t(x.label)}
+              </Link>
+            ))}
+          </nav>
+          <div className="lg:col-span-3 flex flex-col gap-gutter-lg">
             {tab === 'general' ? (
               <>
                 <PhotoBox has={photo?.ok ? photo.data.has_photo : false} initial={profile.full_name.trim().charAt(0)} stamp={Date.now()} />

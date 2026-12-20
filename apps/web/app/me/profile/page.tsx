@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Icon } from '../../icons';
+import { MIcon } from '../../material-icons';
 import { ApiError } from '../../../lib/api';
 import { unwrapForPage } from '../../../lib/candidate';
 import { FACT_STATUS, FACT_TYPES, JOB_SEARCH, numberLabel } from '../../../lib/labels';
@@ -75,9 +75,14 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
       )
     : false;
   const openOffers = offers.filter((o) => o.status === 'sent');
+  const card = 'rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md';
+  const row = 'flex items-center justify-between gap-2 text-body-md';
+  const jobStatus =
+    profile?.job_search_status && JOB_SEARCH[profile.job_search_status] ? t(JOB_SEARCH[profile.job_search_status] as string) : null;
+  const cvName = cv?.ok && cv.data.has_cv ? (cv.data.file_name ?? t('مرفوعة')) : null;
   return (
-    <main className="wide">
-      <h1>{t('ملفي')}</h1>
+    <main id="profile" className="stitch flex-1 max-w-6xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-lg">
+      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('ملفي')}</h1>
       {sp.problem ? (
         <p className="error" role="alert">
           {t('مقدرناش ننفّذ الخطوة. جرّب تاني.')}
@@ -88,113 +93,110 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
           {t('مقدرناش نحمّل ملفك دلوقتي. جرّب تاني.')}
         </p>
       ) : (
-        <div className="split">
-          <div className="split-side">
-            <section className="panel">
-              <h2>{t('قوة البروفايل')}</h2>
-              <p>{t('ملفك مكتمل بنسبة {pct}%.', { pct: numberLabel(profile.completeness_pct, loc) })}</p>
-              <progress value={profile.completeness_pct} max={100} aria-label={t('اكتمال الملف')} />
-              {missing.length > 0 || needsConfirmedFact ? (
-                <>
-                  <p>{t('الناقص في ملفك:')}</p>
-                  <ul className="missing-list">
-                    {missing.map((m) => (
-                      <li key={m}>{m}</li>
-                    ))}
-                    {needsConfirmedFact ? <li>{t('خبرة عملية واحدة على الأقل')}</li> : null}
-                  </ul>
-                  <Link className="button" href={missing.length > 0 ? '/me/profile/edit?tab=general' : '/me/profile/edit?tab=experience'}>
-                    {t('كمّل بياناتك')}
-                  </Link>
-                </>
-              ) : (
-                <p className="hint">{t('ملفك مكتمل. تمام كده.')}</p>
-              )}
-              <p className="hint">
-                {t('رقمك:')} <span dir="ltr">{profile.phone_e164}</span>
-              </p>
-            </section>
-            <section className="panel cv-card">
-              <h2>{t('الـ CV بتاعك')}</h2>
-              <p className="hint">{t('اعمل CV جاهز من بيانات ملفك ونزّله PDF.')}</p>
-              <Link className="button" href="/me/cv">
-                {t('اعمل CV من بياناتك')}
-              </Link>
-            </section>
-          </div>
-          <div className="split-main">
-            <section className="panel profile-head" id="basic-details" aria-label={t('ملفي')}>
-              {hasPhoto ? (
-                <img className="avatar profile-avatar has-photo" src="/me/photo/file" alt="" width={84} height={84} />
-              ) : (
-                <span className="avatar profile-avatar" aria-hidden="true">
-                  {profile.full_name.trim().charAt(0)}
-                </span>
-              )}
-              <div className="profile-head-text">
-                <h2>{profile.full_name}</h2>
-                <p className="hint">{[profile.area, profile.city].filter(Boolean).join('، ') || t('لسه مضفتش مدينتك')}</p>
-                {profile.job_search_status && JOB_SEARCH[profile.job_search_status] ? (
-                  <span className="status-chip">{t(JOB_SEARCH[profile.job_search_status] as string)}</span>
-                ) : null}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-start">
+          <div className="lg:col-span-2 flex flex-col gap-gutter-lg">
+            <section className={card} id="basic-details" aria-label={t('ملفي')}>
+              <div className="flex items-start justify-between gap-gutter-md">
+                <div className="flex items-center gap-gutter-md">
+                  {hasPhoto ? (
+                    <img className="w-16 h-16 rounded-full object-cover shrink-0" src="/me/photo/file" alt="" width={64} height={64} />
+                  ) : (
+                    <span
+                      className="w-16 h-16 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-headline-md shrink-0"
+                      aria-hidden="true"
+                    >
+                      {profile.full_name.trim().charAt(0)}
+                    </span>
+                  )}
+                  <div>
+                    <h2 className="font-headline text-headline-md text-light-on-surface">{profile.full_name}</h2>
+                    <p className="font-body text-body-md text-light-on-surface-variant">
+                      {[profile.area, profile.city].filter(Boolean).join('، ') || t('لسه مضفتش مدينتك')}
+                    </p>
+                    {jobStatus ? (
+                      <span className="inline-block mt-1.5 px-3 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                        {jobStatus}
+                      </span>
+                    ) : null}
+                  </div>
+                </div>
+                <Link
+                  href="/me/profile/edit?tab=general"
+                  aria-label={t('عدّل بياناتك')}
+                  className="inline-flex items-center gap-1 min-h-[44px] px-2 font-label text-label-md text-light-primary hover:underline"
+                >
+                  <MIcon name="edit" size={16} />
+                  {t('عدّل')}
+                </Link>
               </div>
-              <Link className="profile-edit" href="/me/profile/edit?tab=general" aria-label={t('عدّل بياناتك')}>
-                <Icon name="sliders" />
-                <span>{t('عدّل')}</span>
-              </Link>
-              <details className="contact-info" open>
-                <summary>
-                  {t('بيانات التواصل')}
-                  <span className="status-chip muted">{t('الشركات اللي بتقدّم عليها بس بتشوفها')}</span>
-                </summary>
-                <dl className="kv">
-                  <dt>{t('الموبايل')}</dt>
-                  <dd dir="ltr">{profile.phone_e164}</dd>
-                  <dt>{t('الإيميل')}</dt>
-                  <dd dir="ltr">{profile.email ?? '—'}</dd>
-                  <dt>{t('السيرة الذاتية (CV)')}</dt>
-                  <dd>
-                    <bdi className="kv-value">{cv?.ok && cv.data.has_cv ? (cv.data.file_name ?? t('مرفوعة')) : t('لسه ما رفعتش.')}</bdi>
-                    <Link className="kv-action" href="/me/profile/edit?tab=cv">
-                      {cv?.ok && cv.data.has_cv ? t('استبدلها') : t('ارفعها')}
-                    </Link>
-                  </dd>
-                </dl>
-                <h3 className="kv-title">{t('معلومات عامة')}</h3>
-                <dl className="kv">
-                  <dt>{t('المدينة')}</dt>
-                  <dd>{profile.city ?? '—'}</dd>
-                  <dt>{t('المنطقة')}</dt>
-                  <dd>{profile.area ?? '—'}</dd>
-                  <dt>{t('حالة البحث عن شغل')}</dt>
-                  <dd>
-                    {profile.job_search_status && JOB_SEARCH[profile.job_search_status]
-                      ? t(JOB_SEARCH[profile.job_search_status] as string)
-                      : '—'}
-                  </dd>
-                </dl>
-              </details>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg pt-gutter-md border-t border-light-outline-variant">
+                <div className="flex flex-col gap-2">
+                  <h3 className="font-title text-title-md text-light-on-surface">{t('بيانات التواصل')}</h3>
+                  <p className="text-label-sm text-light-on-surface-variant">{t('الشركات اللي بتقدّم عليها بس بتشوفها')}</p>
+                  <div className={row}>
+                    <span className="text-light-on-surface-variant">{t('الموبايل')}</span>
+                    <span className="text-light-on-surface tabular-nums" dir="ltr">
+                      {profile.phone_e164}
+                    </span>
+                  </div>
+                  <div className={row}>
+                    <span className="text-light-on-surface-variant">{t('الإيميل')}</span>
+                    <span className="text-light-on-surface" dir="ltr">
+                      {profile.email ?? '—'}
+                    </span>
+                  </div>
+                  <div className={row}>
+                    <span className="text-light-on-surface-variant">{t('السيرة الذاتية (CV)')}</span>
+                    <span className="flex items-center gap-2 min-w-0">
+                      <bdi className="text-light-on-surface truncate max-w-[140px]">{cvName ?? t('لسه ما رفعتش.')}</bdi>
+                      <Link
+                        className="inline-flex items-center min-h-[44px] font-label text-label-sm text-light-primary hover:underline"
+                        href="/me/profile/edit?tab=cv"
+                      >
+                        {cvName ? t('استبدلها') : t('ارفعها')}
+                      </Link>
+                    </span>
+                  </div>
+                </div>
+                <div className="flex flex-col gap-2">
+                  <h3 className="font-title text-title-md text-light-on-surface">{t('معلومات عامة')}</h3>
+                  <div className={row}>
+                    <span className="text-light-on-surface-variant">{t('المدينة')}</span>
+                    <span className="text-light-on-surface">{profile.city ?? '—'}</span>
+                  </div>
+                  <div className={row}>
+                    <span className="text-light-on-surface-variant">{t('المنطقة')}</span>
+                    <span className="text-light-on-surface">{profile.area ?? '—'}</span>
+                  </div>
+                  <div className={row}>
+                    <span className="text-light-on-surface-variant">{t('حالة البحث عن شغل')}</span>
+                    <span className="text-light-secondary font-label text-label-md">{jobStatus ?? '—'}</span>
+                  </div>
+                </div>
+              </div>
             </section>
             {openOffers.length + openInterviews.length + openAbsences.length > 0 ? (
-              <div className="inbox-banner">
+              <div className="flex items-center justify-between gap-3 rounded-xl bg-light-secondary-container text-light-on-secondary-container p-gutter-md">
                 <span>{t('مستنيّك ردّك:')}</span>
-                <Link href="/me/offers">{t('افتح عروضي ومقابلاتي ←')}</Link>
+                <Link className="font-label text-label-md underline" href="/me/offers">
+                  {t('افتح عروضي ومقابلاتي ←')}
+                </Link>
               </div>
             ) : null}
             {profile.needs_refresh ? <p className="notice">{t('بياناتك بقالها أكتر من 6 شهور. راجعها واحفظها.')}</p> : null}
             <ProfileSections facts={profile.facts} />
-            <section className="panel" id="about-you">
-              <h2>{t('معلومات عنك')}</h2>
+            <section className={card} id="about-you">
+              <h2 className="font-headline text-headline-md text-light-on-surface">{t('معلومات عنك')}</h2>
               {about.length === 0 ? (
-                <p className="hint">{t('لسه مفيش معلومات متسجلة.')}</p>
+                <p className="text-light-on-surface-variant">{t('لسه مفيش معلومات متسجلة.')}</p>
               ) : (
-                <ul className="rows">
+                <ul className="flex flex-col divide-y divide-light-outline-variant">
                   {about.map((f) => (
-                    <li key={f.id}>
-                      <h3>{t(FACT_TYPES[f.fact_type] ?? f.fact_type)}</h3>
-                      <p>{text(f)}</p>
-                      <p className="hint">{t(FACT_STATUS[f.status] ?? f.status)}</p>
-                      <form action={factAction} className="inline-form">
+                    <li key={f.id} className="py-3 flex flex-col gap-1">
+                      <h3 className="font-title text-title-md text-light-on-surface">{t(FACT_TYPES[f.fact_type] ?? f.fact_type)}</h3>
+                      <p className="text-body-md text-light-on-surface">{text(f)}</p>
+                      <p className="text-label-sm text-light-on-surface-variant">{t(FACT_STATUS[f.status] ?? f.status)}</p>
+                      <form action={factAction} className="flex gap-2 mt-1">
                         <input type="hidden" name="id" value={f.id} />
                         {f.status === 'extracted' ? (
                           <button className="button" type="submit" name="action" value="confirm">
@@ -209,6 +211,38 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
                   ))}
                 </ul>
               )}
+            </section>
+          </div>
+          <div className="flex flex-col gap-gutter-lg">
+            <section className={card}>
+              <div className="flex items-center justify-between">
+                <h2 className="font-title text-title-md text-light-on-surface">{t('قوة البروفايل')}</h2>
+                <strong className="text-light-secondary">{numberLabel(profile.completeness_pct, loc)}%</strong>
+              </div>
+              <progress className="w-full" value={profile.completeness_pct} max={100} aria-label={t('اكتمال الملف')} />
+              {missing.length > 0 || needsConfirmedFact ? (
+                <>
+                  <p className="text-body-md text-light-on-surface-variant">{t('الناقص في ملفك:')}</p>
+                  <ul className="list-disc ps-5 text-body-md text-light-on-surface">
+                    {missing.map((m) => (
+                      <li key={m}>{m}</li>
+                    ))}
+                    {needsConfirmedFact ? <li>{t('خبرة عملية واحدة على الأقل')}</li> : null}
+                  </ul>
+                  <Link className="button" href={missing.length > 0 ? '/me/profile/edit?tab=general' : '/me/profile/edit?tab=experience'}>
+                    {t('كمّل بياناتك')}
+                  </Link>
+                </>
+              ) : (
+                <p className="text-body-md text-light-on-surface-variant">{t('ملفك مكتمل. تمام كده.')}</p>
+              )}
+            </section>
+            <section className={card}>
+              <h2 className="font-title text-title-md text-light-on-surface">{t('الـ CV بتاعك')}</h2>
+              <p className="text-body-md text-light-on-surface-variant">{t('اعمل CV جاهز من بيانات ملفك ونزّله PDF.')}</p>
+              <Link className="button" href="/me/cv">
+                {t('اعمل CV من بياناتك')}
+              </Link>
             </section>
           </div>
         </div>

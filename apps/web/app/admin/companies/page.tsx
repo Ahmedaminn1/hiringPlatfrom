@@ -33,30 +33,33 @@ export default async function AdminCompanies({ searchParams }: { searchParams: P
   const lead = open.find((l) => l.id === sp.lead);
 
   return (
-    <main>
-      <h1>{t('شركة جديدة')}</h1>
+    <main className="stitch flex flex-col gap-gutter-lg py-8">
+      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('شركة جديدة')}</h1>
       <CompanyForm
         key={lead?.id ?? 'new'}
         prefill={lead ? { lead_id: lead.id, name: lead.company_name, owner_name: lead.contact_name, owner_email: lead.email ?? '' } : {}}
       />
-      <h2>{t('طلبات الشركات')}</h2>
+      <h2 className="font-title text-title-lg text-light-on-surface">{t('طلبات الشركات')}</h2>
       {!leads ? (
         <p className="error" role="alert">
           {t('مقدرناش نحمّل الطلبات دلوقتي. حدّث الصفحة وجرّب تاني.')}
         </p>
       ) : open.length === 0 ? (
-        <p className="hint">{t('مفيش طلبات مستنية.')}</p>
+        <p className="font-body text-body-md text-light-on-surface-variant">{t('مفيش طلبات مستنية.')}</p>
       ) : (
         <ul className="plain" aria-label={t('طلبات الشركات')}>
           {open.map((l) => (
-            <li key={l.id} className="job">
-              <h3>{l.company_name}</h3>
+            <li
+              key={l.id}
+              className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
+            >
+              <h3 className="font-title text-title-md text-light-on-surface">{l.company_name}</h3>
               <p>
                 {l.contact_name} — <span dir="ltr">{l.phone}</span>
               </p>
               {l.email ? <p dir="ltr">{l.email}</p> : null}
               <p>{l.need}</p>
-              <p className="hint">{dateLabel(l.created_at, loc)}</p>
+              <p className="font-body text-body-md text-light-on-surface-variant">{dateLabel(l.created_at, loc)}</p>
               <Link className="button secondary" href={`${HERE}?lead=${encodeURIComponent(l.id)}`}>
                 {t('املا النموذج من الطلب ده')}
               </Link>

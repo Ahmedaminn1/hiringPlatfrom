@@ -10,6 +10,8 @@ export interface OfferInput {
   probation_months: number;
   benefits_text?: string;
   targets_text?: string;
+  city?: string | null;
+  workplace?: 'onsite' | 'remote' | 'hybrid' | null;
 }
 export interface Offer extends OfferInput {
   id: string;
@@ -25,6 +27,7 @@ export interface OfferForCandidate extends OfferInput {
 /** One of the signed-in candidate's own offers, shown in their profile. */
 export interface MyOffer extends OfferInput {
   id: string;
+  application_id?: string;
   company_name: string;
   expires_at: string | null;
   sent_at: string | null;
@@ -70,6 +73,10 @@ export interface Inbox {
   total: number;
 }
 export const getMyInbox = (token: string) => call<Inbox>('/v1/me/inbox', { token });
+export const askAboutMyOffer = (id: string, body: string, token: string) =>
+  call<unknown>(`/v1/me/offers/${enc(id)}/question`, { method: 'POST', token, body: { body } });
+export const listOfferQuestions = (id: string, token: string) =>
+  call<{ id: string; body: string; created_at: string }[]>(`/v1/employer/offers/${enc(id)}/questions`, { token });
 export const listMyOffers = (token: string) => call<MyOffer[]>('/v1/me/offers', { token });
 export const respondToMyOffer = (id: string, body: { accept: boolean; decline_reason?: string }, token: string) =>
   call<{ result: 'accepted' | 'declined' | 'expired' }>(`/v1/me/offers/${enc(id)}/respond`, { method: 'POST', token, body });

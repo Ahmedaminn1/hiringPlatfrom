@@ -31,11 +31,11 @@ export default async function JoinPool({
     if (!(e instanceof ApiError)) throw e;
   }
   return (
-    <main className="card-page">
-      <p className="crumb">
+    <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
+      <p>
         <Link href="/me/applications">{t('← طلباتي')}</Link>
       </p>
-      <h1>{t('بنك مواهب الشركة')}</h1>
+      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('بنك مواهب الشركة')}</h1>
       {sp.problem ? (
         <p className="error" role="alert">
           {sp.problem === 'agree' ? t('علّم على الموافقة الأول.') : t('مقدرناش نسجّل موافقتك. جرّب تاني.')}
@@ -47,10 +47,10 @@ export default async function JoinPool({
         </p>
       ) : offer.granted ? (
         <>
-          <p className="notice" role="status">
+          <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
             {t('إنت موافق إن الشركة دي تحتفظ بملفك.')}
           </p>
-          <p className="crumb">
+          <p>
             <Link href="/me/privacy">{t('اسحب الموافقة من «موافقاتي»')}</Link>
           </p>
         </>
@@ -63,7 +63,7 @@ export default async function JoinPool({
             <input type="checkbox" name="agree" />
             <span>{t('أيوه، موافق')}</span>
           </label>
-          <p className="hint">{t('دي موافقة اختيارية، ورفضها ما بيأثرش على طلبك.')}</p>
+          <p className="font-body text-body-md text-light-on-surface-variant">{t('دي موافقة اختيارية، ورفضها ما بيأثرش على طلبك.')}</p>
           <button className="button" type="submit">
             {t('سجّل موافقتي')}
           </button>

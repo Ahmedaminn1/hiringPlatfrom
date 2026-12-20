@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { AuthShell, authLink } from './auth-shell';
 import { getLangAndT } from '../lib/i18n/server';
 
 export async function generateMetadata() {
@@ -9,17 +10,21 @@ export async function generateMetadata() {
 export default async function NotFound() {
   const { t } = await getLangAndT();
   return (
-    <main className="auth">
-      <h1>{t('الصفحة دي مش موجودة')}</h1>
-      <p>{t('ممكن اللينك يكون غلط، أو الصفحة اتشالت.')}</p>
-      <p>
-        <Link href="/jobs" className="button">
-          {t('شوف الوظايف')}
+    <AuthShell
+      title={t('الصفحة دي مش موجودة')}
+      lead={t('ممكن اللينك يكون غلط، أو الصفحة اتشالت.')}
+      below={
+        <Link className={authLink} href="/">
+          {t('الرئيسية')}
         </Link>
-      </p>
-      <p className="crumb">
-        <Link href="/">{t('الرئيسية')}</Link>
-      </p>
-    </main>
+      }
+    >
+      <Link
+        href="/jobs"
+        className="inline-flex items-center justify-center min-h-[44px] px-gutter-lg rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container"
+      >
+        {t('شوف الوظايف')}
+      </Link>
+    </AuthShell>
   );
 }

@@ -1,5 +1,6 @@
 import { safeAdminNext } from '../../../lib/safe-path';
 import { AdminLoginForm } from './login-form';
+import { AuthShell } from '../../auth-shell';
 import { getLangAndT } from '../../../lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
@@ -12,10 +13,8 @@ export default async function AdminLogin({ searchParams }: { searchParams: Promi
   const { t } = await getLangAndT();
   const next = safeAdminNext((await searchParams).next);
   return (
-    <main className="auth">
-      <h1>{t('دخول الإدارة')}</h1>
-      <p>{t('لمشرفي المنصة بس.')}</p>
+    <AuthShell title={t('دخول الإدارة')} lead={t('لمشرفي المنصة بس.')}>
       <AdminLoginForm next={next} />
-    </main>
+    </AuthShell>
   );
 }

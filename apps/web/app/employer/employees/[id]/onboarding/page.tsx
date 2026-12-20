@@ -51,11 +51,11 @@ export default async function Onboarding({
   );
 
   return (
-    <main className="wide">
-      <p className="crumb">
+    <main className="stitch flex flex-col gap-gutter-lg py-8">
+      <p>
         <Link href="/employer/employees">{t('← الموظفين الجداد')}</Link>
       </p>
-      <h1>
+      <h1 className="font-headline text-headline-lg text-light-on-surface">
         {t('استلام {name}', { name: employee.full_name })} · {employee.job_title}
       </h1>
       <p>{t('أول يوم: {date}', { date: dateLabel(employee.start_date, loc) ?? '' })}</p>
@@ -69,14 +69,18 @@ export default async function Onboarding({
 
       <div className="pair">
         <section className="panel" aria-labelledby="docs">
-          <h2 id="docs">{t('مستندات من الموظف')}</h2>
-          {documents.length === 0 ? <p className="hint">{t('مفيش مستندات مطلوبة.')}</p> : null}
-          <ul className="rows">
+          <h2 id="docs" className="font-title text-title-lg text-light-on-surface">
+            {t('مستندات من الموظف')}
+          </h2>
+          {documents.length === 0 ? (
+            <p className="font-body text-body-md text-light-on-surface-variant">{t('مفيش مستندات مطلوبة.')}</p>
+          ) : null}
+          <ul className="flex flex-col divide-y divide-light-outline-variant">
             {documents.map((i) => (
               <li key={i.id} className="row-head">
                 <div>
-                  <h3>{i.title}</h3>
-                  {i.reject_note ? <p className="hint">{i.reject_note}</p> : null}
+                  <h3 className="font-title text-title-md text-light-on-surface">{i.title}</h3>
+                  {i.reject_note ? <p className="font-body text-body-md text-light-on-surface-variant">{i.reject_note}</p> : null}
                 </div>
                 <span className={`pill ${done(i) ? 'on' : 'off'}`}>{t(ITEM_STATUS[i.status])}</span>
                 {i.status === 'uploaded' || i.status === 'accepted' ? (
@@ -105,9 +109,11 @@ export default async function Onboarding({
             ))}
           </ul>
           {employee.source === 'external' ? (
-            <p className="hint">{t('الموظف ده اتضاف من بره المنصة، فمش هيقدر يرفع من حسابه.')}</p>
+            <p className="font-body text-body-md text-light-on-surface-variant">
+              {t('الموظف ده اتضاف من بره المنصة، فمش هيقدر يرفع من حسابه.')}
+            </p>
           ) : (
-            <p className="hint">{t('الموظف بيرفع من «طلباتي» ثم «استلامي».')}</p>
+            <p className="font-body text-body-md text-light-on-surface-variant">{t('الموظف بيرفع من «طلباتي» ثم «استلامي».')}</p>
           )}
           <form action={addDocumentAction} className="form">
             <input type="hidden" name="employee" value={id} />
@@ -123,14 +129,16 @@ export default async function Onboarding({
         </section>
 
         <section className="panel" aria-labelledby="tasks">
-          <h2 id="tasks">{t('مهام على الشركة')}</h2>
-          {tasks.length === 0 ? <p className="hint">{t('مفيش مهام.')}</p> : null}
-          <ul className="rows">
+          <h2 id="tasks" className="font-title text-title-lg text-light-on-surface">
+            {t('مهام على الشركة')}
+          </h2>
+          {tasks.length === 0 ? <p className="font-body text-body-md text-light-on-surface-variant">{t('مفيش مهام.')}</p> : null}
+          <ul className="flex flex-col divide-y divide-light-outline-variant">
             {tasks.map((i) => (
               <li key={i.id} className="row-head">
                 <div>
-                  <h3>{i.title}</h3>
-                  <p className="hint">{t(WHO[i.assignee])}</p>
+                  <h3 className="font-title text-title-md text-light-on-surface">{i.title}</h3>
+                  <p className="font-body text-body-md text-light-on-surface-variant">{t(WHO[i.assignee])}</p>
                 </div>
                 <span className={`pill ${done(i) ? 'on' : 'off'}`}>{t(ITEM_STATUS[i.status])}</span>
                 {done(i) ? button(i, 'pending', t('رجّعها')) : button(i, 'done', t('خلصت'))}
@@ -152,11 +160,11 @@ export default async function Onboarding({
           </form>
         </section>
       </div>
-      <p className="notice">
+      <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md">
         {t('لما الاستلام يكمل، الموظف بيدخل فترة التجربة أوتوماتيك.')}{' '}
         <Link href={`/employer/employees/${id}/probation`}>{t('شوف فترة التجربة')}</Link>
       </p>
-      <p className="crumb">
+      <p>
         <Link href="/employer/employees/template">{t('عدّل قالب الاستلام')}</Link>
       </p>
     </main>

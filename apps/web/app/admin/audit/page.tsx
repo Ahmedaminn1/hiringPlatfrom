@@ -19,20 +19,23 @@ export default async function Audit({ searchParams }: { searchParams: Promise<Re
   const rows = await loadForAdmin('/admin/audit', (t) => getAdminAudit(t, cursor));
   const last = rows?.at(-1);
   return (
-    <main>
-      <h1>{t('سجل العمليات')}</h1>
+    <main className="stitch flex flex-col gap-gutter-lg py-8">
+      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('سجل العمليات')}</h1>
       {!rows ? (
         <p className="error" role="alert">
           {t('مقدرناش نحمّل السجل دلوقتي. جرّب تاني.')}
         </p>
       ) : rows.length === 0 ? (
-        <p className="hint">{t('مفيش عمليات.')}</p>
+        <p className="font-body text-body-md text-light-on-surface-variant">{t('مفيش عمليات.')}</p>
       ) : (
-        <ul className="plain">
+        <ul className="grid grid-cols-1 gap-gutter-md">
           {rows.map((r) => (
-            <li key={r.id} className="job">
+            <li
+              key={r.id}
+              className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
+            >
               <p>{t(auditActionLabel(r.action))}</p>
-              <p className="hint">
+              <p className="font-body text-body-md text-light-on-surface-variant">
                 {r.actor_kind === 'admin' ? r.actor_name : auditActorLabel(r)} — {dateTimeLabel(r.at, loc)}
               </p>
               {r.reason ? <p>{r.reason}</p> : null}

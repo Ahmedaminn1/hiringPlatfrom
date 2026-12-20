@@ -1,7 +1,7 @@
 'use client';
 
 import { msg } from '../../../lib/i18n/lang';
-import { Fragment, useActionState, useEffect, useRef } from 'react';
+import { Fragment, useActionState, useEffect, useRef, type ReactNode } from 'react';
 import { CATEGORY_LABELS, MUST_ROWS, NICE_ROWS, QUESTION_ROWS, type FormValues } from '../../../lib/job-form';
 import { keepFields } from '../../../lib/keep-fields';
 import { saveJob, type JobFormState } from './actions';
@@ -55,6 +55,13 @@ export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
       </p>
     ) : null;
   const invalid = (k: string) => (err(k) ? { 'aria-invalid': true as const, 'aria-describedby': `${k}-error` } : {});
+  const Field = ({ k, label, children, wide }: { k: string; label: string; children: ReactNode; wide?: boolean }) => (
+    <div className={wide ? 'jf-field jf-wide' : 'jf-field'}>
+      <label htmlFor={k}>{label}</label>
+      {children}
+      <Err k={k} />
+    </div>
+  );
   const days = Array.isArray(v.work_days) ? v.work_days : [];
 
   // After a refused save the person is still at the button, far below: take them to the first thing to fix.
@@ -69,7 +76,7 @@ export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
   }, [state]);
 
   return (
-    <form ref={formRef} action={action} onSubmit={keepFields(action)} className="form" noValidate>
+    <form ref={formRef} action={action} onSubmit={keepFields(action)} className="form job-form" noValidate>
       {id ? <input type="hidden" name="id" value={id} /> : null}
       <input type="hidden" name="job_title_id" value={str('job_title_id')} />
       <input type="hidden" name="track" value={str('track') || 'standard'} />
@@ -79,224 +86,248 @@ export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
         </p>
       ) : null}
 
-      <h2 className="step-title">{t('١. الوظيفة')}</h2>
-      <label htmlFor="category">{t('القطاع')}</label>
-      <select id="category" name="category" defaultValue={str('category')} {...invalid('category')}>
-        <option value="" disabled>
-          {t('اختار القطاع')}
-        </option>
-        {Object.entries(CATEGORY_LABELS).map(([c, l]) => (
-          <option key={c} value={c}>
-            {t(l ?? '')}
-          </option>
-        ))}
-      </select>
-      <Err k="category" />
+      <section className="jf-card" aria-labelledby="jf-1">
+        <h2 id="jf-1" className="step-title">
+          {t('١. الوظيفة')}
+        </h2>
+        <div className="jf-grid">
+          <Field k="category" label={t('القطاع')}>
+            <select id="category" name="category" defaultValue={str('category')} {...invalid('category')}>
+              <option value="" disabled>
+                {t('اختار القطاع')}
+              </option>
+              {Object.entries(CATEGORY_LABELS).map(([c, l]) => (
+                <option key={c} value={c}>
+                  {t(l ?? '')}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field k="title" label={t('مسمى الوظيفة')}>
+            <input id="title" name="title" type="text" maxLength={120} defaultValue={str('title')} {...invalid('title')} />
+          </Field>
+        </div>
+        <Field k="description" label={t('وصف الوظيفة')} wide>
+          <textarea
+            id="description"
+            name="description"
+            dir="auto"
+            rows={6}
+            maxLength={5000}
+            defaultValue={str('description')}
+            {...invalid('description')}
+          />
+        </Field>
+        <div className="jf-grid jf-grid-4">
+          <Field k="city" label={t('المدينة')}>
+            <input id="city" name="city" type="text" defaultValue={str('city')} {...invalid('city')} />
+          </Field>
+          <Field k="area" label={t('المنطقة (اختياري)')}>
+            <input id="area" name="area" type="text" defaultValue={str('area')} />
+          </Field>
+          <Field k="employment_type" label={t('نوع التوظيف')}>
+            <select id="employment_type" name="employment_type" defaultValue={str('employment_type')} {...invalid('employment_type')}>
+              <option value="" disabled>
+                {t('اختار')}
+              </option>
+              {EMPLOYMENT.map(([c, l]) => (
+                <option key={c} value={c}>
+                  {t(l ?? '')}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field k="workplace" label={t('مكان الشغل')}>
+            <select id="workplace" name="workplace" defaultValue={str('workplace')} {...invalid('workplace')}>
+              <option value="" disabled>
+                {t('اختار')}
+              </option>
+              {WORKPLACE.map(([c, l]) => (
+                <option key={c} value={c}>
+                  {t(l ?? '')}
+                </option>
+              ))}
+            </select>
+          </Field>
+        </div>
+      </section>
 
-      <label htmlFor="title">{t('مسمى الوظيفة')}</label>
-      <input id="title" name="title" type="text" maxLength={120} defaultValue={str('title')} {...invalid('title')} />
-      <Err k="title" />
-
-      <label htmlFor="description">{t('وصف الوظيفة')}</label>
-      <textarea
-        id="description"
-        name="description"
-        dir="auto"
-        rows={6}
-        maxLength={5000}
-        defaultValue={str('description')}
-        {...invalid('description')}
-      />
-      <Err k="description" />
-
-      <label htmlFor="city">{t('المدينة')}</label>
-      <input id="city" name="city" type="text" defaultValue={str('city')} {...invalid('city')} />
-      <Err k="city" />
-      <label htmlFor="area">{t('المنطقة (اختياري)')}</label>
-      <input id="area" name="area" type="text" defaultValue={str('area')} />
-
-      <label htmlFor="employment_type">{t('نوع التوظيف')}</label>
-      <select id="employment_type" name="employment_type" defaultValue={str('employment_type')} {...invalid('employment_type')}>
-        <option value="" disabled>
-          {t('اختار')}
-        </option>
-        {EMPLOYMENT.map(([c, l]) => (
-          <option key={c} value={c}>
-            {t(l ?? '')}
-          </option>
-        ))}
-      </select>
-      <Err k="employment_type" />
-      <label htmlFor="workplace">{t('مكان الشغل')}</label>
-      <select id="workplace" name="workplace" defaultValue={str('workplace')} {...invalid('workplace')}>
-        <option value="" disabled>
-          {t('اختار')}
-        </option>
-        {WORKPLACE.map(([c, l]) => (
-          <option key={c} value={c}>
-            {t(l ?? '')}
-          </option>
-        ))}
-      </select>
-      <Err k="workplace" />
-
-      <h2 className="step-title">{t('٢. المواعيد والمرتب')}</h2>
-      <fieldset className="days">
-        <legend>{t('أيام الشغل')}</legend>
-        {DAYS.map((d, i) => (
-          <label key={d} className="check">
-            <input type="checkbox" name="work_days" value={String(i)} defaultChecked={days.includes(String(i))} />
-            <span>{t(d)}</span>
-          </label>
-        ))}
-        <Err k="work_days" />
-      </fieldset>
-      {(
-        [
-          ['start_time', msg('من الساعة (اختياري)')],
-          ['end_time', msg('لحد الساعة')],
-        ] as const
-      ).map(([name, label]) => (
-        <Fragment key={name}>
-          <label htmlFor={name}>{t(label)}</label>
-          <select id={name} name={name} defaultValue={str(name)} {...invalid('times')}>
-            <option value="">{t('من غير ميعاد ثابت')}</option>
-            {timeSlots(str(name)).map((slot) => (
-              <option key={slot} value={slot}>
-                {timeLabel(slot, loc.lang)}
+      <section className="jf-card" aria-labelledby="jf-2">
+        <h2 id="jf-2" className="step-title">
+          {t('٢. المواعيد والمرتب')}
+        </h2>
+        <fieldset className="days">
+          <legend>{t('أيام الشغل')}</legend>
+          {DAYS.map((d, i) => (
+            <label key={d} className="check">
+              <input type="checkbox" name="work_days" value={String(i)} defaultChecked={days.includes(String(i))} />
+              <span>{t(d)}</span>
+            </label>
+          ))}
+          <Err k="work_days" />
+        </fieldset>
+        <div className="jf-grid jf-grid-3">
+          {(
+            [
+              ['start_time', msg('من الساعة (اختياري)')],
+              ['end_time', msg('لحد الساعة')],
+            ] as const
+          ).map(([name, label]) => (
+            <Fragment key={name}>
+              <div className="jf-field">
+                <label htmlFor={name}>{t(label)}</label>
+                <select id={name} name={name} defaultValue={str(name)} {...invalid('times')}>
+                  <option value="">{t('من غير ميعاد ثابت')}</option>
+                  {timeSlots(str(name)).map((slot) => (
+                    <option key={slot} value={slot}>
+                      {timeLabel(slot, loc.lang)}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </Fragment>
+          ))}
+          <Field k="weekly_hours" label={t('ساعات الشغل في الأسبوع')}>
+            <input
+              id="weekly_hours"
+              name="weekly_hours"
+              type="text"
+              inputMode="decimal"
+              dir="ltr"
+              defaultValue={str('weekly_hours')}
+              {...invalid('weekly_hours')}
+            />
+          </Field>
+        </div>
+        <Err k="times" />
+        <Field k="shift" label={t('الورديات')}>
+          <select id="shift" name="shift" defaultValue={str('shift') || 'none'}>
+            {SHIFT.map(([c, l]) => (
+              <option key={c} value={c}>
+                {t(l ?? '')}
               </option>
             ))}
           </select>
-        </Fragment>
-      ))}
-      <Err k="times" />
-      <label htmlFor="weekly_hours">{t('ساعات الشغل في الأسبوع')}</label>
-      <input
-        id="weekly_hours"
-        name="weekly_hours"
-        type="text"
-        inputMode="decimal"
-        dir="ltr"
-        defaultValue={str('weekly_hours')}
-        {...invalid('weekly_hours')}
-      />
-      <Err k="weekly_hours" />
-      <label htmlFor="shift">{t('الورديات')}</label>
-      <select id="shift" name="shift" defaultValue={str('shift') || 'none'}>
-        {SHIFT.map(([c, l]) => (
-          <option key={c} value={c}>
-            {t(l ?? '')}
-          </option>
-        ))}
-      </select>
+        </Field>
 
-      <fieldset>
-        <legend>{t('المرتب (داخلي، مش بيظهر للمرشحين إلا لو اخترت)')}</legend>
-        <label htmlFor="salary_min">{t('أقل مرتب (جنيه)')}</label>
-        <input
-          id="salary_min"
-          name="salary_min"
-          type="text"
-          inputMode="numeric"
-          dir="ltr"
-          defaultValue={str('salary_min')}
-          {...invalid('salary_min')}
-        />
-        <Err k="salary_min" />
-        <label htmlFor="salary_max">{t('أعلى مرتب (جنيه)')}</label>
-        <input
-          id="salary_max"
-          name="salary_max"
-          type="text"
-          inputMode="numeric"
-          dir="ltr"
-          defaultValue={str('salary_max')}
-          {...invalid('salary_max')}
-        />
-        <Err k="salary_max" />
-        <label htmlFor="salary_basis">{t('صافي ولا إجمالي')}</label>
-        <select id="salary_basis" name="salary_basis" defaultValue={str('salary_basis') || 'net'}>
-          <option value="net">{t('صافي')}</option>
-          <option value="gross">{t('إجمالي')}</option>
-        </select>
-        <label htmlFor="salary_structure">{t('شكل المرتب')}</label>
-        <select id="salary_structure" name="salary_structure" defaultValue={str('salary_structure') || 'fixed'}>
-          <option value="fixed">{t('ثابت')}</option>
-          <option value="fixed_plus_commission">{t('ثابت وعمولة')}</option>
-        </select>
-        <label className="check">
-          <input type="checkbox" name="salary_show_in_ad" defaultChecked={checked('salary_show_in_ad')} />
-          <span>{t('اظهر المرتب في الإعلان')}</span>
-        </label>
-      </fieldset>
-
-      <label className="check">
-        <input type="checkbox" name="confidential" defaultChecked={checked('confidential')} />
-        <span>{t('اخفي اسم الشركة في الإعلان')}</span>
-      </label>
-      <label htmlFor="shortlist_size">{t('حجم القايمة المختصرة')}</label>
-      <input
-        id="shortlist_size"
-        name="shortlist_size"
-        type="text"
-        inputMode="numeric"
-        dir="ltr"
-        defaultValue={str('shortlist_size') || '5'}
-        {...invalid('shortlist_size')}
-      />
-      <Err k="shortlist_size" />
-
-      <h2 className="step-title">{t('٣. الشروط والأسئلة')}</h2>
-      <fieldset>
-        <legend>{t('الشروط الأساسية (لحد {n})', { n: MUST_ROWS })}</legend>
-        <p className="hint">
-          {t('لو مش هتقدر تتأكد من الشرط من السيرة، علّم عليه «مش متأكد منه»، وهيتحول لسؤال أيوه/لأ إجباري وقت التقديم.')}
-        </p>
-        {range(MUST_ROWS).map((i) => (
-          <div key={i}>
-            <label htmlFor={`must_${i}`}>{t('شرط أساسي {n}', { n: i })}</label>
-            <input id={`must_${i}`} name={`must_${i}`} type="text" defaultValue={str(`must_${i}`)} {...invalid(`must_${i}`)} />
-            <Err k={`must_${i}`} />
-            <label className="check">
-              <input type="checkbox" name={`must_${i}_uncertain`} defaultChecked={checked(`must_${i}_uncertain`)} />
-              <span>{t('مش متأكد منه')}</span>
-            </label>
+        <fieldset>
+          <legend>{t('المرتب (داخلي، مش بيظهر للمرشحين إلا لو اخترت)')}</legend>
+          <div className="jf-grid jf-grid-4">
+            <Field k="salary_min" label={t('أقل مرتب (جنيه)')}>
+              <input
+                id="salary_min"
+                name="salary_min"
+                type="text"
+                inputMode="numeric"
+                dir="ltr"
+                defaultValue={str('salary_min')}
+                {...invalid('salary_min')}
+              />
+            </Field>
+            <Field k="salary_max" label={t('أعلى مرتب (جنيه)')}>
+              <input
+                id="salary_max"
+                name="salary_max"
+                type="text"
+                inputMode="numeric"
+                dir="ltr"
+                defaultValue={str('salary_max')}
+                {...invalid('salary_max')}
+              />
+            </Field>
+            <Field k="salary_basis" label={t('صافي ولا إجمالي')}>
+              <select id="salary_basis" name="salary_basis" defaultValue={str('salary_basis') || 'net'}>
+                <option value="net">{t('صافي')}</option>
+                <option value="gross">{t('إجمالي')}</option>
+              </select>
+            </Field>
+            <Field k="salary_structure" label={t('شكل المرتب')}>
+              <select id="salary_structure" name="salary_structure" defaultValue={str('salary_structure') || 'fixed'}>
+                <option value="fixed">{t('ثابت')}</option>
+                <option value="fixed_plus_commission">{t('ثابت وعمولة')}</option>
+              </select>
+            </Field>
           </div>
-        ))}
-      </fieldset>
-      <fieldset>
-        <legend>{t('الشروط المفضّلة (لحد {n})', { n: NICE_ROWS })}</legend>
-        {range(NICE_ROWS).map((i) => (
-          <div key={i}>
-            <label htmlFor={`nice_${i}`}>{t('شرط مفضّل {n}', { n: i })}</label>
-            <input id={`nice_${i}`} name={`nice_${i}`} type="text" defaultValue={str(`nice_${i}`)} {...invalid(`nice_${i}`)} />
-            <Err k={`nice_${i}`} />
-          </div>
-        ))}
-      </fieldset>
+          <label className="check">
+            <input type="checkbox" name="salary_show_in_ad" defaultChecked={checked('salary_show_in_ad')} />
+            <span>{t('اظهر المرتب في الإعلان')}</span>
+          </label>
+        </fieldset>
 
-      <fieldset>
-        <legend>{t('أسئلة للمتقدم (اختياري، لحد {n})', { n: QUESTION_ROWS })}</legend>
-        {range(QUESTION_ROWS).map((i) => (
-          <div key={i}>
-            <label htmlFor={`q_${i}_prompt`}>{t('سؤال {n}', { n: i })}</label>
-            <input id={`q_${i}_prompt`} name={`q_${i}_prompt`} type="text" defaultValue={str(`q_${i}_prompt`)} {...invalid(`q_${i}`)} />
-            <label htmlFor={`q_${i}_type`}>{t('نوع السؤال {n}', { n: i })}</label>
-            <select id={`q_${i}_type`} name={`q_${i}_type`} defaultValue={str(`q_${i}_type`) || 'yes_no'}>
-              <option value="yes_no">{t('أيوه / لأ')}</option>
-              <option value="choice">{t('اختيار من متعدد')}</option>
-              <option value="text">{t('إجابة مكتوبة')}</option>
-            </select>
-            <label htmlFor={`q_${i}_options`}>{t('اختيارات السؤال {n} (كل اختيار في سطر، للاختيار من متعدد بس)', { n: i })}</label>
-            <textarea id={`q_${i}_options`} name={`q_${i}_options`} rows={3} defaultValue={str(`q_${i}_options`)} />
-            <label className="check">
-              <input type="checkbox" name={`q_${i}_required`} defaultChecked={checked(`q_${i}_required`)} />
-              <span>{t('إجباري')}</span>
-            </label>
-            <Err k={`q_${i}`} />
-          </div>
-        ))}
-      </fieldset>
+        <div className="jf-grid">
+          <label className="check">
+            <input type="checkbox" name="confidential" defaultChecked={checked('confidential')} />
+            <span>{t('اخفي اسم الشركة في الإعلان')}</span>
+          </label>
+          <Field k="shortlist_size" label={t('حجم القايمة المختصرة')}>
+            <input
+              id="shortlist_size"
+              name="shortlist_size"
+              type="text"
+              inputMode="numeric"
+              dir="ltr"
+              defaultValue={str('shortlist_size') || '5'}
+              {...invalid('shortlist_size')}
+            />
+          </Field>
+        </div>
+      </section>
+
+      <section className="jf-card" aria-labelledby="jf-3">
+        <h2 id="jf-3" className="step-title">
+          {t('٣. الشروط والأسئلة')}
+        </h2>
+        <fieldset>
+          <legend>{t('الشروط الأساسية (لحد {n})', { n: MUST_ROWS })}</legend>
+          <p className="hint">
+            {t('لو مش هتقدر تتأكد من الشرط من السيرة، علّم عليه «مش متأكد منه»، وهيتحول لسؤال أيوه/لأ إجباري وقت التقديم.')}
+          </p>
+          {range(MUST_ROWS).map((i) => (
+            <div key={i}>
+              <label htmlFor={`must_${i}`}>{t('شرط أساسي {n}', { n: i })}</label>
+              <input id={`must_${i}`} name={`must_${i}`} type="text" defaultValue={str(`must_${i}`)} {...invalid(`must_${i}`)} />
+              <Err k={`must_${i}`} />
+              <label className="check">
+                <input type="checkbox" name={`must_${i}_uncertain`} defaultChecked={checked(`must_${i}_uncertain`)} />
+                <span>{t('مش متأكد منه')}</span>
+              </label>
+            </div>
+          ))}
+        </fieldset>
+        <fieldset>
+          <legend>{t('الشروط المفضّلة (لحد {n})', { n: NICE_ROWS })}</legend>
+          {range(NICE_ROWS).map((i) => (
+            <div key={i}>
+              <label htmlFor={`nice_${i}`}>{t('شرط مفضّل {n}', { n: i })}</label>
+              <input id={`nice_${i}`} name={`nice_${i}`} type="text" defaultValue={str(`nice_${i}`)} {...invalid(`nice_${i}`)} />
+              <Err k={`nice_${i}`} />
+            </div>
+          ))}
+        </fieldset>
+
+        <fieldset>
+          <legend>{t('أسئلة للمتقدم (اختياري، لحد {n})', { n: QUESTION_ROWS })}</legend>
+          {range(QUESTION_ROWS).map((i) => (
+            <div key={i}>
+              <label htmlFor={`q_${i}_prompt`}>{t('سؤال {n}', { n: i })}</label>
+              <input id={`q_${i}_prompt`} name={`q_${i}_prompt`} type="text" defaultValue={str(`q_${i}_prompt`)} {...invalid(`q_${i}`)} />
+              <label htmlFor={`q_${i}_type`}>{t('نوع السؤال {n}', { n: i })}</label>
+              <select id={`q_${i}_type`} name={`q_${i}_type`} defaultValue={str(`q_${i}_type`) || 'yes_no'}>
+                <option value="yes_no">{t('أيوه / لأ')}</option>
+                <option value="choice">{t('اختيار من متعدد')}</option>
+                <option value="text">{t('إجابة مكتوبة')}</option>
+              </select>
+              <label htmlFor={`q_${i}_options`}>{t('اختيارات السؤال {n} (كل اختيار في سطر، للاختيار من متعدد بس)', { n: i })}</label>
+              <textarea id={`q_${i}_options`} name={`q_${i}_options`} rows={3} defaultValue={str(`q_${i}_options`)} />
+              <label className="check">
+                <input type="checkbox" name={`q_${i}_required`} defaultChecked={checked(`q_${i}_required`)} />
+                <span>{t('إجباري')}</span>
+              </label>
+              <Err k={`q_${i}`} />
+            </div>
+          ))}
+        </fieldset>
+      </section>
 
       <button className="button" type="submit" disabled={pending}>
         {pending ? t('بنحفظ…') : id ? t('احفظ التعديل') : t('احفظ كمسودة')}

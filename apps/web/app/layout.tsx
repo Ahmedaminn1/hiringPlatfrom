@@ -10,6 +10,7 @@ import { cookies } from 'next/headers';
 import './globals.css';
 import './design.css';
 import './theme.css';
+import './stitch.css';
 import { accessTokenOrNull, hasSession } from '../lib/session';
 import { getMyPhoto } from '../lib/photo';
 import { myInbox } from '../lib/inbox';
@@ -54,32 +55,67 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             <span>{t('ملحق الوظايف')}</span>
             <span>{t('الطبعة: حديثة على الويب')}</span>
           </div>
-          <header className="site">
-            <nav aria-label={t('التنقل')}>
-              <Link href="/" className="brand" aria-label={t('الرئيسية')}>
-                <Wordmark />
-                <LogoMark />
-              </Link>
-              <NavLink href="/jobs">{t('الوظايف')}</NavLink>
-              <NavLink href="/internships">{t('التدريب')}</NavLink>
-              <NavLink href="/me/applications">{t('طلباتي')}</NavLink>
-              {signedIn ? (
-                <AccountMenu photo={hasPhoto} offers={inbox.offers} interviews={inbox.interviews + inbox.absences} />
-              ) : (
-                <NavLink href="/login" exact>
-                  {t('دخول')}
-                </NavLink>
-              )}
-              {signedIn ? <NotificationBell initial={inbox} /> : null}
-              <LangSwitch lang={lang} />
-              <ThemeToggle />
-            </nav>
-          </header>
+          <div className="stitch stitch-wrap">
+            <header className="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+              <div className="max-w-7xl mx-auto px-4 sm:px-page-margin py-3 flex items-center justify-between gap-gutter-sm sm:gap-gutter-lg">
+                <Link href="/" className="flex items-center gap-gutter-sm px-1 min-w-0 min-h-[44px]" aria-label={t('الرئيسية')}>
+                  <Wordmark />
+                </Link>
+                <nav aria-label={t('التنقل')} className="hidden md:flex items-center gap-gutter-lg">
+                  <NavLink stitch href="/jobs">
+                    {t('الوظايف')}
+                  </NavLink>
+                  <NavLink stitch href="/internships">
+                    {t('التدريب')}
+                  </NavLink>
+                  <NavLink stitch href="/salaries">
+                    {t('رواتب السوق')}
+                  </NavLink>
+                  <NavLink stitch href="/me/applications">
+                    {t('طلباتي')}
+                  </NavLink>
+                </nav>
+                <div className="flex items-center gap-gutter-xs sm:gap-gutter-sm shrink-0">
+                  <Link
+                    href="/jobs"
+                    className="md:hidden inline-flex items-center min-h-[44px] px-2 font-label text-label-lg text-light-on-surface-variant"
+                  >
+                    {t('الوظايف')}
+                  </Link>
+                  <span className="hidden sm:inline-flex">
+                    <ThemeToggle />
+                  </span>
+                  <LangSwitch lang={lang} />
+                  {signedIn ? null : (
+                    <Link
+                      href="/companies/join"
+                      className="hidden sm:inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 min-h-[44px] rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change"
+                    >
+                      {t('سجّل شركتك')}
+                    </Link>
+                  )}
+                  {signedIn ? (
+                    <AccountMenu photo={hasPhoto} offers={inbox.offers} interviews={inbox.interviews + inbox.absences} />
+                  ) : (
+                    <Link
+                      href="/login"
+                      className="inline-flex items-center justify-center gap-gutter-sm px-gutter-md sm:px-gutter-lg py-2 sm:py-2.5 min-h-[44px] rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change"
+                    >
+                      {t('دخول')}
+                    </Link>
+                  )}
+                  {signedIn ? <NotificationBell initial={inbox} /> : null}
+                </div>
+              </div>
+            </header>
+          </div>
           {children}
           <footer className="foot">
             <nav aria-label={t('روابط تانية')}>
               <Link href="/jobs">{t('كل الوظايف')}</Link>
               <Link href="/internships">{t('التدريب المدفوع')}</Link>
+              <Link href="/salaries">{t('رواتب السوق')}</Link>
+              <Link href="/me/applications">{t('طلباتي')}</Link>
               <Link href="/me/privacy">{t('خصوصيتي')}</Link>
               <Link href="/companies/join">{t('سجّل شركتك')}</Link>
               <Link href="/employer/login">{t('دخول الشركات')}</Link>

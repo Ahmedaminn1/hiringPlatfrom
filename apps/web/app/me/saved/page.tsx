@@ -28,38 +28,82 @@ export default async function SavedJobs() {
   }
   const now = Date.now();
   return (
-    <main>
-      <h1>{t('وظايفي المحفوظة')}</h1>
-      <nav className="me-nav" aria-label={t('حسابي')}>
-        <Link href="/me/applications">{t('طلباتي')}</Link>
-        <Link href="/me/profile">{t('ملفي')}</Link>
+    <main className="stitch flex-1 max-w-4xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-lg">
+      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('وظايفي المحفوظة')}</h1>
+      <nav className="flex flex-wrap gap-gutter-xs" aria-label={t('حسابي')}>
+        {[
+          { href: '/me/applications', label: t('طلباتي') },
+          { href: '/me/profile', label: t('ملفي') },
+        ].map((l) => (
+          <Link
+            key={l.href}
+            href={l.href}
+            className="inline-flex items-center min-h-[44px] px-4 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md hover:border-light-primary"
+          >
+            {l.label}
+          </Link>
+        ))}
       </nav>
       {!items ? (
-        <section className="state" role="alert">
+        <section className="rounded-lg border border-light-outline-variant p-gutter-lg" role="alert">
           <p>{t('مقدرناش نحمّل الوظايف المحفوظة دلوقتي. جرّب تاني.')}</p>
         </section>
       ) : items.length === 0 ? (
-        <section className="state" aria-live="polite">
-          <p>{t('لسه ما حفظتش وظايف. دوس «احفظ الوظيفة» على أي وظيفة وهتلاقيها هنا.')}</p>
+        <section
+          className="rounded-lg border border-light-outline-variant p-gutter-lg flex flex-col items-start gap-gutter-md"
+          aria-live="polite"
+        >
+          <p className="text-body-md text-light-on-surface-variant">
+            {t('لسه ما حفظتش وظايف. دوس «احفظ الوظيفة» على أي وظيفة وهتلاقيها هنا.')}
+          </p>
           <Link className="button" href="/jobs">
             {t('شوف الوظايف')}
           </Link>
         </section>
       ) : (
-        <ul className="jobs saved-list" aria-label={t('وظايفي المحفوظة')}>
+        <ul className="grid grid-cols-1 gap-gutter-md" aria-label={t('وظايفي المحفوظة')}>
           {items.map((j) => {
             const soon = j.listed && j.expires_at !== null && new Date(j.expires_at).getTime() - now < SOON_MS;
             return (
-              <li key={j.id} className="job card-job">
-                <h2>{j.listed ? <Link href={`/jobs/${encodeURIComponent(j.slug)}`}>{j.title}</Link> : j.title}</h2>
-                <p className="company">{j.listed ? (j.company_name ?? t('شركة غير معلنة')) : ''}</p>
-                <p className="facts chips">
-                  <span>{j.city}</span>
-                  <span>{t(employmentLabel(j.employment_type))}</span>
-                  {soon ? <span className="soon">{t('بتنتهي قريب')}</span> : null}
-                  {!j.listed ? <span className="ended">{t('الوظيفة خلصت')}</span> : null}
-                </p>
-                <SaveButton jobId={j.id} saved next={here} corner />
+              <li
+                key={j.id}
+                className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-start justify-between gap-gutter-md"
+              >
+                <div className="flex flex-col gap-gutter-xs">
+                  <h2 className="font-title text-title-lg text-light-on-surface">
+                    {j.listed ? (
+                      <Link className="hover:text-light-primary" href={`/jobs/${encodeURIComponent(j.slug)}`}>
+                        {j.title}
+                      </Link>
+                    ) : (
+                      j.title
+                    )}
+                  </h2>
+                  {j.listed ? (
+                    <p className="font-body text-body-md text-light-on-surface-variant">{j.company_name ?? t('شركة غير معلنة')}</p>
+                  ) : null}
+                  <div className="flex flex-wrap gap-gutter-xs mt-1">
+                    {[j.city, t(employmentLabel(j.employment_type))].map((x) => (
+                      <span
+                        key={x}
+                        className="px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md"
+                      >
+                        {x}
+                      </span>
+                    ))}
+                    {soon ? (
+                      <span className="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
+                        {t('بتنتهي قريب')}
+                      </span>
+                    ) : null}
+                    {!j.listed ? (
+                      <span className="px-3 py-1 rounded-full bg-light-surface-container-high text-light-on-surface-variant font-label text-label-md">
+                        {t('الوظيفة خلصت')}
+                      </span>
+                    ) : null}
+                  </div>
+                </div>
+                <SaveButton jobId={j.id} saved next={here} variant="stitch" />
               </li>
             );
           })}

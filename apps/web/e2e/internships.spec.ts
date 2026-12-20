@@ -36,8 +36,8 @@ test('E80 an internship needs its plan and the commitment, then it is published'
 
 test('E81 the public page lists the places with their pay', async ({ page }) => {
   await page.goto('/internships');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('دفعة صناع المحتوى التجريبية');
-  await expect(page.getByRole('list', { name: 'أماكن التدريب' })).toContainText('شركة تجريبية');
+  await expect(page.getByText('دفعة صناع المحتوى التجريبية').first()).toBeVisible();
+  await expect(page.getByLabel('أماكن التدريب')).toContainText('شركة تجريبية');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
 });
 

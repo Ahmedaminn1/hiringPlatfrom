@@ -43,8 +43,8 @@ export default async function OfferByLink({
 
   if (!offer) {
     return (
-      <main className="card-page">
-        <h1>عرض شغل</h1>
+      <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
+        <h1 className="font-headline text-headline-lg text-light-on-surface">عرض شغل</h1>
         <section className="state" role="alert">
           <p>مقدرناش نحمّل العرض دلوقتي. جرّب تاني.</p>
           <Link className="button" href={`/o/${token}`}>
@@ -56,10 +56,10 @@ export default async function OfferByLink({
   }
 
   return (
-    <main className="card-page">
+    <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
       <section className="panel">
         {offer.status === 'sent' ? <p className="kicker">عرض شغل · ينتهي {dateLabel(offer.expires_at)}</p> : null}
-        <h1>{offer.title}</h1>
+        <h1 className="font-headline text-headline-lg text-light-on-surface">{offer.title}</h1>
         <ul className="terms">
           <li>{offer.company_name}</li>
           <li>البداية: {dateLabel(offer.start_date)}</li>
@@ -71,7 +71,7 @@ export default async function OfferByLink({
           <li>{offer.probation_months ? `فترة تجربة ${numberLabel(offer.probation_months)} شهور` : 'من غير فترة تجربة'}</li>
           {offer.benefits_text ? <li>{offer.benefits_text}</li> : null}
         </ul>
-        <p className="hint">{offer.notice_ar}</p>
+        <p className="font-body text-body-md text-light-on-surface-variant">{offer.notice_ar}</p>
       </section>
 
       {sp.problem ? (
@@ -80,7 +80,7 @@ export default async function OfferByLink({
         </p>
       ) : null}
       {offer.status !== 'sent' ? (
-        <p className="notice" role="status">
+        <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {CLOSED[offer.status] ?? 'العرض ده مقفول.'}
         </p>
       ) : (

@@ -2,7 +2,7 @@
 
 import { redirect } from 'next/navigation';
 import { ApiError } from '../../../lib/api';
-import { DECLINE_REASONS, respondToMyOffer } from '../../../lib/post-hire';
+import { askAboutMyOffer, DECLINE_REASONS, respondToMyOffer } from '../../../lib/post-hire';
 import { requireAccessToken } from '../../../lib/session';
 
 const HERE = '/me/offers';
@@ -24,6 +24,25 @@ export async function myOfferAction(form: FormData): Promise<void> {
     );
     if (r.ok) outcome = r.data.result;
     else if (r.problem.status === 401) redirect(`/session/refresh?next=${encodeURIComponent(HERE)}`);
+  } catch (e) {
+    if (!(e instanceof ApiError)) throw e;
+  }
+  redirect(`${HERE}?offer=${outcome}`);
+}
+
+/** A question or change request on an offer that is still open. */
+export async function askOfferAction(form: FormData): Promise<void> {
+  const id = String(form.get('offer') ?? '');
+  const body = String(form.get('question') ?? '').trim();
+  if (!UUID.test(id)) redirect(`${HERE}?offer=problem`);
+  if (body.length < 3 || body.length > 500) redirect(`${HERE}?offer=question_invalid`);
+  const token = await requireAccessToken(HERE);
+  let outcome = 'problem';
+  try {
+    const r = await askAboutMyOffer(id, body, token);
+    if (r.ok) outcome = 'asked';
+    else if (r.problem.status === 401) redirect(`/session/refresh?next=${encodeURIComponent(HERE)}`);
+    else if (r.problem.status === 409) outcome = 'expired';
   } catch (e) {
     if (!(e instanceof ApiError)) throw e;
   }

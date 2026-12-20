@@ -34,47 +34,49 @@ export default async function InternApplicants({
   if (!item) notFound();
   const list = unwrapForCompanyPage(await internApplications(id, token), here);
   return (
-    <main className="wide">
-      <p className="crumb">
+    <main className="stitch flex flex-col gap-gutter-lg py-8">
+      <p>
         <Link href="/employer/internships">{t('← التدريب المدفوع')}</Link>
       </p>
       <div className="row-head">
-        <h1>{item.title}</h1>
+        <h1 className="font-headline text-headline-lg text-light-on-surface">{item.title}</h1>
         <span className={`pill ${item.status === 'published' ? 'on' : 'off'}`}>{t(INTERNSHIP_STATUS[item.status])}</span>
       </div>
       <EmployeeFlash sp={sp} done={t('اتسجّل.')} />
       {sp.saved ? (
-        <p className="notice" role="status">
+        <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('حفظنا التعديل.')}
         </p>
       ) : null}
       {sp.published ? (
-        <p className="notice" role="status">
+        <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('التدريب اتنشر.')}
         </p>
       ) : null}
       <section className="panel" aria-labelledby="details">
-        <h2 id="details">{t('تفاصيل التدريب')}</h2>
+        <h2 id="details" className="font-title text-title-lg text-light-on-surface">
+          {t('تفاصيل التدريب')}
+        </h2>
         {item.description ? <p className="prose">{item.description}</p> : null}
-        <p className="hint">
+        <p className="font-body text-body-md text-light-on-surface-variant">
           {t('يبدأ {date}', { date: dateLabel(item.starts_on, loc) ?? '' })} · {t('{n} أسابيع', { n: numberLabel(item.weeks, loc) })} ·{' '}
           {t('{n} أماكن', { n: numberLabel(item.seats, loc) })}
           {item.hours_per_week ? ` · ${t('{n} ساعة في الأسبوع', { n: numberLabel(item.hours_per_week, loc) })}` : ''}
         </p>
-        <p className="hint">
+        <p className="font-body text-body-md text-light-on-surface-variant">
           {t('المكافأة {n} جنيه في الشهر', { n: numberLabel(item.stipend_monthly, loc) })}
           {item.stipend_method ? ` (${t(PAY_METHODS[item.stipend_method as keyof typeof PAY_METHODS] ?? item.stipend_method)})` : ''}
         </p>
         {item.entry_task ? (
           <>
-            <h3>{t('مهمة الدخول')}</h3>
+            <h3 className="font-title text-title-md text-light-on-surface">{t('مهمة الدخول')}</h3>
             <p className="prose">{item.entry_task}</p>
           </>
         ) : null}
         {item.learning_plan && item.learning_plan.length > 0 ? (
           <>
-            <h3>{t('خطة التعلّم')}</h3>
-            <ul className="plain">
+            <h3 className="font-title text-title-md text-light-on-surface">{t('خطة التعلّم')}</h3>
+            <ul className="grid grid-cols-1 gap-gutter-md">
               {item.learning_plan.map((o, n) => (
                 <li key={n}>
                   {t('أسبوع {a}–{b}', { a: numberLabel(o.week_from, loc), b: numberLabel(o.week_to, loc) })}: {o.title} ← {o.deliverable}
@@ -88,10 +90,12 @@ export default async function InternApplicants({
             {t('عدّل التدريب وانشره')}
           </Link>
         ) : (
-          <p className="hint">{t('التدريب منشور، فالشروط ثابتة. لو محتاج تغيير كلّم فريق المنصة.')}</p>
+          <p className="font-body text-body-md text-light-on-surface-variant">
+            {t('التدريب منشور، فالشروط ثابتة. لو محتاج تغيير كلّم فريق المنصة.')}
+          </p>
         )}
       </section>
-      <h2>{t('المتقدمين للتدريب')}</h2>
+      <h2 className="font-title text-title-lg text-light-on-surface">{t('المتقدمين للتدريب')}</h2>
       {list.length === 0 ? (
         <section className="state">
           <p>{t('لسه محدش قدّم.')}</p>
@@ -101,10 +105,12 @@ export default async function InternApplicants({
           {list.map((a, n) => (
             <li key={a.id} className="panel">
               <div className="row-head">
-                <h3>{a.candidate_name ?? t('متقدم {n}', { n: numberLabel(n + 1, loc) })}</h3>
+                <h3 className="font-title text-title-md text-light-on-surface">
+                  {a.candidate_name ?? t('متقدم {n}', { n: numberLabel(n + 1, loc) })}
+                </h3>
                 <span className={`pill ${a.status === 'accepted' ? 'on' : 'off'}`}>{t(APPLICATION_STATUS[a.status])}</span>
               </div>
-              <p className="hint">
+              <p className="font-body text-body-md text-light-on-surface-variant">
                 {a.city ? `${a.city} · ` : ''}
                 {t('قدّم {date}', { date: dateLabel(a.created_at, loc) ?? '' })}
               </p>

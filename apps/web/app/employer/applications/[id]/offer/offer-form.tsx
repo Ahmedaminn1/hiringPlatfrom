@@ -19,6 +19,8 @@ export function OfferForm({ applicationId, name, draft }: { applicationId: strin
     probation_months: String(draft?.probation_months ?? 3),
     benefits_text: draft?.benefits_text ?? '',
     targets_text: draft?.targets_text ?? '',
+    city: draft?.city ?? '',
+    workplace: draft?.workplace ?? '',
     expiry_days: '3',
   });
   const field = (k: keyof typeof v) => ({
@@ -61,7 +63,20 @@ export function OfferForm({ applicationId, name, draft }: { applicationId: strin
             </select>
           </div>
           <div>
-            <label htmlFor="schedule_text">{t('المواعيد')}</label>
+            <label htmlFor="city">{t('مدينة الشغل')}</label>
+            <input {...field('city')} type="text" maxLength={80} />
+          </div>
+          <div>
+            <label htmlFor="workplace">{t('نظام الحضور')}</label>
+            <select {...field('workplace')}>
+              <option value="">{t('اختار')}</option>
+              <option value="onsite">{t('من مقر الشركة')}</option>
+              <option value="hybrid">{t('هجين')}</option>
+              <option value="remote">{t('عن بُعد')}</option>
+            </select>
+          </div>
+          <div>
+            <label htmlFor="schedule_text">{t('نظام العمل والمواعيد')}</label>
             <input {...field('schedule_text')} type="text" maxLength={300} placeholder={t('الأحد–الخميس · 9 ص – 5 م')} />
           </div>
           <div>
@@ -86,7 +101,7 @@ export function OfferForm({ applicationId, name, draft }: { applicationId: strin
             </select>
           </div>
         </div>
-        <label htmlFor="benefits_text">{t('مزايا أو ملاحظات (اختياري)')}</label>
+        <label htmlFor="benefits_text">{t('المزايا الإضافية (اختياري)')}</label>
         <textarea {...field('benefits_text')} rows={2} maxLength={1000} />
         <label htmlFor="targets_text">{t('أهداف أول 3 شهور (اختياري)')}</label>
         <textarea {...field('targets_text')} rows={2} maxLength={1000} />

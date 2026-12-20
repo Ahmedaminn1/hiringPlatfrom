@@ -2,7 +2,9 @@ import { expect, test } from '@playwright/test';
 
 test('the company name on a job card opens that company page, with its open jobs', async ({ page }) => {
   await page.goto('/jobs');
-  const link = page.locator('.card-job a.company-link').first();
+  await page.locator('main article h2 a, main article a:has(h2)').first().click();
+  await expect(page).toHaveURL(/\/jobs\/[^/]+$/);
+  const link = page.locator('a[href$="/company"]').first();
   await expect(link).toBeVisible();
   await link.click();
   await expect(page).toHaveURL(/\/jobs\/[^/]+\/company$/);

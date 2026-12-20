@@ -18,21 +18,28 @@ export default async function Deletions({ searchParams }: { searchParams: Promis
   const all = await loadForAdmin('/admin/deletions', getDeletions);
   const open = all?.filter((d) => d.status === 'open' || d.status === 'in_progress') ?? [];
   return (
-    <main>
-      <h1>{t('طلبات مسح البيانات')}</h1>
-      <p className="hint">{t('التنفيذ بيمسح بيانات المرشح وبيسحب طلباته المفتوحة، ومينفعش يترجع. لمشرف أول بس.')}</p>
+    <main className="stitch flex flex-col gap-gutter-lg py-8">
+      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('طلبات مسح البيانات')}</h1>
+      <p className="font-body text-body-md text-light-on-surface-variant">
+        {t('التنفيذ بيمسح بيانات المرشح وبيسحب طلباته المفتوحة، ومينفعش يترجع. لمشرف أول بس.')}
+      </p>
       <Outcome sp={sp} done={t('البيانات اتمسحت.')} />
       {!all ? (
         <p className="error" role="alert">
           {t('مقدرناش نحمّل الطلبات دلوقتي. جرّب تاني.')}
         </p>
       ) : open.length === 0 ? (
-        <p className="hint">{t('مفيش طلبات مستنية.')}</p>
+        <p className="rounded-lg border border-light-outline-variant p-gutter-lg text-light-on-surface-variant">
+          {t('مفيش طلبات مستنية.')}
+        </p>
       ) : (
-        <ul className="plain">
+        <ul className="grid grid-cols-1 gap-gutter-md">
           {open.map((d) => (
-            <li key={d.id} className="job">
-              <h2>
+            <li
+              key={d.id}
+              className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
+            >
+              <h2 className="font-title text-title-lg text-light-on-surface">
                 {t('مرشح')} <span dir="ltr">{d.candidate_id.slice(0, 8)}</span>
               </h2>
               <p>

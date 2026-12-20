@@ -117,10 +117,19 @@ test('OF2 the candidate sees the offer in their profile, and accepting makes the
     (await call('POST', `/me/offers/${'0'.repeat(8)}-0000-4000-8000-${'0'.repeat(12)}/respond`, 'cand', { accept: true })).statusCode,
     404,
   );
+  const asked = await call('POST', `/me/offers/${offerId}/question`, 'cand', { body: 'ممكن نأجل البداية أسبوع؟' }, 'askAboutMyOffer');
+  assert.equal(asked.statusCode, 204, asked.body);
+  assert.equal((await call('POST', `/me/offers/${offerId}/question`, 'cand', { body: 'x' })).statusCode, 400, 'a question needs some text');
+  assert.equal((await call('POST', `/me/offers/${offerId}/question`, 'ownerA', { body: 'سؤال' })).statusCode, 403);
+  const questions = await call('GET', `/employer/offers/${offerId}/questions`, 'ownerA', undefined, 'listOfferQuestions');
+  assert.equal(questions.statusCode, 200, questions.body);
+  assert.equal(questions.json().length, 1);
+  assert.equal((await call('GET', `/employer/offers/${offerId}/questions`, 'ownerB')).statusCode, 404, 'another company sees nothing');
   const ok = await call('POST', `/me/offers/${offerId}/respond`, 'cand', { accept: true }, 'respondToMyOffer');
   assert.equal(ok.statusCode, 200, ok.body);
   assert.equal(ok.json().result, 'accepted');
   assert.equal((await call('POST', `/me/offers/${offerId}/respond`, 'cand', { accept: false })).statusCode, 409);
+  assert.equal((await call('POST', `/me/offers/${offerId}/question`, 'cand', { body: 'سؤال بعد القبول' })).statusCode, 409, 'a closed offer takes no questions');
   const hired = await raw.query<{ status: string }>(`SELECT status FROM app.applications WHERE id = '${APP}'`);
   assert.equal(hired.rows[0]!.status, 'hired');
   const after = await call('GET', '/me/offers', 'cand');

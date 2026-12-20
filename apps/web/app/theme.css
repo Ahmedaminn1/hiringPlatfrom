@@ -1,57 +1,64 @@
 /*
  * Wuzzafny identity, one token layer and the components built on it. Loaded after design.css, so it replaces its look:
- * a calm neutral page, white work surfaces with a hairline border, one petrol brand colour, one copper accent used sparingly.
- * No gradients, no shadows that float, no coloured card edges. Hierarchy comes from type size, weight, spacing and rules.
+ * a light neutral page, white work surfaces with a hairline border, one deep teal-green brand colour with a mint tag colour,
+ * one copper accent used sparingly. No gradients, no shadows that float, no coloured card edges. Hierarchy comes from type size, weight, spacing and rules.
  */
 
 :root:root {
   color-scheme: light;
-  --bg: #f3f2ef;
+  --bg: #f8faf9;
   --surface: #ffffff;
-  --surface-2: #f6f5f2;
-  --ink: #1b2328;
-  --muted: #5b6770;
-  --line: #e1ded8;
-  --field: #b9b5ad;
-  --brand: #0e5f73;
-  --brand-dark: #0a4a5b;
-  --brand-soft: #e6f0f3;
+  --surface-2: #f2f4f4;
+  --ink: #191c1c;
+  --muted: #3f4849;
+  --line: #bfc8c9;
+  --field: #6f7979;
+  --brand: #004549;
+  --brand-dark: #002f31;
+  --brand-soft: #dbe4e5;
+  --mint: #6cf8bb;
+  --on-mint: #00714d;
+  --grad-brand: var(--brand);
+  --grad-cool: var(--brand);
+  --grad-warm: var(--brand);
   --on-brand: #ffffff;
-  --accent: #b8741a;
-  --accent-soft: #f8eddc;
-  --danger: #b3261e;
-  --danger-soft: #fbe9e7;
-  --warn-soft: #f8eddc;
-  --focus: #0e5f73;
+  --accent: #5e330f;
+  --accent-soft: #ffdcc2;
+  --danger: #ba1a1a;
+  --danger-soft: #ffdad6;
+  --warn-soft: #f5e8dc;
+  --focus: #004549;
   --hero-a: var(--surface);
   --hero-b: var(--surface);
   --header-bg: #ffffff;
   --shadow: none;
   --shadow-up: 0 6px 18px rgb(27 35 40 / 0.1);
-  --radius: 8px;
+  --radius: 12px;
 }
 html:root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #14191d;
-  --surface: #1c2227;
-  --surface-2: #232a30;
-  --ink: #e9edf0;
-  --muted: #9aa7b0;
-  --line: #313a41;
-  --field: #4a555d;
-  --brand: #5cc0d8;
-  --brand-dark: #8fd5e6;
-  --brand-soft: #1a3640;
-  --on-brand: #0b2530;
-  --accent: #e0a14d;
-  --accent-soft: #3a2d17;
-  --danger: #ff9a92;
-  --danger-soft: #3a1d1b;
+  --bg: #111414;
+  --surface: #191c1c;
+  --surface-2: #1d2020;
+  --ink: #e1e3e3;
+  --muted: #bfc8c9;
+  --line: #3f4849;
+  --field: #899393;
+  --brand: #8fd2d7;
+  --brand-dark: #b5e6ea;
+  --brand-soft: #0f3f43;
+  --mint: #00a572;
+  --on-mint: #002114;
+  --on-brand: #00363a;
+  --accent: #fbb88a;
+  --accent-soft: #4e2603;
+  --danger: #ffb4ab;
+  --danger-soft: #93000a;
   --warn-soft: #3a2d17;
-  --focus: #8fd5e6;
+  --focus: #b5e6ea;
   --hero-a: var(--surface);
   --hero-b: var(--surface);
-  --header-bg: #1c2227;
+  --header-bg: #191c1c;
   --shadow: none;
   --shadow-up: 0 6px 18px rgb(0 0 0 / 0.5);
 }
@@ -150,9 +157,9 @@ html body main a.button.secondary {
 html body .button.secondary:hover {
   background: var(--brand-soft);
 }
-html body input:not([type='checkbox']):not([type='radio']),
-html body select,
-html body textarea {
+html body input:not([type='checkbox']):not([type='radio']):not(.stitch input),
+html body select:not(.stitch select),
+html body textarea:not(.stitch textarea) {
   border: 1px solid var(--field);
   border-radius: 6px;
   background: var(--surface);
@@ -606,8 +613,8 @@ html body .profile-head-text p {
 html body .status-chip {
   display: inline-block;
   padding: 0.2rem 0.65rem;
-  background: var(--brand-soft);
-  color: var(--brand-dark);
+  background: var(--mint);
+  color: var(--on-mint);
   border-radius: 6px;
   font-size: 0.875rem;
   font-weight: 600;
@@ -988,4 +995,1156 @@ html body .acct.has-photo .acct-dot {
   position: absolute;
   inset-block-start: -4px;
   inset-inline-end: -4px;
+}
+
+/* ---------- profile screen, as in the new design ---------- */
+html body .meter-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-end: 0.75rem;
+}
+html body .meter-head h2 {
+  margin: 0;
+}
+html body .meter-head strong {
+  color: var(--brand);
+  font-size: 1.25rem;
+}
+html body progress {
+  block-size: 0.6rem;
+  margin-block-end: 0.75rem;
+}
+html body .profile-head .avatar.profile-avatar:not(.has-photo) {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+html body .section-head a {
+  font-size: 0.875rem;
+}
+html body .experience-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html body .experience-list > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.1rem 1rem;
+  padding-block: 0.85rem;
+  border-block-end: 1px solid var(--line);
+}
+html body .experience-list > li:last-child {
+  border-block-end: 0;
+}
+html body .experience-list > li > h3 {
+  grid-column: 1;
+  margin: 0;
+}
+html body .experience-list > li > p {
+  grid-column: 1;
+  margin: 0;
+}
+html body .experience-list > li > p.hint {
+  grid-column: 2;
+  grid-row: 1;
+  white-space: nowrap;
+}
+@media (max-width: 40rem) {
+  html body .experience-list > li > p.hint {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+/* ---------- edit profile screen, as in the new design: pill fields and buttons, shaded section menu ---------- */
+html body main.edit-profile .back-link {
+  margin: 0 0 0.25rem;
+}
+html body main.edit-profile .back-link a {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+html body main.edit-profile .panel {
+  border-radius: 20px;
+}
+html body main.edit-profile .panel form.form input:not([type='checkbox']):not([type='file']):not([type='hidden']),
+html body main.edit-profile .panel form.form select {
+  border-radius: 999px;
+  padding-inline: 1.1rem;
+}
+html body main.edit-profile .panel form.form textarea {
+  border-radius: 20px;
+  padding-inline: 1.1rem;
+}
+html body main.edit-profile .panel form.form label:not(.check) {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+html body main.edit-profile .button,
+html body main.edit-profile button.button {
+  border-radius: 999px;
+  padding-inline: 1.4rem;
+}
+html body main.edit-profile .edit-nav {
+  padding: 0.5rem;
+}
+html body main.edit-profile .edit-nav ul.rows a {
+  border-inline-start: 0;
+  border-radius: 999px;
+  padding-inline: 1rem;
+}
+html body main.edit-profile .edit-nav ul.rows a[aria-current='page'] {
+  background: var(--surface-2);
+  color: var(--brand);
+}
+
+/* ---------- company side menu and the job form, as in the new design ---------- */
+html body .side a {
+  border-radius: 10px;
+}
+html body .side a[aria-current='page'],
+html body .side a[aria-current='page']:hover {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+html body .side a[aria-current='page'] .icon {
+  color: var(--on-brand);
+}
+html body main.job-edit .crumb {
+  margin: 0 0 0.25rem;
+}
+html body main.job-edit .crumb a {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+html body main.job-edit > form.form {
+  border-radius: 20px;
+}
+html body main.job-edit form.form input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='hidden']),
+html body main.job-edit form.form select {
+  border-radius: 999px;
+  padding-inline: 1.1rem;
+}
+html body main.job-edit form.form textarea {
+  border-radius: 20px;
+  padding-inline: 1.1rem;
+}
+html body main.job-edit form.form label:not(.check) {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+html body main.job-edit form.form h2.step-title {
+  border-block-end: 1px solid var(--line);
+  font-size: 1.125rem;
+}
+html body main.job-edit form.form button.button {
+  border-radius: 999px;
+  padding-inline: 1.6rem;
+}
+
+/* ---------- job cards and buttons across the site, as in the new design ---------- */
+html body ul.jobs,
+html body ul.latest {
+  gap: 1rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+html body ul.jobs {
+  display: grid;
+}
+html body li.card-job {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+html body li.card-job:last-child {
+  border-block-end: 1px solid var(--line);
+}
+html body li.card-job:hover {
+  border-color: var(--brand);
+  background: var(--surface);
+}
+html body .badge-new {
+  padding: 0.1rem 0.65rem;
+  border-radius: 999px;
+  background: var(--mint);
+  color: var(--on-mint);
+}
+html body .button,
+html body button.button,
+html body .site nav a[href='/login'] {
+  border-radius: 999px;
+}
+html body .hero,
+html body .cta {
+  border-radius: 20px;
+}
+
+/* ---------- job page: facts as tiles; sign-in card, as in the new design ---------- */
+html body .job-page dl.facts-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+}
+html body .job-page dl.facts-list > div {
+  display: grid;
+  align-content: start;
+  gap: 0.2rem;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+html body .job-page dl.facts-list dt {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+html body .job-page dl.facts-list dd {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 700;
+}
+html body .job-page .panel,
+html body .job-page .apply-box {
+  border-radius: 20px;
+}
+html body .job-page .apply-box .share-button:not(.wa),
+html body .job-page .apply-box .save-button {
+  border-radius: 999px;
+}
+html body main.auth form.form,
+html body main.auth > .form {
+  border-radius: 20px;
+}
+html body main.auth form.form input:not([type='checkbox']):not([type='hidden']) {
+  border-radius: 999px;
+  padding-inline: 1.1rem;
+}
+
+/* sign-in: account tabs, the "or" divider and the second way in, as in the new design */
+html body main.auth form.form .pw input:not([type='checkbox']):not([type='hidden']) {
+  padding-inline: 3rem;
+}
+html body main.auth .auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-inline-size: 28rem;
+  margin: 0 auto 1rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+html body main.auth .auth-tabs > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+}
+html body main.auth .auth-tabs > [aria-current='page'] {
+  background: var(--surface);
+  color: var(--brand);
+}
+html body main.auth .auth-or {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-inline-size: 28rem;
+  margin: 1.25rem auto;
+}
+html body main.auth .auth-or::before,
+html body main.auth .auth-or::after {
+  content: '';
+  flex: 1;
+  border-block-start: 1px solid var(--line);
+}
+html body main.auth .auth-alt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-inline-size: 28rem;
+  margin-inline: auto;
+}
+
+/* ---------- fields across the site: pill shaped, as in the new design ---------- */
+html body input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='hidden']):not([type='range']):not(.stitch input),
+html body select:not(.stitch select) {
+  border-radius: 999px;
+  padding-inline: 1.1rem;
+}
+html body .pw input:not([type='checkbox']):not([type='hidden']) {
+  padding-inline: 3rem;
+}
+
+/* ---------- home: the stages of an application ---------- */
+html body .track {
+  margin-block: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+}
+html body .track h2 {
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+}
+html body ol.track-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html body ol.track-steps li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  text-align: center;
+}
+html body ol.track-steps li > span {
+  position: relative;
+  z-index: 1;
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  border-radius: 50%;
+  background: var(--brand);
+  box-shadow: 0 0 0 4px var(--brand-soft);
+}
+html body ol.track-steps li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 50%;
+  inline-size: 100%;
+  border-block-start: 2px solid var(--brand-soft);
+}
+html body .track .hint {
+  margin: 1rem 0 0;
+}
+@media (max-width: 40rem) {
+  html body ol.track-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 0;
+  }
+  html body ol.track-steps li::before {
+    display: none;
+  }
+}
+
+/* ---------- home: the hero and the application stages side by side on wide screens ---------- */
+html body .home-top {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+html body .home-top > .track {
+  margin: 0;
+}
+@media (min-width: 62rem) {
+  html body .home-top {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  html body .home-top ol.track-steps {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+  html body .home-top ol.track-steps li {
+    grid-auto-flow: column;
+    justify-items: start;
+    gap: 0.9rem;
+  }
+  html body .home-top ol.track-steps li:not(:last-child)::before {
+    inset-block-start: 1.1rem;
+    inset-inline-start: 0.5rem;
+    inline-size: 0;
+    block-size: 2.2rem;
+    border-block-start: 0;
+    border-inline-start: 2px solid var(--brand-soft);
+  }
+}
+
+/* ---------- jobs list: card laid out as in the new design ---------- */
+html body .results ul.jobs > li.card-job {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  grid-template-areas:
+    'logo title badge'
+    'logo company badge'
+    'chips chips chips'
+    'salary salary applicants'
+    'posted posted posted';
+  align-items: center;
+  gap: 0.15rem 1rem;
+  padding: 1.25rem 1.5rem;
+}
+html body .results ul.jobs > li.card-job > .avatar,
+html body .results ul.jobs > li.card-job > a,
+html body .results ul.jobs > li.card-job > span:first-child {
+  grid-area: logo;
+}
+html body .results ul.jobs > li.card-job > h2 {
+  grid-area: title;
+  margin: 0;
+}
+html body .results ul.jobs > li.card-job > p.company {
+  grid-area: company;
+  margin: 0;
+}
+html body .results ul.jobs > li.card-job > .badge-new {
+  position: absolute;
+  inset-block-start: 1.75rem;
+  inset-inline-end: 4.6rem;
+  margin: 0;
+}
+html body .results ul.jobs > li.card-job .save-form.corner {
+  inset-block-start: 1.1rem;
+  inset-inline-end: 1.25rem;
+}
+html body .results ul.jobs > li.card-job .save-form.corner .save-button {
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 12px;
+  box-shadow: none;
+}
+html body .results ul.jobs > li.card-job > p.chips {
+  grid-area: chips;
+  margin: 0.75rem 0;
+}
+html body .results ul.jobs > li.card-job > p.salary,
+html body .results ul.jobs > li.card-job > .applicants {
+  margin: 0;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid var(--line);
+}
+html body .results ul.jobs > li.card-job > p.salary {
+  grid-area: salary;
+  font-weight: 700;
+}
+html body .results ul.jobs > li.card-job > p.posted {
+  grid-area: posted;
+  padding-block-start: 0.25rem;
+  border-block-start: 0;
+}
+html body .results ul.jobs > li.card-job > :last-child:not(p) {
+  position: absolute;
+  inset-block-start: 1.1rem;
+  inset-inline-end: 1.25rem;
+}
+html body .results ul.jobs > li.card-job > p.applicants {
+  grid-area: applicants;
+  justify-self: stretch;
+  color: var(--brand);
+  font-weight: 600;
+  text-align: end;
+}
+html body .results ul.jobs > li.card-job > h2,
+html body .results ul.jobs > li.card-job > p.company {
+  justify-self: start;
+  text-align: start;
+}
+html body .results ul.jobs > li.card-job > p.chips {
+  justify-content: flex-start;
+}
+
+/* ---------- job page: reviewed chip, application state row, similar jobs in two columns ---------- */
+html body .job-page .job-head h1 .status-chip {
+  vertical-align: middle;
+  background: var(--mint);
+  color: var(--on-mint);
+  font-size: 0.8125rem;
+}
+html body .apply-box .apply-state {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: var(--surface-2);
+  font-size: 0.875rem;
+}
+html body .apply-box .apply-state strong {
+  color: var(--brand);
+}
+@media (min-width: 40rem) {
+  html body .job-page #similar + ul.jobs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- company sign-up: flat icon tiles, no lift on hover ---------- */
+html body .join-benefits li:nth-child(n) .join-icon,
+html body .join-steps li:nth-child(n) .step {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+html body .join-steps li:nth-child(n) .step {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.2rem;
+  block-size: 2.2rem;
+  border-radius: 50%;
+  font-weight: 700;
+}
+html body .join-steps li:hover,
+html body .join-benefits li:hover {
+  transform: none;
+  box-shadow: none;
+}
+html body .join-steps li,
+html body .join-benefits li {
+  border-radius: 16px;
+}
+
+/* ---------- header: company sign-up button next to the sign-in button, as in the design ---------- */
+html body .site nav a.header-company {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 40px;
+  padding: 0 1rem;
+  border: 1px solid var(--field);
+  border-radius: 999px;
+  color: var(--brand);
+  font-weight: 600;
+  text-decoration: none;
+}
+html body .site nav a.header-company:hover {
+  background: var(--surface-2);
+}
+@media (max-width: 52rem) {
+  html body .site nav a.header-company {
+    display: none;
+  }
+}
+html body .theme-toggle svg {
+  inline-size: 22px;
+  block-size: 22px;
+}
+
+/* ---------- home hero, rebuilt on the design: copy and search on one side, application stages on the other ---------- */
+html body .sh {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  padding-block: 2.5rem 1rem;
+}
+@media (min-width: 62rem) {
+  html body .sh {
+    grid-template-columns: 7fr 5fr;
+    gap: 3rem;
+    padding-block: 3.5rem 1.5rem;
+  }
+}
+html body .sh-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-inline-size: 0;
+}
+html body .sh-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+html body .sh-chip svg {
+  color: var(--on-mint);
+}
+html body .sh h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4.2vw, 2.75rem);
+  line-height: 1.27;
+  font-weight: 700;
+  text-wrap: balance;
+}
+html body .sh-lead {
+  margin: 0;
+  max-inline-size: 38rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+html body .sh-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgb(25 28 28 / 8%);
+}
+html body .sh-q,
+html body .sh-city {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-inline: 0.75rem;
+  color: var(--muted);
+}
+html body .sh-q {
+  flex: 1 1 14rem;
+}
+html body .sh-city {
+  border-inline-start: 1px solid var(--line);
+}
+html body .sh-search input,
+html body .sh-search select {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  min-block-size: 44px;
+  padding-inline: 0;
+  color: var(--ink);
+  font: inherit;
+  inline-size: 100%;
+  outline: none;
+}
+html body .sh-search select {
+  inline-size: auto;
+  font-weight: 600;
+}
+html body .sh-go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: 46px;
+  padding-inline: 1.6rem;
+  border: 0;
+  border-radius: 12px;
+  background: var(--brand);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+html body .sh-go:hover {
+  background: var(--brand-dark);
+}
+html body .sh-popular {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+html body .sh-popular a {
+  padding: 0.3rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  text-decoration: none;
+}
+html body .sh-popular a:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+html body .sh-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+html body .sh-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+html body .sh-trust li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+html body .sh-trust li::before {
+  content: none;
+}
+html body .sh-trust svg {
+  color: var(--on-mint);
+}
+html body .sh-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--brand);
+  font-weight: 600;
+  text-decoration: none;
+}
+html body .sh-all:hover {
+  text-decoration: underline;
+}
+html body .sh-track {
+  position: relative;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: 0 4px 12px rgb(25 28 28 / 8%);
+}
+html body .sh-track h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.1rem;
+}
+html body .sh-track ol {
+  display: flex;
+  align-items: flex-start;
+  margin: 0 0 1.25rem;
+  padding: 1rem 0.5rem;
+  border-radius: 16px;
+  background: var(--surface-2);
+  list-style: none;
+}
+html body .sh-track li {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+html body .sh-track li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 14px;
+  inset-inline-start: calc(50% + 20px);
+  inline-size: calc(100% - 40px);
+  block-size: 4px;
+  border-radius: 4px;
+  background: var(--line);
+}
+html body .sh-track li.is-done::after {
+  background: var(--on-mint);
+}
+html body .sh-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 30px;
+  block-size: 30px;
+  border-radius: 50%;
+  background: #e1e3e3;
+  color: var(--muted);
+}
+html body .sh-track li.is-done .sh-dot {
+  background: var(--on-mint);
+  color: #fff;
+}
+html body .sh-track li.is-now .sh-dot {
+  background: var(--brand);
+  color: #fff;
+}
+html body .sh-step {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+html body .sh-track li.is-now .sh-step {
+  color: var(--brand);
+}
+html body .sh-track .hint {
+  margin: 0 0 0.75rem;
+}
+html body .sh-company {
+  margin: 0;
+  font-weight: 600;
+}
+html body .sh-company a {
+  color: var(--brand);
+  text-decoration: none;
+}
+html body .sh-search .sh-q input,
+html body .sh-search .sh-city select {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding-inline: 0;
+}
+html body header.site nav a.header-company {
+  border-radius: 999px;
+  border: 1px solid var(--field);
+}
+html body .sh-search .sh-q input,
+html body .sh-search .sh-city select {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding-inline: 0 !important;
+}
+html body .site nav a.header-company:not(.brand):not([href='/login']) {
+  border: 1px solid var(--field);
+  border-radius: 999px;
+}
+html body .site nav a.header-company {
+  border-radius: 999px !important;
+}
+html body .sh-q {
+  flex: 1 1 8rem;
+}
+html body .sh-search {
+  flex-wrap: nowrap;
+}
+
+/* ---------- jobs list: title row with the count, search with icons, filters as ticked rows ---------- */
+html body .jl-head {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-block-end: 1.5rem;
+}
+html body .jl-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+html body .jl-title h1 {
+  margin: 0;
+  font-size: 1.75rem;
+}
+html body .jl-title .hint {
+  margin: 0.25rem 0 0;
+}
+html body .jl-count {
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: var(--mint);
+  color: var(--on-mint);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+html body .browse-filters .filter-group > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+html body .browse-filters .filter-group > div a {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.15rem 0;
+  border: 0;
+  background: none;
+  border-radius: 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+html body .browse-filters .filter-group > div a::before {
+  content: '';
+  flex: none;
+  inline-size: 18px;
+  block-size: 18px;
+  border: 1.5px solid var(--field);
+  border-radius: 4px;
+  background: var(--surface);
+}
+html body .browse-filters .filter-group > div a[aria-current='true']::before {
+  border-color: var(--brand);
+  background: var(--brand)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E")
+    center / 14px no-repeat;
+}
+
+/* ---------- home side: tracking card with two tiles under it ---------- */
+html body .sh-side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+html body .sh-shape {
+  position: absolute;
+  inset-block-start: -1.5rem;
+  inset-inline-start: -1.5rem;
+  inline-size: 9rem;
+  block-size: 9rem;
+  border-radius: 50%;
+  background: var(--mint);
+  opacity: 0.35;
+  z-index: 0;
+}
+html body .sh-side > *:not(.sh-shape) {
+  position: relative;
+  z-index: 1;
+}
+html body .sh-track header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block-end: 1.1rem;
+}
+html body .sh-track header h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+html body .sh-track header p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+html body .sh-track header > div {
+  flex: 1;
+  min-inline-size: 0;
+}
+html body .sh-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 10px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+html body .sh-seen {
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  background: var(--mint);
+  color: var(--on-mint);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+html body .sh-tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+html body .sh-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-block-size: 9.5rem;
+  padding: 1.1rem;
+  border-radius: 16px;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+html body .sh-tile-pay {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+html body .sh-tile-ok {
+  background: var(--brand);
+  color: #fff;
+}
+html body .sh-tile-ok svg {
+  color: var(--mint);
+}
+html body .sh-tile-ok strong {
+  font-size: 1.9rem;
+  line-height: 1;
+}
+html body .sh-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  block-size: 3rem;
+}
+html body .sh-bars i {
+  flex: 1;
+  border-radius: 4px;
+  background: var(--brand-soft);
+}
+html body .sh-bars i:nth-child(1) {
+  block-size: 100%;
+  background: var(--on-mint);
+}
+html body .sh-bars i:nth-child(2) {
+  block-size: 80%;
+  background: var(--brand);
+}
+html body .sh-bars i:nth-child(3) {
+  block-size: 50%;
+}
+html body .sh-bars i:nth-child(4) {
+  block-size: 35%;
+}
+html body .sh-tile-pay svg {
+  color: var(--on-mint);
+}
+
+html body .sh-bars i {
+  background: var(--brand-soft);
+}
+
+/* ---------- home: category tiles, salary bars, employer block ---------- */
+html body .cat-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 1rem;
+  margin-block: 2rem 1rem;
+}
+html body .cat-tiles a {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+html body .cat-tiles a:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+html body .cat-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 10px;
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+html body .cat-tiles a.is-intern .cat-ico {
+  background: var(--mint);
+  color: var(--on-mint);
+}
+html body .mk-bar span {
+  display: block;
+  inline-size: 9rem;
+  block-size: 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+html body .mk-bar i {
+  display: block;
+  block-size: 100%;
+  border-radius: 999px;
+  background: var(--brand);
+}
+html body .market-scroll {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow-x: auto;
+}
+html body .cta-eyebrow {
+  display: block;
+  margin-block-end: 0.5rem;
+  color: var(--mint);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+html body .cta .button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+html body ul.latest li.card-job {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  grid-template-areas:
+    'logo title title'
+    'logo company company'
+    'chips chips chips'
+    'salary salary applicants';
+  gap: 0.15rem 1rem;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+}
+html body ul.latest li.card-job > :first-child {
+  grid-area: logo;
+}
+html body ul.latest li.card-job > h3 {
+  grid-area: title;
+  margin: 0;
+}
+html body ul.latest li.card-job > p.company {
+  grid-area: company;
+  margin: 0;
+}
+html body ul.latest li.card-job > p.chips {
+  grid-area: chips;
+  margin: 0.75rem 0;
+}
+html body ul.latest li.card-job > p.salary,
+html body ul.latest li.card-job > .applicants {
+  margin: 0;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid var(--line);
+}
+html body ul.latest li.card-job > p.salary {
+  grid-area: salary;
+  font-weight: 700;
+}
+html body ul.latest li.card-job > .applicants {
+  grid-area: applicants;
+  text-align: end;
+  color: var(--brand);
+  font-weight: 600;
+}
+html body section.cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 2rem;
+  text-align: start;
+}
+html body section.cta > .cta-eyebrow,
+html body section.cta > h2,
+html body section.cta > p {
+  flex: 1 1 100%;
+  max-inline-size: 38rem;
+  margin-block: 0;
+}
+html body section.cta > .button {
+  margin-inline-start: auto;
+}
+
+html body ul.latest li.card-job > p.salary {
+  white-space: normal;
+}
+html body ul.latest li.card-job > .applicants {
+  margin-inline-start: -1rem;
+  padding-inline-start: 1rem;
 }

@@ -54,8 +54,8 @@ export default async function Apply({ params }: { params: Promise<{ slug: string
 
   if (gone || failed || !form) {
     return (
-      <main>
-        <h1>{t('التقديم')}</h1>
+      <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
+        <h1 className="font-headline text-headline-lg text-light-on-surface">{t('التقديم')}</h1>
         <section className="state" role={failed ? 'alert' : undefined} aria-live="polite">
           <p>{gone ? t('الوظيفة دي مش متاحة للتقديم دلوقتي.') : t('مقدرناش نحمّل صفحة التقديم دلوقتي. جرّب تاني.')}</p>
           <Link className="button" href={gone ? '/jobs' : here}>
@@ -68,12 +68,12 @@ export default async function Apply({ params }: { params: Promise<{ slug: string
 
   if (needsCv) {
     return (
-      <main>
-        <p className="crumb">
+      <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
+        <p>
           <Link href={`/jobs/${encodeURIComponent(slug)}`}>{t('← الوظيفة')}</Link>
         </p>
-        <h1>{t('قبل ما تقدّم: ارفع سيرتك الذاتية')}</h1>
-        <p className="notice" role="status">
+        <h1 className="font-headline text-headline-lg text-light-on-surface">{t('قبل ما تقدّم: ارفع سيرتك الذاتية')}</h1>
+        <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('عشان تقدّم على «{title}» لازم يكون عندك سيرة ذاتية (CV) مرفوعة. بعد الرفع هترجع لصفحة التقديم على طول.', { title })}
         </p>
         <CvBox has={false} next={here} />
@@ -83,8 +83,8 @@ export default async function Apply({ params }: { params: Promise<{ slug: string
 
   if (form.already_applied) {
     return (
-      <main>
-        <h1>{title}</h1>
+      <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
+        <h1 className="font-headline text-headline-lg text-light-on-surface">{title}</h1>
         <section className="state" aria-live="polite">
           <p>{t('إنت قدّمت على الوظيفة دي قبل كده.')}</p>
           <Link className="button" href="/me/applications">
@@ -98,8 +98,8 @@ export default async function Apply({ params }: { params: Promise<{ slug: string
   if (form.quota.used >= form.quota.weekly_limit) {
     const resets = dateLabel(form.quota.resets_at, loc);
     return (
-      <main>
-        <h1>{title}</h1>
+      <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
+        <h1 className="font-headline text-headline-lg text-light-on-surface">{title}</h1>
         <section className="state" aria-live="polite">
           <p>
             {t('خلّصت حصتك الأسبوعية ({n} طلبات).', { n: numberLabel(form.quota.weekly_limit, loc) })}
@@ -114,11 +114,11 @@ export default async function Apply({ params }: { params: Promise<{ slug: string
   }
 
   return (
-    <main>
-      <p className="crumb">
+    <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
+      <p>
         <Link href={`/jobs/${encodeURIComponent(slug)}`}>{t('← الوظيفة')}</Link>
       </p>
-      <h1>{t('التقديم على: {title}', { title })}</h1>
+      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('التقديم على: {title}', { title })}</h1>
       <ApplyFormView slug={slug} form={form} idempotencyKey={crypto.randomUUID()} />
     </main>
   );

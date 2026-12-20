@@ -35,7 +35,16 @@ const jobAlerts = {};
 const savedJobs = {}; // phone -> [job id], newest first
 const JOBS = {
   'synthetic-1': job(1, {
-    company_contact: { phone: '+20 100 123 4567', email: 'hr@example.test', address: 'المعادي، القاهرة', lat: null, lng: null },
+    company_contact: {
+      phone: '+20 100 123 4567',
+      email: 'hr@example.test',
+      address: 'المعادي، القاهرة',
+      lat: null,
+      lng: null,
+      about: 'شركة تجريبية للاختبارات.',
+      city: 'القاهرة',
+      benefits: ['تأمين صحي'],
+    },
     title: 'مندوب مبيعات تجريبي',
     salary: { min: 8000, max: 10000, basis: 'net' },
     typical_response_days: 3,
@@ -304,6 +313,7 @@ const myAppealList = {};
 const profiles = {};
 const settingsOf = {};
 const offersOf = {};
+const questionsOf = {};
 const internshipsOf = {};
 const myDocuments = {};
 // Candidate accounts: a phone has one unless it contains 98000 (the sign-up test) until it makes one.
@@ -702,6 +712,8 @@ createServer(async (req, res) => {
       }
       return res.end(JSON.stringify(offersOf[key] ? [offersOf[key]] : []));
     }
+    const qList = /^\/v1\/employer\/offers\/([^/]+)\/questions$/.exec(path);
+    if (qList) return res.end(JSON.stringify(questionsOf[qList[1]] ?? []));
     const act = /^\/v1\/employer\/offers\/([^/]+)(\/send|\/withdraw)?$/.exec(path);
     const offer = Object.values(offersOf).find((o) => o.id === act?.[1]);
     if (!offer) return problem(res, 404, 'offer_not_found', 'مش موجود.');
@@ -825,7 +837,7 @@ createServer(async (req, res) => {
     } else Object.assign(item, { answered: true, open: false });
     return res.end(JSON.stringify(item));
   }
-  const myOffer = /^\/v1\/me\/offers(?:\/([^/]+)\/respond)?$/.exec(path);
+  const myOffer = /^\/v1\/me\/offers(?:\/([^/]+)\/(respond|question))?$/.exec(path);
   if (myOffer) {
     const phone = /^Bearer at-(\+\d+)$/.exec(req.headers.authorization ?? '')?.[1];
     if (!phone) return problem(res, 401, 'unauthorized', 'سجّل دخول الأول.');
@@ -835,6 +847,15 @@ createServer(async (req, res) => {
     if (!o) return problem(res, 404, 'offer_not_found', 'مش موجود.');
     if (o.status !== 'sent') return problem(res, 409, 'offer_already_closed', 'العرض اتقفل قبل كده.');
     const b = await readBody(req);
+    if (myOffer[2] === 'question') {
+      (questionsOf[o.id] ??= []).push({
+        id: `92000000-0000-4000-8000-${String(Date.now()).padStart(12, '0')}`,
+        body: b.body,
+        created_at: new Date().toISOString(),
+      });
+      res.statusCode = 204;
+      return res.end();
+    }
     o.status = b.accept ? 'accepted' : 'declined';
     return res.end(JSON.stringify({ result: o.status }));
   }
@@ -1465,12 +1486,21 @@ createServer(async (req, res) => {
       if (req.method === 'PUT') {
         const b = await readBody(req);
         if (b.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(b.email)) return problem(res, 400, 'validation_error', 'الإيميل مش مظبوط.');
-        st.contact = { phone: b.phone || null, email: b.email || null, address: b.address || null, lat: b.lat ?? null, lng: b.lng ?? null };
+        st.contact = {
+          phone: b.phone || null,
+          email: b.email || null,
+          address: b.address || null,
+          lat: b.lat ?? null,
+          lng: b.lng ?? null,
+          about: b.about || null,
+          city: b.city || null,
+          benefits: b.benefits ?? [],
+        };
         return res.end('{"saved":true}');
       }
       return res.end(
         JSON.stringify({
-          ...(st.contact ?? { phone: null, email: null, address: null, lat: null, lng: null }),
+          ...(st.contact ?? { phone: null, email: null, address: null, lat: null, lng: null, about: null, city: null, benefits: [] }),
           can_edit: who !== 'recruiter',
         }),
       );

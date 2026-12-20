@@ -14,11 +14,11 @@ export default async function ApplyInternship({ params }: { params: Promise<{ id
   const { id } = await params;
   await requireAccessToken(`/internships/${encodeURIComponent(id)}/apply`);
   return (
-    <main className="card-page">
-      <p className="crumb">
+    <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
+      <p>
         <Link href="/internships">{t('← التدريب المدفوع')}</Link>
       </p>
-      <h1>{t('قدّم على التدريب')}</h1>
+      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('قدّم على التدريب')}</h1>
       <p>{t('مش محتاج خبرة سابقة. الفرز بمهمة الدخول.')}</p>
       <ApplyForm id={id} />
     </main>

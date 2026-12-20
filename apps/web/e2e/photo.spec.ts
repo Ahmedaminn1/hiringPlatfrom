@@ -25,13 +25,13 @@ test('a candidate adds a profile photo, sees it in the header, and removes it', 
   await expect(page.getByRole('status').filter({ hasText: 'الصورة اتحفظت' })).toBeVisible();
 
   await page.goto('/me/profile');
-  await expect(page.locator('img.profile-avatar')).toHaveAttribute('src', '/me/photo/file');
+  await expect(page.locator('#basic-details img')).toHaveAttribute('src', '/me/photo/file');
 
   await page.goto('/me/profile/edit?tab=general');
   await page.getByRole('button', { name: 'امسح الصورة' }).click();
   await expect(page.getByRole('button', { name: 'امسح الصورة' })).toHaveCount(0);
   await page.goto('/me/profile');
-  await expect(page.locator('img.profile-avatar')).toHaveCount(0);
+  await expect(page.locator('#basic-details img')).toHaveCount(0);
 });
 
 test('with a photo, the header account button is the round photo and still opens the menu', async ({ page }) => {
@@ -41,7 +41,7 @@ test('with a photo, the header account button is the round photo and still opens
   await page.getByRole('button', { name: 'احفظ الصورة' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'الصورة اتحفظت' })).toBeVisible();
   await page.goto('/me/profile');
-  const summary = page.locator('header.site .acct > summary');
+  const summary = page.locator('header .acct > summary');
   await expect(summary.locator('img.acct-photo')).toBeVisible();
   await summary.click();
   await expect(page.getByRole('link', { name: 'عروض الشغل' })).toBeVisible();

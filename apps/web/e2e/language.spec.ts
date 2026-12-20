@@ -13,11 +13,11 @@ test('the language switch turns the page English (left to right) and back to Ara
 
   // The choice is remembered on the next page.
   await page.getByRole('link', { name: 'Jobs', exact: true }).first().click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Jobs');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Open jobs');
 
   await page.getByRole('button', { name: 'التبديل إلى العربية' }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('الوظايف');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('الوظايف المتاحة');
 });
 
 test('an unknown language cookie falls back to Arabic', async ({ page, context }) => {
