@@ -35,7 +35,16 @@ const jobAlerts = {};
 const savedJobs = {}; // phone -> [job id], newest first
 const JOBS = {
   'synthetic-1': job(1, {
-    company_contact: { phone: '+20 100 123 4567', email: 'hr@example.test', address: 'المعادي، القاهرة', lat: null, lng: null, about: 'شركة تجريبية للاختبارات.', city: 'القاهرة', benefits: ['تأمين صحي'] },
+    company_contact: {
+      phone: '+20 100 123 4567',
+      email: 'hr@example.test',
+      address: 'المعادي، القاهرة',
+      lat: null,
+      lng: null,
+      about: 'شركة تجريبية للاختبارات.',
+      city: 'القاهرة',
+      benefits: ['تأمين صحي'],
+    },
     title: 'مندوب مبيعات تجريبي',
     salary: { min: 8000, max: 10000, basis: 'net' },
     typical_response_days: 3,
