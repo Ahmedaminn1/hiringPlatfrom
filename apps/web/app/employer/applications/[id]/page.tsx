@@ -25,6 +25,7 @@ import { ContactBox } from '../../contact-box';
 import { addToPoolAction } from '../../talent-pool/actions';
 import { decisionAction, interviewAction, moveAction, proposeInterviewAction } from '../../actions';
 import { getLangAndT } from '../../../../lib/i18n/server';
+import { ProfileFacts } from './profile-facts';
 
 export const dynamic = 'force-dynamic';
 export async function generateMetadata() {
@@ -62,7 +63,7 @@ export default async function EmployerApplication({
   const problem = problemKey ? t(problemKey) : undefined;
 
   return (
-    <main className="stitch flex flex-col gap-gutter-lg py-8">
+    <main className="stitch flex flex-col gap-gutter-lg py-8 w-full max-w-6xl mx-auto">
       <p>
         <Link href="/employer">{t('← كل الوظايف')}</Link>
       </p>
@@ -365,6 +366,11 @@ export default async function EmployerApplication({
           ) : null}
         </div>
         <div className="split-main">
+          <section aria-label={t('ملف المتقدم')} className="flex flex-col gap-gutter-md">
+            <h2 className="font-title text-title-lg text-light-on-surface">{t('ملف المتقدم')}</h2>
+            <p className="font-body text-body-md text-light-on-surface-variant">{t('ده اللي المتقدم كاتبه في ملفه. هو اللي بيعدّله.')}</p>
+            <ProfileFacts facts={a.facts} />
+          </section>
           <section aria-label={t('الشروط')}>
             <h2 className="font-title text-title-lg text-light-on-surface">{t('الشروط')}</h2>
             <p className="font-body text-body-md text-light-on-surface-variant">

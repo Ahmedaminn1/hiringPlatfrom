@@ -134,6 +134,10 @@ test.describe('E6-E7 application page', () => {
     await expect(page.getByText('خبرة سنتين في المبيعات')).toBeVisible();
     await expect(page.getByText('عندك رخصة قيادة؟')).toBeVisible();
     await expect(page.getByRole('region', { name: 'السجل' })).toContainText('المتقدم');
+    const profile = page.getByRole('region', { name: 'ملف المتقدم' });
+    await expect(profile).toContainText('مندوب مبيعات');
+    await expect(profile).toContainText('تفاوض');
+    await expect(profile).toContainText('جامعة القاهرة');
   });
   test('E7 move to shortlist', async ({ page }, info) => {
     await signIn(page);

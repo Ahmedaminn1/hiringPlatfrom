@@ -158,6 +158,16 @@ export const EN: Record<string, string> = {
   'اكتب رقم موبايلك مرة واحدة، هنبعتلك كود، وبعدها تعمل حسابك بالإيميل والباسورد.':
     'Enter your mobile number once, we will send you a code, then you create your account with an email and a password.',
   'عندك حساب؟': 'Already have an account?',
+  'أوافق صراحةً إن سيرتي الذاتية (CV) وبيانات ملفي من خبرة ومهارات وتعليم تتشاف للشركة دي':
+    'I explicitly agree that my CV and my profile details (experience, skills, education) are seen by this company',
+  'لازم توافق صراحةً إن الشركة تشوف سيرتك الذاتية وبيانات ملفك عشان تقدّم.':
+    'You must explicitly agree that the company sees your CV and profile details to apply.',
+  'ملف المتقدم': 'Applicant profile',
+  'ده اللي المتقدم كاتبه في ملفه. هو اللي بيعدّله.': 'This is what the applicant wrote in their profile. They are the ones who edit it.',
+  'المتقدم لسه ما كتبش حاجة في ملفه.': 'The applicant has not written anything in their profile yet.',
+  الخبرات: 'Experience',
+  الآن: 'Now',
+  'معلومات تانية': 'Other details',
   'تفاصيل التدريب — وظفني': 'Internship details — Wuzzafny',
   'مقدرناش نحمّل التدريب دلوقتي. جرّب تاني.': 'We could not load this internship right now. Try again.',
   بيبدأ: 'Starts',

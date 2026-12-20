@@ -27,6 +27,8 @@ export async function submitApplication(_prev: ApplyState, form: FormData): Prom
   if (!token) redirect(`/session/refresh?next=${encodeURIComponent(back)}`);
   if (!KEY.test(key) || !jobId) return { error: t('الصفحة قديمة. حدّثها وحاول تاني.') };
   if (form.get('consent') !== 'on') return { error: t('لازم توافق على معالجة بياناتك عشان تقدّم.'), fieldIds: ['consent'] };
+  if (form.get('cv_consent') !== 'on')
+    return { error: t('لازم توافق صراحةً إن الشركة تشوف سيرتك الذاتية وبيانات ملفك عشان تقدّم.'), fieldIds: ['cv_consent'] };
   if (!textVersion || !policyVersion) return { error: t('الصفحة قديمة. حدّثها وحاول تاني.') };
 
   let outcome: 'created' | { error: string; fieldIds?: string[] };
