@@ -2099,4 +2099,5 @@ export const EN: Record<string, string> = {
   أساسية: 'Basic',
   نمو: 'Growth',
   برو: 'Pro',
+  احتراف: 'Pro',
 };
