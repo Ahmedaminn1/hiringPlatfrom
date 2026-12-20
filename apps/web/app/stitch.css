@@ -9766,3 +9766,23 @@ html body main details > summary.button:not(.secondary) {
   background-color: #004549;
   color: #fff;
 }
+
+/* The three company actions sit on one line with the same height. */
+html body .stitch .admin-actions {
+  align-items: center;
+}
+html body .stitch .admin-actions > *,
+html body .stitch .admin-actions form {
+  margin: 0;
+}
+html body .stitch .admin-actions .button,
+html body .stitch .admin-actions details > summary.button {
+  min-block-size: 38px !important;
+  min-inline-size: 0 !important;
+  padding-inline: 14px !important;
+  padding-block: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.2;
+  white-space: nowrap;
+}
