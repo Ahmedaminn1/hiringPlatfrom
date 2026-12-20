@@ -8646,3 +8646,18 @@ html body main.stitch input:not([type='checkbox']):not([type='radio']):not([type
 html body main.stitch select {
   min-block-size: 2.75rem;
 }
+
+/* A checkbox and its text sit on one line, in any form. */
+html body main.stitch label:has(> input[type='checkbox']) {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* A status label is a small chip, not a bar across the card. */
+html body main.stitch p.status {
+  inline-size: fit-content;
+  justify-self: start;
+  align-self: flex-start;
+  padding-inline: 0.875rem;
+}

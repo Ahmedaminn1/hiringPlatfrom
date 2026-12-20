@@ -52,8 +52,8 @@ export default async function Team() {
                   </span>
                   <div className="flex flex-col gap-1 flex-1 min-w-[12rem]">
                     <h3 className="font-title text-title-md text-light-on-surface">{m.name}</h3>
-                    <p className="font-body text-body-md text-light-on-surface-variant" dir="ltr">
-                      {m.email}
+                    <p className="font-body text-body-md text-light-on-surface-variant">
+                      <span dir="ltr">{m.email}</span>
                     </p>
                   </div>
                   <span className="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">
