@@ -46,9 +46,10 @@ test.describe('E1 sign-in', () => {
     expect(c.find((x) => x.name === 'hp_at')).toBeUndefined();
     expect(await page.evaluate(() => document.cookie)).not.toMatch(/hp_staff/);
   });
-  test('E1 only a path under /employer is followed after sign-in', async ({ page }) => {
+  test('E1 only a path under /employer is followed after sign-in', async ({ page, context }) => {
     await signIn(page, undefined, undefined, '//evil.example/x');
     await expect(page).toHaveURL(/\/employer$/);
+    await context.clearCookies(); // a signed-in visitor is sent past the sign-in page
     await signIn(page, undefined, undefined, '/me/applications');
     await expect(page).toHaveURL(/\/employer$/);
   });

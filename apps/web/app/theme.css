@@ -2244,3 +2244,14 @@ html body .side-exit .button.logout .icon {
 html body .shell[data-collapsed='true'] .side-exit .button.logout span {
   display: none;
 }
+
+/* Phones: a search box with a button fits the card instead of running off the screen. */
+@media (max-width: 39.99rem) {
+  html body .stitch form[role='search'] {
+    inline-size: 100%;
+  }
+  html body .stitch form[role='search'] input[type='search'] {
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+}
