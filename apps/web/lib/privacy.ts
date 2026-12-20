@@ -23,5 +23,15 @@ export const createAppeal = (body: { kind: string; application_id: string; body:
   call<Appeal>('/v1/me/appeals', { method: 'POST', token, body });
 export const reportJob = (jobId: string, body: { reason_code: string; body?: string }, token: string) =>
   call<unknown>(`/v1/public/jobs/${encodeURIComponent(jobId)}/reports`, { method: 'POST', token, body });
-export const sendCompanyLead = (body: { company_name: string; contact_name: string; phone: string; email?: string; need: string }) =>
-  call<unknown>('/v1/public/company-leads', { method: 'POST', body });
+export const sendCompanyLead = (body: {
+  company_name: string;
+  contact_name: string;
+  phone: string;
+  email?: string;
+  need: string;
+  industry?: string;
+  city?: string;
+  founded_year?: number;
+  website?: string;
+  about?: string;
+}) => call<unknown>('/v1/public/company-leads', { method: 'POST', body });

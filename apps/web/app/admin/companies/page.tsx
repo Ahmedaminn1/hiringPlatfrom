@@ -59,6 +59,17 @@ export default async function AdminCompanies({ searchParams }: { searchParams: P
               </p>
               {l.email ? <p dir="ltr">{l.email}</p> : null}
               <p>{l.need}</p>
+              {l.industry || l.city || l.founded_year ? (
+                <p className="font-body text-body-md text-light-on-surface-variant">
+                  {[l.industry, l.city, l.founded_year ? t('بدأت {y}', { y: String(l.founded_year) }) : null].filter(Boolean).join(' • ')}
+                </p>
+              ) : null}
+              {l.website ? (
+                <p dir="ltr" className="font-body text-body-md">
+                  {l.website}
+                </p>
+              ) : null}
+              {l.about ? <p className="font-body text-body-md text-light-on-surface-variant">{l.about}</p> : null}
               <p className="font-body text-body-md text-light-on-surface-variant">{dateLabel(l.created_at, loc)}</p>
               <Link className="button secondary" href={`${HERE}?lead=${encodeURIComponent(l.id)}`}>
                 {t('املا النموذج من الطلب ده')}

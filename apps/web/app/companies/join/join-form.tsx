@@ -24,6 +24,16 @@ export function JoinForm() {
       <input id="phone" name="phone" type="tel" dir="ltr" required autoComplete="tel-national" />
       <label htmlFor="email">{t('الإيميل (اختياري)')}</label>
       <input id="email" name="email" type="email" dir="ltr" autoComplete="email" />
+      <label htmlFor="industry">{t('مجال الشركة (اختياري)')}</label>
+      <input id="industry" name="industry" type="text" maxLength={120} placeholder={t('مثال: تجارة، مصانع، خدمات')} />
+      <label htmlFor="city">{t('المدينة (اختياري)')}</label>
+      <input id="city" name="city" type="text" maxLength={60} autoComplete="address-level2" />
+      <label htmlFor="founded_year">{t('الشركة بدأت سنة كام؟ (اختياري)')}</label>
+      <input id="founded_year" name="founded_year" type="number" inputMode="numeric" min={1900} max={2100} dir="ltr" placeholder="2015" />
+      <label htmlFor="website">{t('موقع الشركة أو صفحتها (اختياري)')}</label>
+      <input id="website" name="website" type="text" dir="ltr" maxLength={200} autoComplete="url" />
+      <label htmlFor="about">{t('نبذة عن الشركة (اختياري)')}</label>
+      <textarea id="about" name="about" rows={4} maxLength={1500} />
       <label htmlFor="need">{t('محتاجين إيه؟')}</label>
       <textarea id="need" name="need" rows={4} maxLength={2000} required />
       {state.error ? (

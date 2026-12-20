@@ -62,6 +62,12 @@ test('E58 a company with no account leaves its details', async ({ page }) => {
   await expect(page.locator('p.error')).toContainText('رقم موبايل');
   await expect(page.getByLabel('اسم الشركة')).toHaveValue('مصنع تجريبي');
   await page.getByLabel('رقم الموبايل').fill('01012345678');
+  await page.getByLabel('الشركة بدأت سنة كام؟ (اختياري)').fill('1850');
+  await page.getByRole('button', { name: 'ابعت الطلب' }).click();
+  await expect(page.locator('p.error')).toContainText('سنة تأسيس');
+  await page.getByLabel('الشركة بدأت سنة كام؟ (اختياري)').fill('2015');
+  await page.getByLabel('مجال الشركة (اختياري)').fill('مصانع');
+  await page.getByLabel('نبذة عن الشركة (اختياري)').fill('بنصنّع قطع غيار من سنة 2015.');
   await page.getByRole('button', { name: 'ابعت الطلب' }).click();
   await expect(page.getByRole('status')).toContainText('طلبكم وصل');
 });

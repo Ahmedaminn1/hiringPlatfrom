@@ -162,6 +162,11 @@ paths:
                 phone: { type: string }
                 email: { type: string, format: email }
                 need: { type: string, description: الوظايف المطلوبة }
+                industry: { type: string, maxLength: 120 }
+                city: { type: string, maxLength: 60 }
+                founded_year: { type: integer, minimum: 1900, maximum: 2100 }
+                website: { type: string, maxLength: 200 }
+                about: { type: string, maxLength: 1500 }
       responses:
         '202': { description: اتستلم — فريقنا هيتواصل }
 
@@ -2574,6 +2579,11 @@ components:
         phone: { type: string }
         email: { type: [string, 'null'] }
         need: { type: string }
+        industry: { type: [string, 'null'] }
+        city: { type: [string, 'null'] }
+        founded_year: { type: [integer, 'null'] }
+        website: { type: [string, 'null'] }
+        about: { type: [string, 'null'] }
         status: { type: string, enum: [new, contacted, converted, rejected] }
         company_id: { type: [string, 'null'], format: uuid }
         created_at: { type: string, format: date-time }
