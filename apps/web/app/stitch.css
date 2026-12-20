@@ -9493,8 +9493,23 @@ html[data-theme='dark'] body .stitch form.form label,
 html[data-theme='dark'] body .stitch .form label {
   color: #f0f2f2;
 }
-html[data-theme='dark'] body img.wordmark {
-  filter: brightness(0) invert(1);
+html body img.wordmark-dark {
+  display: none !important;
+}
+html[data-theme='dark'] body img.wordmark-light {
+  display: none !important;
+}
+html[data-theme='dark'] body img.wordmark-dark {
+  display: block !important;
+}
+html[data-theme='dark'] body .site a.brand img,
+html[data-theme='dark'] body .side img {
+  filter: none;
+}
+@media (max-width: 40rem) {
+  html body .site a.brand img.wordmark {
+    display: none !important;
+  }
 }
 
 /* dark mode: big green banners stay dark green with light text */
