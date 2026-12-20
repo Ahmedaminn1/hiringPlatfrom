@@ -19,6 +19,17 @@ export async function generateMetadata() {
 
 const HERE = '/me/interviews';
 
+/** Day number over the short month, for the badge on each card. */
+const badgeParts = (iso: string, lang: string) => {
+  const d = new Date(iso);
+  const tz = 'Africa/Cairo';
+  const loc = lang === 'en' ? 'en-GB' : 'ar-EG';
+  return {
+    day: new Intl.DateTimeFormat(loc, { day: 'numeric', timeZone: tz }).format(d),
+    month: new Intl.DateTimeFormat(loc, { month: 'long', timeZone: tz }).format(d),
+  };
+};
+
 const IV_ANSWER: Record<string, string> = {
   confirm: msg('الميعاد اتأكد. الشركة اتبلّغت.'),
   reschedule: msg('بلّغنا الشركة إن الميعاد مش مناسب. هيبعتولك ميعاد جديد لو اتفق.'),
@@ -103,13 +114,31 @@ export default async function MyInterviews({ searchParams }: { searchParams: Pro
             className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md border-light-primary"
             aria-labelledby={`iv-${iv.id}`}
           >
-            <p className="font-label text-label-md text-light-secondary">
-              {t('مقابلة')} · {t(candidateInterviewStatusLabel(iv.status))}
-            </p>
-            <h2 id={`iv-${iv.id}`} className="font-headline text-headline-md text-light-on-surface">
-              {t('مقابلة: {title}', { title: iv.job_title })}
-            </h2>
-            <p className="font-body text-body-md text-light-on-surface-variant">{iv.company_name}</p>
+            <div className="flex items-start gap-gutter-md">
+              {(() => {
+                const when = iv.scheduled?.start ?? iv.slots[0]?.start;
+                if (!when) return null;
+                const b = badgeParts(when, loc.lang);
+                return (
+                  <div
+                    className={`shrink-0 w-16 rounded-lg py-2 text-center flex flex-col ${iv.status === 'confirmed' ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container-high text-light-on-surface'}`}
+                    aria-hidden="true"
+                  >
+                    <span className="font-headline text-headline-md leading-none">{b.day}</span>
+                    <span className="font-label text-label-sm">{b.month}</span>
+                  </div>
+                );
+              })()}
+              <div className="flex flex-col gap-gutter-xs min-w-0">
+                <p className="inline-flex self-start px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                  {t(candidateInterviewStatusLabel(iv.status))}
+                </p>
+                <h2 id={`iv-${iv.id}`} className="font-headline text-headline-md text-light-on-surface">
+                  {t('مقابلة: {title}', { title: iv.job_title })}
+                </h2>
+                <p className="font-body text-body-md text-light-on-surface-variant">{iv.company_name}</p>
+              </div>
+            </div>
             <dl className="facts-list">
               <InterviewDetails iv={iv} t={t} />
               {iv.status === 'confirmed' && iv.scheduled ? (
