@@ -278,6 +278,7 @@ export const SETTING_LABELS: Record<string, string> = {
   otp_lock_minutes: 'قفل الكود (دقايق)',
   login_max_failures: 'محاولات دخول الموظف',
   login_lock_minutes: 'قفل الدخول (دقايق)',
+  admin_totp_required: 'كود تطبيق التحقق عند دخول الأدمن',
 };
 
 export const VERIFICATION_LABELS: Record<string, string> = {

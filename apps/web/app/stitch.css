@@ -9280,7 +9280,7 @@ html body .stitch .salary-table td {
 /* dark mode: stitch palette */
 html[data-theme='dark'] body .stitch :is(.divide-light-outline-variant > :not([hidden]) ~ :not([hidden])) {
   --tw-divide-opacity: 1;
-  border-color: rgb(63 72 73 / var(--tw-divide-opacity, 1))
+  border-color: rgb(79 90 91 / var(--tw-divide-opacity, 1))
 }
 html[data-theme='dark'] body .stitch .border-light-error,html[data-theme='dark'] body .stitch.border-light-error {
   --tw-border-opacity: 1;
@@ -9288,11 +9288,11 @@ html[data-theme='dark'] body .stitch .border-light-error,html[data-theme='dark']
 }
 html[data-theme='dark'] body .stitch .border-light-outline,html[data-theme='dark'] body .stitch.border-light-outline {
   --tw-border-opacity: 1;
-  border-color: rgb(137 147 147 / var(--tw-border-opacity, 1))
+  border-color: rgb(160 170 170 / var(--tw-border-opacity, 1))
 }
 html[data-theme='dark'] body .stitch .border-light-outline-variant,html[data-theme='dark'] body .stitch.border-light-outline-variant {
   --tw-border-opacity: 1;
-  border-color: rgb(63 72 73 / var(--tw-border-opacity, 1))
+  border-color: rgb(79 90 91 / var(--tw-border-opacity, 1))
 }
 html[data-theme='dark'] body .stitch .border-light-primary,html[data-theme='dark'] body .stitch.border-light-primary {
   --tw-border-opacity: 1;
@@ -9304,7 +9304,7 @@ html[data-theme='dark'] body .stitch .bg-light-error-container,html[data-theme='
 }
 html[data-theme='dark'] body .stitch .bg-light-outline-variant,html[data-theme='dark'] body .stitch.bg-light-outline-variant {
   --tw-bg-opacity: 1;
-  background-color: rgb(63 72 73 / var(--tw-bg-opacity, 1))
+  background-color: rgb(79 90 91 / var(--tw-bg-opacity, 1))
 }
 html[data-theme='dark'] body .stitch .bg-light-primary,html[data-theme='dark'] body .stitch.bg-light-primary {
   --tw-bg-opacity: 1;
@@ -9320,31 +9320,31 @@ html[data-theme='dark'] body .stitch .bg-light-secondary-container,html[data-the
 }
 html[data-theme='dark'] body .stitch .bg-light-surface,html[data-theme='dark'] body .stitch.bg-light-surface {
   --tw-bg-opacity: 1;
-  background-color: rgb(17 20 20 / var(--tw-bg-opacity, 1))
+  background-color: rgb(38 44 44 / var(--tw-bg-opacity, 1))
 }
 html[data-theme='dark'] body .stitch .bg-light-surface-container,html[data-theme='dark'] body .stitch.bg-light-surface-container {
   --tw-bg-opacity: 1;
-  background-color: rgb(29 32 32 / var(--tw-bg-opacity, 1))
+  background-color: rgb(56 64 64 / var(--tw-bg-opacity, 1))
 }
 html[data-theme='dark'] body .stitch .bg-light-surface-container-high,html[data-theme='dark'] body .stitch.bg-light-surface-container-high {
   --tw-bg-opacity: 1;
-  background-color: rgb(39 43 43 / var(--tw-bg-opacity, 1))
+  background-color: rgb(63 72 72 / var(--tw-bg-opacity, 1))
 }
 html[data-theme='dark'] body .stitch .bg-light-surface-container-highest,html[data-theme='dark'] body .stitch.bg-light-surface-container-highest {
   --tw-bg-opacity: 1;
-  background-color: rgb(50 53 54 / var(--tw-bg-opacity, 1))
+  background-color: rgb(71 80 80 / var(--tw-bg-opacity, 1))
 }
 html[data-theme='dark'] body .stitch .bg-light-surface-container-low,html[data-theme='dark'] body .stitch.bg-light-surface-container-low {
   --tw-bg-opacity: 1;
-  background-color: rgb(25 28 28 / var(--tw-bg-opacity, 1))
+  background-color: rgb(50 58 58 / var(--tw-bg-opacity, 1))
 }
 html[data-theme='dark'] body .stitch .bg-light-surface-container-lowest,html[data-theme='dark'] body .stitch.bg-light-surface-container-lowest {
   --tw-bg-opacity: 1;
-  background-color: rgb(11 15 15 / var(--tw-bg-opacity, 1))
+  background-color: rgb(45 52 52 / var(--tw-bg-opacity, 1))
 }
 html[data-theme='dark'] body .stitch .bg-light-surface-variant,html[data-theme='dark'] body .stitch.bg-light-surface-variant {
   --tw-bg-opacity: 1;
-  background-color: rgb(63 72 73 / var(--tw-bg-opacity, 1))
+  background-color: rgb(79 90 91 / var(--tw-bg-opacity, 1))
 }
 html[data-theme='dark'] body .stitch .text-light-error,html[data-theme='dark'] body .stitch.text-light-error {
   --tw-text-opacity: 1;
@@ -9368,11 +9368,11 @@ html[data-theme='dark'] body .stitch .text-light-on-secondary-container,html[dat
 }
 html[data-theme='dark'] body .stitch .text-light-on-surface,html[data-theme='dark'] body .stitch.text-light-on-surface {
   --tw-text-opacity: 1;
-  color: rgb(225 227 227 / var(--tw-text-opacity, 1))
+  color: rgb(240 242 242 / var(--tw-text-opacity, 1))
 }
 html[data-theme='dark'] body .stitch .text-light-on-surface-variant,html[data-theme='dark'] body .stitch.text-light-on-surface-variant {
   --tw-text-opacity: 1;
-  color: rgb(191 200 201 / var(--tw-text-opacity, 1))
+  color: rgb(208 216 217 / var(--tw-text-opacity, 1))
 }
 html[data-theme='dark'] body .stitch .text-light-primary,html[data-theme='dark'] body .stitch.text-light-primary {
   --tw-text-opacity: 1;
@@ -9420,11 +9420,11 @@ html[data-theme='dark'] body .stitch .selection\:text-light-on-primary::selectio
 }
 html[data-theme='dark'] body .stitch .placeholder\:text-light-on-surface-variant::-moz-placeholder,html[data-theme='dark'] body .stitch.placeholder\:text-light-on-surface-variant::-moz-placeholder {
   --tw-text-opacity: 1;
-  color: rgb(191 200 201 / var(--tw-text-opacity, 1))
+  color: rgb(208 216 217 / var(--tw-text-opacity, 1))
 }
 html[data-theme='dark'] body .stitch .placeholder\:text-light-on-surface-variant::placeholder,html[data-theme='dark'] body .stitch.placeholder\:text-light-on-surface-variant::placeholder {
   --tw-text-opacity: 1;
-  color: rgb(191 200 201 / var(--tw-text-opacity, 1))
+  color: rgb(208 216 217 / var(--tw-text-opacity, 1))
 }
 html[data-theme='dark'] body .stitch .hover\:border-light-primary:hover,html[data-theme='dark'] body .stitch.hover\:border-light-primary:hover {
   --tw-border-opacity: 1;
@@ -9432,11 +9432,11 @@ html[data-theme='dark'] body .stitch .hover\:border-light-primary:hover,html[dat
 }
 html[data-theme='dark'] body .stitch .hover\:bg-light-surface-container:hover,html[data-theme='dark'] body .stitch.hover\:bg-light-surface-container:hover {
   --tw-bg-opacity: 1;
-  background-color: rgb(29 32 32 / var(--tw-bg-opacity, 1))
+  background-color: rgb(56 64 64 / var(--tw-bg-opacity, 1))
 }
 html[data-theme='dark'] body .stitch .hover\:bg-light-surface-container-low:hover,html[data-theme='dark'] body .stitch.hover\:bg-light-surface-container-low:hover {
   --tw-bg-opacity: 1;
-  background-color: rgb(25 28 28 / var(--tw-bg-opacity, 1))
+  background-color: rgb(50 58 58 / var(--tw-bg-opacity, 1))
 }
 html[data-theme='dark'] body .stitch .hover\:text-light-primary:hover,html[data-theme='dark'] body .stitch.hover\:text-light-primary:hover {
   --tw-text-opacity: 1;
@@ -9460,37 +9460,37 @@ html[data-theme='dark'] body .stitch :is(.group:hover .group-hover\:text-light-p
 }
 html[data-theme='dark'] body .stitch :is(.\[\&_li\]\:text-light-on-surface li) {
   --tw-text-opacity: 1;
-  color: rgb(225 227 227 / var(--tw-text-opacity, 1))
+  color: rgb(240 242 242 / var(--tw-text-opacity, 1))
 }
 
 /* dark mode: page, borders and hand-drawn shapes */
 html[data-theme='dark'] body .stitch {
-  background: #111414;
-  color: #e1e3e3;
+  background: #262c2c;
+  color: #f0f2f2;
 }
 html[data-theme='dark'] body .stitch *::before,
 html[data-theme='dark'] body .stitch *::after {
-  border-color: #3f4849;
+  border-color: #4f5a5b;
 }
 html[data-theme='dark'] body .stitch form.job-form fieldset {
-  background: #191c1c;
-  border-color: #3f4849;
+  background: #323a3a;
+  border-color: #4f5a5b;
 }
 html[data-theme='dark'] body .stitch svg [fill='#F2F4F4'],
 html[data-theme='dark'] body .stitch svg [fill='#ECEEEE'],
 html[data-theme='dark'] body .stitch svg [fill='#DBE4E5'] {
-  fill: #1d2020;
+  fill: #384040;
 }
 html[data-theme='dark'] body .stitch input,
 html[data-theme='dark'] body .stitch select,
 html[data-theme='dark'] body .stitch textarea {
-  background-color: #191c1c;
-  color: #e1e3e3;
-  border-color: #3f4849;
+  background-color: #323a3a;
+  color: #f0f2f2;
+  border-color: #4f5a5b;
 }
 html[data-theme='dark'] body .stitch form.form label,
 html[data-theme='dark'] body .stitch .form label {
-  color: #e1e3e3;
+  color: #f0f2f2;
 }
 html[data-theme='dark'] body img.wordmark {
   filter: brightness(0) invert(1);
@@ -9500,7 +9500,7 @@ html[data-theme='dark'] body img.wordmark {
 html[data-theme='dark'] body .stitch section.bg-light-primary,
 html[data-theme='dark'] body .stitch div.bg-light-primary.overflow-hidden,
 html[data-theme='dark'] body .stitch article.bg-light-primary {
-  background-color: #0f3f43;
+  background-color: #1d5558;
 }
 html[data-theme='dark'] body .stitch section.bg-light-primary .text-light-on-primary,
 html[data-theme='dark'] body .stitch div.bg-light-primary.overflow-hidden .text-light-on-primary,
@@ -9515,34 +9515,34 @@ html[data-theme='dark'] body .stitch article.bg-light-primary.text-light-on-prim
 html[data-theme='dark'] body input:not([type='checkbox']):not([type='radio']):not([type='file']),
 html[data-theme='dark'] body select,
 html[data-theme='dark'] body textarea {
-  background-color: #191c1c !important;
-  color: #e1e3e3 !important;
-  border-color: #3f4849;
+  background-color: #323a3a !important;
+  color: #f0f2f2 !important;
+  border-color: #4f5a5b;
 }
 html[data-theme='dark'] body input:-webkit-autofill {
-  -webkit-box-shadow: 0 0 0 100px #191c1c inset !important;
-  -webkit-text-fill-color: #e1e3e3 !important;
+  -webkit-box-shadow: 0 0 0 100px #323a3a inset !important;
+  -webkit-text-fill-color: #f0f2f2 !important;
 }
 
 /* dark mode: company and admin side menu */
 html[data-theme='dark'] body .side,
 html[data-theme='dark'] body .side.company,
 html[data-theme='dark'] body .side.admin {
-  background: #191c1c !important;
-  border-color: #3f4849;
+  background: #323a3a !important;
+  border-color: #4f5a5b;
 }
 html[data-theme='dark'] body .side a,
 html[data-theme='dark'] body .side summary,
 html[data-theme='dark'] body .side p,
 html[data-theme='dark'] body .side .side-group {
-  color: #e1e3e3 !important;
+  color: #f0f2f2 !important;
 }
 html[data-theme='dark'] body .side a[aria-current='page'] {
   background: #0f5e63 !important;
   color: #fff !important;
 }
 html[data-theme='dark'] body .side a:hover {
-  background: #272b2b;
+  background: #3f4848;
 }
 
 /* Company and admin dashboards: the side menu does the navigating, so the top bar keeps only the logo, theme and language. */

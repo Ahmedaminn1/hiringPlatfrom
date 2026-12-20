@@ -13,6 +13,8 @@ import { getT } from '../../../lib/i18n/server';
 export interface AdminLoginState {
   error?: string;
   email?: string;
+  /** The platform setting admin_totp_required is on: the code field is shown. */
+  needTotp?: boolean;
 }
 
 const BAD = msg('الإيميل أو الباسورد أو الكود غلط، أو الحساب مقفول مؤقتًا. حاول تاني بعد شوية.');
@@ -22,13 +24,17 @@ export async function signInAdmin(_prev: AdminLoginState, form: FormData): Promi
   const t = await getT();
   const email = String(form.get('email') ?? '').trim();
   const password = String(form.get('password') ?? '');
-  const totp = toOtpCode(String(form.get('totp') ?? ''));
+  const typed = String(form.get('totp') ?? '').trim();
+  const totp = typed ? toOtpCode(typed) : null;
   if (!email || !password) return { error: t('اكتب الإيميل والباسورد.'), email };
-  if (!totp) return { error: t('كود التطبيق 6 أرقام.'), email };
+  if (typed && !totp) return { error: t('كود التطبيق 6 أرقام.'), email, needTotp: true };
   let tokens;
   try {
-    const r = await adminLogin(email, password, totp);
-    if (!r.ok) return { error: r.problem.code === 'totp_not_set_up' ? r.problem.message_ar : t(BAD), email };
+    const r = await adminLogin(email, password, totp ?? undefined);
+    if (!r.ok) {
+      if (r.problem.code === 'totp_required') return { error: t('اكتب كود تطبيق التحقق.'), email, needTotp: true };
+      return { error: r.problem.code === 'totp_not_set_up' ? r.problem.message_ar : t(BAD), email, needTotp: Boolean(typed) };
+    }
     tokens = r.data;
     // The same API call signs in company staff. Only an account that can read the admin queue is kept.
     const check = await getReviewQueue(tokens.access_token);

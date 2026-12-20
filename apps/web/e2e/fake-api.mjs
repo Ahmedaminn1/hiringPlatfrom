@@ -1481,7 +1481,8 @@ createServer(async (req, res) => {
     const b = await readBody(req);
     const admin = { 'admin@example.test': 'admin', 'admin2@example.test': 'admin2' }[b.email];
     if (admin) {
-      if (b.password !== 'Passw0rd!' || b.totp !== '123456') return problem(res, 401, 'invalid_credentials', 'غلط.');
+      // admin_totp_required is off: the password is enough.
+      if (b.password !== 'Passw0rd!') return problem(res, 401, 'invalid_credentials', 'غلط.');
       return res.end(JSON.stringify({ access_token: `aat-${admin}`, refresh_token: `art-${admin}-0000000000000000`, expires_in: 900 }));
     }
     const who = {

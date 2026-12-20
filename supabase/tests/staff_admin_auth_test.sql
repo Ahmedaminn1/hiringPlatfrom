@@ -46,6 +46,8 @@ INSERT INTO admin_credentials(admin_id, password_hash, totp_secret_enc, totp_ena
 INSERT INTO admin_credentials(admin_id, password_hash) VALUES
  ('ad000000-0000-0000-0000-000000000002', '$pbkdf2-sha256$i=600000$bm90b3RwbmV3bm90b3RwbmU$bm90b3RwaGFzaG5vdG90cGhhc2hub3RvdHBoYXNobg');
 
+-- Part A tests the rule with the code required; migration 058 makes it a setting that ships off, and Part A2 below checks it off.
+UPDATE app.platform_settings SET value = 'true'::jsonb WHERE key = 'admin_totp_required';
 SET ROLE tester;   -- the login functions run before any session exists: no actor context at all
 
 -- ============ Part L: staff login and lockout ============
@@ -152,6 +154,24 @@ END $$;
 SELECT app.expect_error($$SELECT app.staff_admin_refresh_create('a1000000-0000-0000-0000-000000000001', 'ad000000-0000-0000-0000-000000000001', 'both-rt')$$,
   'staff_admin_refresh_one_subject', 'R5 a token belongs to a staff member or an admin, not both');
 RESET ROLE;
+
+-- ============ Part A2: admin_totp_required = false (password only) ============
+UPDATE app.platform_settings SET value = 'false'::jsonb WHERE key = 'admin_totp_required';
+SET ROLE tester;
+DO $$ BEGIN
+  IF app.admin_login_record('ad000000-0000-0000-0000-000000000002', true, NULL) <> 'ok' THEN RAISE EXCEPTION 'AT1 FAIL password alone'; END IF;
+  RAISE NOTICE 'PASS AT1 with the setting off the password alone logs an admin in, also one that never set up TOTP';
+  IF app.admin_login_record('ad000000-0000-0000-0000-000000000002', false, NULL) <> 'invalid' THEN RAISE EXCEPTION 'AT2 FAIL wrong password'; END IF;
+  RAISE NOTICE 'PASS AT2 a wrong password is still a failure';
+END $$;
+DO $$ DECLARE s text; i int; BEGIN
+  FOR i IN 1..5 LOOP s := app.admin_login_record('ad000000-0000-0000-0000-000000000002', false, NULL); END LOOP;
+  IF s <> 'locked' THEN RAISE EXCEPTION 'AT3 FAIL %', s; END IF;
+  IF app.admin_login_record('ad000000-0000-0000-0000-000000000002', true, NULL) <> 'locked' THEN RAISE EXCEPTION 'AT3 FAIL opened while locked'; END IF;
+  RAISE NOTICE 'PASS AT3 the lockout after five failures stays on without the code';
+END $$;
+RESET ROLE;
+UPDATE app.platform_settings SET value = 'true'::jsonb WHERE key = 'admin_totp_required';
 UPDATE staff_users SET status = 'disabled' WHERE id = 'a1000000-0000-0000-0000-000000000001';
 UPDATE admin_users SET status = 'disabled' WHERE id = 'ad000000-0000-0000-0000-000000000001';
 SET ROLE tester;

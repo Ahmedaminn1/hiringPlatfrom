@@ -2,8 +2,8 @@ import type { AuditEntry } from './company';
 import { call } from './candidate';
 import type { Tokens } from './session';
 
-export const adminLogin = (email: string, password: string, totp: string) =>
-  call<Tokens>('/v1/auth/staff/login', { method: 'POST', body: { email, password, totp } });
+export const adminLogin = (email: string, password: string, totp?: string) =>
+  call<Tokens>('/v1/auth/staff/login', { method: 'POST', body: { email, password, ...(totp ? { totp } : {}) } });
 
 export interface ReviewItem {
   id: string;

@@ -124,7 +124,6 @@ test('E83 the admin sees every internship and opens the section to the public', 
   await page.goto('/admin/login');
   await page.getByLabel('الإيميل').fill('admin2@example.test');
   await page.getByLabel('الباسورد').fill('Passw0rd!');
-  await page.getByLabel('كود تطبيق التحقق').fill('123456');
   await page.getByRole('button', { name: 'دخول' }).click();
   await page.waitForURL(/\/admin$/);
   await page.goto('/admin/internships');
