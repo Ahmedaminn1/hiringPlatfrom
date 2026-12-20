@@ -119,14 +119,17 @@ export function OfferForm({ applicationId, name, draft }: { applicationId: strin
         </button>
       </form>
 
-      <div>
-        <section className="panel letter" aria-label={t('معاينة العرض')}>
-          <p className="hint">{t('معاينة')}</p>
-          <p>{t('أهلًا {name}،', { name })}</p>
+      <div className="flex flex-col gap-gutter-md">
+        <section
+          className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm"
+          aria-label={t('معاينة العرض')}
+        >
+          <p className="font-label text-label-sm text-light-on-surface-variant">{t('معاينة')}</p>
+          <p className="font-title text-title-md text-light-on-surface">{t('أهلًا {name}،', { name })}</p>
           <p>
             {t('يسعدنا نعرض عليك وظيفة')} <strong>{v.title || '…'}</strong> {t('بالشروط دي:')}
           </p>
-          <ul className="terms">
+          <ul className="rounded-lg bg-light-surface-container-low p-gutter-md flex flex-col gap-1 font-body text-body-md text-light-on-surface tabular-nums">
             <li>{t('تاريخ البداية: {date}', { date: v.start_date || '…' })}</li>
             <li>
               {t('المرتب: {amount} جنيه {basis}', {
@@ -138,11 +141,13 @@ export function OfferForm({ applicationId, name, draft }: { applicationId: strin
             <li>{t('المواعيد: {text}', { text: v.schedule_text || '…' })}</li>
             <li>فترة التجربة: {v.probation_months === '0' ? t('مفيش') : `${v.probation_months} شهور`}</li>
           </ul>
-          <p>{t('العرض سارٍ {n} أيام من وقت الإرسال. تقدر تقبله أو تعتذر من اللينك.', { n: v.expiry_days })}</p>
+          <p className="font-label text-label-sm text-light-on-surface-variant">
+            {t('العرض سارٍ {n} أيام من وقت الإرسال. تقدر تقبله أو تعتذر من اللينك.', { n: v.expiry_days })}
+          </p>
         </section>
-        <section className="panel">
-          <h2>{t('بعد القبول، أوتوماتيك')}</h2>
-          <ol>
+        <section className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+          <h2 className="font-title text-title-lg text-light-on-surface">{t('بعد القبول، أوتوماتيك')}</h2>
+          <ol className="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant list-disc pr-5">
             <li>{t('ملف الموظف بيتعمل في «الموظفين الجداد».')}</li>
             <li>{t('قايمة الاستلام بتتجهز من قالب الشركة.')}</li>
             <li>{t('تقييمات يوم 30 و60 و90 بتتجدول.')}</li>

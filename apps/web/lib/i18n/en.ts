@@ -1013,6 +1013,7 @@ export const EN: Record<string, string> = {
   'سجّلنا القرار.': 'We recorded the decision.',
   'احفظ في بنك المواهب': 'Save to the talent pool',
   'خطاب العرض': 'Offer letter',
+  'إرسال عرض وظيفي': 'Send job offer',
   'نقل الطلب': 'Move the application',
   استبعاد: 'Reject',
   'سبب الاستبعاد': 'Reason for rejection',
