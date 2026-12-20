@@ -8133,3 +8133,16 @@ html body .side .side-brand {
     align-self: flex-start;
   }
 }
+
+/* A filled green button always has light text, also when it is a link inside the page body. */
+html body main a.button:not(.secondary),
+html body main a.button:not(.secondary):visited,
+html body main button.button:not(.secondary) {
+  color: #fff;
+}
+html body main button.button:not(.secondary) {
+  background-color: #004549;
+}
+html body main button.button:not(.secondary):hover {
+  background-color: #003235;
+}
