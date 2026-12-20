@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { MIcon } from '../material-icons';
 import { ApiError } from '../../lib/api';
 import { getPublicInternships, getPublicPrograms, type Program, type PublicInternship } from '../../lib/internships';
-import { dateLabel, numberLabel, workplaceLabel } from '../../lib/labels';
+import { numberLabel, workplaceLabel } from '../../lib/labels';
 import { getLangAndT } from '../../lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
