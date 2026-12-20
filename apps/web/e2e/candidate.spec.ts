@@ -133,6 +133,7 @@ test.describe('apply', () => {
   test('consent is never pre-ticked and the application is not sent without it', async ({ page }) => {
     await signIn(page, phone(), '/jobs/synthetic-1/apply');
     await expect(page.getByLabel('أنا موافق على معالجة بياناتي لتقديم الطلب ده')).not.toBeChecked();
+    await expect(page.getByLabel(/أوافق صراحةً إن سيرتي الذاتية/)).not.toBeChecked();
     await page.getByRole('button', { name: 'ابعت الطلب' }).click();
     await expect(page.locator('p.error')).toContainText('لازم توافق');
     await expect(page).toHaveURL(/\/apply$/);
@@ -153,9 +154,17 @@ test.describe('apply', () => {
     await expect(text).toHaveValue('عشان قريبة من البيت');
   });
 
+  test('the CV and profile need their own explicit consent', async ({ page }) => {
+    await signIn(page, phone(), '/jobs/synthetic-1/apply');
+    await page.getByLabel('أنا موافق على معالجة بياناتي لتقديم الطلب ده').check();
+    await page.getByRole('button', { name: 'ابعت الطلب' }).click();
+    await expect(page.locator('p.error')).toContainText('سيرتك الذاتية');
+  });
+
   test('missing answers are named and the questions are marked', async ({ page }) => {
     await signIn(page, phone(), '/jobs/synthetic-1/apply');
     await page.getByLabel('أنا موافق على معالجة بياناتي لتقديم الطلب ده').check();
+    await page.getByLabel(/أوافق صراحةً إن سيرتي الذاتية/).check();
     await page.getByRole('button', { name: 'ابعت الطلب' }).click();
     await expect(page.locator('p.error')).toContainText('لسه ما جاوبتش');
     await expect(page.locator('[aria-invalid="true"]')).toHaveCount(2); // the yes/no question and the requirement
@@ -166,6 +175,7 @@ test.describe('apply', () => {
     await page.getByRole('group', { name: 'خبرة سنتين في المبيعات' }).getByLabel('لأ').check();
     await page.getByRole('group', { name: 'عندك رخصة قيادة؟' }).getByLabel('أيوه').check();
     await page.getByLabel('أنا موافق على معالجة بياناتي لتقديم الطلب ده').check();
+    await page.getByLabel(/أوافق صراحةً إن سيرتي الذاتية/).check();
     await page.getByRole('button', { name: 'ابعت الطلب' }).click();
     await expect(page).toHaveURL(/\/me\/applications\?applied=1$/);
     await expect(page.getByRole('status')).toContainText('الطلب اتبعت');

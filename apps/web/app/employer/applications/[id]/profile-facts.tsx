@@ -1,0 +1,92 @@
+import { getLangAndT } from '../../../../lib/i18n/server';
+import { FACT_TYPES } from '../../../../lib/labels';
+
+type FactRow = { id: string; fact_type: string; value: Record<string, unknown> };
+
+const str = (v: unknown): string => (typeof v === 'string' || typeof v === 'number' ? String(v).trim() : '');
+const joined = (v: Record<string, unknown>) => Object.values(v).map(str).filter(Boolean).join(' — ');
+
+/** What the applicant wrote in their own profile: experience, education, skills and the rest, as the company needs to read them. */
+export async function ProfileFacts({ facts }: { facts: FactRow[] }) {
+  const { t } = await getLangAndT();
+  const of = (type: string) => facts.filter((f) => f.fact_type === type);
+  const experience = of('experience');
+  const education = of('education');
+  const skills = of('skill');
+  const rest = facts.filter((f) => !['experience', 'education', 'skill'].includes(f.fact_type));
+  if (facts.length === 0)
+    return <p className="font-body text-body-md text-light-on-surface-variant">{t('المتقدم لسه ما كتبش حاجة في ملفه.')}</p>;
+  const card = 'rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm';
+  const h = 'font-title text-title-md text-light-on-surface';
+  return (
+    <>
+      {experience.length > 0 ? (
+        <article className={card}>
+          <h3 className={h}>{t('الخبرات')}</h3>
+          <ul className="flex flex-col divide-y divide-light-outline-variant">
+            {experience.map((f) => {
+              const v = f.value;
+              const period = [str(v.from), str(v.to) || t('الآن')].filter(Boolean).join(' – ');
+              return (
+                <li key={f.id} className="py-3 first:pt-0 last:pb-0 flex flex-col gap-1">
+                  <p className="font-title text-title-md text-light-on-surface">
+                    {str(v.title)}
+                    {str(v.company) ? ` — ${str(v.company)}` : ''}
+                  </p>
+                  {str(v.from) ? <p className="font-label text-label-sm text-light-on-surface-variant tabular-nums">{period}</p> : null}
+                  {str(v.description) ? <p className="font-body text-body-md text-light-on-surface-variant">{str(v.description)}</p> : null}
+                </li>
+              );
+            })}
+          </ul>
+        </article>
+      ) : null}
+      {skills.length > 0 ? (
+        <article className={card}>
+          <h3 className={h}>{t('المهارات')}</h3>
+          <ul className="flex flex-wrap gap-gutter-xs">
+            {skills.map((f) => (
+              <li
+                key={f.id}
+                className="px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface-variant"
+              >
+                {str(f.value.name) || joined(f.value)}
+              </li>
+            ))}
+          </ul>
+        </article>
+      ) : null}
+      {education.length > 0 ? (
+        <article className={card}>
+          <h3 className={h}>{t('التعليم')}</h3>
+          <ul className="flex flex-col divide-y divide-light-outline-variant">
+            {education.map((f) => (
+              <li key={f.id} className="py-3 first:pt-0 last:pb-0 flex items-start justify-between gap-gutter-md">
+                <p className="font-body text-body-md text-light-on-surface">
+                  {str(f.value.degree)}
+                  {str(f.value.school) ? ` — ${str(f.value.school)}` : ''}
+                </p>
+                {str(f.value.year) ? (
+                  <span className="font-label text-label-sm text-light-on-surface-variant tabular-nums">{str(f.value.year)}</span>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </article>
+      ) : null}
+      {rest.length > 0 ? (
+        <article className={card}>
+          <h3 className={h}>{t('معلومات تانية')}</h3>
+          <ul className="flex flex-col gap-gutter-xs">
+            {rest.map((f) => (
+              <li key={f.id} className="font-body text-body-md text-light-on-surface">
+                <span className="text-light-on-surface-variant">{t(FACT_TYPES[f.fact_type] ?? f.fact_type)}: </span>
+                {joined(f.value)}
+              </li>
+            ))}
+          </ul>
+        </article>
+      ) : null}
+    </>
+  );
+}

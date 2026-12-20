@@ -249,7 +249,15 @@ const detailOf = (a) => ({
   highlights: [],
   plus: null,
   minus: null,
-  facts: [],
+  facts: [
+    {
+      id: 'pf1',
+      fact_type: 'experience',
+      value: { title: 'مندوب مبيعات', company: 'شركة تجريبية', from: '2023-01', to: null, description: 'بيع للتجزئة وتقفيل الصفقات' },
+    },
+    { id: 'pf2', fact_type: 'skill', value: { name: 'تفاوض' } },
+    { id: 'pf3', fact_type: 'education', value: { degree: 'بكالوريوس تجارة', school: 'جامعة القاهرة', year: '2022' } },
+  ],
   answers: [{ question_id: Q_YESNO, prompt: 'عندك رخصة قيادة؟', qtype: 'yes_no', answer: true }],
   history: a.history,
   contact_unlocked: Boolean(a.contact),

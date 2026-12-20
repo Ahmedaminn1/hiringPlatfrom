@@ -106,6 +106,10 @@ export function ApplyFormView({ slug, form, idempotencyKey }: { slug: string; fo
           <input id="consent" name="consent" type="checkbox" aria-invalid={invalid('consent')} />{' '}
           {t('أنا موافق على معالجة بياناتي لتقديم الطلب ده')}
         </label>
+        <label className="check" htmlFor="cv_consent">
+          <input id="cv_consent" name="cv_consent" type="checkbox" aria-invalid={invalid('cv_consent')} />{' '}
+          {t('أوافق صراحةً إن سيرتي الذاتية (CV) وبيانات ملفي من خبرة ومهارات وتعليم تتشاف للشركة دي')}
+        </label>
       </fieldset>
 
       {state.error ? (
