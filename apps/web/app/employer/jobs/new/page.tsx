@@ -13,7 +13,7 @@ export default async function NewJob() {
   const { t } = await getLangAndT();
   await requireStaffToken('/employer/jobs/new');
   return (
-    <main className="stitch flex-1 max-w-3xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
+    <main className="stitch flex-1 max-w-6xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
       <p>
         <Link
           className="inline-flex items-center gap-1 min-h-[44px] font-label text-label-md text-light-primary hover:underline"

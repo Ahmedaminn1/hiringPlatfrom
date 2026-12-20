@@ -718,6 +718,8 @@ export const EN: Record<string, string> = {
   'ابعت الإرجاع': 'Send the return',
   'الشغل اليومي': 'Daily work',
   'نظرة عامة': 'Overview',
+  'معاينة الكارت على الموقع': 'How the card looks on the site',
+  'المرتب هيتكتب هنا': 'Salary shows here',
   'نبذة الشركة طويلة (1500 حرف بالكتير).': 'The company description is too long (1500 characters at most).',
   'اسم المدينة طويل (60 حرف بالكتير).': 'The city name is too long (60 characters at most).',
   'المزايا لحد 10 سطور، وكل سطر لحد 120 حرف.': 'Up to 10 benefit lines, each up to 120 characters.',
