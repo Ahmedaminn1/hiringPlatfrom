@@ -41,21 +41,24 @@ export default async function Team() {
             <h2 id="members" className="font-title text-title-lg text-light-on-surface">
               {t('أعضاء الفريق ({n})', { n: numberLabel(team.length, loc) })}
             </h2>
-            <ul className="rows people team" aria-label={t('أعضاء الفريق')}>
+            <ul className="flex flex-col" aria-label={t('أعضاء الفريق')}>
               {team.map((m) => (
-                <li key={m.id}>
+                <li
+                  key={m.id}
+                  className="flex flex-wrap items-center gap-gutter-md p-gutter-md border-b border-light-outline-variant last:border-b-0"
+                >
                   <span className="avatar round" aria-hidden="true">
                     {m.name.trim().charAt(0)}
                   </span>
-                  <div>
+                  <div className="flex flex-col gap-1 flex-1 min-w-[12rem]">
                     <h3 className="font-title text-title-md text-light-on-surface">{m.name}</h3>
                     <p className="font-body text-body-md text-light-on-surface-variant" dir="ltr">
                       {m.email}
                     </p>
                   </div>
-                  <p>
+                  <span className="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">
                     {t(teamRoleLabel(m.role))} — {t(teamStatusLabel(m.status))}
-                  </p>
+                  </span>
                   {m.role !== 'company_owner' && m.status !== 'disabled' ? <MemberLink id={m.id} email={m.email} /> : null}
                 </li>
               ))}

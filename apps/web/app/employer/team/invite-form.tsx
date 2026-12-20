@@ -25,7 +25,7 @@ export function InviteForm({ jobs }: { jobs: { id: string; title: string }[] }) 
         <fieldset className="choices">
           <legend>{t('الوظايف اللي يشوفها مدير القسم')}</legend>
           {jobs.map((j) => (
-            <label key={j.id} className="check">
+            <label key={j.id} className="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface">
               <input type="checkbox" name="job_ids" value={j.id} /> {j.title}
             </label>
           ))}

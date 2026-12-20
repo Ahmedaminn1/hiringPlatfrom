@@ -161,10 +161,22 @@ export function SetupForm({
                 />
               </div>
             </div>
-            <label htmlFor={`goal_${n}`}>{t('هيتعلم إيه {n}', { n })}</label>
-            <input id={`goal_${n}`} name={`goal_${n}`} type="text" maxLength={120} defaultValue={plan[n - 1]?.title} />
-            <label htmlFor={`deliverable_${n}`}>{t('هيسلّم إيه {n}', { n })}</label>
-            <input id={`deliverable_${n}`} name={`deliverable_${n}`} type="text" maxLength={300} defaultValue={plan[n - 1]?.deliverable} />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div className="flex flex-col gap-gutter-xs">
+                <label htmlFor={`goal_${n}`}>{t('هيتعلم إيه {n}', { n })}</label>
+                <input id={`goal_${n}`} name={`goal_${n}`} type="text" maxLength={120} defaultValue={plan[n - 1]?.title} />
+              </div>
+              <div className="flex flex-col gap-gutter-xs">
+                <label htmlFor={`deliverable_${n}`}>{t('هيسلّم إيه {n}', { n })}</label>
+                <input
+                  id={`deliverable_${n}`}
+                  name={`deliverable_${n}`}
+                  type="text"
+                  maxLength={300}
+                  defaultValue={plan[n - 1]?.deliverable}
+                />
+              </div>
+            </div>
           </fieldset>
         ))}
       </section>

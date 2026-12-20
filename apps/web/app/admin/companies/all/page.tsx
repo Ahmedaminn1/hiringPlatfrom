@@ -82,8 +82,8 @@ async function Verification({ c, documents }: { c: AdminCompany; documents: Comp
   const loc = await getLangAndT();
   const { t } = loc;
   return (
-    <details className="withdraw">
-      <summary>{msg('مراجعة التوثيق')}</summary>
+    <details className="admin-fold open:w-full">
+      <summary className="button secondary cursor-pointer">{msg('مراجعة التوثيق')}</summary>
       {documents.length === 0 ? <p className="font-body text-body-md text-light-on-surface-variant">{msg('مفيش مستندات.')}</p> : null}
       {newestByType(documents).latest.map((d) => (
         <DocumentButton key={d.id} d={d} />
@@ -137,8 +137,8 @@ async function Verification({ c, documents }: { c: AdminCompany; documents: Comp
 
 function Subscription({ c, plans }: { c: AdminCompany; plans: Plan[] }) {
   return (
-    <details className="withdraw">
-      <summary>{msg('الاشتراك')}</summary>
+    <details className="admin-fold open:w-full">
+      <summary className="button secondary cursor-pointer">{msg('الاشتراك')}</summary>
       {c.plan_code ? null : (
         <form action={trialAction} className="form">
           <input type="hidden" name="id" value={c.id} />
@@ -255,7 +255,7 @@ export default async function AllCompanies({ searchParams }: { searchParams: Pro
                   ? `${t('الاشتراك: {status}', { status: t(SUBSCRIPTION_LABELS[c.subscription_status] ?? c.subscription_status) })}${c.current_period_end ? ` ${t('لحد {date}', { date: dateLabel(c.current_period_end, loc) ?? '' })}` : ''}`
                   : t('مفيش اشتراك')}
               </p>
-              <div className="flex flex-col gap-gutter-sm border-t border-light-outline-variant pt-gutter-md">
+              <div className="flex flex-wrap items-start gap-gutter-sm border-t border-light-outline-variant pt-gutter-md">
                 {c.verification === 'pending' ? <Verification c={c} documents={documents.get(c.id) ?? []} /> : null}
                 <Subscription c={c} plans={plans} />
                 {c.owner_staff_id && c.owner_email ? <SetupLinkForm staffId={c.owner_staff_id} email={c.owner_email} /> : null}
