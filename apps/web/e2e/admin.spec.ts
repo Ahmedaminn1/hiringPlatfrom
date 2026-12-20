@@ -3,21 +3,22 @@ import { expect, test, type Page } from '@playwright/test';
 
 const adminOf = (project: string) => (project === 'desktop' ? 'admin2@example.test' : 'admin@example.test');
 
-async function signIn(page: Page, email: string, totp = '123456') {
+async function signIn(page: Page, email: string, password = 'Passw0rd!') {
   await page.goto('/admin/login');
   await page.getByLabel('الإيميل').fill(email);
-  await page.getByLabel('الباسورد').fill('Passw0rd!');
-  await page.getByLabel('كود تطبيق التحقق').fill(totp);
+  await page.getByLabel('الباسورد').fill(password);
   await page.getByRole('button', { name: 'دخول' }).click();
-  if (totp === '123456' && email.startsWith('admin')) {
+  if (password === 'Passw0rd!' && email.startsWith('admin')) {
     await page.waitForURL(/\/admin$/);
     await page.goto('/admin/jobs');
   }
 }
 
 test.describe('E44-E52 admin screens', () => {
-  test('E44 sign-in needs the app code; a company account is not let in', async ({ page, context }) => {
-    await signIn(page, 'admin@example.test', '000000');
+  test('E44 sign-in is by email and password only (no app code); a company account is not let in', async ({ page, context }) => {
+    await page.goto('/admin/login');
+    await expect(page.getByLabel('كود تطبيق التحقق')).toHaveCount(0);
+    await signIn(page, 'admin@example.test', 'wrong-password');
     await expect(page.locator('#admin-error')).toContainText('غلط');
     await expect(page.getByLabel('الإيميل')).toHaveValue('admin@example.test');
     await signIn(page, 'owner@example.test');
@@ -147,16 +148,15 @@ test.describe('E44-E52 admin screens', () => {
     await page.goto('/admin/login');
     await page.getByLabel('الإيميل').fill('admin@example.test');
     await page.getByLabel('الباسورد').fill('Passw0rd!');
-    await page.getByLabel('كود تطبيق التحقق').fill('123456');
     await page.getByRole('button', { name: 'دخول' }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('نظرة عامة');
     const waiting = page.getByRole('list', { name: 'مستني قرارك' });
-    await expect(waiting.getByRole('link')).toHaveCount(6);
+    await expect(waiting.getByRole('link')).toHaveCount(5);
     const menu = page.getByRole('navigation', { name: 'قايمة الإدارة' });
     await expect(menu.getByRole('link', { name: 'نظرة عامة' })).toHaveAttribute('aria-current', 'page');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
-    await waiting.getByRole('link', { name: /وظايف للمراجعة/ }).click();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('مراجعة الوظايف');
+    await waiting.getByRole('link', { name: /بلاغات مفتوحة/ }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('البلاغات');
   });
   test('E73 the company list is searched by name and filtered by verification', async ({ page }, info) => {
     await signIn(page, adminOf(info.project.name));

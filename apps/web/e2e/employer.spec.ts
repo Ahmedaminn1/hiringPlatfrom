@@ -46,9 +46,10 @@ test.describe('E1 sign-in', () => {
     expect(c.find((x) => x.name === 'hp_at')).toBeUndefined();
     expect(await page.evaluate(() => document.cookie)).not.toMatch(/hp_staff/);
   });
-  test('E1 only a path under /employer is followed after sign-in', async ({ page }) => {
+  test('E1 only a path under /employer is followed after sign-in', async ({ page, context }) => {
     await signIn(page, undefined, undefined, '//evil.example/x');
     await expect(page).toHaveURL(/\/employer$/);
+    await context.clearCookies(); // a signed-in visitor is sent past the sign-in page
     await signIn(page, undefined, undefined, '/me/applications');
     await expect(page).toHaveURL(/\/employer$/);
   });
@@ -102,13 +103,13 @@ test.describe('E4-E5 job page', () => {
     await page.goto(`/employer/jobs/${emptyOf(info.project.name)}`);
     await expect(page.getByText('لسه محدش قدّم على الوظيفة دي.')).toBeVisible();
   });
-  test('E4/E5 a returned draft shows the reason and can be sent for review', async ({ page }, info) => {
+  test('E4/E5 a returned draft shows the reason and can be published', async ({ page }, info) => {
     await signIn(page);
     await page.goto(`/employer/jobs/${draftOf(info.project.name)}`);
     await expect(page.getByText('وضّح المرتب')).toBeVisible();
-    await page.getByRole('button', { name: 'ابعت للمراجعة' }).click();
-    await expect(page.getByRole('status')).toContainText('بعتنا الوظيفة للمراجعة');
-    await expect(page.getByRole('button', { name: 'ابعت للمراجعة' })).toHaveCount(0);
+    await page.getByRole('button', { name: 'انشر الوظيفة' }).click();
+    await expect(page.getByRole('status')).toContainText('نشرنا الوظيفة');
+    await expect(page.getByRole('button', { name: 'انشر الوظيفة' })).toHaveCount(0);
   });
   test('E5 closing needs a confirmation', async ({ page }, info) => {
     await signIn(page);
@@ -207,7 +208,7 @@ test.describe('E11-E15 create and edit a job', () => {
     await page.getByRole('button', { name: 'احفظ كمسودة' }).click();
     await expect(page.getByRole('status')).toContainText('حفظنا الوظيفة كمسودة');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('وظيفة جديدة');
-    await expect(page.getByRole('button', { name: 'ابعت للمراجعة' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'انشر الوظيفة' })).toBeVisible();
   });
   test('E12 a wrong field is named next to the field and nothing is lost', async ({ page }) => {
     await signIn(page);
@@ -286,10 +287,10 @@ test.describe('E11-E15 create and edit a job', () => {
     await page.getByRole('button', { name: 'احفظ التعديل' }).click();
     await expect(page.getByRole('status')).toContainText('حفظنا التعديل');
   });
-  test('E14 a published job warns that it goes back to review; a closed one cannot be edited', async ({ page }) => {
+  test('E14 a published job is edited without going back to review', async ({ page }) => {
     await signIn(page);
     await page.goto(`/employer/jobs/${PUB}/edit`);
-    await expect(page.getByText('بترجع للمراجعة')).toBeVisible();
+    await expect(page.getByText('بترجع للمراجعة')).toHaveCount(0);
   });
   test('E15 a viewer cannot save', async ({ page }) => {
     await signIn(page, 'viewer@example.test');

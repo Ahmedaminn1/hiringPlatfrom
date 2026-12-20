@@ -2,8 +2,8 @@ import type { AuditEntry } from './company';
 import { call } from './candidate';
 import type { Tokens } from './session';
 
-export const adminLogin = (email: string, password: string, totp: string) =>
-  call<Tokens>('/v1/auth/staff/login', { method: 'POST', body: { email, password, totp } });
+export const adminLogin = (email: string, password: string, totp?: string) =>
+  call<Tokens>('/v1/auth/staff/login', { method: 'POST', body: { email, password, ...(totp ? { totp } : {}) } });
 
 export interface ReviewItem {
   id: string;
@@ -96,6 +96,13 @@ export interface DeletionRequest {
 export const getReports = (token: string) => call<AdminReport[]>('/v1/admin/reports', { token });
 export const decideReport = (id: string, body: { decision: 'upheld' | 'dismissed'; resolution: string }, token: string) =>
   call<unknown>(`/v1/admin/reports/${encodeURIComponent(id)}/decision`, { method: 'POST', token, body });
+/** Takes a published job off the site (status hidden). The company can answer and the admin can bring it back. */
+export const hideJob = (jobId: string, note: string, token: string) =>
+  call<unknown>('/v1/admin/actions', {
+    method: 'POST',
+    token,
+    body: { action: 'hide_job', target_type: 'job', target_id: jobId, reason_code: 'report_confirmed', note },
+  });
 export const getAppeals = (token: string) => call<AdminAppeal[]>('/v1/admin/appeals', { token });
 export const resolveAppeal = (id: string, body: { decision: 'accepted' | 'rejected'; resolution_note: string }, token: string) =>
   call<unknown>(`/v1/admin/appeals/${encodeURIComponent(id)}/resolve`, { method: 'POST', token, body });

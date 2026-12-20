@@ -1109,10 +1109,11 @@ paths:
     post:
       tags: [employer]
       operationId: submitJobForReview
+      description: الشركة بتنشر وظيفتها بنفسها (من مسودة أو من وظيفة كانت في المراجعة). قواعد النشر زي ما هي (شركة موثّقة، اشتراك ساري، حد الباقة).
       x-roles: [company_owner, recruiter]
       parameters: [ $ref: '#/components/parameters/Id' ]
       responses:
-        '200': { description: OK — status=pending_review }
+        '200': { description: OK — status=published }
   /company/jobs/{id}/close:
     post:
       tags: [employer]

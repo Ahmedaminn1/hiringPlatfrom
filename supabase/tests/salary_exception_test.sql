@@ -55,8 +55,8 @@ SELECT app.expect_error($$UPDATE jobs SET show_salary = true WHERE id='a2000000-
 SET ROLE tester;
 BEGIN;
 SET LOCAL app.actor_kind='staff'; SET LOCAL app.company_id='a0000000-0000-0000-0000-000000000001'; SET LOCAL app.user_id='a1000000-0000-0000-0000-000000000002';
-SELECT app.expect_error($$UPDATE app.jobs SET status='published', published_at=now() WHERE id='a2000000-0000-0000-0000-000000000001'$$,
-  'job_review_required', 'SAL3 the company does not publish by itself (migration 018: only an admin review publishes)');
+SELECT app.expect_error($$UPDATE app.jobs SET status='published', published_at=now() WHERE id='a2000000-0000-0000-0000-000000000002'$$,
+  'job_review_required', 'SAL3 the company does not publish a job whose salary is set at the interview (migration 062: it needs the exception request)');
 COMMIT;
 BEGIN;
 SET LOCAL app.actor_kind='admin'; SET LOCAL app.user_id='ad000000-0000-0000-0000-000000000001';

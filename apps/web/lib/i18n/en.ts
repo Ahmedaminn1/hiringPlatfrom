@@ -158,6 +158,14 @@ export const EN: Record<string, string> = {
   'اكتب رقم موبايلك مرة واحدة، هنبعتلك كود، وبعدها تعمل حسابك بالإيميل والباسورد.':
     'Enter your mobile number once, we will send you a code, then you create your account with an email and a password.',
   'عندك حساب؟': 'Already have an account?',
+  'مراجعة طلبات توثيق الشركات، متابعة الاشتراكات، وإرسال روابط استعادة كلمة المرور.':
+    'Review company verification requests, follow subscriptions, and send password reset links.',
+  'شركة واحدة': '1 company',
+  شركتين: '2 companies',
+  '{n} شركات': '{n} companies',
+  '{n} شركة': '{n} companies',
+  'اكتب كود تطبيق التحقق.': 'Enter the verification app code.',
+  'كود تطبيق التحقق عند دخول الأدمن': 'Verification app code when an admin signs in',
   'أوافق صراحةً إن سيرتي الذاتية (CV) وبيانات ملفي من خبرة ومهارات وتعليم تتشاف للشركة دي':
     'I explicitly agree that my CV and my profile details (experience, skills, education) are seen by this company',
   'لازم توافق صراحةً إن الشركة تشوف سيرتك الذاتية وبيانات ملفك عشان تقدّم.':
@@ -752,6 +760,9 @@ export const EN: Record<string, string> = {
   أساسي: 'Must',
   إضافي: 'Nice to have',
   'انشر الوظيفة': 'Publish the job',
+  'امسح الوظيفة': 'Remove the job',
+  '{n} جديد': '{n} new',
+  'بلاغات الوظايف والشركات الجديدة اللي مستنية قرار': 'Job reports and new companies waiting for a decision',
   'رجّعها للشركة': 'Return it to the company',
   'ملاحظة للشركة (اختياري)': 'Note to the company (optional)',
   'ابعت الإرجاع': 'Send the return',
@@ -829,7 +840,6 @@ export const EN: Record<string, string> = {
   'متابعة مدة التدريب، المكافآت الشهرية، وتسليم المهام': 'Track your internship, the monthly stipends and your deliveries',
   'جهّز الأوراق المطلوبة قبل أول يوم عمل': 'Get the required papers ready before your first day',
   'مستندات مقبولة': 'documents accepted',
-  'مراجعة الوظايف والشركات الجديدة قبل النشر': 'Review new jobs and companies before they go live',
   البلاغات: 'Reports',
   'مسح البيانات': 'Data deletion',
   الشركات: 'Companies',
@@ -1477,7 +1487,7 @@ export const EN: Record<string, string> = {
     'If you cannot check a requirement from the CV, mark it "Not sure", and it becomes a required yes/no question when applying.',
   'شرط أساسي {n}': 'Must-have requirement {n}',
   'مش متأكد منه': 'Not sure',
-  'الشروط المفضّلة (لحد {n})': 'Nice-to-have requirements (up to {n})',
+  'مميزات إضافية (لحد {n})': 'Preferred qualifications (up to {n})',
   'شرط مفضّل {n}': 'Nice-to-have requirement {n}',
   'أسئلة للمتقدم (اختياري، لحد {n})': 'Questions for the applicant (optional, up to {n})',
   'سؤال {n}': 'Question {n}',
@@ -1490,12 +1500,10 @@ export const EN: Record<string, string> = {
   'احفظ كمسودة': 'Save as a draft',
   'وظيفة جديدة — وظفني': 'New job — Wuzzafny',
   'وظيفة جديدة': 'New job',
-  'الوظيفة بتتحفظ مسودة. بعد كده تبعتها للمراجعة قبل ما تتنشر.':
-    'The job is saved as a draft. Then you send it for review before it is published.',
+  'الوظيفة بتتحفظ مسودة. لما تخلّصها دوس «انشر الوظيفة» وتظهر للمتقدمين.':
+    'The job is saved as a draft. When it is ready, press “Publish job” and applicants can see it.',
   'تعديل وظيفة — وظفني': 'Edit a job — Wuzzafny',
   'تعديل: {title}': 'Edit: {title}',
-  'لو غيّرت الشروط أو المرتب، الوظيفة المنشورة بترجع للمراجعة.':
-    'If you change the requirements or the salary, a published job goes back for review.',
   'الوظيفة دي مينفعش تتعدل في حالتها دي.': 'This job cannot be edited in its current state.',
   'وظيفة — وظفني': 'Job — Wuzzafny',
   'الأدمن رجّع الوظيفة للشركة': 'The admin returned the job to the company',
@@ -1504,10 +1512,9 @@ export const EN: Record<string, string> = {
   'ومقدرناش ننقل {n} (حالتهم مش بتسمح)': 'and we could not move {n} (their status does not allow it)',
   'تراجع (متاح 30 ثانية)': 'Undo (available for 30 seconds)',
   'رجّعنا {n} طلب لحالته.': 'We restored {n} application(s) to their status.',
-  'بعتنا الوظيفة للمراجعة.': 'We sent the job for review.',
+  'نشرنا الوظيفة.': 'The job is published.',
   'قفلنا الوظيفة والطلبات المفتوحة اتردّ عليها.': 'We closed the job and answered the open applications.',
   'تعديل الوظيفة': 'Edit the job',
-  'ابعت للمراجعة': 'Send for review',
   'قفل الوظيفة': 'Close the job',
   'كل الطلبات المفتوحة هتتردّ عليها إن الوظيفة اتقفلت. متأكد؟': 'All open applications will be answered that the job was closed. Sure?',
   'أيوه، اقفل الوظيفة': 'Yes, close the job',
@@ -2084,4 +2091,13 @@ export const EN: Record<string, string> = {
     'This link is not valid. Open your profile on Wuzzafny and stop the alerts there.',
   'عايز توقّف تنبيهات الوظايف على الإيميل؟': 'Do you want to stop job alerts by email?',
   'أيوه، وقّفها': 'Yes, stop them',
+  'الجلسة خلصت — وظفني': 'Session expired — Wuzzafny',
+  'الجلسة خلصت': 'Session expired',
+  'عشان أمان حسابك بنقفل الجلسة بعد 45 دقيقة. سجّل دخولك تاني وكمّل من مكانك.':
+    "For your account's safety we end the session after 45 minutes. Sign in again and carry on where you left off.",
+  'سجّل دخول تاني': 'Sign in again',
+  أساسية: 'Basic',
+  نمو: 'Growth',
+  برو: 'Pro',
+  احتراف: 'Pro',
 };

@@ -6698,6 +6698,222 @@ html body .stitch ::placeholder {
   --tw-contain-style:  
 }
 
+*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  
+}
+
+*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  
+}
+
 html body .stitch .sr-only,
 html body .stitch.sr-only {
   position: absolute;
@@ -6816,6 +7032,11 @@ html body .stitch.z-10 {
 html body .stitch .z-30,
 html body .stitch.z-30 {
   z-index: 30
+}
+
+html body .stitch .m-0,
+html body .stitch.m-0 {
+  margin: 0px
 }
 
 html body .stitch .mx-auto,
@@ -7007,6 +7228,11 @@ html body .stitch.h-px {
 html body .stitch .min-h-\[44px\],
 html body .stitch.min-h-\[44px\] {
   min-height: 44px
+}
+
+html body .stitch .min-h-\[48px\],
+html body .stitch.min-h-\[48px\] {
+  min-height: 48px
 }
 
 html body .stitch .min-h-screen,
@@ -7496,6 +7722,11 @@ html body .stitch.border-0 {
   border-width: 0px
 }
 
+html body .stitch .border-2,
+html body .stitch.border-2 {
+  border-width: 2px
+}
+
 html body .stitch .border-b,
 html body .stitch.border-b {
   border-bottom-width: 1px
@@ -7515,6 +7746,12 @@ html body .stitch .border-light-error,
 html body .stitch.border-light-error {
   --tw-border-opacity: 1;
   border-color: rgb(186 26 26 / var(--tw-border-opacity, 1))
+}
+
+html body .stitch .border-light-on-primary,
+html body .stitch.border-light-on-primary {
+  --tw-border-opacity: 1;
+  border-color: rgb(255 255 255 / var(--tw-border-opacity, 1))
 }
 
 html body .stitch .border-light-outline,
@@ -7616,6 +7853,12 @@ html body .stitch .bg-light-surface-variant,
 html body .stitch.bg-light-surface-variant {
   --tw-bg-opacity: 1;
   background-color: rgb(219 228 229 / var(--tw-bg-opacity, 1))
+}
+
+html body .stitch .bg-light-tertiary-container,
+html body .stitch.bg-light-tertiary-container {
+  --tw-bg-opacity: 1;
+  background-color: rgb(122 73 36 / var(--tw-bg-opacity, 1))
 }
 
 html body .stitch .bg-transparent,
@@ -7782,6 +8025,12 @@ html body .stitch.py-12 {
   padding-bottom: 3rem
 }
 
+html body .stitch .py-16,
+html body .stitch.py-16 {
+  padding-top: 4rem;
+  padding-bottom: 4rem
+}
+
 html body .stitch .py-2,
 html body .stitch.py-2 {
   padding-top: 0.5rem;
@@ -7830,10 +8079,22 @@ html body .stitch.py-8 {
   padding-bottom: 2rem
 }
 
+html body .stitch .py-gutter-md,
+html body .stitch.py-gutter-md {
+  padding-top: 16px;
+  padding-bottom: 16px
+}
+
 html body .stitch .py-gutter-sm,
 html body .stitch.py-gutter-sm {
   padding-top: 8px;
   padding-bottom: 8px
+}
+
+html body .stitch .py-gutter-xl,
+html body .stitch.py-gutter-xl {
+  padding-top: 32px;
+  padding-bottom: 32px
 }
 
 html body .stitch .pb-1,
@@ -8089,6 +8350,12 @@ html body .stitch.text-light-on-surface-variant {
   color: rgb(63 72 73 / var(--tw-text-opacity, 1))
 }
 
+html body .stitch .text-light-on-tertiary-container,
+html body .stitch.text-light-on-tertiary-container {
+  --tw-text-opacity: 1;
+  color: rgb(255 187 141 / var(--tw-text-opacity, 1))
+}
+
 html body .stitch .text-light-primary,
 html body .stitch.text-light-primary {
   --tw-text-opacity: 1;
@@ -8105,6 +8372,12 @@ html body .stitch .text-light-secondary-container,
 html body .stitch.text-light-secondary-container {
   --tw-text-opacity: 1;
   color: rgb(108 248 187 / var(--tw-text-opacity, 1))
+}
+
+html body .stitch .text-light-tertiary,
+html body .stitch.text-light-tertiary {
+  --tw-text-opacity: 1;
+  color: rgb(94 51 15 / var(--tw-text-opacity, 1))
 }
 
 html body .stitch .underline,
@@ -8262,9 +8535,19 @@ html body .stitch.placeholder\:text-light-on-surface-variant::placeholder {
   color: rgb(63 72 73 / var(--tw-text-opacity, 1))
 }
 
+html body .stitch .first\:pt-0:first-child,
+html body .stitch.first\:pt-0:first-child {
+  padding-top: 0px
+}
+
 html body .stitch .last\:border-b-0:last-child,
 html body .stitch.last\:border-b-0:last-child {
   border-bottom-width: 0px
+}
+
+html body .stitch .last\:pb-0:last-child,
+html body .stitch.last\:pb-0:last-child {
+  padding-bottom: 0px
 }
 
 html body .stitch .open\:w-full[open],
@@ -9253,7 +9536,8 @@ html body main.stitch p.status {
     grid-column: 2;
     grid-row: 1 / span 6;
     position: sticky;
-    inset-block-start: 1rem;
+    /* below the sticky site header (about 4.25rem), so the card is never hidden under it */
+    inset-block-start: 6rem;
   }
 }
 
@@ -9280,7 +9564,7 @@ html body .stitch .salary-table td {
 /* dark mode: stitch palette */
 html[data-theme='dark'] body .stitch :is(.divide-light-outline-variant > :not([hidden]) ~ :not([hidden])) {
   --tw-divide-opacity: 1;
-  border-color: rgb(63 72 73 / var(--tw-divide-opacity, 1))
+  border-color: rgb(79 90 91 / var(--tw-divide-opacity, 1))
 }
 html[data-theme='dark'] body .stitch .border-light-error,html[data-theme='dark'] body .stitch.border-light-error {
   --tw-border-opacity: 1;
@@ -9288,11 +9572,11 @@ html[data-theme='dark'] body .stitch .border-light-error,html[data-theme='dark']
 }
 html[data-theme='dark'] body .stitch .border-light-outline,html[data-theme='dark'] body .stitch.border-light-outline {
   --tw-border-opacity: 1;
-  border-color: rgb(137 147 147 / var(--tw-border-opacity, 1))
+  border-color: rgb(160 170 170 / var(--tw-border-opacity, 1))
 }
 html[data-theme='dark'] body .stitch .border-light-outline-variant,html[data-theme='dark'] body .stitch.border-light-outline-variant {
   --tw-border-opacity: 1;
-  border-color: rgb(63 72 73 / var(--tw-border-opacity, 1))
+  border-color: rgb(79 90 91 / var(--tw-border-opacity, 1))
 }
 html[data-theme='dark'] body .stitch .border-light-primary,html[data-theme='dark'] body .stitch.border-light-primary {
   --tw-border-opacity: 1;
@@ -9304,7 +9588,7 @@ html[data-theme='dark'] body .stitch .bg-light-error-container,html[data-theme='
 }
 html[data-theme='dark'] body .stitch .bg-light-outline-variant,html[data-theme='dark'] body .stitch.bg-light-outline-variant {
   --tw-bg-opacity: 1;
-  background-color: rgb(63 72 73 / var(--tw-bg-opacity, 1))
+  background-color: rgb(79 90 91 / var(--tw-bg-opacity, 1))
 }
 html[data-theme='dark'] body .stitch .bg-light-primary,html[data-theme='dark'] body .stitch.bg-light-primary {
   --tw-bg-opacity: 1;
@@ -9320,31 +9604,31 @@ html[data-theme='dark'] body .stitch .bg-light-secondary-container,html[data-the
 }
 html[data-theme='dark'] body .stitch .bg-light-surface,html[data-theme='dark'] body .stitch.bg-light-surface {
   --tw-bg-opacity: 1;
-  background-color: rgb(17 20 20 / var(--tw-bg-opacity, 1))
+  background-color: rgb(38 44 44 / var(--tw-bg-opacity, 1))
 }
 html[data-theme='dark'] body .stitch .bg-light-surface-container,html[data-theme='dark'] body .stitch.bg-light-surface-container {
   --tw-bg-opacity: 1;
-  background-color: rgb(29 32 32 / var(--tw-bg-opacity, 1))
+  background-color: rgb(56 64 64 / var(--tw-bg-opacity, 1))
 }
 html[data-theme='dark'] body .stitch .bg-light-surface-container-high,html[data-theme='dark'] body .stitch.bg-light-surface-container-high {
   --tw-bg-opacity: 1;
-  background-color: rgb(39 43 43 / var(--tw-bg-opacity, 1))
+  background-color: rgb(63 72 72 / var(--tw-bg-opacity, 1))
 }
 html[data-theme='dark'] body .stitch .bg-light-surface-container-highest,html[data-theme='dark'] body .stitch.bg-light-surface-container-highest {
   --tw-bg-opacity: 1;
-  background-color: rgb(50 53 54 / var(--tw-bg-opacity, 1))
+  background-color: rgb(71 80 80 / var(--tw-bg-opacity, 1))
 }
 html[data-theme='dark'] body .stitch .bg-light-surface-container-low,html[data-theme='dark'] body .stitch.bg-light-surface-container-low {
   --tw-bg-opacity: 1;
-  background-color: rgb(25 28 28 / var(--tw-bg-opacity, 1))
+  background-color: rgb(50 58 58 / var(--tw-bg-opacity, 1))
 }
 html[data-theme='dark'] body .stitch .bg-light-surface-container-lowest,html[data-theme='dark'] body .stitch.bg-light-surface-container-lowest {
   --tw-bg-opacity: 1;
-  background-color: rgb(11 15 15 / var(--tw-bg-opacity, 1))
+  background-color: rgb(45 52 52 / var(--tw-bg-opacity, 1))
 }
 html[data-theme='dark'] body .stitch .bg-light-surface-variant,html[data-theme='dark'] body .stitch.bg-light-surface-variant {
   --tw-bg-opacity: 1;
-  background-color: rgb(63 72 73 / var(--tw-bg-opacity, 1))
+  background-color: rgb(79 90 91 / var(--tw-bg-opacity, 1))
 }
 html[data-theme='dark'] body .stitch .text-light-error,html[data-theme='dark'] body .stitch.text-light-error {
   --tw-text-opacity: 1;
@@ -9368,11 +9652,11 @@ html[data-theme='dark'] body .stitch .text-light-on-secondary-container,html[dat
 }
 html[data-theme='dark'] body .stitch .text-light-on-surface,html[data-theme='dark'] body .stitch.text-light-on-surface {
   --tw-text-opacity: 1;
-  color: rgb(225 227 227 / var(--tw-text-opacity, 1))
+  color: rgb(240 242 242 / var(--tw-text-opacity, 1))
 }
 html[data-theme='dark'] body .stitch .text-light-on-surface-variant,html[data-theme='dark'] body .stitch.text-light-on-surface-variant {
   --tw-text-opacity: 1;
-  color: rgb(191 200 201 / var(--tw-text-opacity, 1))
+  color: rgb(208 216 217 / var(--tw-text-opacity, 1))
 }
 html[data-theme='dark'] body .stitch .text-light-primary,html[data-theme='dark'] body .stitch.text-light-primary {
   --tw-text-opacity: 1;
@@ -9420,11 +9704,11 @@ html[data-theme='dark'] body .stitch .selection\:text-light-on-primary::selectio
 }
 html[data-theme='dark'] body .stitch .placeholder\:text-light-on-surface-variant::-moz-placeholder,html[data-theme='dark'] body .stitch.placeholder\:text-light-on-surface-variant::-moz-placeholder {
   --tw-text-opacity: 1;
-  color: rgb(191 200 201 / var(--tw-text-opacity, 1))
+  color: rgb(208 216 217 / var(--tw-text-opacity, 1))
 }
 html[data-theme='dark'] body .stitch .placeholder\:text-light-on-surface-variant::placeholder,html[data-theme='dark'] body .stitch.placeholder\:text-light-on-surface-variant::placeholder {
   --tw-text-opacity: 1;
-  color: rgb(191 200 201 / var(--tw-text-opacity, 1))
+  color: rgb(208 216 217 / var(--tw-text-opacity, 1))
 }
 html[data-theme='dark'] body .stitch .hover\:border-light-primary:hover,html[data-theme='dark'] body .stitch.hover\:border-light-primary:hover {
   --tw-border-opacity: 1;
@@ -9432,11 +9716,11 @@ html[data-theme='dark'] body .stitch .hover\:border-light-primary:hover,html[dat
 }
 html[data-theme='dark'] body .stitch .hover\:bg-light-surface-container:hover,html[data-theme='dark'] body .stitch.hover\:bg-light-surface-container:hover {
   --tw-bg-opacity: 1;
-  background-color: rgb(29 32 32 / var(--tw-bg-opacity, 1))
+  background-color: rgb(56 64 64 / var(--tw-bg-opacity, 1))
 }
 html[data-theme='dark'] body .stitch .hover\:bg-light-surface-container-low:hover,html[data-theme='dark'] body .stitch.hover\:bg-light-surface-container-low:hover {
   --tw-bg-opacity: 1;
-  background-color: rgb(25 28 28 / var(--tw-bg-opacity, 1))
+  background-color: rgb(50 58 58 / var(--tw-bg-opacity, 1))
 }
 html[data-theme='dark'] body .stitch .hover\:text-light-primary:hover,html[data-theme='dark'] body .stitch.hover\:text-light-primary:hover {
   --tw-text-opacity: 1;
@@ -9460,47 +9744,62 @@ html[data-theme='dark'] body .stitch :is(.group:hover .group-hover\:text-light-p
 }
 html[data-theme='dark'] body .stitch :is(.\[\&_li\]\:text-light-on-surface li) {
   --tw-text-opacity: 1;
-  color: rgb(225 227 227 / var(--tw-text-opacity, 1))
+  color: rgb(240 242 242 / var(--tw-text-opacity, 1))
 }
 
 /* dark mode: page, borders and hand-drawn shapes */
 html[data-theme='dark'] body .stitch {
-  background: #111414;
-  color: #e1e3e3;
+  background: #262c2c;
+  color: #f0f2f2;
 }
 html[data-theme='dark'] body .stitch *::before,
 html[data-theme='dark'] body .stitch *::after {
-  border-color: #3f4849;
+  border-color: #4f5a5b;
 }
 html[data-theme='dark'] body .stitch form.job-form fieldset {
-  background: #191c1c;
-  border-color: #3f4849;
+  background: #323a3a;
+  border-color: #4f5a5b;
 }
 html[data-theme='dark'] body .stitch svg [fill='#F2F4F4'],
 html[data-theme='dark'] body .stitch svg [fill='#ECEEEE'],
 html[data-theme='dark'] body .stitch svg [fill='#DBE4E5'] {
-  fill: #1d2020;
+  fill: #384040;
 }
 html[data-theme='dark'] body .stitch input,
 html[data-theme='dark'] body .stitch select,
 html[data-theme='dark'] body .stitch textarea {
-  background-color: #191c1c;
-  color: #e1e3e3;
-  border-color: #3f4849;
+  background-color: #323a3a;
+  color: #f0f2f2;
+  border-color: #4f5a5b;
 }
 html[data-theme='dark'] body .stitch form.form label,
 html[data-theme='dark'] body .stitch .form label {
-  color: #e1e3e3;
+  color: #f0f2f2;
 }
-html[data-theme='dark'] body img.wordmark {
-  filter: brightness(0) invert(1);
+html body img.wordmark-dark {
+  display: none !important;
+}
+html[data-theme='dark'] body img.wordmark-light {
+  display: none !important;
+}
+html[data-theme='dark'] body img.wordmark-dark {
+  display: block !important;
+}
+html[data-theme='dark'] body .site a.brand img,
+html[data-theme='dark'] body .side img {
+  filter: none;
+}
+@media (max-width: 40rem) {
+  html body .site a.brand img.wordmark {
+    display: none !important;
+  }
 }
 
 /* dark mode: big green banners stay dark green with light text */
 html[data-theme='dark'] body .stitch section.bg-light-primary,
 html[data-theme='dark'] body .stitch div.bg-light-primary.overflow-hidden,
 html[data-theme='dark'] body .stitch article.bg-light-primary {
-  background-color: #0f3f43;
+  background-color: #1d5558;
 }
 html[data-theme='dark'] body .stitch section.bg-light-primary .text-light-on-primary,
 html[data-theme='dark'] body .stitch div.bg-light-primary.overflow-hidden .text-light-on-primary,
@@ -9515,39 +9814,40 @@ html[data-theme='dark'] body .stitch article.bg-light-primary.text-light-on-prim
 html[data-theme='dark'] body input:not([type='checkbox']):not([type='radio']):not([type='file']),
 html[data-theme='dark'] body select,
 html[data-theme='dark'] body textarea {
-  background-color: #191c1c !important;
-  color: #e1e3e3 !important;
-  border-color: #3f4849;
+  background-color: #323a3a !important;
+  color: #f0f2f2 !important;
+  border-color: #4f5a5b;
 }
 html[data-theme='dark'] body input:-webkit-autofill {
-  -webkit-box-shadow: 0 0 0 100px #191c1c inset !important;
-  -webkit-text-fill-color: #e1e3e3 !important;
+  -webkit-box-shadow: 0 0 0 100px #323a3a inset !important;
+  -webkit-text-fill-color: #f0f2f2 !important;
 }
 
 /* dark mode: company and admin side menu */
 html[data-theme='dark'] body .side,
 html[data-theme='dark'] body .side.company,
 html[data-theme='dark'] body .side.admin {
-  background: #191c1c !important;
-  border-color: #3f4849;
+  background: #323a3a !important;
+  border-color: #4f5a5b;
 }
 html[data-theme='dark'] body .side a,
 html[data-theme='dark'] body .side summary,
 html[data-theme='dark'] body .side p,
 html[data-theme='dark'] body .side .side-group {
-  color: #e1e3e3 !important;
+  color: #f0f2f2 !important;
 }
 html[data-theme='dark'] body .side a[aria-current='page'] {
   background: #0f5e63 !important;
   color: #fff !important;
 }
 html[data-theme='dark'] body .side a:hover {
-  background: #272b2b;
+  background: #3f4848;
 }
 
 /* Company and admin dashboards: the side menu does the navigating, so the top bar keeps only the logo, theme and language. */
 html body:has(.side) .site-main-nav,
-html body:has(.side) .visitor-cta {
+html body:has(.side) .visitor-cta,
+html body:has(.shell > .side-col) footer.foot {
   display: none !important;
 }
 
@@ -9556,4 +9856,233 @@ html body details > summary.button,
 html body details > summary.button:hover,
 html body details > summary.button:active {
   transform: none;
+}
+
+/* dark mode: the job form (cards, fieldsets, labels) */
+html[data-theme='dark'] body .stitch form.job-form .jf-card {
+  background: #2d3434;
+  border-color: #4f5a5b;
+}
+html[data-theme='dark'] body .stitch form.job-form fieldset {
+  background: #323a3a;
+  border-color: #4f5a5b;
+}
+html[data-theme='dark'] body .stitch form.job-form legend,
+html[data-theme='dark'] body .stitch form.job-form label,
+html[data-theme='dark'] body .stitch form.job-form .step-title,
+html[data-theme='dark'] body .stitch form.job-form h2,
+html[data-theme='dark'] body .stitch form.job-form p {
+  color: #f0f2f2;
+}
+html[data-theme='dark'] body .stitch form.job-form .hint,
+html[data-theme='dark'] body .stitch form.job-form .muted {
+  color: #d0d8d9;
+}
+html[data-theme='dark'] body .stitch form.job-form label.check {
+  background: #384040;
+  border-color: #4f5a5b;
+}
+html[data-theme='dark'] body .stitch form.job-form input[type='checkbox'] {
+  accent-color: #8fd2d7;
+}
+
+/* Dropdowns: where the browser supports customizable selects (Chrome and Edge), the list is a rounded card with roomy rows instead of the system menu. Other browsers keep their own menu. */
+@supports (appearance: base-select) {
+  html body select,
+  html body select::picker(select) {
+    appearance: base-select;
+  }
+  html body select::picker-icon {
+    color: var(--ink, #191c1c);
+    transition: rotate 0.15s ease;
+  }
+  html body select:open::picker-icon {
+    rotate: 180deg;
+  }
+  html body select::picker(select) {
+    box-sizing: border-box;
+    margin-block: 6px;
+    padding: 6px;
+    border: 1px solid var(--line, #bfc8c9);
+    border-radius: 14px;
+    background: var(--surface, #fff);
+    color: var(--ink, #191c1c);
+    box-shadow: 0 12px 32px -12px rgb(0 69 73 / 0.28);
+    max-block-size: 18rem;
+    font-family: inherit;
+    scrollbar-width: none;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease,
+      overlay 0.15s ease allow-discrete,
+      display 0.15s ease allow-discrete;
+  }
+  html body select:open::picker(select) {
+    opacity: 1;
+    transform: none;
+  }
+  @starting-style {
+    html body select:open::picker(select) {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+  html body select option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-block-size: 40px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ink, #191c1c);
+    font: inherit;
+    cursor: pointer;
+  }
+  html body select option::checkmark {
+    order: 2;
+    margin-inline-start: auto;
+    color: var(--brand, #004549);
+  }
+  html body select option:focus-visible {
+    outline: none;
+  }
+  html body select option:hover,
+  html body select option:focus-visible {
+    background: var(--surface-2, #f2f4f4);
+  }
+  html body select option:checked {
+    background: var(--brand-soft, #dbe4e5);
+    font-weight: 600;
+  }
+  html body select option:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+/* Company and admin side menu on wide screens: it follows the page while scrolling and is only as tall as its items (no empty space under them). */
+@media (min-width: 64rem) {
+  html body .shell {
+    align-items: flex-start;
+  }
+  html body .shell > .side {
+    position: sticky;
+    inset-block-start: 5.5rem;
+    align-self: flex-start;
+    max-block-size: calc(100vh - 6.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+}
+
+/* Wide screens: bigger type and a wider page (the root size also grows every rem-based width and gap). Phones keep the sizes they had. */
+@media (min-width: 64rem) {
+  html {
+    font-size: 112.5%;
+  }
+  html body .stitch .text-display-lg,
+  html body .stitch.text-display-lg {
+    font-size: 56px;
+    line-height: 68px;
+  }
+  html body .stitch .text-display-lg-mobile,
+  html body .stitch.text-display-lg-mobile {
+    font-size: 38px;
+    line-height: 48px;
+  }
+  html body .stitch .text-headline-lg,
+  html body .stitch.text-headline-lg {
+    font-size: 34px;
+    line-height: 46px;
+  }
+  html body .stitch .text-headline-md,
+  html body .stitch.text-headline-md {
+    font-size: 26px;
+    line-height: 36px;
+  }
+  html body .stitch .text-title-lg,
+  html body .stitch.text-title-lg {
+    font-size: 21px;
+    line-height: 30px;
+  }
+  html body .stitch .text-title-md,
+  html body .stitch.text-title-md {
+    font-size: 18px;
+    line-height: 27px;
+  }
+  html body .stitch .text-body-lg,
+  html body .stitch.text-body-lg {
+    font-size: 18px;
+    line-height: 30px;
+  }
+  html body .stitch .text-body-md,
+  html body .stitch.text-body-md {
+    font-size: 16px;
+    line-height: 26px;
+  }
+  html body .stitch .text-label-lg,
+  html body .stitch.text-label-lg {
+    font-size: 16px;
+    line-height: 23px;
+  }
+  html body .stitch .text-label-md,
+  html body .stitch.text-label-md {
+    font-size: 14px;
+    line-height: 20px;
+  }
+  html body .stitch .text-label-sm,
+  html body .stitch.text-label-sm {
+    font-size: 13px;
+    line-height: 19px;
+  }
+  html body .stitch .text-mono-md,
+  html body .stitch.text-mono-md {
+    font-size: 15px;
+    line-height: 21px;
+  }
+  html body .stitch .lg\:text-display-lg,
+  html body .stitch.lg\:text-display-lg {
+    font-size: 60px;
+    line-height: 72px;
+  }
+}
+
+/* Admin company rows: small action buttons in one row; the verification review is the filled one. */
+html body .stitch .admin-actions .button,
+html body .stitch .admin-actions details > summary.button {
+  min-block-size: 38px;
+  min-inline-size: 0;
+  padding-inline: 14px;
+  font-size: 14px;
+  border-radius: 10px;
+}
+
+/* A filled green summary (the verification review) has light text and a green background, like the other filled buttons. */
+html body main details > summary.button:not(.secondary) {
+  background-color: #004549;
+  color: #fff;
+}
+
+/* The three company actions sit on one line with the same height. */
+html body .stitch .admin-actions {
+  align-items: center;
+}
+html body .stitch .admin-actions > *,
+html body .stitch .admin-actions form {
+  margin: 0;
+}
+html body .stitch .admin-actions .button,
+html body .stitch .admin-actions details > summary.button {
+  min-block-size: 38px !important;
+  min-inline-size: 0 !important;
+  padding-inline: 14px !important;
+  padding-block: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.2;
+  white-space: nowrap;
 }

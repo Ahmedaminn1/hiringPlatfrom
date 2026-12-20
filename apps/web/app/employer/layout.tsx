@@ -2,10 +2,12 @@ import { msg } from '../../lib/i18n/lang';
 import type { ReactNode } from 'react';
 import { cookies } from 'next/headers';
 import { STAFF_ACCESS_COOKIE, STAFF_REFRESH_COOKIE } from '../../lib/staff-session';
+import { Icon } from '../icons';
 import { SideMenu, type MenuGroup } from '../side-menu';
 import { getMyLogo } from '../../lib/company';
 import { staffAccessTokenOrNull } from '../../lib/staff-session';
 import { getLangAndT } from '../../lib/i18n/server';
+import { staffLogoutAction } from './actions';
 
 const GROUPS: MenuGroup[] = [
   {
@@ -42,21 +44,41 @@ export default async function EmployerLayout({ children }: { children: ReactNode
   const jar = await cookies();
   const signedIn = Boolean(jar.get(STAFF_ACCESS_COOKIE)?.value || jar.get(STAFF_REFRESH_COOKIE)?.value);
   if (!signedIn) return <>{children}</>;
-  // The company's own logo at the top of its menu, when it uploaded one. A failure only hides it.
+  // The company's own name and logo (if it uploaded one) at the top of its menu. A failure only hides them.
   const token = await staffAccessTokenOrNull();
-  const hasLogo = token
+  const me = token
     ? await getMyLogo(token).then(
-        (r) => r.ok && r.data.has_logo,
-        () => false,
+        (r) => (r.ok ? r.data : null),
+        () => null,
       )
-    : false;
-  const header = hasLogo ? (
-    <span className="side-logo">
-      <img src="/employer/logo/file" alt="" width={64} height={64} />
-    </span>
-  ) : null;
+    : null;
+  const name = me?.name?.trim() || null;
+  const header =
+    me?.has_logo || name ? (
+      <div className="side-company">
+        {me?.has_logo ? (
+          <span className="side-logo">
+            <img src="/employer/logo/file" alt="" width={64} height={64} />
+          </span>
+        ) : null}
+        {name ? <strong>{name}</strong> : null}
+      </div>
+    ) : null;
   return (
-    <SideMenu label={t('قايمة الشركة')} tone="company" groups={GROUPS} header={header}>
+    <SideMenu
+      label={t('قايمة الشركة')}
+      tone="company"
+      groups={GROUPS}
+      header={header}
+      footer={
+        <form action={staffLogoutAction}>
+          <button className="button secondary logout" type="submit" aria-label={t('خروج')}>
+            <Icon name="logout" />
+            <span>{t('خروج')}</span>
+          </button>
+        </form>
+      }
+    >
       {children}
     </SideMenu>
   );

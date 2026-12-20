@@ -5,7 +5,6 @@ import { getMyLogo, listCompanyJobs, unwrapForCompanyPage, type CompanyJob } fro
 import { EMPLOYER_PROBLEMS } from '../../lib/employer-problems';
 import { jobStatusLabel, numberLabel } from '../../lib/labels';
 import { requireStaffToken } from '../../lib/staff-session';
-import { staffLogoutAction } from './actions';
 import { getLangAndT } from '../../lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
@@ -197,11 +196,6 @@ export default async function EmployerJobs({ searchParams }: { searchParams: Pro
           </div>
         </section>
       )}
-      <form action={staffLogoutAction}>
-        <button className="button secondary" type="submit">
-          {t('خروج')}
-        </button>
-      </form>
     </main>
   );
 }

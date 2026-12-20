@@ -20,6 +20,8 @@ const PW = 'staff-password-1234';
 
 before(async () => {
   ({ db, raw } = await makeTestDb());
+  // These tests are about the code being required; the platform ships with it off.
+  await raw.query(`UPDATE app.platform_settings SET value = 'true'::jsonb WHERE key = 'admin_totp_required'`);
   app = buildApp({ db, jwt: JWT_CFG, clientIp: testClientIp, otpPepper: PEPPER, sms: { async sendOtp() {} , async sendText() {} }, totpKey: TOTP_KEY });
   const h = await hashPassword(PW, 1000);
   const enc = Buffer.from(await encryptTotpSecret(TOTP_KEY, SECRET)).toString('hex');
@@ -86,6 +88,19 @@ test('SL6 a disabled staff member: the live token stops at once (session_revoked
 });
 
 const code = async (offset = 0) => totpCode(SECRET, currentStep() + offset);
+test('AL0 with admin_totp_required off, the password alone is an admin login', async () => {
+  await raw.query(`UPDATE app.platform_settings SET value = 'false'::jsonb WHERE key = 'admin_totp_required'`);
+  try {
+    const r = await login('admin@platform.test');
+    assert.equal(r.statusCode, 200);
+    assert.ok(r.json().access_token);
+    const bad = await login('admin@platform.test', 'wrong-password');
+    assert.equal(bad.statusCode, 401);
+  } finally {
+    await raw.query(`UPDATE app.admin_credentials SET failed_attempts = 0, locked_until = NULL, totp_last_step = NULL WHERE admin_id = $1`, [ADMIN]);
+    await raw.query(`UPDATE app.platform_settings SET value = 'true'::jsonb WHERE key = 'admin_totp_required'`);
+  }
+});
 test('AL1 admin: password alone = totp_required; wrong code = invalid; right code = admin token with the admin audience', async () => {
   const noCode = await login('admin@platform.test');
   assert.equal(noCode.statusCode, 401); assert.equal(noCode.json().code, 'totp_required');

@@ -32,6 +32,6 @@ export async function login(_prev: StaffLoginState, form: FormData): Promise<Sta
     if (e instanceof ApiError) return { error: t(NETWORK), email };
     throw e;
   }
-  await setStaffSession(tokens);
+  await setStaffSession(tokens, true);
   redirect(safeEmployerNext(String(form.get('next') ?? '')));
 }

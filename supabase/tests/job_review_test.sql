@@ -80,10 +80,11 @@ SELECT app.expect_error($$INSERT INTO app.jobs(company_id,slug,category,title,de
 SELECT app.expect_error($$INSERT INTO app.jobs(company_id,slug,category,title,description,city,employment_type,workplace,work_days,salary_min,salary_max,salary_basis,status,created_by)
   VALUES ('a0000000-0000-0000-0000-000000000001','rv-y','social_media','Y','...','Cairo','full_time','onsite','{0}',8000,9000,'net','pending_review','a1000000-0000-0000-0000-000000000002')$$,
   'job_status_change_not_allowed', 'RV2 a new job starts as a draft, whatever the company asks for');
-SELECT app.expect_error($$UPDATE app.jobs SET status='published', published_at=now() WHERE id='a2000000-0000-0000-0000-000000000001'$$,
-  'job_review_required', 'RV3 the company cannot publish a draft');
-SELECT app.expect_error($$UPDATE app.jobs SET status='published', published_at=now() WHERE id='a2000000-0000-0000-0000-000000000003'$$,
-  'job_review_required', 'RV4 the company cannot approve its own job in review');
+-- Migration 062: the company publishes its own drafts and jobs in review (tests/company-jobs.test.ts covers that path).
+SELECT app.expect_error($$UPDATE app.jobs SET status='published', published_at=now() WHERE id='a2000000-0000-0000-0000-000000000006'$$,
+  'job_review_required', 'RV3 the company cannot reopen a closed job');
+SELECT app.expect_error($$UPDATE app.jobs SET status='pending_review' WHERE id='a2000000-0000-0000-0000-000000000006'$$,
+  'job_status_change_not_allowed', 'RV4 a closed job does not go back to review either');
 SELECT app.expect_error($$UPDATE app.jobs SET status='hidden' WHERE id='a2000000-0000-0000-0000-000000000002'$$,
   'job_status_change_not_allowed', 'RV5 the company cannot hide a job');
 SELECT app.expect_error($$UPDATE app.jobs SET status='paused' WHERE id='a2000000-0000-0000-0000-000000000002'$$,

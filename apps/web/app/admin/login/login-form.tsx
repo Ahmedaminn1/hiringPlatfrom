@@ -26,19 +26,23 @@ export function AdminLoginForm({ next }: { next: string }) {
       />
       <label htmlFor="password">{t('الباسورد')}</label>
       <PasswordInput id="password" name="password" autoComplete="current-password" dir="ltr" required aria-invalid={invalid} />
-      <label htmlFor="totp">{t('كود تطبيق التحقق')}</label>
-      <input
-        id="totp"
-        name="totp"
-        type="text"
-        inputMode="numeric"
-        autoComplete="one-time-code"
-        dir="ltr"
-        maxLength={6}
-        required
-        aria-invalid={invalid}
-        aria-describedby={state.error ? 'admin-error' : undefined}
-      />
+      {state.needTotp ? (
+        <>
+          <label htmlFor="totp">{t('كود تطبيق التحقق')}</label>
+          <input
+            id="totp"
+            name="totp"
+            type="text"
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            dir="ltr"
+            maxLength={6}
+            required
+            aria-invalid={invalid}
+            aria-describedby={state.error ? 'admin-error' : undefined}
+          />
+        </>
+      ) : null}
       {state.error ? (
         <p id="admin-error" className="error" role="alert">
           {state.error}

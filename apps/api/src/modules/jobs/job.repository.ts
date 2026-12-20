@@ -142,8 +142,9 @@ export class JobRepository extends BaseRepository {
     );
   }
 
-  sendToReview(id: string): Promise<void> {
-    return this.exec(`UPDATE app.jobs SET status = 'pending_review' WHERE id = $1`, [id]);
+  /** The publish rules (verified company, plan, title) run in the trigger on this update. */
+  publish(id: string): Promise<void> {
+    return this.exec(`UPDATE app.jobs SET status = 'published', published_at = now() WHERE id = $1`, [id]);
   }
 
   /** app.close_job checks the role and the company again, answers the open applications and writes the audit row. */

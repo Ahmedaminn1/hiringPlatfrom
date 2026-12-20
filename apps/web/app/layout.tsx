@@ -21,6 +21,8 @@ import { AccountMenu } from './account-menu';
 import { LangSwitch } from './lang-switch';
 import { NotificationBell } from './notification-bell';
 import { ThemeToggle } from './theme-toggle';
+import { SelectHoverClose } from './select-hover-close';
+import { EnterGuard } from './enter-guard';
 import { LogoMark, Wordmark } from './logo';
 import { NavLink } from './nav-link';
 
@@ -49,6 +51,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body suppressHydrationWarning>
+        <SelectHoverClose />
+        <EnterGuard />
         <LangProvider lang={lang}>
           <div className="masthead" aria-hidden="true">
             <span>{t('العدد الأول · القاهرة')}</span>

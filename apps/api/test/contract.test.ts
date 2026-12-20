@@ -186,7 +186,7 @@ test('C10 GET /public/jobs matches the spec, with jobs in it and for a filter th
   assert.equal(bad.status, 400);
   isProblem(bad);
 });
-test('C11 company jobs and the admin review match the spec, through a whole life: create, edit, submit, review, close', async () => {
+test('C11 company jobs and the admin review match the spec, through a whole life: create, edit, publish, review, close', async () => {
   const owner = { authorization: `Bearer ${await staffToken(OWNER_A, A)}` };
   const admin = { authorization: `Bearer ${await token({ actor_kind: 'admin', sub: ADMIN })}` };
   const body = {
@@ -218,6 +218,9 @@ test('C11 company jobs and the admin review match the spec, through a whole life
   const sub = await call(op('submitJobForReview'), { url: at(op('submitJobForReview')), headers: owner });
   assert.equal(sub.status, 200);
   conforms(op('submitJobForReview'), sub);
+  assert.equal((sub.body as { status: string }).status, 'published');
+  // Jobs that were already waiting for review before companies could publish stay in the admin queue.
+  await rawDb.query(`UPDATE app.jobs SET status = 'pending_review' WHERE id = $1`, [id]);
 
   const queue = await call(op('getJobReviewQueue'), { headers: admin });
   assert.equal(queue.status, 200);

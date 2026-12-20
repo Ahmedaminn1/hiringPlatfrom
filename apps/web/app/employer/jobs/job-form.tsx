@@ -374,7 +374,7 @@ export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
           ))}
         </fieldset>
         <fieldset>
-          <legend>{t('الشروط المفضّلة (لحد {n})', { n: NICE_ROWS })}</legend>
+          <legend>{t('مميزات إضافية (لحد {n})', { n: NICE_ROWS })}</legend>
           {range(NICE_ROWS).map((i) => (
             <div key={i}>
               <label htmlFor={`nice_${i}`}>{t('شرط مفضّل {n}', { n: i })}</label>
