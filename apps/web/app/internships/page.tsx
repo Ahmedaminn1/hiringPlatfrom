@@ -125,7 +125,7 @@ export default async function PublicInternships() {
                   <span className="font-label text-label-lg text-light-on-surface tabular-nums">
                     {t('{n} جنيه/شهر', { n: numberLabel(i.stipend_monthly, loc) })}
                   </span>
-                  <Link href={`/internships/${i.id}/apply`} className="font-label text-label-lg text-light-primary hover:underline">
+                  <Link href={`/internships/${i.id}`} className="font-label text-label-lg text-light-primary hover:underline">
                     {t('تفاصيل التدريب')}
                   </Link>
                 </div>

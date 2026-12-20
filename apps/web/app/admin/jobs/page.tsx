@@ -103,75 +103,100 @@ async function Job({ job: j }: { job: ReviewItem }) {
     [msg('اتبعتت'), dateTimeLabel(j.submitted_at, loc)],
   ];
   return (
-    <article className="job" aria-labelledby={`t-${j.id}`}>
-      <h2 id={`t-${j.id}`}>{j.title}</h2>
-      <p className="company">
-        {j.company_name} — {t(verificationLabel(j.company_verification))}
-      </p>
-      {j.times_returned > 0 ? (
-        <p className="font-body text-body-md text-light-on-surface-variant">
-          {t('رجعت للشركة قبل كده {n} مرة.', { n: numberLabel(j.times_returned, loc) })}
-        </p>
-      ) : null}
+    <article
+      className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
+      aria-labelledby={`t-${j.id}`}
+    >
+      <div className="flex flex-wrap items-start justify-between gap-gutter-md">
+        <div className="flex flex-col gap-gutter-xs">
+          <h2 id={`t-${j.id}`} className="font-headline text-headline-md text-light-on-surface">
+            {j.title}
+          </h2>
+          <p className="font-body text-body-md text-light-on-surface-variant">{j.company_name}</p>
+        </div>
+        <div className="flex flex-wrap items-center gap-gutter-xs">
+          <span className="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">
+            {t(verificationLabel(j.company_verification))}
+          </span>
+          {j.times_returned > 0 ? (
+            <span className="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">
+              {t('رجعت للشركة قبل كده {n} مرة.', { n: numberLabel(j.times_returned, loc) })}
+            </span>
+          ) : null}
+        </div>
+      </div>
       {j.flags.length > 0 ? (
-        <ul className="error" aria-label={msg('حاجات تتراجع')}>
+        <ul
+          className="flex flex-col gap-gutter-xs rounded-lg bg-light-error-container text-light-on-error-container p-gutter-md"
+          aria-label={msg('حاجات تتراجع')}
+        >
           {j.flags.map((f) => (
-            <li key={f}>{t(reviewFlagLabel(f))}</li>
+            <li key={f} className="font-body text-body-md">
+              {t(reviewFlagLabel(f))}
+            </li>
           ))}
         </ul>
       ) : null}
-      <dl className="facts-list">
+      <dl className="grid grid-cols-2 md:grid-cols-4 gap-gutter-sm">
         {facts.map(([term, value]) =>
           value ? (
-            <div key={term}>
-              <dt>{term}</dt>
-              <dd>{value}</dd>
+            <div key={term} className="rounded-lg bg-light-surface-container-low p-gutter-sm flex flex-col gap-1">
+              <dt className="font-label text-label-sm text-light-on-surface-variant">{term}</dt>
+              <dd className="font-body text-body-md text-light-on-surface">{value}</dd>
             </div>
           ) : null,
         )}
       </dl>
-      <h3 className="font-title text-title-md text-light-on-surface">{msg('الوصف')}</h3>
-      <p className="description">{j.description}</p>
-      {j.requirements.length > 0 ? (
-        <>
-          <h3 className="font-title text-title-md text-light-on-surface">{msg('الشروط')}</h3>
-          <ul>
-            {j.requirements.map((r, i) => (
-              <li key={i}>
-                {r.text} ({r.kind === 'must' ? msg('أساسي') : msg('إضافي')})
-              </li>
-            ))}
-          </ul>
-        </>
-      ) : null}
-      <form action={reviewAction}>
-        <input type="hidden" name="id" value={j.id} />
-        <input type="hidden" name="decision" value="publish" />
-        <button className="button" type="submit">
-          {msg('انشر الوظيفة')}
-        </button>
-      </form>
-      <details>
-        <summary>{msg('رجّعها للشركة')}</summary>
-        <form action={reviewAction} className="form">
-          <input type="hidden" name="id" value={j.id} />
-          <input type="hidden" name="decision" value="return_to_company" />
-          <label htmlFor={`reason-${j.id}`}>{msg('السبب')}</label>
-          <select id={`reason-${j.id}`} name="reason_code" required defaultValue="">
-            <option value="">{msg('اختار السبب')}</option>
-            {Object.entries(JOB_RETURN_REASONS).map(([code, label]) => (
-              <option key={code} value={code}>
-                {t(label)}
-              </option>
-            ))}
-          </select>
-          <label htmlFor={`note-${j.id}`}>{msg('ملاحظة للشركة (اختياري)')}</label>
-          <textarea id={`note-${j.id}`} name="note" rows={3} maxLength={1000} />
-          <button className="button secondary" type="submit">
-            {msg('ابعت الإرجاع')}
-          </button>
-        </form>
-      </details>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+        <section className="flex flex-col gap-gutter-xs">
+          <h3 className="font-title text-title-md text-light-on-surface">{msg('الوصف')}</h3>
+          <p className="description font-body text-body-md text-light-on-surface-variant whitespace-pre-line">{j.description}</p>
+        </section>
+        {j.requirements.length > 0 ? (
+          <section className="flex flex-col gap-gutter-xs">
+            <h3 className="font-title text-title-md text-light-on-surface">{msg('الشروط')}</h3>
+            <ul className="list-disc ps-5 font-body text-body-md text-light-on-surface-variant">
+              {j.requirements.map((r, i) => (
+                <li key={i}>
+                  {r.text} ({r.kind === 'must' ? msg('أساسي') : msg('إضافي')})
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+      </div>
+      <div className="flex flex-col gap-gutter-sm border-t border-light-outline-variant pt-gutter-md">
+        <div className="flex flex-wrap items-center gap-gutter-sm">
+          <form action={reviewAction}>
+            <input type="hidden" name="id" value={j.id} />
+            <input type="hidden" name="decision" value="publish" />
+            <button className="button" type="submit">
+              {msg('انشر الوظيفة')}
+            </button>
+          </form>
+          <details className="flex-1 min-w-[16rem]">
+            <summary className="button secondary cursor-pointer">{msg('رجّعها للشركة')}</summary>
+            <form action={reviewAction} className="form mt-gutter-sm">
+              <input type="hidden" name="id" value={j.id} />
+              <input type="hidden" name="decision" value="return_to_company" />
+              <label htmlFor={`reason-${j.id}`}>{msg('السبب')}</label>
+              <select id={`reason-${j.id}`} name="reason_code" required defaultValue="">
+                <option value="">{msg('اختار السبب')}</option>
+                {Object.entries(JOB_RETURN_REASONS).map(([code, label]) => (
+                  <option key={code} value={code}>
+                    {t(label)}
+                  </option>
+                ))}
+              </select>
+              <label htmlFor={`note-${j.id}`}>{msg('ملاحظة للشركة (اختياري)')}</label>
+              <textarea id={`note-${j.id}`} name="note" rows={3} maxLength={1000} />
+              <button className="button secondary" type="submit">
+                {msg('ابعت الإرجاع')}
+              </button>
+            </form>
+          </details>
+        </div>
+      </div>
     </article>
   );
 }

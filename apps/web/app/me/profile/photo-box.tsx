@@ -8,21 +8,33 @@ export function PhotoBox({ has, initial, stamp }: { has: boolean; initial: strin
   const t = useT();
   const [state, action, pending] = useActionState<PhotoState, FormData>(uploadPhotoAction, {});
   return (
-    <section className="panel photo-box" aria-labelledby="photo-h">
-      <h2 id="photo-h">{t('الصورة الشخصية')}</h2>
-      <div className="photo-row">
+    <section
+      className="stitch rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
+      aria-labelledby="photo-h"
+    >
+      <h2 id="photo-h" className="font-title text-title-lg text-light-on-surface">
+        {t('الصورة الشخصية')}
+      </h2>
+      <div className="flex flex-col sm:flex-row sm:items-center gap-gutter-md">
         {has ? (
-          <img className="avatar profile-avatar has-photo" src={`/me/photo/file?v=${stamp}`} alt="" width={84} height={84} />
+          <img className="w-16 h-16 rounded-full object-cover shrink-0" src={`/me/photo/file?v=${stamp}`} alt="" width={64} height={64} />
         ) : (
-          <span className="avatar profile-avatar" aria-hidden="true">
+          <span
+            className="w-16 h-16 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-headline-md shrink-0"
+            aria-hidden="true"
+          >
             {initial}
           </span>
         )}
-        <div>
-          <p className="hint">{t('صورة واضحة لوشك، PNG أو JPG أو WebP، لحد 2 ميجا. إنت بس اللي بتشوفها دلوقتي.')}</p>
-          <form action={action} className="form photo-form">
-            <div className="field">
-              <label htmlFor="photo-file">{has ? t('غيّر الصورة') : t('ارفع صورة')}</label>
+        <div className="flex flex-col gap-gutter-sm min-w-0 flex-1">
+          <p className="font-body text-body-md text-light-on-surface-variant">
+            {t('صورة واضحة لوشك، PNG أو JPG أو WebP، لحد 2 ميجا. إنت بس اللي بتشوفها دلوقتي.')}
+          </p>
+          <form action={action} className="flex flex-wrap items-end gap-gutter-sm">
+            <div className="flex flex-col gap-gutter-xs min-w-0 flex-1">
+              <label htmlFor="photo-file" className="font-label text-label-md text-light-on-surface">
+                {has ? t('غيّر الصورة') : t('ارفع صورة')}
+              </label>
               <input id="photo-file" name="file" type="file" accept="image/png,image/jpeg,image/webp" />
             </div>
             <button type="submit" className="button" disabled={pending}>

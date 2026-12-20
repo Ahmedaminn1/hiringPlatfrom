@@ -44,7 +44,7 @@ export function AdminLoginForm({ next }: { next: string }) {
           {state.error}
         </p>
       ) : null}
-      <button className="button" type="submit" disabled={pending}>
+      <button className="button w-full" type="submit" disabled={pending}>
         {pending ? t('بندخّلك…') : t('دخول')}
       </button>
     </form>

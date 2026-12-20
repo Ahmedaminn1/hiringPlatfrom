@@ -53,6 +53,7 @@ export const PUBLIC_ROUTES: ReadonlySet<string> = new Set([
   'GET /v1/public/categories',
   'GET /v1/public/internship-programs',
   'GET /v1/public/internships',
+  'GET /v1/public/internships/:id',
   'GET /v1/public/jobs/:slug',
   'GET /v1/public/jobs/:id/logo',
   'GET /v1/public/jobs/:id/company',

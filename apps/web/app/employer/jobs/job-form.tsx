@@ -1,11 +1,12 @@
 'use client';
 
 import { msg } from '../../../lib/i18n/lang';
-import { Fragment, useActionState, useEffect, useRef, type ReactNode } from 'react';
+import { Fragment, useActionState, useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { CATEGORY_LABELS, MUST_ROWS, NICE_ROWS, QUESTION_ROWS, type FormValues } from '../../../lib/job-form';
 import { keepFields } from '../../../lib/keep-fields';
 import { saveJob, type JobFormState } from './actions';
 import { useLoc } from '../../../lib/i18n/client';
+import { salaryLabel } from '../../../lib/labels';
 
 const EMPLOYMENT = [
   ['full_time', msg('دوام كامل')],
@@ -36,6 +37,84 @@ function timeLabel(slot: string, lang: string): string {
   return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${half}`;
 }
 const range = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
+
+/** The job card as it will look on the site, updated while the form is typed in. */
+function JobPreview({ formRef, initial }: { formRef: RefObject<HTMLFormElement | null>; initial: FormValues }) {
+  const loc = useLoc();
+  const { t } = loc;
+  const read = (form: HTMLFormElement | null) => {
+    const get = (k: string) => {
+      const el = form?.elements.namedItem(k);
+      if (el && 'value' in el) return String(el.value ?? '');
+      const x = initial[k];
+      return Array.isArray(x) ? '' : (x ?? '');
+    };
+    return {
+      title: get('title'),
+      city: get('city'),
+      category: get('category'),
+      workplace: get('workplace'),
+      employment: get('employment_type'),
+      min: get('salary_min'),
+      max: get('salary_max'),
+    };
+  };
+  const [d, setD] = useState(() => read(null));
+  useEffect(() => {
+    const form = formRef.current;
+    if (!form) return;
+    const sync = () => setD(read(form));
+    sync();
+    form.addEventListener('input', sync);
+    form.addEventListener('change', sync);
+    return () => {
+      form.removeEventListener('input', sync);
+      form.removeEventListener('change', sync);
+    };
+  }, [formRef]);
+  const min = Number(d.min.replace(/[^\d]/g, ''));
+  const max = Number(d.max.replace(/[^\d]/g, ''));
+  const salary = min > 0 && max >= min ? salaryLabel({ min, max, basis: 'net' }, loc) : null;
+  const workplace = WORKPLACE.find(([c]) => c === d.workplace)?.[1];
+  const employment = EMPLOYMENT.find(([c]) => c === d.employment)?.[1];
+  const category = d.category ? CATEGORY_LABELS[d.category] : null;
+  const chips = [workplace, employment, category].filter(Boolean) as string[];
+  return (
+    <aside className="jf-preview flex flex-col gap-gutter-md" aria-label={t('معاينة الكارت على الموقع')}>
+      <h2 className="font-title text-title-md text-light-on-surface-variant">{t('معاينة الكارت على الموقع')}</h2>
+      <article className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div className="flex items-start gap-gutter-sm">
+          <span
+            className="w-11 h-11 rounded-md bg-light-surface-variant text-light-primary flex items-center justify-center font-headline text-title-md shrink-0"
+            aria-hidden="true"
+          >
+            {d.title.trim().charAt(0) || '؟'}
+          </span>
+          <div className="flex flex-col gap-1 min-w-0">
+            <h3 className="font-title text-title-md text-light-on-surface">{d.title.trim() || t('مسمى الوظيفة')}</h3>
+            <p className="font-body text-body-md text-light-on-surface-variant">{d.city.trim() || t('المدينة')}</p>
+          </div>
+        </div>
+        {chips.length > 0 ? (
+          <div className="flex flex-wrap gap-gutter-xs">
+            {chips.map((c) => (
+              <span
+                key={c}
+                className="px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm"
+              >
+                {t(c)}
+              </span>
+            ))}
+          </div>
+        ) : null}
+        <div className="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+          <span className="font-label text-label-md text-light-on-surface tabular-nums">{salary ?? t('المرتب هيتكتب هنا')}</span>
+          <span className="font-label text-label-md text-light-primary">{t('التفاصيل')}</span>
+        </div>
+      </article>
+    </aside>
+  );
+}
 
 export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
   const loc = useLoc();
@@ -76,7 +155,7 @@ export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
   }, [state]);
 
   return (
-    <form ref={formRef} action={action} onSubmit={keepFields(action)} className="form job-form" noValidate>
+    <form ref={formRef} action={action} onSubmit={keepFields(action)} className="form job-form jf-with-preview" noValidate>
       {id ? <input type="hidden" name="id" value={id} /> : null}
       <input type="hidden" name="job_title_id" value={str('job_title_id')} />
       <input type="hidden" name="track" value={str('track') || 'standard'} />
@@ -332,6 +411,7 @@ export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
       <button className="button" type="submit" disabled={pending}>
         {pending ? t('بنحفظ…') : id ? t('احفظ التعديل') : t('احفظ كمسودة')}
       </button>
+      <JobPreview formRef={formRef} initial={initial} />
     </form>
   );
 }

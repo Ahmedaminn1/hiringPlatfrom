@@ -36,6 +36,11 @@ export interface CompanyLead {
   phone: string;
   email: string | null;
   need: string;
+  industry?: string | null;
+  city?: string | null;
+  founded_year?: number | null;
+  website?: string | null;
+  about?: string | null;
   status: 'new' | 'contacted' | 'converted' | 'rejected';
   created_at: string;
 }

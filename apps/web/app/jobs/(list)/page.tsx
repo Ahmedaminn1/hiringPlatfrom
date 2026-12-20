@@ -170,7 +170,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
       </section>
       <div className="max-w-7xl mx-auto px-4 sm:px-page-margin py-8 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
         <nav
-          className="lg:col-span-3 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg"
+          className="jobs-filters lg:col-span-3 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg"
           aria-label={t('نوع الشغل')}
         >
           <div className="flex items-center justify-between">

@@ -5618,6 +5618,1086 @@ html body .stitch ::placeholder {
   --tw-contain-style:  
 }
 
+*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  
+}
+
+*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  
+}
+
+*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  
+}
+
+*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  
+}
+
+*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  
+}
+
+*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  
+}
+
+*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  
+}
+
+*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  
+}
+
+*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  
+}
+
+*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  
+}
+
 html body .stitch .sr-only,
 html body .stitch.sr-only {
   position: absolute;
@@ -5713,6 +6793,11 @@ html body .stitch.left-3 {
   left: 0.75rem
 }
 
+html body .stitch .right-0,
+html body .stitch.right-0 {
+  right: 0px
+}
+
 html body .stitch .top-0,
 html body .stitch.top-0 {
   top: 0px
@@ -5767,6 +6852,11 @@ html body .stitch.mt-2 {
 html body .stitch .mt-gutter-md,
 html body .stitch.mt-gutter-md {
   margin-top: 16px
+}
+
+html body .stitch .mt-gutter-sm,
+html body .stitch.mt-gutter-sm {
+  margin-top: 8px
 }
 
 html body .stitch .block,
@@ -5832,6 +6922,11 @@ html body .stitch.h-11 {
 html body .stitch .h-12,
 html body .stitch.h-12 {
   height: 3rem
+}
+
+html body .stitch .h-14,
+html body .stitch.h-14 {
+  height: 3.5rem
 }
 
 html body .stitch .h-16,
@@ -5949,6 +7044,11 @@ html body .stitch.w-12 {
   width: 3rem
 }
 
+html body .stitch .w-14,
+html body .stitch.w-14 {
+  width: 3.5rem
+}
+
 html body .stitch .w-16,
 html body .stitch.w-16 {
   width: 4rem
@@ -6054,6 +7154,21 @@ html body .stitch.min-w-0 {
   min-width: 0px
 }
 
+html body .stitch .min-w-\[12rem\],
+html body .stitch.min-w-\[12rem\] {
+  min-width: 12rem
+}
+
+html body .stitch .min-w-\[14rem\],
+html body .stitch.min-w-\[14rem\] {
+  min-width: 14rem
+}
+
+html body .stitch .min-w-\[16rem\],
+html body .stitch.min-w-\[16rem\] {
+  min-width: 16rem
+}
+
 html body .stitch .min-w-\[44px\],
 html body .stitch.min-w-\[44px\] {
   min-width: 44px
@@ -6097,6 +7212,11 @@ html body .stitch.max-w-md {
 html body .stitch .max-w-prose,
 html body .stitch.max-w-prose {
   max-width: 65ch
+}
+
+html body .stitch .max-w-xs,
+html body .stitch.max-w-xs {
+  max-width: 20rem
 }
 
 html body .stitch .flex-1,
@@ -6268,6 +7388,11 @@ html body .stitch.gap-x-gutter-lg {
        column-gap: 24px
 }
 
+html body .stitch .gap-y-1,
+html body .stitch.gap-y-1 {
+  row-gap: 0.25rem
+}
+
 html body .stitch :is(.divide-y > :not([hidden]) ~ :not([hidden])) {
   --tw-divide-y-reverse: 0;
   border-top-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));
@@ -6324,6 +7449,11 @@ html body .stitch.text-balance {
 html body .stitch .text-pretty,
 html body .stitch.text-pretty {
   text-wrap: pretty
+}
+
+html body .stitch .\!rounded-full,
+html body .stitch.\!rounded-full {
+  border-radius: 9999px !important
 }
 
 html body .stitch .rounded,
@@ -6452,6 +7582,12 @@ html body .stitch.bg-light-surface {
   background-color: rgb(248 250 249 / var(--tw-bg-opacity, 1))
 }
 
+html body .stitch .bg-light-surface-container,
+html body .stitch.bg-light-surface-container {
+  --tw-bg-opacity: 1;
+  background-color: rgb(236 238 238 / var(--tw-bg-opacity, 1))
+}
+
 html body .stitch .bg-light-surface-container-high,
 html body .stitch.bg-light-surface-container-high {
   --tw-bg-opacity: 1;
@@ -6532,6 +7668,11 @@ html body .stitch.p-gutter-lg {
 html body .stitch .p-gutter-md,
 html body .stitch.p-gutter-md {
   padding: 16px
+}
+
+html body .stitch .p-gutter-sm,
+html body .stitch.p-gutter-sm {
+  padding: 8px
 }
 
 html body .stitch .p-gutter-xl,
@@ -6710,9 +7851,19 @@ html body .stitch.pl-6 {
   padding-left: 1.5rem
 }
 
+html body .stitch .pr-11,
+html body .stitch.pr-11 {
+  padding-right: 2.75rem
+}
+
 html body .stitch .pr-2,
 html body .stitch.pr-2 {
   padding-right: 0.5rem
+}
+
+html body .stitch .pr-5,
+html body .stitch.pr-5 {
+  padding-right: 1.25rem
 }
 
 html body .stitch .ps-5,
@@ -7111,6 +8262,16 @@ html body .stitch.placeholder\:text-light-on-surface-variant::placeholder {
   color: rgb(63 72 73 / var(--tw-text-opacity, 1))
 }
 
+html body .stitch .last\:border-b-0:last-child,
+html body .stitch.last\:border-b-0:last-child {
+  border-bottom-width: 0px
+}
+
+html body .stitch .open\:w-full[open],
+html body .stitch.open\:w-full[open] {
+  width: 100%
+}
+
 html body .stitch .hover\:border-light-primary:hover,
 html body .stitch.hover\:border-light-primary:hover {
   --tw-border-opacity: 1;
@@ -7327,6 +8488,10 @@ html body .stitch :is(.group:hover .group-hover\:text-light-primary) {
     grid-template-columns: repeat(3, minmax(0, 1fr))
   }
 
+  html body .stitch .md\:grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr))
+  }
+
   html body .stitch .md\:flex-row {
     flex-direction: row
   }
@@ -7347,6 +8512,14 @@ html body .stitch :is(.group:hover .group-hover\:text-light-primary) {
 
   html body .stitch .lg\:top-24 {
     top: 6rem
+  }
+
+  html body .stitch .lg\:top-4 {
+    top: 1rem
+  }
+
+  html body .stitch .lg\:order-2 {
+    order: 2
   }
 
   html body .stitch .lg\:col-span-2 {
@@ -7407,6 +8580,14 @@ html body .stitch :is(.group:hover .group-hover\:text-light-primary) {
 
   html body .stitch .lg\:grid-cols-6 {
     grid-template-columns: repeat(6, minmax(0, 1fr))
+  }
+
+  html body .stitch .lg\:grid-cols-\[minmax\(0\2c 1\.5fr\)_minmax\(0\2c 1fr\)\] {
+    grid-template-columns: minmax(0,1.5fr) minmax(0,1fr)
+  }
+
+  html body .stitch .lg\:grid-cols-\[minmax\(0\2c 1fr\)_22rem\] {
+    grid-template-columns: minmax(0,1fr) 22rem
   }
 
   html body .stitch .lg\:flex-row {
@@ -7994,4 +9175,385 @@ html body .side .side-brand {
   html body .side .side-brand {
     display: flex;
   }
+}
+
+/* Form buttons size to their text on wide screens instead of stretching across the whole card. */
+@media (min-width: 40rem) {
+  html body main:not(.auth) .button:not(.w-full),
+  html body main:not(.auth) form .button:not(.w-full),
+  html body main:not(.auth) form button[type='submit']:not(.w-full):not(.w-11):not(.w-9),
+  html body main:not(.auth) details > summary.add-summary,
+  html body main:not(.auth) details > summary.button {
+    inline-size: fit-content;
+    min-inline-size: 9rem;
+    justify-self: start;
+    align-self: flex-start;
+    padding-inline: 1.75rem;
+  }
+  html body main:not(.auth) details > summary.cursor-pointer {
+    inline-size: fit-content;
+    justify-self: start;
+    align-self: flex-start;
+  }
+}
+
+/* A filled green button always has light text, also when it is a link inside the page body. */
+html body main a.button:not(.secondary),
+html body main a.button:not(.secondary):visited,
+html body main button.button:not(.secondary) {
+  color: #fff;
+}
+html body main button.button:not(.secondary) {
+  background-color: #004549;
+}
+html body main button.button:not(.secondary):hover {
+  background-color: #003235;
+}
+
+/* One look for every field in the page body: same fill, border and corner, whatever form it sits in. */
+html body main.stitch input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='hidden']):not([type='range']),
+html body main.stitch select,
+html body main.stitch textarea {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+html body main.stitch input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='hidden']):not([type='range']),
+html body main.stitch select {
+  min-block-size: 2.75rem;
+}
+
+/* A checkbox and its text sit on one line, in any form. */
+html body main.stitch label:has(> input[type='checkbox']) {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* A status label is a small chip, not a bar across the card. */
+html body main.stitch p.status {
+  inline-size: fit-content;
+  justify-self: start;
+  align-self: flex-start;
+  padding-inline: 0.875rem;
+}
+
+/* Job form with the live card preview beside it on wide screens. */
+@media (min-width: 64rem) {
+  html body .stitch form.job-form.jf-with-preview {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    column-gap: 2rem;
+    align-items: start;
+  }
+  html body .stitch form.job-form.jf-with-preview > * {
+    grid-column: 1;
+  }
+  html body .stitch form.job-form.jf-with-preview > .jf-preview {
+    grid-column: 2;
+    grid-row: 1 / span 6;
+    position: sticky;
+    inset-block-start: 1rem;
+  }
+}
+
+/* header account button: label stays white on the green */
+html body .acct > summary,
+html body .acct > summary span,
+html body .acct > summary svg {
+  color: #fff !important;
+}
+
+/* Phones: job results come before the filter box, and the salary table scrolls sideways instead of wrapping numbers. */
+@media (max-width: 63.99rem) {
+  html body .stitch .jobs-filters {
+    order: 2;
+  }
+}
+html body .stitch .salary-table {
+  min-width: 40rem;
+}
+html body .stitch .salary-table td {
+  white-space: nowrap;
+}
+
+/* dark mode: stitch palette */
+html[data-theme='dark'] body .stitch :is(.divide-light-outline-variant > :not([hidden]) ~ :not([hidden])) {
+  --tw-divide-opacity: 1;
+  border-color: rgb(63 72 73 / var(--tw-divide-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .border-light-error,html[data-theme='dark'] body .stitch.border-light-error {
+  --tw-border-opacity: 1;
+  border-color: rgb(255 180 171 / var(--tw-border-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .border-light-outline,html[data-theme='dark'] body .stitch.border-light-outline {
+  --tw-border-opacity: 1;
+  border-color: rgb(137 147 147 / var(--tw-border-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .border-light-outline-variant,html[data-theme='dark'] body .stitch.border-light-outline-variant {
+  --tw-border-opacity: 1;
+  border-color: rgb(63 72 73 / var(--tw-border-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .border-light-primary,html[data-theme='dark'] body .stitch.border-light-primary {
+  --tw-border-opacity: 1;
+  border-color: rgb(143 210 215 / var(--tw-border-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .bg-light-error-container,html[data-theme='dark'] body .stitch.bg-light-error-container {
+  --tw-bg-opacity: 1;
+  background-color: rgb(147 0 10 / var(--tw-bg-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .bg-light-outline-variant,html[data-theme='dark'] body .stitch.bg-light-outline-variant {
+  --tw-bg-opacity: 1;
+  background-color: rgb(63 72 73 / var(--tw-bg-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .bg-light-primary,html[data-theme='dark'] body .stitch.bg-light-primary {
+  --tw-bg-opacity: 1;
+  background-color: rgb(143 210 215 / var(--tw-bg-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .bg-light-secondary,html[data-theme='dark'] body .stitch.bg-light-secondary {
+  --tw-bg-opacity: 1;
+  background-color: rgb(78 222 163 / var(--tw-bg-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .bg-light-secondary-container,html[data-theme='dark'] body .stitch.bg-light-secondary-container {
+  --tw-bg-opacity: 1;
+  background-color: rgb(0 165 114 / var(--tw-bg-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .bg-light-surface,html[data-theme='dark'] body .stitch.bg-light-surface {
+  --tw-bg-opacity: 1;
+  background-color: rgb(17 20 20 / var(--tw-bg-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .bg-light-surface-container,html[data-theme='dark'] body .stitch.bg-light-surface-container {
+  --tw-bg-opacity: 1;
+  background-color: rgb(29 32 32 / var(--tw-bg-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .bg-light-surface-container-high,html[data-theme='dark'] body .stitch.bg-light-surface-container-high {
+  --tw-bg-opacity: 1;
+  background-color: rgb(39 43 43 / var(--tw-bg-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .bg-light-surface-container-highest,html[data-theme='dark'] body .stitch.bg-light-surface-container-highest {
+  --tw-bg-opacity: 1;
+  background-color: rgb(50 53 54 / var(--tw-bg-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .bg-light-surface-container-low,html[data-theme='dark'] body .stitch.bg-light-surface-container-low {
+  --tw-bg-opacity: 1;
+  background-color: rgb(25 28 28 / var(--tw-bg-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .bg-light-surface-container-lowest,html[data-theme='dark'] body .stitch.bg-light-surface-container-lowest {
+  --tw-bg-opacity: 1;
+  background-color: rgb(11 15 15 / var(--tw-bg-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .bg-light-surface-variant,html[data-theme='dark'] body .stitch.bg-light-surface-variant {
+  --tw-bg-opacity: 1;
+  background-color: rgb(63 72 73 / var(--tw-bg-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .text-light-error,html[data-theme='dark'] body .stitch.text-light-error {
+  --tw-text-opacity: 1;
+  color: rgb(255 180 171 / var(--tw-text-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .text-light-on-error-container,html[data-theme='dark'] body .stitch.text-light-on-error-container {
+  --tw-text-opacity: 1;
+  color: rgb(255 218 214 / var(--tw-text-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .text-light-on-primary,html[data-theme='dark'] body .stitch.text-light-on-primary {
+  --tw-text-opacity: 1;
+  color: rgb(0 54 58 / var(--tw-text-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .text-light-on-secondary,html[data-theme='dark'] body .stitch.text-light-on-secondary {
+  --tw-text-opacity: 1;
+  color: rgb(0 56 36 / var(--tw-text-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .text-light-on-secondary-container,html[data-theme='dark'] body .stitch.text-light-on-secondary-container {
+  --tw-text-opacity: 1;
+  color: rgb(0 33 20 / var(--tw-text-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .text-light-on-surface,html[data-theme='dark'] body .stitch.text-light-on-surface {
+  --tw-text-opacity: 1;
+  color: rgb(225 227 227 / var(--tw-text-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .text-light-on-surface-variant,html[data-theme='dark'] body .stitch.text-light-on-surface-variant {
+  --tw-text-opacity: 1;
+  color: rgb(191 200 201 / var(--tw-text-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .text-light-primary,html[data-theme='dark'] body .stitch.text-light-primary {
+  --tw-text-opacity: 1;
+  color: rgb(143 210 215 / var(--tw-text-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .text-light-secondary,html[data-theme='dark'] body .stitch.text-light-secondary {
+  --tw-text-opacity: 1;
+  color: rgb(78 222 163 / var(--tw-text-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .text-light-secondary-container,html[data-theme='dark'] body .stitch.text-light-secondary-container {
+  --tw-text-opacity: 1;
+  color: rgb(0 165 114 / var(--tw-text-opacity, 1))
+}
+html[data-theme='dark'] body .stitch :is(.selection\:bg-light-primary *)::-moz-selection {
+  --tw-bg-opacity: 1;
+  background-color: rgb(143 210 215 / var(--tw-bg-opacity, 1))
+}
+html[data-theme='dark'] body .stitch :is(.selection\:bg-light-primary *)::selection {
+  --tw-bg-opacity: 1;
+  background-color: rgb(143 210 215 / var(--tw-bg-opacity, 1))
+}
+html[data-theme='dark'] body .stitch :is(.selection\:text-light-on-primary *)::-moz-selection {
+  --tw-text-opacity: 1;
+  color: rgb(0 54 58 / var(--tw-text-opacity, 1))
+}
+html[data-theme='dark'] body .stitch :is(.selection\:text-light-on-primary *)::selection {
+  --tw-text-opacity: 1;
+  color: rgb(0 54 58 / var(--tw-text-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .selection\:bg-light-primary::-moz-selection,html[data-theme='dark'] body .stitch.selection\:bg-light-primary::-moz-selection {
+  --tw-bg-opacity: 1;
+  background-color: rgb(143 210 215 / var(--tw-bg-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .selection\:bg-light-primary::selection,html[data-theme='dark'] body .stitch.selection\:bg-light-primary::selection {
+  --tw-bg-opacity: 1;
+  background-color: rgb(143 210 215 / var(--tw-bg-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .selection\:text-light-on-primary::-moz-selection,html[data-theme='dark'] body .stitch.selection\:text-light-on-primary::-moz-selection {
+  --tw-text-opacity: 1;
+  color: rgb(0 54 58 / var(--tw-text-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .selection\:text-light-on-primary::selection,html[data-theme='dark'] body .stitch.selection\:text-light-on-primary::selection {
+  --tw-text-opacity: 1;
+  color: rgb(0 54 58 / var(--tw-text-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .placeholder\:text-light-on-surface-variant::-moz-placeholder,html[data-theme='dark'] body .stitch.placeholder\:text-light-on-surface-variant::-moz-placeholder {
+  --tw-text-opacity: 1;
+  color: rgb(191 200 201 / var(--tw-text-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .placeholder\:text-light-on-surface-variant::placeholder,html[data-theme='dark'] body .stitch.placeholder\:text-light-on-surface-variant::placeholder {
+  --tw-text-opacity: 1;
+  color: rgb(191 200 201 / var(--tw-text-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .hover\:border-light-primary:hover,html[data-theme='dark'] body .stitch.hover\:border-light-primary:hover {
+  --tw-border-opacity: 1;
+  border-color: rgb(143 210 215 / var(--tw-border-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .hover\:bg-light-surface-container:hover,html[data-theme='dark'] body .stitch.hover\:bg-light-surface-container:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(29 32 32 / var(--tw-bg-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .hover\:bg-light-surface-container-low:hover,html[data-theme='dark'] body .stitch.hover\:bg-light-surface-container-low:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(25 28 28 / var(--tw-bg-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .hover\:text-light-primary:hover,html[data-theme='dark'] body .stitch.hover\:text-light-primary:hover {
+  --tw-text-opacity: 1;
+  color: rgb(143 210 215 / var(--tw-text-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .focus\:border-light-primary:focus,html[data-theme='dark'] body .stitch.focus\:border-light-primary:focus {
+  --tw-border-opacity: 1;
+  border-color: rgb(143 210 215 / var(--tw-border-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .focus\:ring-light-primary:focus,html[data-theme='dark'] body .stitch.focus\:ring-light-primary:focus {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(143 210 215 / var(--tw-ring-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .focus-visible\:ring-light-primary:focus-visible,html[data-theme='dark'] body .stitch.focus-visible\:ring-light-primary:focus-visible {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(143 210 215 / var(--tw-ring-opacity, 1))
+}
+html[data-theme='dark'] body .stitch :is(.group:hover .group-hover\:text-light-primary) {
+  --tw-text-opacity: 1;
+  color: rgb(143 210 215 / var(--tw-text-opacity, 1))
+}
+html[data-theme='dark'] body .stitch :is(.\[\&_li\]\:text-light-on-surface li) {
+  --tw-text-opacity: 1;
+  color: rgb(225 227 227 / var(--tw-text-opacity, 1))
+}
+
+/* dark mode: page, borders and hand-drawn shapes */
+html[data-theme='dark'] body .stitch {
+  background: #111414;
+  color: #e1e3e3;
+}
+html[data-theme='dark'] body .stitch *::before,
+html[data-theme='dark'] body .stitch *::after {
+  border-color: #3f4849;
+}
+html[data-theme='dark'] body .stitch form.job-form fieldset {
+  background: #191c1c;
+  border-color: #3f4849;
+}
+html[data-theme='dark'] body .stitch svg [fill='#F2F4F4'],
+html[data-theme='dark'] body .stitch svg [fill='#ECEEEE'],
+html[data-theme='dark'] body .stitch svg [fill='#DBE4E5'] {
+  fill: #1d2020;
+}
+html[data-theme='dark'] body .stitch input,
+html[data-theme='dark'] body .stitch select,
+html[data-theme='dark'] body .stitch textarea {
+  background-color: #191c1c;
+  color: #e1e3e3;
+  border-color: #3f4849;
+}
+html[data-theme='dark'] body .stitch form.form label,
+html[data-theme='dark'] body .stitch .form label {
+  color: #e1e3e3;
+}
+html[data-theme='dark'] body img.wordmark {
+  filter: brightness(0) invert(1);
+}
+
+/* dark mode: big green banners stay dark green with light text */
+html[data-theme='dark'] body .stitch section.bg-light-primary,
+html[data-theme='dark'] body .stitch div.bg-light-primary.overflow-hidden,
+html[data-theme='dark'] body .stitch article.bg-light-primary {
+  background-color: #0f3f43;
+}
+html[data-theme='dark'] body .stitch section.bg-light-primary .text-light-on-primary,
+html[data-theme='dark'] body .stitch div.bg-light-primary.overflow-hidden .text-light-on-primary,
+html[data-theme='dark'] body .stitch article.bg-light-primary .text-light-on-primary,
+html[data-theme='dark'] body .stitch section.bg-light-primary.text-light-on-primary,
+html[data-theme='dark'] body .stitch div.bg-light-primary.overflow-hidden.text-light-on-primary,
+html[data-theme='dark'] body .stitch article.bg-light-primary.text-light-on-primary {
+  color: #fff;
+}
+
+/* dark mode: fields stay dark, also with the browser's saved-value fill */
+html[data-theme='dark'] body input:not([type='checkbox']):not([type='radio']):not([type='file']),
+html[data-theme='dark'] body select,
+html[data-theme='dark'] body textarea {
+  background-color: #191c1c !important;
+  color: #e1e3e3 !important;
+  border-color: #3f4849;
+}
+html[data-theme='dark'] body input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 100px #191c1c inset !important;
+  -webkit-text-fill-color: #e1e3e3 !important;
+}
+
+/* dark mode: company and admin side menu */
+html[data-theme='dark'] body .side,
+html[data-theme='dark'] body .side.company,
+html[data-theme='dark'] body .side.admin {
+  background: #191c1c !important;
+  border-color: #3f4849;
+}
+html[data-theme='dark'] body .side a,
+html[data-theme='dark'] body .side summary,
+html[data-theme='dark'] body .side p,
+html[data-theme='dark'] body .side .side-group {
+  color: #e1e3e3 !important;
+}
+html[data-theme='dark'] body .side a[aria-current='page'] {
+  background: #0f5e63 !important;
+  color: #fff !important;
+}
+html[data-theme='dark'] body .side a:hover {
+  background: #272b2b;
+}
+
+/* Company and admin dashboards: the side menu does the navigating, so the top bar keeps only the logo, theme and language. */
+html body:has(.side) .site-main-nav,
+html body:has(.side) .visitor-cta {
+  display: none !important;
+}
+
+/* A summary that looks like a button must not shift under the pointer: the hover lift made clicks on it miss. */
+html body details > summary.button,
+html body details > summary.button:hover,
+html body details > summary.button:active {
+  transform: none;
 }

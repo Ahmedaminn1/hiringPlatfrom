@@ -47,6 +47,8 @@ INSERT INTO internship_programs(id,slug,title,category,starts_on,weeks,max_compa
  ('90000000-0000-0000-0000-000000000001','ai-content-2027-01','دفعة صناع المحتوى بالـ AI','content',current_date + 14,8,3,12,'كل حد 7 م أونلاين','recruiting'),
  ('90000000-0000-0000-0000-000000000002','ai-content-2027-04','دفعة صناع المحتوى بالـ AI — 2','content',current_date + 120,8,3,12,NULL,'recruiting');
 
+-- migration 055 opens open internships by default; this suite checks the gate while the setting is off
+UPDATE app.platform_settings SET value = 'false' WHERE key = 'open_internships_enabled';
 SET ROLE tester;
 
 -- ---------- I1: creation rules + publish gate ----------
@@ -73,7 +75,7 @@ INSERT INTO internships(id,company_id,category,title,description,workplace,hours
 VALUES ('91000000-0000-0000-0000-000000000002','a0000000-0000-0000-0000-0000000000a1','design','Open design','...','onsite',20,current_date+30,6,3000,'bank_transfer','a1000000-0000-0000-0000-0000000000a2',2,'Senior designer, 6 years in agencies','t',20,'a1000000-0000-0000-0000-0000000000a1',now());
 INSERT INTO internship_outcomes(internship_id,company_id,week_from,week_to,title,deliverable)
 SELECT '91000000-0000-0000-0000-000000000002','a0000000-0000-0000-0000-0000000000a1',g,g,'o'||g,'deliverable number '||g FROM generate_series(1,3) g;
-SELECT app.expect_error($$UPDATE app.internships SET status='published' WHERE id='91000000-0000-0000-0000-000000000002'$$, 'open_internships_not_enabled', 'I1f start with cohorts: open internships disabled');
+SELECT app.expect_error($$UPDATE app.internships SET status='published' WHERE id='91000000-0000-0000-0000-000000000002'$$, 'open_internships_not_enabled', 'I1f open internships are refused while the setting is off');
 COMMIT;
 
 -- dept manager cannot create internships

@@ -1,5 +1,6 @@
 import { msg } from '../../../../lib/i18n/lang';
 import Link from 'next/link';
+import { MIcon } from '../../../material-icons';
 import { notFound } from 'next/navigation';
 import {
   getApplicationForCompany,
@@ -65,18 +66,36 @@ export default async function EmployerApplication({
       <p>
         <Link href="/employer">{t('← كل الوظايف')}</Link>
       </p>
-      <section className="panel job-head">
-        <span className="avatar round" aria-hidden="true">
-          {a.candidate_display_name.trim().charAt(0)}
-        </span>
-        <div>
-          <h1 className="font-headline text-headline-lg text-light-on-surface">{a.candidate_display_name}</h1>
-          <p className="status">{t(appStatusLabel(a.status))}</p>
-          <p className="facts">
-            {a.city ?? t('مدينة غير محددة')} · قدّم {dateLabel(a.applied_at, loc)}
-            {a.contact_unlocked ? ` · ${t('بيانات التواصل مفتوحة')}` : ''}
-          </p>
+      <section className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div className="flex items-center gap-gutter-md">
+          <span
+            className="w-14 h-14 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-headline-md shrink-0"
+            aria-hidden="true"
+          >
+            {a.candidate_display_name.trim().charAt(0)}
+          </span>
+          <div className="flex flex-col gap-1">
+            <div className="flex flex-wrap items-center gap-gutter-sm">
+              <h1 className="font-headline text-headline-md text-light-on-surface">{a.candidate_display_name}</h1>
+              <span className="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                {t(appStatusLabel(a.status))}
+              </span>
+            </div>
+            <p className="font-body text-body-md text-light-on-surface-variant">
+              {a.city ?? t('مدينة غير محددة')} · قدّم {dateLabel(a.applied_at, loc)}
+              {a.contact_unlocked ? ` · ${t('بيانات التواصل مفتوحة')}` : ''}
+            </p>
+          </div>
         </div>
+        {['under_review', 'shortlisted', 'interview_scheduled', 'offer', 'hired'].includes(a.status) ? (
+          <Link
+            className="button inline-flex items-center gap-gutter-xs self-start sm:self-auto"
+            href={`/employer/applications/${a.application_id}/offer`}
+          >
+            <MIcon name="description" size={18} />
+            {t('إرسال عرض وظيفي')}
+          </Link>
+        ) : null}
       </section>
       {sp.moved ? (
         <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
@@ -117,15 +136,11 @@ export default async function EmployerApplication({
               {t('احفظ في بنك المواهب')}
             </button>
           </form>
-          {['under_review', 'shortlisted', 'interview_scheduled', 'offer', 'hired'].includes(a.status) ? (
-            <p>
-              <Link className="button secondary" href={`/employer/applications/${a.application_id}/offer`}>
-                {t('خطاب العرض')}
-              </Link>
-            </p>
-          ) : null}
           {moves.length ? (
-            <section aria-label={t('نقل الطلب')}>
+            <section
+              aria-label={t('نقل الطلب')}
+              className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm"
+            >
               <h2 className="font-title text-title-lg text-light-on-surface">{t('نقل الطلب')}</h2>
               {moves
                 .filter((m) => m !== 'rejected')
@@ -133,7 +148,7 @@ export default async function EmployerApplication({
                   <form key={m} action={moveAction}>
                     <input type="hidden" name="id" value={a.application_id} />
                     <input type="hidden" name="to" value={m} />
-                    <button className="button" type="submit">
+                    <button className="button secondary w-full !rounded-full" type="submit">
                       {t(moveLabel(m))}
                     </button>
                   </form>

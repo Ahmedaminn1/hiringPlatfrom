@@ -65,6 +65,13 @@ export class ApplicationRepository extends BaseRepository {
     );
   }
 
+  /** Which of these jobs show a company logo (listed, verified company, not confidential). */
+  async logoJobs(ids: string[]): Promise<Set<string>> {
+    if (ids.length === 0) return new Set();
+    const rows = await this.many<{ job_id: string }>('SELECT job_id FROM app.public_job_logos($1::uuid[])', [ids]);
+    return new Set(rows.map((r) => r.job_id));
+  }
+
   /** All the candidate's applications, or one when `id` is given. */
   mine(id: string | null = null): Promise<MyApplicationRow[]> {
     return this.many<MyApplicationRow>(

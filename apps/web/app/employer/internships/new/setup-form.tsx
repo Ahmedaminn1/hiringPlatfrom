@@ -1,16 +1,15 @@
 'use client';
 
 import { startTransition, useActionState, type FormEvent } from 'react';
-import { PAY_METHODS, type Internship, type Program } from '../../../../lib/internships';
+import { PAY_METHODS, type Internship } from '../../../../lib/internships';
+import { CATEGORIES, CATEGORY_LABELS } from '../../../../lib/job-form';
 import { setupAction, type SetupState } from './actions';
 import { useT } from '../../../../lib/i18n/client';
 
 export function SetupForm({
-  programs,
   mentors,
   initial,
 }: {
-  programs: Program[];
   mentors: { id: string; full_name: string }[];
   /** An existing draft to change; without it the form makes a new internship. */
   initial?: Internship;
@@ -30,15 +29,25 @@ export function SetupForm({
       {initial ? <input type="hidden" name="internship_id" value={initial.id} /> : null}
       <section className="panel form" aria-labelledby="s1">
         <h2 id="s1">{t('١. الأساسيات')}</h2>
-        <label htmlFor="program_id">{t('الدفعة')}</label>
-        <select id="program_id" name="program_id" defaultValue={initial?.program_id ?? ''}>
-          <option value="">{t('اختار الدفعة')}</option>
-          {programs.map((p) => (
-            <option key={p.id} value={p.id}>
-              {p.title} · {t('تبدأ {date}', { date: p.starts_on })} · {t('{n} أسابيع', { n: p.weeks })}
+        <label htmlFor="category">{t('المجال')}</label>
+        <select id="category" name="category" defaultValue={initial?.category ?? ''}>
+          <option value="">{t('اختار المجال')}</option>
+          {CATEGORIES.map((c) => (
+            <option key={c} value={c}>
+              {t(CATEGORY_LABELS[c] ?? c)}
             </option>
           ))}
         </select>
+        <div className="fields">
+          <div>
+            <label htmlFor="starts_on">{t('بيبدأ إمتى؟')}</label>
+            <input id="starts_on" name="starts_on" type="date" dir="ltr" defaultValue={initial?.starts_on} />
+          </div>
+          <div>
+            <label htmlFor="weeks">{t('المدة (أسابيع، من 4 لـ 12)')}</label>
+            <input id="weeks" name="weeks" type="text" inputMode="numeric" dir="ltr" defaultValue={String(initial?.weeks ?? 8)} />
+          </div>
+        </div>
         <label htmlFor="title">{t('المسمى')}</label>
         <input id="title" name="title" type="text" maxLength={120} defaultValue={initial?.title} />
         <label htmlFor="description">{t('وصف التدريب')}</label>
@@ -161,10 +170,22 @@ export function SetupForm({
                 />
               </div>
             </div>
-            <label htmlFor={`goal_${n}`}>{t('هيتعلم إيه {n}', { n })}</label>
-            <input id={`goal_${n}`} name={`goal_${n}`} type="text" maxLength={120} defaultValue={plan[n - 1]?.title} />
-            <label htmlFor={`deliverable_${n}`}>{t('هيسلّم إيه {n}', { n })}</label>
-            <input id={`deliverable_${n}`} name={`deliverable_${n}`} type="text" maxLength={300} defaultValue={plan[n - 1]?.deliverable} />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div className="flex flex-col gap-gutter-xs">
+                <label htmlFor={`goal_${n}`}>{t('هيتعلم إيه {n}', { n })}</label>
+                <input id={`goal_${n}`} name={`goal_${n}`} type="text" maxLength={120} defaultValue={plan[n - 1]?.title} />
+              </div>
+              <div className="flex flex-col gap-gutter-xs">
+                <label htmlFor={`deliverable_${n}`}>{t('هيسلّم إيه {n}', { n })}</label>
+                <input
+                  id={`deliverable_${n}`}
+                  name={`deliverable_${n}`}
+                  type="text"
+                  maxLength={300}
+                  defaultValue={plan[n - 1]?.deliverable}
+                />
+              </div>
+            </div>
           </fieldset>
         ))}
       </section>

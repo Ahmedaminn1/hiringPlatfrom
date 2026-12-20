@@ -28,17 +28,16 @@ export default async function Audit({ searchParams }: { searchParams: Promise<Re
       ) : rows.length === 0 ? (
         <p className="font-body text-body-md text-light-on-surface-variant">{t('مفيش عمليات.')}</p>
       ) : (
-        <ul className="grid grid-cols-1 gap-gutter-md">
+        <ul className="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest divide-y divide-light-outline-variant overflow-hidden">
           {rows.map((r) => (
-            <li
-              key={r.id}
-              className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
-            >
-              <p>{t(auditActionLabel(r.action))}</p>
-              <p className="font-body text-body-md text-light-on-surface-variant">
+            <li key={r.id} className="p-gutter-md flex flex-wrap items-baseline justify-between gap-x-gutter-lg gap-y-1">
+              <div className="flex flex-col gap-1">
+                <p className="font-body text-body-md text-light-on-surface">{t(auditActionLabel(r.action))}</p>
+                {r.reason ? <p className="font-body text-body-md text-light-on-surface-variant">{r.reason}</p> : null}
+              </div>
+              <p className="font-label text-label-md text-light-on-surface-variant">
                 {r.actor_kind === 'admin' ? r.actor_name : auditActorLabel(r)} — {dateTimeLabel(r.at, loc)}
               </p>
-              {r.reason ? <p>{r.reason}</p> : null}
             </li>
           ))}
         </ul>

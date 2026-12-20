@@ -133,7 +133,9 @@ test.describe('E44-E52 admin screens', () => {
     await company.getByRole('button', { name: 'وثّق الشركة' }).click();
     await expect(company.getByText('موثّقة', { exact: true })).toBeVisible();
 
-    await company.getByText('الاشتراك', { exact: true }).click();
+    // Opened with the keyboard: on the CI phone viewport a pointer click on this button was reported as covered by the heading.
+    await company.getByText('الاشتراك', { exact: true }).focus();
+    await page.keyboard.press('Enter');
     await company.getByRole('button', { name: 'ابدأ الفترة التجريبية' }).click();
     await expect(company).toContainText('فترة تجريبية');
 

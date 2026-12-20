@@ -39,8 +39,8 @@ export default async function Join() {
           </p>
         </div>
       </section>
-      <section className="max-w-4xl mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-xl">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+      <section className="max-w-6xl mx-auto px-4 sm:px-page-margin py-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] gap-gutter-xl items-start">
+        <div className="flex flex-col gap-gutter-md lg:order-2">
           {TILES.map(([icon, title, body]) => (
             <div
               key={title}
@@ -54,7 +54,7 @@ export default async function Join() {
         </div>
         <section
           id="join-form"
-          className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl shadow-sm flex flex-col gap-gutter-md"
+          className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-md"
           aria-labelledby="join-form-title"
         >
           <h2 id="join-form-title" className="font-headline text-headline-md text-light-on-surface">

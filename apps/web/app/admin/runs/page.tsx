@@ -23,16 +23,20 @@ export default async function Runs() {
       ) : runs.length === 0 ? (
         <p className="font-body text-body-md text-light-on-surface-variant">{t('لسه مفيش مهام اشتغلت.')}</p>
       ) : (
-        <ul className="grid grid-cols-1 gap-gutter-md">
+        <ul className="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest divide-y divide-light-outline-variant overflow-hidden">
           {runs.map((r) => (
-            <li
-              key={r.id}
-              className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
-            >
-              <p dir="ltr">{r.task}</p>
-              <p className="font-body text-body-md text-light-on-surface-variant">
-                {r.ok === true ? t('نجحت') : r.ok === false ? t('فشلت') : t('لسه شغالة')} — {dateTimeLabel(r.started_at, loc)}
-              </p>
+            <li key={r.id} className="p-gutter-md flex flex-col gap-1">
+              <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <p dir="ltr" className="font-label text-label-lg text-light-on-surface">
+                  {r.task}
+                </p>
+                <span
+                  className={`px-3 py-1 rounded-full font-label text-label-sm ${r.ok === false ? 'bg-light-error-container text-light-on-error-container' : 'bg-light-secondary-container text-light-on-secondary-container'}`}
+                >
+                  {r.ok === true ? t('نجحت') : r.ok === false ? t('فشلت') : t('لسه شغالة')}
+                </span>
+              </div>
+              <p className="font-body text-body-md text-light-on-surface-variant">{dateTimeLabel(r.started_at, loc)}</p>
               {r.error ? <p className="error">{r.error}</p> : null}
             </li>
           ))}

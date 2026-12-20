@@ -32,10 +32,23 @@ export default async function Settings({ searchParams }: { searchParams: Promise
               key={key}
               className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
             >
-              <form action={saveSettingAction} className="form">
+              <form action={saveSettingAction} className="flex flex-wrap items-end justify-between gap-gutter-md">
                 <input type="hidden" name="key" value={key} />
-                <label htmlFor={key}>{t(SETTING_LABELS[key] ?? key)}</label>
-                <input id={key} name="value" type="text" inputMode="numeric" dir="ltr" defaultValue={value} required />
+                <div className="flex flex-col gap-gutter-xs flex-1 min-w-[14rem]">
+                  <label htmlFor={key} className="font-label text-label-lg text-light-on-surface">
+                    {t(SETTING_LABELS[key] ?? key)}
+                  </label>
+                  <input
+                    id={key}
+                    name="value"
+                    type="text"
+                    inputMode="numeric"
+                    dir="ltr"
+                    defaultValue={value}
+                    required
+                    className="rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 max-w-xs"
+                  />
+                </div>
                 <button className="button secondary" type="submit">
                   {t('احفظ')}
                 </button>

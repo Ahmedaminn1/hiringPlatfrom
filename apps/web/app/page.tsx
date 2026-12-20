@@ -381,7 +381,7 @@ export default async function Home() {
           </span>
         </div>
         <div className="w-full overflow-x-auto rounded-lg border border-light-outline-variant bg-light-surface-container-lowest shadow-sm">
-          <table className="w-full text-right border-collapse">
+          <table className="salary-table w-full text-right border-collapse">
             <thead className="bg-light-surface-container-low border-b border-light-outline-variant">
               <tr>
                 <th scope="col" className="px-gutter-lg py-3.5 text-light-on-surface-variant font-label text-label-md">
@@ -450,7 +450,7 @@ export default async function Home() {
           </svg>
           <div className="relative flex flex-col gap-gutter-sm max-w-2xl">
             <span className="font-label text-label-md text-light-secondary-container">{t('لأصحاب الأعمال والشركات')}</span>
-            <h2 className="font-headline text-headline-lg text-balance">
+            <h2 className="font-headline text-headline-lg text-balance text-light-on-primary">
               {t('بتوظف في شركتك؟ انشر وظايفك واستقبل مرشحين جاهزين في دقائق')}
             </h2>
             <p className="font-body text-body-md text-light-on-primary-container">

@@ -10,6 +10,11 @@ export const LeadInput = z.object({
   phone,
   email: z.string().trim().email().max(254).optional(),
   need: line(2000),
+  industry: z.string().trim().max(120).optional(),
+  city: z.string().trim().max(60).optional(),
+  founded_year: z.number().int().min(1900).max(2100).optional(),
+  website: z.string().trim().max(200).optional(),
+  about: z.string().trim().max(1500).optional(),
 });
 export type LeadInput = z.infer<typeof LeadInput>;
 

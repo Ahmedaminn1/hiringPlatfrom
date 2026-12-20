@@ -64,6 +64,14 @@ export const savePlan = (id: string, body: Outcome[], token: string) =>
 export const publishInternship = (id: string, token: string) =>
   call<unknown>(`/v1/employer/internships/${encodeURIComponent(id)}/publish`, { method: 'POST', token, body: { commitment: true } });
 
+export interface PublicInternshipDetail extends PublicInternship {
+  category: string;
+  description: string;
+  stipend_basis: string;
+  entry_task_minutes: number | null;
+  learning_plan: Outcome[];
+}
+export const getPublicInternship = (id: string) => call<PublicInternshipDetail>(`/v1/public/internships/${encodeURIComponent(id)}`);
 export const getPublicInternships = () => call<PublicInternship[]>('/v1/public/internships');
 export const getPublicPrograms = () => call<Program[]>('/v1/public/internship-programs');
 export const createProgram = (body: Record<string, unknown>, token: string) =>

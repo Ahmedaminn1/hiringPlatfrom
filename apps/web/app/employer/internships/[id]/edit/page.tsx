@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { unwrapForCompanyPage } from '../../../../../lib/company';
-import { listInternships, listMentors, listOpenPrograms } from '../../../../../lib/internships';
+import { listInternships, listMentors } from '../../../../../lib/internships';
 import { requireStaffToken } from '../../../../../lib/staff-session';
 import { UUID } from '../../../employees/staff-act';
 import { SetupForm } from '../../new/setup-form';
@@ -24,7 +24,6 @@ export default async function EditInternship({ params }: { params: Promise<{ id:
   if (!item) notFound();
   // Only a draft can change; once published the terms are a promise to the interns.
   if (item.status !== 'draft') redirect(`/employer/internships/${id}`);
-  const programs = unwrapForCompanyPage(await listOpenPrograms(token), here);
   const mentors = unwrapForCompanyPage(await listMentors(token), here);
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
@@ -33,7 +32,7 @@ export default async function EditInternship({ params }: { params: Promise<{ id:
       </p>
       <h1 className="font-headline text-headline-lg text-light-on-surface">{t('تعديل التدريب')}</h1>
       <p>{t('ده لسه مسودة، فتقدر تعدّل أي حاجة. بعد النشر الشروط بتتثبّت.')}</p>
-      <SetupForm programs={programs} mentors={mentors} initial={item} />
+      <SetupForm mentors={mentors} initial={item} />
     </main>
   );
 }

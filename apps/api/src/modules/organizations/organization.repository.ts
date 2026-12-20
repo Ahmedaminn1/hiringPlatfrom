@@ -8,6 +8,11 @@ export interface LeadRow {
   phone: string;
   email: string | null;
   need: string;
+  industry: string | null;
+  city: string | null;
+  founded_year: number | null;
+  website: string | null;
+  about: string | null;
   status: string;
   company_id: string | null;
   created_at: Date | string;
@@ -31,18 +36,23 @@ export interface CompanyRow {
 /** Leads, companies and setup links. Every write goes through a migration 025 function, which checks who may do it. */
 export class OrganizationRepository extends BaseRepository {
   createLead(i: LeadInput): Promise<string> {
-    return this.scalar<string>('SELECT app.create_company_lead($1, $2, $3, $4, $5) AS v', [
+    return this.scalar<string>('SELECT app.create_company_lead($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) AS v', [
       i.company_name,
       i.contact_name,
       i.phone,
       i.email ?? null,
       i.need,
+      i.industry ?? null,
+      i.city ?? null,
+      i.founded_year ?? null,
+      i.website ?? null,
+      i.about ?? null,
     ]);
   }
 
   leads(status: string | null): Promise<LeadRow[]> {
     return this.many<LeadRow>(
-      `SELECT id, company_name, contact_name, phone, email::text AS email, need, status, company_id, created_at
+      `SELECT id, company_name, contact_name, phone, email::text AS email, need, industry, city, founded_year, website, about, status, company_id, created_at
          FROM app.company_leads WHERE ($1::text IS NULL OR status = $1) ORDER BY created_at DESC LIMIT 200`,
       [status],
     );

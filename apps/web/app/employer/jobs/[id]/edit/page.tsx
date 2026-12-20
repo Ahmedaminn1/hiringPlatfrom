@@ -24,7 +24,7 @@ export default async function EditJob({ params }: { params: Promise<{ id: string
   const job = unwrapForCompanyPage(await getCompanyJob(id, token), here);
   const editable = EDITABLE.includes(job.status);
   return (
-    <main className="stitch flex-1 max-w-3xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
+    <main className="stitch flex-1 max-w-6xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
       <p>
         <Link
           className="inline-flex items-center gap-1 min-h-[44px] font-label text-label-md text-light-primary hover:underline"
