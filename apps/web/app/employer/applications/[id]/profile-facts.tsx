@@ -16,8 +16,8 @@ export async function ProfileFacts({ facts }: { facts: FactRow[] }) {
   const rest = facts.filter((f) => !['experience', 'education', 'skill'].includes(f.fact_type));
   if (facts.length === 0)
     return <p className="font-body text-body-md text-light-on-surface-variant">{t('المتقدم لسه ما كتبش حاجة في ملفه.')}</p>;
-  const card = 'rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm';
-  const h = 'font-title text-title-md text-light-on-surface';
+  const card = 'rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs';
+  const h = 'font-title text-title-md text-light-on-surface m-0';
   return (
     <>
       {experience.length > 0 ? (

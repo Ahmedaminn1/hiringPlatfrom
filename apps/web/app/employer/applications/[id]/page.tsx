@@ -63,7 +63,7 @@ export default async function EmployerApplication({
   const problem = problemKey ? t(problemKey) : undefined;
 
   return (
-    <main className="stitch flex flex-col gap-gutter-lg py-8">
+    <main className="stitch flex flex-col gap-gutter-lg py-8 w-full max-w-6xl mx-auto">
       <p>
         <Link href="/employer">{t('← كل الوظايف')}</Link>
       </p>
