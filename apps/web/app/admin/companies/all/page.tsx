@@ -1,4 +1,3 @@
-import { msg } from '../../../../lib/i18n/lang';
 import Link from 'next/link';
 import {
   getAdminCompanies,
@@ -40,14 +39,15 @@ async function documentsOf(companies: AdminCompany[]): Promise<Map<string, Compa
   return new Map(waiting.map((c, i) => [c.id, lists[i] ?? []]));
 }
 
-function PlanSelect({ id, plans }: { id: string; plans: Plan[] }) {
+async function PlanSelect({ id, plans }: { id: string; plans: Plan[] }) {
+  const { t } = await getLangAndT();
   return (
     <>
-      <label htmlFor={id}>{msg('الباقة')}</label>
+      <label htmlFor={id}>{t('الباقة')}</label>
       <select id={id} name="plan" defaultValue="growth">
         {plans.map((p) => (
           <option key={p.code} value={p.code}>
-            {p.name_ar}
+            {t(p.name_ar)}
           </option>
         ))}
       </select>
@@ -83,8 +83,8 @@ async function Verification({ c, documents }: { c: AdminCompany; documents: Comp
   const { t } = loc;
   return (
     <details className="admin-fold open:w-full">
-      <summary className="button cursor-pointer">{msg('مراجعة التوثيق')}</summary>
-      {documents.length === 0 ? <p className="font-body text-body-md text-light-on-surface-variant">{msg('مفيش مستندات.')}</p> : null}
+      <summary className="button cursor-pointer">{t('مراجعة التوثيق')}</summary>
+      {documents.length === 0 ? <p className="font-body text-body-md text-light-on-surface-variant">{t('مفيش مستندات.')}</p> : null}
       {newestByType(documents).latest.map((d) => (
         <DocumentButton key={d.id} d={d} />
       ))}
@@ -98,23 +98,23 @@ async function Verification({ c, documents }: { c: AdminCompany; documents: Comp
       ) : null}
       <form action={callAction} className="form">
         <input type="hidden" name="id" value={c.id} />
-        <label htmlFor={`ph-${c.id}`}>{msg('الرقم اللي اتصلت بيه')}</label>
+        <label htmlFor={`ph-${c.id}`}>{t('الرقم اللي اتصلت بيه')}</label>
         <input id={`ph-${c.id}`} name="phone" type="tel" dir="ltr" required />
-        <label htmlFor={`res-${c.id}`}>{msg('نتيجة المكالمة')}</label>
+        <label htmlFor={`res-${c.id}`}>{t('نتيجة المكالمة')}</label>
         <select id={`res-${c.id}`} name="result" defaultValue="passed">
-          <option value="passed">{msg('نجحت')}</option>
-          <option value="failed">{msg('فشلت')}</option>
-          <option value="no_answer">{msg('محدش رد')}</option>
+          <option value="passed">{t('نجحت')}</option>
+          <option value="failed">{t('فشلت')}</option>
+          <option value="no_answer">{t('محدش رد')}</option>
         </select>
         <button className="button secondary" type="submit">
-          {msg('سجّل المكالمة')}
+          {t('سجّل المكالمة')}
         </button>
       </form>
       <form action={verificationAction} className="form">
         <input type="hidden" name="id" value={c.id} />
-        <label htmlFor={`why-${c.id}`}>{msg('السبب (لو مش هتوثّقها)')}</label>
+        <label htmlFor={`why-${c.id}`}>{t('السبب (لو مش هتوثّقها)')}</label>
         <select id={`why-${c.id}`} name="reason_code" defaultValue="">
-          <option value="">{msg('اختار السبب')}</option>
+          <option value="">{t('اختار السبب')}</option>
           {Object.entries(VERIFICATION_REASONS).map(([code, label]) => (
             <option key={code} value={code}>
               {t(label)}
@@ -122,46 +122,47 @@ async function Verification({ c, documents }: { c: AdminCompany; documents: Comp
           ))}
         </select>
         <button className="button" type="submit" name="decision" value="verified">
-          {msg('وثّق الشركة')}
+          {t('وثّق الشركة')}
         </button>
         <button className="button secondary" type="submit" name="decision" value="needs_correction">
-          {msg('اطلب تصحيح')}
+          {t('اطلب تصحيح')}
         </button>
         <button className="button secondary" type="submit" name="decision" value="rejected">
-          {msg('ارفض')}
+          {t('ارفض')}
         </button>
       </form>
     </details>
   );
 }
 
-function Subscription({ c, plans }: { c: AdminCompany; plans: Plan[] }) {
+async function Subscription({ c, plans }: { c: AdminCompany; plans: Plan[] }) {
+  const { t } = await getLangAndT();
   return (
     <details className="admin-fold open:w-full">
-      <summary className="button secondary cursor-pointer">{msg('الاشتراك')}</summary>
+      <summary className="button secondary cursor-pointer">{t('الاشتراك')}</summary>
       {c.plan_code ? null : (
         <form action={trialAction} className="form">
           <input type="hidden" name="id" value={c.id} />
           <PlanSelect id={`tp-${c.id}`} plans={plans} />
           <label className="choice">
-            <input type="checkbox" name="founding" /> {msg('شريك مؤسس')}
+            <input type="checkbox" name="founding" /> {t('شريك مؤسس')}
           </label>
           <button className="button" type="submit">
-            {msg('ابدأ الفترة التجريبية')}
+            {t('ابدأ الفترة التجريبية')}
           </button>
         </form>
       )}
       <form action={paymentAction} className="form">
         <input type="hidden" name="id" value={c.id} />
         <PlanSelect id={`pp-${c.id}`} plans={plans} />
-        <label htmlFor={`am-${c.id}`}>{msg('المبلغ بالجنيه')}</label>
+        <label htmlFor={`am-${c.id}`}>{t('المبلغ بالجنيه')}</label>
         <input id={`am-${c.id}`} name="amount" type="text" inputMode="decimal" dir="ltr" required />
-        <label htmlFor={`rf-${c.id}`}>{msg('رقم العملية (فوري أو محفظة)')}</label>
+        <label htmlFor={`rf-${c.id}`}>{t('رقم العملية (فوري أو محفظة)')}</label>
         <input id={`rf-${c.id}`} name="ref" type="text" dir="ltr" required minLength={3} maxLength={100} />
-        <label htmlFor={`dy-${c.id}`}>{msg('عدد الأيام')}</label>
+        <label htmlFor={`dy-${c.id}`}>{t('عدد الأيام')}</label>
         <input id={`dy-${c.id}`} name="days" type="text" inputMode="numeric" dir="ltr" defaultValue="30" required />
         <button className="button secondary" type="submit">
-          {msg('سجّل الدفعة')}
+          {t('سجّل الدفعة')}
         </button>
       </form>
     </details>

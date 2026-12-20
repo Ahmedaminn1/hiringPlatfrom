@@ -2096,5 +2096,7 @@ export const EN: Record<string, string> = {
   'عشان أمان حسابك بنقفل الجلسة بعد 45 دقيقة. سجّل دخولك تاني وكمّل من مكانك.':
     "For your account's safety we end the session after 45 minutes. Sign in again and carry on where you left off.",
   'سجّل دخول تاني': 'Sign in again',
-  'أيوه، وقّفها': 'Yes, stop them',
+  أساسية: 'Basic',
+  نمو: 'Growth',
+  احتراف: 'Pro',
 };
