@@ -2098,5 +2098,5 @@ export const EN: Record<string, string> = {
   'سجّل دخول تاني': 'Sign in again',
   أساسية: 'Basic',
   نمو: 'Growth',
-  احتراف: 'Pro',
+  برو: 'Pro',
 };

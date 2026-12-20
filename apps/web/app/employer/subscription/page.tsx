@@ -37,7 +37,7 @@ export default async function SubscriptionPage({ searchParams }: { searchParams:
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-start">
           <section className="rounded-xl bg-light-primary text-light-on-primary p-gutter-lg flex flex-col gap-gutter-sm">
             <p className="font-headline text-headline-md !text-white">
-              {s.plan.name_ar} — {t(subscriptionStatusLabel(s.status))}
+              {t(s.plan.name_ar)} — {t(subscriptionStatusLabel(s.status))}
               {s.founding_partner ? ` (${t('شريك مؤسس')})` : ''}
             </p>
             <p className="font-label text-label-sm text-light-secondary-container">

@@ -46,7 +46,7 @@ export default async function VerificationPage({ searchParams }: { searchParams:
             <section className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
               <p className="font-label text-label-md text-light-on-surface-variant">{t('الباقة الحالية')}</p>
               <h2 className="font-headline text-headline-md text-light-on-surface">
-                {sub.plan.name_ar} — {t(subscriptionStatusLabel(sub.status))}
+                {t(sub.plan.name_ar)} — {t(subscriptionStatusLabel(sub.status))}
               </h2>
               {sub.plan.max_open_jobs !== undefined ? (
                 <p className="font-body text-body-md text-light-on-surface-variant">
