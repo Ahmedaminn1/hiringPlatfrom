@@ -5,7 +5,7 @@ import { ApiError } from '../../../lib/api';
 import { getJobAlerts, grantJobAlertsConsent, withdrawConsent } from '../../../lib/job-alerts';
 import { requireAccessToken } from '../../../lib/session';
 
-const HERE = '/me/alerts';
+const HERE = '/me/saved';
 
 type Step = 'on' | 'saved' | 'off' | 'problem';
 
