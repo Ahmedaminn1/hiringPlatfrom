@@ -9181,7 +9181,7 @@ html body .side .side-brand {
 @media (min-width: 40rem) {
   html body main:not(.auth) .button:not(.w-full),
   html body main:not(.auth) form .button:not(.w-full),
-  html body main:not(.auth) form button[type='submit']:not(.w-full),
+  html body main:not(.auth) form button[type='submit']:not(.w-full):not(.w-11):not(.w-9),
   html body main:not(.auth) details > summary.add-summary,
   html body main:not(.auth) details > summary.button {
     inline-size: fit-content;
