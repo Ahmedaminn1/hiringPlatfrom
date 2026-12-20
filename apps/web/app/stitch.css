@@ -9276,3 +9276,222 @@ html body .stitch .salary-table {
 html body .stitch .salary-table td {
   white-space: nowrap;
 }
+
+/* dark mode: stitch palette */
+html[data-theme='dark'] body .stitch :is(.divide-light-outline-variant > :not([hidden]) ~ :not([hidden])) {
+  --tw-divide-opacity: 1;
+  border-color: rgb(63 72 73 / var(--tw-divide-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .border-light-error,html[data-theme='dark'] body .stitch.border-light-error {
+  --tw-border-opacity: 1;
+  border-color: rgb(255 180 171 / var(--tw-border-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .border-light-outline,html[data-theme='dark'] body .stitch.border-light-outline {
+  --tw-border-opacity: 1;
+  border-color: rgb(137 147 147 / var(--tw-border-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .border-light-outline-variant,html[data-theme='dark'] body .stitch.border-light-outline-variant {
+  --tw-border-opacity: 1;
+  border-color: rgb(63 72 73 / var(--tw-border-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .border-light-primary,html[data-theme='dark'] body .stitch.border-light-primary {
+  --tw-border-opacity: 1;
+  border-color: rgb(143 210 215 / var(--tw-border-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .bg-light-error-container,html[data-theme='dark'] body .stitch.bg-light-error-container {
+  --tw-bg-opacity: 1;
+  background-color: rgb(147 0 10 / var(--tw-bg-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .bg-light-outline-variant,html[data-theme='dark'] body .stitch.bg-light-outline-variant {
+  --tw-bg-opacity: 1;
+  background-color: rgb(63 72 73 / var(--tw-bg-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .bg-light-primary,html[data-theme='dark'] body .stitch.bg-light-primary {
+  --tw-bg-opacity: 1;
+  background-color: rgb(143 210 215 / var(--tw-bg-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .bg-light-secondary,html[data-theme='dark'] body .stitch.bg-light-secondary {
+  --tw-bg-opacity: 1;
+  background-color: rgb(78 222 163 / var(--tw-bg-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .bg-light-secondary-container,html[data-theme='dark'] body .stitch.bg-light-secondary-container {
+  --tw-bg-opacity: 1;
+  background-color: rgb(0 165 114 / var(--tw-bg-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .bg-light-surface,html[data-theme='dark'] body .stitch.bg-light-surface {
+  --tw-bg-opacity: 1;
+  background-color: rgb(17 20 20 / var(--tw-bg-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .bg-light-surface-container,html[data-theme='dark'] body .stitch.bg-light-surface-container {
+  --tw-bg-opacity: 1;
+  background-color: rgb(29 32 32 / var(--tw-bg-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .bg-light-surface-container-high,html[data-theme='dark'] body .stitch.bg-light-surface-container-high {
+  --tw-bg-opacity: 1;
+  background-color: rgb(39 43 43 / var(--tw-bg-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .bg-light-surface-container-highest,html[data-theme='dark'] body .stitch.bg-light-surface-container-highest {
+  --tw-bg-opacity: 1;
+  background-color: rgb(50 53 54 / var(--tw-bg-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .bg-light-surface-container-low,html[data-theme='dark'] body .stitch.bg-light-surface-container-low {
+  --tw-bg-opacity: 1;
+  background-color: rgb(25 28 28 / var(--tw-bg-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .bg-light-surface-container-lowest,html[data-theme='dark'] body .stitch.bg-light-surface-container-lowest {
+  --tw-bg-opacity: 1;
+  background-color: rgb(11 15 15 / var(--tw-bg-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .bg-light-surface-variant,html[data-theme='dark'] body .stitch.bg-light-surface-variant {
+  --tw-bg-opacity: 1;
+  background-color: rgb(63 72 73 / var(--tw-bg-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .text-light-error,html[data-theme='dark'] body .stitch.text-light-error {
+  --tw-text-opacity: 1;
+  color: rgb(255 180 171 / var(--tw-text-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .text-light-on-error-container,html[data-theme='dark'] body .stitch.text-light-on-error-container {
+  --tw-text-opacity: 1;
+  color: rgb(255 218 214 / var(--tw-text-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .text-light-on-primary,html[data-theme='dark'] body .stitch.text-light-on-primary {
+  --tw-text-opacity: 1;
+  color: rgb(0 54 58 / var(--tw-text-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .text-light-on-secondary,html[data-theme='dark'] body .stitch.text-light-on-secondary {
+  --tw-text-opacity: 1;
+  color: rgb(0 56 36 / var(--tw-text-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .text-light-on-secondary-container,html[data-theme='dark'] body .stitch.text-light-on-secondary-container {
+  --tw-text-opacity: 1;
+  color: rgb(0 33 20 / var(--tw-text-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .text-light-on-surface,html[data-theme='dark'] body .stitch.text-light-on-surface {
+  --tw-text-opacity: 1;
+  color: rgb(225 227 227 / var(--tw-text-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .text-light-on-surface-variant,html[data-theme='dark'] body .stitch.text-light-on-surface-variant {
+  --tw-text-opacity: 1;
+  color: rgb(191 200 201 / var(--tw-text-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .text-light-primary,html[data-theme='dark'] body .stitch.text-light-primary {
+  --tw-text-opacity: 1;
+  color: rgb(143 210 215 / var(--tw-text-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .text-light-secondary,html[data-theme='dark'] body .stitch.text-light-secondary {
+  --tw-text-opacity: 1;
+  color: rgb(78 222 163 / var(--tw-text-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .text-light-secondary-container,html[data-theme='dark'] body .stitch.text-light-secondary-container {
+  --tw-text-opacity: 1;
+  color: rgb(0 165 114 / var(--tw-text-opacity, 1))
+}
+html[data-theme='dark'] body .stitch :is(.selection\:bg-light-primary *)::-moz-selection {
+  --tw-bg-opacity: 1;
+  background-color: rgb(143 210 215 / var(--tw-bg-opacity, 1))
+}
+html[data-theme='dark'] body .stitch :is(.selection\:bg-light-primary *)::selection {
+  --tw-bg-opacity: 1;
+  background-color: rgb(143 210 215 / var(--tw-bg-opacity, 1))
+}
+html[data-theme='dark'] body .stitch :is(.selection\:text-light-on-primary *)::-moz-selection {
+  --tw-text-opacity: 1;
+  color: rgb(0 54 58 / var(--tw-text-opacity, 1))
+}
+html[data-theme='dark'] body .stitch :is(.selection\:text-light-on-primary *)::selection {
+  --tw-text-opacity: 1;
+  color: rgb(0 54 58 / var(--tw-text-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .selection\:bg-light-primary::-moz-selection,html[data-theme='dark'] body .stitch.selection\:bg-light-primary::-moz-selection {
+  --tw-bg-opacity: 1;
+  background-color: rgb(143 210 215 / var(--tw-bg-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .selection\:bg-light-primary::selection,html[data-theme='dark'] body .stitch.selection\:bg-light-primary::selection {
+  --tw-bg-opacity: 1;
+  background-color: rgb(143 210 215 / var(--tw-bg-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .selection\:text-light-on-primary::-moz-selection,html[data-theme='dark'] body .stitch.selection\:text-light-on-primary::-moz-selection {
+  --tw-text-opacity: 1;
+  color: rgb(0 54 58 / var(--tw-text-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .selection\:text-light-on-primary::selection,html[data-theme='dark'] body .stitch.selection\:text-light-on-primary::selection {
+  --tw-text-opacity: 1;
+  color: rgb(0 54 58 / var(--tw-text-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .placeholder\:text-light-on-surface-variant::-moz-placeholder,html[data-theme='dark'] body .stitch.placeholder\:text-light-on-surface-variant::-moz-placeholder {
+  --tw-text-opacity: 1;
+  color: rgb(191 200 201 / var(--tw-text-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .placeholder\:text-light-on-surface-variant::placeholder,html[data-theme='dark'] body .stitch.placeholder\:text-light-on-surface-variant::placeholder {
+  --tw-text-opacity: 1;
+  color: rgb(191 200 201 / var(--tw-text-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .hover\:border-light-primary:hover,html[data-theme='dark'] body .stitch.hover\:border-light-primary:hover {
+  --tw-border-opacity: 1;
+  border-color: rgb(143 210 215 / var(--tw-border-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .hover\:bg-light-surface-container:hover,html[data-theme='dark'] body .stitch.hover\:bg-light-surface-container:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(29 32 32 / var(--tw-bg-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .hover\:bg-light-surface-container-low:hover,html[data-theme='dark'] body .stitch.hover\:bg-light-surface-container-low:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(25 28 28 / var(--tw-bg-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .hover\:text-light-primary:hover,html[data-theme='dark'] body .stitch.hover\:text-light-primary:hover {
+  --tw-text-opacity: 1;
+  color: rgb(143 210 215 / var(--tw-text-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .focus\:border-light-primary:focus,html[data-theme='dark'] body .stitch.focus\:border-light-primary:focus {
+  --tw-border-opacity: 1;
+  border-color: rgb(143 210 215 / var(--tw-border-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .focus\:ring-light-primary:focus,html[data-theme='dark'] body .stitch.focus\:ring-light-primary:focus {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(143 210 215 / var(--tw-ring-opacity, 1))
+}
+html[data-theme='dark'] body .stitch .focus-visible\:ring-light-primary:focus-visible,html[data-theme='dark'] body .stitch.focus-visible\:ring-light-primary:focus-visible {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(143 210 215 / var(--tw-ring-opacity, 1))
+}
+html[data-theme='dark'] body .stitch :is(.group:hover .group-hover\:text-light-primary) {
+  --tw-text-opacity: 1;
+  color: rgb(143 210 215 / var(--tw-text-opacity, 1))
+}
+html[data-theme='dark'] body .stitch :is(.\[\&_li\]\:text-light-on-surface li) {
+  --tw-text-opacity: 1;
+  color: rgb(225 227 227 / var(--tw-text-opacity, 1))
+}
+
+/* dark mode: page, borders and hand-drawn shapes */
+html[data-theme='dark'] body .stitch {
+  background: #111414;
+  color: #e1e3e3;
+}
+html[data-theme='dark'] body .stitch *::before,
+html[data-theme='dark'] body .stitch *::after {
+  border-color: #3f4849;
+}
+html[data-theme='dark'] body .stitch form.job-form fieldset {
+  background: #191c1c;
+  border-color: #3f4849;
+}
+html[data-theme='dark'] body .stitch svg [fill='#F2F4F4'],
+html[data-theme='dark'] body .stitch svg [fill='#ECEEEE'],
+html[data-theme='dark'] body .stitch svg [fill='#DBE4E5'] {
+  fill: #1d2020;
+}
+html[data-theme='dark'] body .stitch input,
+html[data-theme='dark'] body .stitch select,
+html[data-theme='dark'] body .stitch textarea {
+  background-color: #191c1c;
+  color: #e1e3e3;
+  border-color: #3f4849;
+}
+html[data-theme='dark'] body .stitch form.form label,
+html[data-theme='dark'] body .stitch .form label {
+  color: #e1e3e3;
+}
+html[data-theme='dark'] body img.wordmark {
+  filter: brightness(0) invert(1);
+}
