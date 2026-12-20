@@ -1485,7 +1485,7 @@ export const EN: Record<string, string> = {
     'If you cannot check a requirement from the CV, mark it "Not sure", and it becomes a required yes/no question when applying.',
   'شرط أساسي {n}': 'Must-have requirement {n}',
   'مش متأكد منه': 'Not sure',
-  'الشروط المفضّلة (لحد {n})': 'Nice-to-have requirements (up to {n})',
+  'مميزات إضافية (لحد {n})': 'Preferred qualifications (up to {n})',
   'شرط مفضّل {n}': 'Nice-to-have requirement {n}',
   'أسئلة للمتقدم (اختياري، لحد {n})': 'Questions for the applicant (optional, up to {n})',
   'سؤال {n}': 'Question {n}',
