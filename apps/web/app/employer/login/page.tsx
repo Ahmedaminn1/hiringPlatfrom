@@ -20,7 +20,7 @@ export default async function EmployerLogin({ searchParams }: { searchParams: Pr
   // Already signed in: the sign-in page has nothing to offer (and would show the company menu around it).
   const jar = await cookies();
   const signedIn = Boolean(jar.get(STAFF_ACCESS_COOKIE)?.value || jar.get(STAFF_REFRESH_COOKIE)?.value);
-  if (signedIn && !(await staffSessionOver())) redirect(next);
+  if (signedIn && sp.new !== '1' && !(await staffSessionOver())) redirect(next);
   return (
     <AuthShell
       title={t('دخول الشركات')}
