@@ -54,14 +54,14 @@ export function PasswordForm({ next }: { next: string }) {
             autoComplete="current-password"
             dir="ltr"
             required
-            className={field}
+            className={`${field} pr-11`}
           />
           <button
             type="button"
             aria-label={shown ? t('إخفاء') : t('إظهار')}
             aria-pressed={shown}
             onClick={() => setShown((v) => !v)}
-            className="absolute left-0 top-1/2 -translate-y-1/2 w-11 h-11 inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-primary"
+            className="absolute right-0 top-1/2 -translate-y-1/2 w-11 h-11 inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-primary"
           >
             <MIcon name="visibility" size={16} />
           </button>
