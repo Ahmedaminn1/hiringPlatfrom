@@ -49,7 +49,14 @@ export class ApplicationService {
   }
 
   list(): Promise<MyApplication[]> {
-    return this.run(async (r) => (await r.mine()).map(presentMyApplication));
+    return this.run(async (r) => {
+      const rows = await r.mine();
+      const logos = await r.logoJobs(rows.map((x) => x.job_id));
+      return rows.map((x) => {
+        const a = presentMyApplication(x);
+        return { ...a, job: { ...a.job, has_logo: logos.has(x.job_id) } };
+      });
+    });
   }
 
   /** One application. The created application is read in the same transaction. */

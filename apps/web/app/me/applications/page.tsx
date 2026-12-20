@@ -161,9 +161,19 @@ export default async function MyApplications({ searchParams }: { searchParams: P
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
                     <div className="flex items-center gap-gutter-md">
-                      <span className="w-12 h-12 rounded-md bg-light-surface-variant text-light-primary flex items-center justify-center font-headline text-title-lg shrink-0">
-                        {(a.job.company_name ?? 'W').trim().charAt(0)}
-                      </span>
+                      {a.job.has_logo ? (
+                        <img
+                          src={`/logo/${a.job.id}`}
+                          alt=""
+                          width={48}
+                          height={48}
+                          className="w-12 h-12 rounded-md object-cover bg-white shrink-0"
+                        />
+                      ) : (
+                        <span className="w-12 h-12 rounded-md bg-light-surface-variant text-light-primary flex items-center justify-center font-headline text-title-lg shrink-0">
+                          {(a.job.company_name ?? 'W').trim().charAt(0)}
+                        </span>
+                      )}
                       <div>
                         <h2 className="font-title text-title-lg text-light-on-surface">
                           <Link href={`/jobs/${encodeURIComponent(a.job.slug)}`} className="hover:text-light-primary">
