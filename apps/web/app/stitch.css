@@ -9495,3 +9495,52 @@ html[data-theme='dark'] body .stitch .form label {
 html[data-theme='dark'] body img.wordmark {
   filter: brightness(0) invert(1);
 }
+
+/* dark mode: big green banners stay dark green with light text */
+html[data-theme='dark'] body .stitch section.bg-light-primary,
+html[data-theme='dark'] body .stitch div.bg-light-primary.overflow-hidden,
+html[data-theme='dark'] body .stitch article.bg-light-primary {
+  background-color: #0f3f43;
+}
+html[data-theme='dark'] body .stitch section.bg-light-primary .text-light-on-primary,
+html[data-theme='dark'] body .stitch div.bg-light-primary.overflow-hidden .text-light-on-primary,
+html[data-theme='dark'] body .stitch article.bg-light-primary .text-light-on-primary,
+html[data-theme='dark'] body .stitch section.bg-light-primary.text-light-on-primary,
+html[data-theme='dark'] body .stitch div.bg-light-primary.overflow-hidden.text-light-on-primary,
+html[data-theme='dark'] body .stitch article.bg-light-primary.text-light-on-primary {
+  color: #fff;
+}
+
+/* dark mode: fields stay dark, also with the browser's saved-value fill */
+html[data-theme='dark'] body input:not([type='checkbox']):not([type='radio']):not([type='file']),
+html[data-theme='dark'] body select,
+html[data-theme='dark'] body textarea {
+  background-color: #191c1c !important;
+  color: #e1e3e3 !important;
+  border-color: #3f4849;
+}
+html[data-theme='dark'] body input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 100px #191c1c inset !important;
+  -webkit-text-fill-color: #e1e3e3 !important;
+}
+
+/* dark mode: company and admin side menu */
+html[data-theme='dark'] body .side,
+html[data-theme='dark'] body .side.company,
+html[data-theme='dark'] body .side.admin {
+  background: #191c1c !important;
+  border-color: #3f4849;
+}
+html[data-theme='dark'] body .side a,
+html[data-theme='dark'] body .side summary,
+html[data-theme='dark'] body .side p,
+html[data-theme='dark'] body .side .side-group {
+  color: #e1e3e3 !important;
+}
+html[data-theme='dark'] body .side a[aria-current='page'] {
+  background: #0f5e63 !important;
+  color: #fff !important;
+}
+html[data-theme='dark'] body .side a:hover {
+  background: #272b2b;
+}
