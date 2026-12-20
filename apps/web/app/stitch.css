@@ -6698,6 +6698,222 @@ html body .stitch ::placeholder {
   --tw-contain-style:  
 }
 
+*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  
+}
+
+*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  
+}
+
 html body .stitch .sr-only,
 html body .stitch.sr-only {
   position: absolute;
@@ -6816,6 +7032,11 @@ html body .stitch.z-10 {
 html body .stitch .z-30,
 html body .stitch.z-30 {
   z-index: 30
+}
+
+html body .stitch .m-0,
+html body .stitch.m-0 {
+  margin: 0px
 }
 
 html body .stitch .mx-auto,
@@ -7007,6 +7228,11 @@ html body .stitch.h-px {
 html body .stitch .min-h-\[44px\],
 html body .stitch.min-h-\[44px\] {
   min-height: 44px
+}
+
+html body .stitch .min-h-\[48px\],
+html body .stitch.min-h-\[48px\] {
+  min-height: 48px
 }
 
 html body .stitch .min-h-screen,
@@ -7496,6 +7722,11 @@ html body .stitch.border-0 {
   border-width: 0px
 }
 
+html body .stitch .border-2,
+html body .stitch.border-2 {
+  border-width: 2px
+}
+
 html body .stitch .border-b,
 html body .stitch.border-b {
   border-bottom-width: 1px
@@ -7515,6 +7746,12 @@ html body .stitch .border-light-error,
 html body .stitch.border-light-error {
   --tw-border-opacity: 1;
   border-color: rgb(186 26 26 / var(--tw-border-opacity, 1))
+}
+
+html body .stitch .border-light-on-primary,
+html body .stitch.border-light-on-primary {
+  --tw-border-opacity: 1;
+  border-color: rgb(255 255 255 / var(--tw-border-opacity, 1))
 }
 
 html body .stitch .border-light-outline,
@@ -7616,6 +7853,12 @@ html body .stitch .bg-light-surface-variant,
 html body .stitch.bg-light-surface-variant {
   --tw-bg-opacity: 1;
   background-color: rgb(219 228 229 / var(--tw-bg-opacity, 1))
+}
+
+html body .stitch .bg-light-tertiary-container,
+html body .stitch.bg-light-tertiary-container {
+  --tw-bg-opacity: 1;
+  background-color: rgb(122 73 36 / var(--tw-bg-opacity, 1))
 }
 
 html body .stitch .bg-transparent,
@@ -7782,6 +8025,12 @@ html body .stitch.py-12 {
   padding-bottom: 3rem
 }
 
+html body .stitch .py-16,
+html body .stitch.py-16 {
+  padding-top: 4rem;
+  padding-bottom: 4rem
+}
+
 html body .stitch .py-2,
 html body .stitch.py-2 {
   padding-top: 0.5rem;
@@ -7830,10 +8079,22 @@ html body .stitch.py-8 {
   padding-bottom: 2rem
 }
 
+html body .stitch .py-gutter-md,
+html body .stitch.py-gutter-md {
+  padding-top: 16px;
+  padding-bottom: 16px
+}
+
 html body .stitch .py-gutter-sm,
 html body .stitch.py-gutter-sm {
   padding-top: 8px;
   padding-bottom: 8px
+}
+
+html body .stitch .py-gutter-xl,
+html body .stitch.py-gutter-xl {
+  padding-top: 32px;
+  padding-bottom: 32px
 }
 
 html body .stitch .pb-1,
@@ -8089,6 +8350,12 @@ html body .stitch.text-light-on-surface-variant {
   color: rgb(63 72 73 / var(--tw-text-opacity, 1))
 }
 
+html body .stitch .text-light-on-tertiary-container,
+html body .stitch.text-light-on-tertiary-container {
+  --tw-text-opacity: 1;
+  color: rgb(255 187 141 / var(--tw-text-opacity, 1))
+}
+
 html body .stitch .text-light-primary,
 html body .stitch.text-light-primary {
   --tw-text-opacity: 1;
@@ -8105,6 +8372,12 @@ html body .stitch .text-light-secondary-container,
 html body .stitch.text-light-secondary-container {
   --tw-text-opacity: 1;
   color: rgb(108 248 187 / var(--tw-text-opacity, 1))
+}
+
+html body .stitch .text-light-tertiary,
+html body .stitch.text-light-tertiary {
+  --tw-text-opacity: 1;
+  color: rgb(94 51 15 / var(--tw-text-opacity, 1))
 }
 
 html body .stitch .underline,
@@ -8262,9 +8535,19 @@ html body .stitch.placeholder\:text-light-on-surface-variant::placeholder {
   color: rgb(63 72 73 / var(--tw-text-opacity, 1))
 }
 
+html body .stitch .first\:pt-0:first-child,
+html body .stitch.first\:pt-0:first-child {
+  padding-top: 0px
+}
+
 html body .stitch .last\:border-b-0:last-child,
 html body .stitch.last\:border-b-0:last-child {
   border-bottom-width: 0px
+}
+
+html body .stitch .last\:pb-0:last-child,
+html body .stitch.last\:pb-0:last-child {
+  padding-bottom: 0px
 }
 
 html body .stitch .open\:w-full[open],
