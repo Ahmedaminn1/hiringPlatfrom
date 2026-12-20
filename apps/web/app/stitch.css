@@ -8113,3 +8113,23 @@ html body .side .side-brand {
     display: flex;
   }
 }
+
+/* Form buttons size to their text on wide screens instead of stretching across the whole card. */
+@media (min-width: 40rem) {
+  html body main:not(.auth) .button:not(.w-full),
+  html body main:not(.auth) form .button:not(.w-full),
+  html body main:not(.auth) form button[type='submit']:not(.w-full),
+  html body main:not(.auth) details > summary.add-summary,
+  html body main:not(.auth) details > summary.button {
+    inline-size: fit-content;
+    min-inline-size: 9rem;
+    justify-self: start;
+    align-self: flex-start;
+    padding-inline: 1.75rem;
+  }
+  html body main:not(.auth) details > summary.cursor-pointer {
+    inline-size: fit-content;
+    justify-self: start;
+    align-self: flex-start;
+  }
+}
