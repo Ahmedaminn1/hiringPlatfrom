@@ -450,7 +450,7 @@ export default async function Home() {
           </svg>
           <div className="relative flex flex-col gap-gutter-sm max-w-2xl">
             <span className="font-label text-label-md text-light-secondary-container">{t('لأصحاب الأعمال والشركات')}</span>
-            <h2 className="font-headline text-headline-lg text-balance">
+            <h2 className="font-headline text-headline-lg text-balance text-light-on-primary">
               {t('بتوظف في شركتك؟ انشر وظايفك واستقبل مرشحين جاهزين في دقائق')}
             </h2>
             <p className="font-body text-body-md text-light-on-primary-container">

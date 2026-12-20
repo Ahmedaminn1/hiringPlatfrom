@@ -9020,3 +9020,10 @@ html body main.stitch p.status {
     inset-block-start: 1rem;
   }
 }
+
+/* header account button: label stays white on the green */
+html body .acct > summary,
+html body .acct > summary span,
+html body .acct > summary svg {
+  color: #fff !important;
+}
