@@ -5,7 +5,6 @@ import { ApiError } from '../../../../lib/api';
 import {
   createInternship,
   listInternships,
-  listOpenPrograms,
   publishInternship,
   savePlan,
   updateInternship,
@@ -32,7 +31,12 @@ export async function setupAction(_prev: SetupState, form: FormData): Promise<Se
   const num = (k: string) => Number(text(k));
   const publish = form.get('intent') === 'publish';
 
-  if (!text('program_id')) return { error: t('اختار الدفعة.') };
+  const category = text('category');
+  const starts_on = text('starts_on');
+  const weeks = num('weeks');
+  if (!category) return { error: t('اختار المجال.') };
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(starts_on)) return { error: t('اكتب تاريخ بداية التدريب.') };
+  if (!(Number.isInteger(weeks) && weeks >= 4 && weeks <= 12)) return { error: t('المدة من 4 لـ 12 أسبوع.') };
   if (text('title').length < 3) return { error: t('اكتب المسمى.') };
   if (text('description').length < 10) return { error: t('اكتب وصف التدريب.') };
   if (!(num('stipend_monthly') > 0)) return { error: t('اكتب المكافأة الشهرية. مفيش تدريب ببلاش.') };
@@ -55,21 +59,13 @@ export async function setupAction(_prev: SetupState, form: FormData): Promise<Se
 
   let outcome = 'saved=1';
   try {
-    const programs = await listOpenPrograms(token);
-    const picked = programs.ok ? programs.data.find((p) => p.id === text('program_id')) : undefined;
     const current = editing ? await listInternships(token) : undefined;
     const existing = current?.ok ? current.data.find((i) => i.id === editing) : undefined;
     if (editing && !existing) return { error: t('التدريب ده مش موجود.') };
-    // A program fixes category, start and weeks: the internship must match them. An unchanged program keeps what is stored.
-    const keep = existing && existing.program_id === text('program_id') ? existing : undefined;
-    const program =
-      picked ?? (keep ? { id: text('program_id'), category: keep.category, starts_on: keep.starts_on, weeks: keep.weeks } : undefined);
-    if (!program) return { error: t('الدفعة دي مش بتستقبل دلوقتي.') };
     const body = {
-      program_id: program.id,
-      category: program.category,
-      starts_on: program.starts_on,
-      weeks: program.weeks,
+      category,
+      starts_on,
+      weeks,
       title: text('title'),
       description: text('description'),
       workplace: text('workplace'),

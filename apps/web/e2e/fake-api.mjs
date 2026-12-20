@@ -926,6 +926,29 @@ createServer(async (req, res) => {
     }
     return res.end(JSON.stringify([item]));
   }
+  if (path === '/v1/public/internships/n1')
+    return res.end(
+      JSON.stringify({
+        id: 'n1',
+        program_slug: PROGRAM.slug,
+        program_title: PROGRAM.title,
+        category: 'marketing',
+        title: 'متدرب محتوى',
+        description: 'هتتعلم تخطيط وكتابة المحتوى مع فريق شغّال.',
+        company_name: 'شركة تجريبية',
+        workplace: 'hybrid',
+        city: null,
+        hours_per_week: 25,
+        starts_on: PROGRAM.starts_on,
+        weeks: 8,
+        stipend_monthly: 4000,
+        stipend_basis: 'net',
+        stipend_total: 7466,
+        seats_left: 2,
+        entry_task_minutes: 30,
+        learning_plan: [{ week_from: 1, week_to: 2, title: 'التعرّف على البراند', deliverable: 'ملف فيه تحليل لصوت البراند وجمهوره' }],
+      }),
+    );
   if (path === '/v1/public/internship-programs') return res.end(JSON.stringify([PROGRAM]));
   if (path === '/v1/public/internships')
     return res.end(
@@ -1180,7 +1203,7 @@ createServer(async (req, res) => {
     }
     const settings = (settingsOf[who] ??= {
       weekly_application_limit: 10,
-      open_internships_enabled: false,
+      open_internships_enabled: true,
       internships_public_enabled: false,
     });
     if (path === '/v1/admin/settings') {

@@ -142,6 +142,20 @@ export class InternshipRepository extends BaseRepository {
     );
   }
 
+  /** One published internship as the public sees it, with its learning plan; null when it is not shown. */
+  async publicDetail(id: string) {
+    const rows = await this.many<Record<string, unknown>>(
+      `SELECT id, program_slug, program_title, category::text AS category, title, description, city, workplace::text AS workplace,
+              hours_per_week, to_char(starts_on, 'YYYY-MM-DD') AS starts_on, weeks, stipend_monthly::float8 AS stipend_monthly,
+              stipend_basis::text AS stipend_basis, stipend_total::float8 AS stipend_total, seats_left, company_name, entry_task_minutes
+         FROM app.public_internship_list() WHERE id = $1`,
+      [id],
+    );
+    if (rows.length === 0) return null;
+    const plan = await this.many(`SELECT week_from, week_to, title, deliverable FROM app.public_internship_plan($1)`, [id]);
+    return { ...rows[0], learning_plan: plan };
+  }
+
   createProgram(p: ProgramInput): Promise<{ id: string }> {
     return this.one<{ id: string }>(
       `INSERT INTO app.internship_programs(slug, title, category, starts_on, weeks, max_companies, max_interns, shared_session, status)

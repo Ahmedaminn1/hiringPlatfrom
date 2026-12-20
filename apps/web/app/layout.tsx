@@ -61,7 +61,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                 <Link href="/" className="flex items-center gap-gutter-sm px-1 min-w-0 min-h-[44px]" aria-label={t('الرئيسية')}>
                   <Wordmark />
                 </Link>
-                <nav aria-label={t('التنقل')} className="hidden md:flex items-center gap-gutter-lg">
+                <nav aria-label={t('التنقل')} className="site-main-nav hidden md:flex items-center gap-gutter-lg">
                   <NavLink stitch href="/jobs">
                     {t('الوظايف')}
                   </NavLink>
@@ -78,7 +78,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                 <div className="flex items-center gap-gutter-xs sm:gap-gutter-sm shrink-0">
                   <Link
                     href="/jobs"
-                    className="md:hidden inline-flex items-center min-h-[44px] px-2 font-label text-label-lg text-light-on-surface-variant"
+                    className="site-main-nav md:hidden inline-flex items-center min-h-[44px] px-2 font-label text-label-lg text-light-on-surface-variant"
                   >
                     {t('الوظايف')}
                   </Link>
@@ -89,7 +89,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                   {signedIn ? null : (
                     <Link
                       href="/companies/join"
-                      className="hidden sm:inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 min-h-[44px] rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change"
+                      className="visitor-cta hidden sm:inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 min-h-[44px] rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change"
                     >
                       {t('سجّل شركتك')}
                     </Link>
@@ -99,7 +99,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                   ) : (
                     <Link
                       href="/login"
-                      className="inline-flex items-center justify-center gap-gutter-sm px-gutter-md sm:px-gutter-lg py-2 sm:py-2.5 min-h-[44px] rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change"
+                      className="visitor-cta inline-flex items-center justify-center gap-gutter-sm px-gutter-md sm:px-gutter-lg py-2 sm:py-2.5 min-h-[44px] rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change"
                     >
                       {t('دخول')}
                     </Link>

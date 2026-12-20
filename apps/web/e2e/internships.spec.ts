@@ -12,7 +12,8 @@ async function signIn(page: Page, next: string) {
 test('E80 an internship needs its plan and the commitment, then it is published', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'one account, one project');
   await signIn(page, '/employer/internships/new');
-  await page.getByLabel('الدفعة').selectOption('p1');
+  await page.getByLabel('المجال', { exact: true }).selectOption('marketing');
+  await page.getByLabel('بيبدأ إمتى؟').fill('2027-03-01');
   await page.getByLabel('المسمى').fill('متدرب محتوى');
   await page.getByLabel('وصف التدريب').fill('هتتعلم تخطيط وكتابة المحتوى');
   await page.getByLabel('المكافأة الشهرية (صافي، جنيه)').fill('4000');
@@ -39,6 +40,10 @@ test('E81 the public page lists the places with their pay', async ({ page }) => 
   await expect(page.getByText('دفعة صناع المحتوى التجريبية').first()).toBeVisible();
   await expect(page.getByLabel('أماكن التدريب')).toContainText('شركة تجريبية');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+  await page.getByRole('link', { name: 'تفاصيل التدريب' }).first().click();
+  await expect(page).toHaveURL(/\/internships\/n1$/);
+  await expect(page.getByRole('heading', { name: 'هتتعلم إيه وهتسلّم إيه' })).toBeVisible();
+  await expect(page.getByText('التعرّف على البراند')).toBeVisible();
 });
 
 const INTERNSHIP = '95000000-0000-4000-8000-000000000001';
@@ -90,7 +95,8 @@ test('E83-E84 the company accepts an applicant, reviews work and marks the pay',
 test('E82 a company opens its internship, sees the details, and changes a draft', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'one account, one project');
   await signIn(page, '/employer/internships/new');
-  await page.getByLabel('الدفعة').selectOption('p1');
+  await page.getByLabel('المجال', { exact: true }).selectOption('marketing');
+  await page.getByLabel('بيبدأ إمتى؟').fill('2027-03-01');
   await page.getByLabel('المسمى').fill('تدريب للتعديل');
   await page.getByLabel('وصف التدريب').fill('وصف التدريب الأول هنا');
   await page.getByLabel('المكافأة الشهرية (صافي، جنيه)').fill('3000');

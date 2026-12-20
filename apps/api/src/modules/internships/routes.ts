@@ -94,6 +94,13 @@ export function registerInternshipRoutes(app: Router, { db }: ModuleDeps): void 
     return c.json(await publicly((repo) => repo.publicList(q.program ?? null, q.category ?? null)));
   });
 
+  app.get('/public/internships/:id', async (c) => {
+    const id = idParam(c);
+    const row = await publicly((repo) => repo.publicDetail(id));
+    if (!row) throw fail('not_found');
+    return c.json(row);
+  });
+
   app.get('/admin/internships', async (c) => {
     const claims = requireActor(c, 'admin');
     const rows = (await withSession(db, claims, (tx) => new InternshipRepository(tx).adminList())) as {

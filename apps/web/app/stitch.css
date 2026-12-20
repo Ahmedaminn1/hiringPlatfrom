@@ -9544,3 +9544,9 @@ html[data-theme='dark'] body .side a[aria-current='page'] {
 html[data-theme='dark'] body .side a:hover {
   background: #272b2b;
 }
+
+/* Company and admin dashboards: the side menu does the navigating, so the top bar keeps only the logo, theme and language. */
+html body:has(.side) .site-main-nav,
+html body:has(.side) .visitor-cta {
+  display: none !important;
+}
