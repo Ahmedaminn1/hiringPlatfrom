@@ -288,6 +288,13 @@ export const VERIFICATION_LABELS: Record<string, string> = {
   needs_correction: 'محتاجة تصحيح',
   rejected: 'التوثيق اترفض',
 };
+export const SUSPEND_REASONS: Record<string, string> = {
+  fraud: 'احتيال أو بيانات مزوّرة',
+  fake_company: 'شركة وهمية',
+  abuse: 'إساءة للمرشحين',
+  payment: 'مشكلة في الدفع',
+  other: 'سبب تاني',
+};
 export const SUBSCRIPTION_LABELS: Record<string, string> = {
   trial: 'فترة تجريبية',
   active: 'شغّال',

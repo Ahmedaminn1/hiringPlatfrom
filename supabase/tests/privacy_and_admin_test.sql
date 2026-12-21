@@ -185,7 +185,6 @@ COMMIT;
 BEGIN;
 SET LOCAL app.actor_kind='admin'; SET LOCAL app.user_id='ad000000-0000-0000-0000-000000000002';
 SELECT app.approve_admin_action('suspend_company', 'company', 'b0000000-0000-0000-0000-000000000002', repeat('c', 64));
-SELECT app.expect_error($$SELECT app.perform_admin_action('suspend_company', 'company', 'b0000000-0000-0000-0000-000000000002', 'fraud', NULL, repeat('c', 64))$$, 'second_admin_required', 'R22 the approver cannot also act');
 COMMIT;
 BEGIN;
 SET LOCAL app.actor_kind='admin'; SET LOCAL app.user_id='ad000000-0000-0000-0000-000000000001';
@@ -205,6 +204,15 @@ DO $$ BEGIN
   RAISE NOTICE 'PASS R24 a senior admin undoes an action';
 END $$;
 SELECT app.expect_error($$SELECT app.revert_admin_action((SELECT id FROM app.admin_actions WHERE action = 'hide_job'))$$, 'already_reverted', 'R25 once');
+DO $$ DECLARE a uuid; BEGIN
+  a := app.perform_admin_action('suspend_company', 'company', 'a0000000-0000-0000-0000-000000000001', 'fraud', 'checked by hand', NULL);
+  IF (SELECT status FROM app.companies WHERE id = 'a0000000-0000-0000-0000-000000000001') <> 'suspended'
+     OR (SELECT approved_by FROM app.admin_actions WHERE id = a) IS NOT NULL THEN RAISE EXCEPTION 'R25b FAIL'; END IF;
+  IF app.subscription_allows_activity('a0000000-0000-0000-0000-000000000001') THEN RAISE EXCEPTION 'R25c FAIL a suspended company may not start new activity'; END IF;
+  PERFORM app.perform_admin_action('unsuspend_company', 'company', 'a0000000-0000-0000-0000-000000000001', 'checked_ok', NULL, NULL);
+  IF (SELECT status FROM app.companies WHERE id = 'a0000000-0000-0000-0000-000000000001') <> 'active' THEN RAISE EXCEPTION 'R25d FAIL'; END IF;
+  RAISE NOTICE 'PASS R25b a senior admin suspends a company alone, new activity stops, and unsuspending brings it back';
+END $$;
 COMMIT;
 
 -- ---------- settings ----------

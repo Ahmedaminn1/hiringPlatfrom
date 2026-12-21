@@ -1787,6 +1787,69 @@ paths:
       responses:
         '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/CompanyCreated' } } } }
         '409': { description: الإيميل مستخدم }
+  /admin/companies/{id}/jobs:
+    get:
+      tags: [admin]
+      operationId: listAdminCompanyJobs
+      x-roles: [admin, senior_admin]
+      summary: وظايف شركة، الأحدث الأول، مع عدد المتقدمين لكل وظيفة
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required: [id, slug, title, city, status, published_at, created_at, applicants, shortlisted]
+                  properties:
+                    id: { type: string, format: uuid }
+                    slug: { type: string }
+                    title: { type: string }
+                    city: { type: string }
+                    status: { type: string }
+                    published_at: { type: [string, 'null'], format: date-time }
+                    created_at: { type: string, format: date-time }
+                    applicants: { type: integer }
+                    shortlisted: { type: integer }
+  /admin/jobs/{id}/applicants:
+    get:
+      tags: [admin]
+      operationId: listAdminJobApplicants
+      x-roles: [admin, senior_admin]
+      summary: متقدمين وظيفة (الاسم والمدينة والحالة بس، من غير بيانات تواصل)
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [job, applicants]
+                properties:
+                  job:
+                    type: object
+                    required: [id, company_id, title, status]
+                    properties:
+                      id: { type: string, format: uuid }
+                      company_id: { type: string, format: uuid }
+                      title: { type: string }
+                      status: { type: string }
+                  applicants:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, candidate_name, candidate_city, status, submitted_at]
+                      properties:
+                        id: { type: string, format: uuid }
+                        candidate_name: { type: string }
+                        candidate_city: { type: [string, 'null'] }
+                        status: { type: string }
+                        submitted_at: { type: string, format: date-time }
+        '404': { description: الوظيفة مش موجودة }
   /admin/staff/{id}/setup-link:
     post:
       tags: [admin]
