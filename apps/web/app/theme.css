@@ -2533,3 +2533,8 @@ html body .cv-links a {
 html body .cv-links a:hover {
   text-decoration: underline;
 }
+
+/* the header bell: the icon was dark on the grey button in dark mode */
+html[data-theme='dark'] body .bell > summary {
+  color: #eef2f2;
+}
