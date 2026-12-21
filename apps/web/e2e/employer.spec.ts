@@ -95,6 +95,13 @@ test.describe('E4-E5 job page', () => {
     await expect(page.getByRole('link', { name: 'أحمد م.' })).toBeVisible();
     await expect(page.getByText('الدرجات لسه مش محسوبة')).toBeVisible();
     await expect(page.locator('body')).not.toContainText('%');
+    // the card under the name: latest job, degree, skills and links; no photo before the shortlist
+    const first = page.locator('li.applicant').first();
+    await expect(first.getByText('مندوب مبيعات')).toBeVisible();
+    await expect(first.getByText('جامعة القاهرة')).toBeVisible();
+    await expect(first.getByText('Excel')).toBeVisible();
+    await expect(first.getByRole('link', { name: 'لينكدإن' })).toHaveAttribute('href', 'https://www.linkedin.com/in/someone');
+    await expect(first.locator('img.avatar')).toHaveCount(0);
     await page.getByRole('link', { name: 'اعرض أكتر' }).click();
     await expect(page.getByRole('link', { name: 'منى س.' })).toBeVisible();
   });

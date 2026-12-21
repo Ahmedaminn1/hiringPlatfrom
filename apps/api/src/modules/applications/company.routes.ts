@@ -1,11 +1,12 @@
 import { withSession } from '../../db/session.js';
+import { fail } from '../../http/errors/index.js';
 import { idParam, readBody, readQuery, requireActor, type ModuleDeps } from '../../http/route-kit.js';
 import type { Router } from '../../types.js';
 import { CompanyApplicationService } from './company-application.service.js';
 import { ApplicantsQuery, BulkStageInput, DecisionInput, StageInput } from './schemas.js';
 
 /** The company's side of applications: staff of the company in the token (docs/phase-3/BATCH-3-APPLICANTS.md). */
-export function registerCompanyApplicationRoutes(app: Router, { db }: ModuleDeps): void {
+export function registerCompanyApplicationRoutes(app: Router, { db, files }: ModuleDeps): void {
   app.get('/company/jobs/:id/applications', async (c) => {
     const claims = requireActor(c, 'staff');
     const id = idParam(c);
@@ -23,6 +24,21 @@ export function registerCompanyApplicationRoutes(app: Router, { db }: ModuleDeps
     const claims = requireActor(c, 'staff');
     const id = idParam(c);
     return c.json(await withSession(db, claims, (tx) => CompanyApplicationService.for(tx).detail(id)));
+  });
+
+  app.get('/company/applications/:id/photo', async (c) => {
+    const claims = requireActor(c, 'staff');
+    const id = idParam(c);
+    if (!files) throw fail('files_unavailable');
+    const key = await withSession(db, claims, (tx) => CompanyApplicationService.for(tx).photo(id));
+    const file = await files.get(key);
+    if (!file) throw fail('not_found');
+    return c.body(file.bytes, 200, {
+      'content-type': file.contentType,
+      'x-content-type-options': 'nosniff',
+      'content-security-policy': "default-src 'none'; sandbox",
+      'cache-control': 'private, no-cache',
+    });
   });
 
   app.post('/company/applications/:id/stage', async (c) => {

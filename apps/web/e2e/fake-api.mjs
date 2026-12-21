@@ -242,7 +242,14 @@ const row = (id, name, status = 'submitted') => ({
   has_voice_interview: false,
   applied_at: '2026-12-05T10:00:00.000Z',
 });
-const rowOf = (a) => row(a.id, a.name, a.status);
+const CARD = {
+  headline: { title: 'مندوب مبيعات', company: 'شركة الأمل' },
+  skills: ['Excel', 'خدمة العملاء'],
+  education: { degree: 'بكالوريوس تجارة', school: 'جامعة القاهرة', year: '2024' },
+  links: [{ site: 'linkedin', url: 'https://www.linkedin.com/in/someone' }],
+  has_photo: false,
+};
+const rowOf = (a) => ({ ...row(a.id, a.name, a.status), card: a.id === A1 ? CARD : undefined });
 const detailOf = (a) => ({
   ...rowOf(a),
   checks: [{ requirement: 'خبرة سنتين في المبيعات', kind: 'must', result: 'unverified', evidence_text: 'المتقدم قال أيوه' }],

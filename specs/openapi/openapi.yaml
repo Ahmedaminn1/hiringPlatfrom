@@ -1209,6 +1209,16 @@ paths:
       responses:
         '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/ApplicationDetail' } } } }
         '404': { $ref: '#/components/responses/NotFound' }
+  /company/applications/{id}/photo:
+    get:
+      tags: [employer]
+      operationId: getApplicantPhoto
+      summary: صورة المتقدم، من مرحلة القايمة المختصرة (نفس قاعدة الاسم الكامل)
+      x-roles: [company_owner, recruiter, dept_manager]
+      parameters: [ $ref: '#/components/parameters/Id' ]
+      responses:
+        '200': { description: الصورة }
+        '404': { $ref: '#/components/responses/NotFound' }
   /company/applications/{id}/stage:
     post:
       tags: [employer]
@@ -2515,6 +2525,15 @@ components:
         answered: { type: string, example: '1/2', description: 'الأسئلة الإجبارية اللي اتجاوبت / عددها' }
         has_voice_interview: { type: boolean }
         applied_at: { type: string, format: date-time }
+        card:
+          type: object
+          description: اللي بيظهر تحت الاسم في قايمة المتقدمين. الصورة بتتحسب من مرحلة القايمة المختصرة (نفس قاعدة الاسم الكامل).
+          properties:
+            headline: { type: [object, 'null'], properties: { title: { type: string }, company: { type: string } } }
+            skills: { type: array, items: { type: string }, description: أول 4 مهارات }
+            education: { type: [object, 'null'], properties: { degree: { type: string }, school: { type: string }, year: { type: string } } }
+            links: { type: array, items: { type: object, properties: { site: { type: string }, url: { type: string } } } }
+            has_photo: { type: boolean }
 
     ShortlistEntry:
       allOf:

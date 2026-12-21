@@ -1,3 +1,4 @@
+import { ApplicantAvatar, ApplicantCardInfo } from '../../applicant-card';
 import { msg } from '../../../../lib/i18n/lang';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -213,12 +214,7 @@ export default async function EmployerJob({
                   key={a.application_id}
                   className="job applicant rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center gap-gutter-md"
                 >
-                  <span
-                    className="avatar w-12 h-12 rounded-full bg-light-surface-variant text-light-primary flex items-center justify-center font-headline text-title-md shrink-0"
-                    aria-hidden="true"
-                  >
-                    {a.candidate_display_name.trim().charAt(0)}
-                  </span>
+                  <ApplicantAvatar a={a} />
                   <div className="flex-1 min-w-0 flex flex-col gap-1">
                     <div className="flex flex-wrap items-center gap-gutter-sm">
                       <h3 className="font-title text-title-md text-light-on-surface">
@@ -231,6 +227,7 @@ export default async function EmployerJob({
                     <p className="facts font-body text-body-md text-light-on-surface-variant">
                       {a.city ?? t('مدينة غير محددة')} · إجابات الأسئلة: {a.answered} · قدّم {dateLabel(a.applied_at, loc)}
                     </p>
+                    <ApplicantCardInfo card={a.card} />
                   </div>
                   <Link
                     href={`/employer/applications/${a.application_id}`}

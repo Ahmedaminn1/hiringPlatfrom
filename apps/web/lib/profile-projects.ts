@@ -1,4 +1,3 @@
-import type { Fact } from './profile';
 import { shortUrl } from './profile-links';
 
 // Projects a candidate built, kept as "other" facts: {kind:'project', name, description?, url?}.
