@@ -2160,5 +2160,6 @@ export const EN: Record<string, string> = {
   'مثال: جامعة عين شمس': 'e.g. Ain Shams University',
   إلغاء: 'Cancel',
   'اسحب الملف هنا أو اضغط للاختيار': 'Drag the file here or click to choose',
+  'اختر ملفاً (PNG, JPG, WebP)': "Choose a file (PNG, JPG, WebP)",
   'اختار ملف': 'Choose file',
 };

@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { Icon, type IconName } from '../../../icons';
 import { MIcon } from '../../../material-icons';
 import { ApiError } from '../../../../lib/api';
 import { unwrapForPage } from '../../../../lib/candidate';
@@ -21,12 +20,12 @@ export async function generateMetadata() {
   return { title: t('عدّل ملفك — وظفني') };
 }
 
-const TABS: readonly { id: string; label: string; icon: IconName }[] = [
-  { id: 'general', label: 'البيانات الشخصية', icon: 'user' },
-  { id: 'cv', label: 'السيرة الذاتية (CV)', icon: 'clipboard' },
-  { id: 'experience', label: 'الخبرات العملية', icon: 'briefcase' },
-  { id: 'skills', label: 'المهارات', icon: 'sliders' },
-  { id: 'education', label: 'التعليم', icon: 'cap' },
+const TABS: readonly { id: string; label: string; icon: string }[] = [
+  { id: 'general', label: 'البيانات الشخصية', icon: 'person' },
+  { id: 'cv', label: 'السيرة الذاتية (CV)', icon: 'description' },
+  { id: 'experience', label: 'الخبرات العملية', icon: 'work' },
+  { id: 'skills', label: 'المهارات', icon: 'bolt' },
+  { id: 'education', label: 'التعليم', icon: 'school' },
   { id: 'links', label: 'اللينكات', icon: 'link' },
 ];
 
@@ -48,18 +47,24 @@ export default async function EditProfile({ searchParams }: { searchParams: Prom
   const photo = tab === 'general' ? await getMyPhoto(token).catch(() => null) : null;
   const one = (k: string) => (typeof sp[k] === 'string' ? (sp[k] as string) : undefined);
   return (
-    <main className="stitch edit-main flex-1 max-w-6xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-lg">
-      <Link
-        href="/me/profile"
-        className="inline-flex items-center gap-1 min-h-[44px] self-start font-label text-label-md text-light-primary hover:underline"
-      >
-        <MIcon name="arrow_forward" size={16} />
-        {t('← رجوع لملفي')}
-      </Link>
-      <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
-        <h1 className="font-headline text-headline-lg text-light-on-surface">{t('عدّل ملفك')}</h1>
-        {profile ? <span className="edit-pct">{t('اكتمال الملف {n}%', { n: profile.completeness_pct })}</span> : null}
-      </div>
+    <main className="stitch edit-main flex-1 max-w-6xl w-full mx-auto px-4 sm:px-page-margin py-8 sm:py-10 flex flex-col gap-gutter-lg">
+      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
+        <div className="flex flex-col gap-1">
+          <Link
+            href="/me/profile"
+            className="inline-flex items-center gap-1 font-label text-label-md text-light-primary hover:underline self-start"
+          >
+            <MIcon name="arrow_forward" size={20} />
+            {t('رجوع لملفي')}
+          </Link>
+          <h1 className="font-headline text-headline-lg text-light-on-surface text-balance">{t('عدّل ملفك')}</h1>
+        </div>
+        {profile ? (
+          <span className="px-3.5 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm self-start sm:self-auto">
+            {t('اكتمال الملف {n}%', { n: profile.completeness_pct })}
+          </span>
+        ) : null}
+      </header>
       {!profile ? (
         <p className="error" role="alert">
           {t('مقدرناش نحمّل ملفك دلوقتي. جرّب تاني.')}
@@ -68,16 +73,20 @@ export default async function EditProfile({ searchParams }: { searchParams: Prom
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-gutter-lg items-start">
           <nav
             aria-label={t('أقسام الملف')}
-            className="edit-tabs rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-2 flex lg:flex-col gap-1 overflow-x-auto"
+            className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm flex flex-row lg:flex-col gap-1 overflow-x-auto lg:sticky lg:top-20"
           >
             {TABS.map((x) => (
               <Link
                 key={x.id}
                 href={`/me/profile/edit?tab=${x.id}`}
                 aria-current={x.id === tab ? 'page' : undefined}
-                className="edit-tab inline-flex items-center gap-2 min-h-[44px] px-4 rounded-md whitespace-nowrap font-label text-label-lg"
+                className={`flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg font-label text-label-md shrink-0 text-right transition-colors ${
+                  x.id === tab
+                    ? 'bg-light-primary text-light-on-primary'
+                    : 'text-light-on-surface-variant hover:bg-light-surface-container-low'
+                }`}
               >
-                <Icon name={x.icon} />
+                <MIcon name={x.icon} size={22} />
                 {t(x.label)}
               </Link>
             ))}
