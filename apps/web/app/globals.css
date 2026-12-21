@@ -4052,3 +4052,18 @@ html[lang='en'] .hero h1 {
     grid-column: 1 / -1;
   }
 }
+.stitch .gender-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  background: var(--brand-dark);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.stitch .gender-badge .icon {
+  inline-size: 0.95rem;
+  block-size: 0.95rem;
+}

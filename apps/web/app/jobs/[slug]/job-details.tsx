@@ -1,3 +1,4 @@
+import { GenderBadge } from '../../gender-badge';
 import { Icon } from '../../icons';
 import { commaSep, employmentLabel, numberLabel, shiftLabel, weekDayLabels, workplaceLabel } from '../../../lib/labels';
 import type { Loc } from '../../../lib/labels';
@@ -32,6 +33,7 @@ export function JobDetails({ job, loc }: { job: JobDetail; loc: Loc }) {
           <dd>
             {t(employmentLabel(job.employment_type))}
             <span className="jd-tag">{t(workplaceLabel(job.workplace))}</span>
+            <GenderBadge code={job.gender_pref} t={t} />
           </dd>
         </div>
       </div>

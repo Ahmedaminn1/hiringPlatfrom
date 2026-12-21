@@ -27,11 +27,13 @@ export function registerPublicJobRoutes(app: Router, { db, webBaseUrl }: ModuleD
         if (row === null) throw fail((await repo.gone(slug)) ? 'job_gone' : 'not_found');
         const applicants = (await repo.applicantCounts([row.id])).get(row.id) ?? 0;
         const has_logo = (await repo.logoJobs([row.id])).has(row.id);
+        const gender_pref = (await repo.genderOf([row.id])).get(row.id) ?? 'any';
         const company_contact = await repo.contactOfJob(row.id);
         return {
           ...presentPublicJob(row.id, row),
           applicants,
           has_logo,
+          gender_pref,
           company_contact,
           job_posting_jsonld: jobPosting(row, `${webBaseUrl}/jobs/${row.slug}`),
           fit_hint: null,
@@ -52,6 +54,7 @@ export function registerPublicJobRoutes(app: Router, { db, webBaseUrl }: ModuleD
         const rows = await repo.companyJobs(id);
         const counts = await repo.applicantCounts(rows.map((r) => r.id));
         const logos = await repo.logoJobs(rows.map((r) => r.id));
+        const genders = await repo.genderOf(rows.map((r) => r.id));
         return {
           name: company.company_name,
           industry: company.industry,
@@ -60,7 +63,12 @@ export function registerPublicJobRoutes(app: Router, { db, webBaseUrl }: ModuleD
           open_jobs: company.open_jobs,
           has_logo: logos.has(id),
           contact: await repo.contactOfJob(id),
-          jobs: rows.map((r) => ({ ...presentPublicJob(r.id, r), applicants: counts.get(r.id) ?? 0, has_logo: logos.has(r.id) })),
+          jobs: rows.map((r) => ({
+            ...presentPublicJob(r.id, r),
+            applicants: counts.get(r.id) ?? 0,
+            has_logo: logos.has(r.id),
+            gender_pref: genders.get(r.id) ?? 'any',
+          })),
         };
       }),
     );
@@ -87,9 +95,15 @@ export function registerPublicJobRoutes(app: Router, { db, webBaseUrl }: ModuleD
         const page = rows.slice(0, q.limit);
         const counts = await repo.applicantCounts(page.map((r) => r.id));
         const logos = await repo.logoJobs(page.map((r) => r.id));
+        const genders = await repo.genderOf(page.map((r) => r.id));
         const last = page[page.length - 1];
         return {
-          items: page.map((r) => ({ ...presentPublicJob(r.id, r), applicants: counts.get(r.id) ?? 0, has_logo: logos.has(r.id) })),
+          items: page.map((r) => ({
+            ...presentPublicJob(r.id, r),
+            applicants: counts.get(r.id) ?? 0,
+            has_logo: logos.has(r.id),
+            gender_pref: genders.get(r.id) ?? 'any',
+          })),
           facets,
           total: Object.values(facets.category ?? {}).reduce((a, b) => a + b, 0),
           next_cursor: rows.length > q.limit && last ? encodeCursor(last.cursor_ts, last.id) : null,

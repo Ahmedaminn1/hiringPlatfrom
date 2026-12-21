@@ -1,3 +1,4 @@
+import { GenderBadge } from '../../gender-badge';
 import Link from 'next/link';
 import { MIcon } from '../../material-icons';
 import { ApiError, listPublicJobs, type JobsPage, type JobsQuery } from '../../../lib/api';
@@ -336,6 +337,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
                           {x}
                         </span>
                       ))}
+                      <GenderBadge code={job.gender_pref} t={t} />
                     </div>
                     <div className="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
                       <span className="font-label text-label-lg text-light-on-surface tabular-nums">{salary ?? t('المرتب غير معلن')}</span>

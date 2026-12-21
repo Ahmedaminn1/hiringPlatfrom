@@ -20,6 +20,7 @@ before(async () => {
     job('j-open-3', { at: '2026-12-03T10:00:00Z', type: 'part_time', company: B }),
     job('j-draft', { at: '2026-12-04T10:00:00Z', status: 'draft' }),
     job('j-expired', { at: '2026-11-01T10:00:00Z', exp: '2026-11-15T10:00:00Z' }),
+    `UPDATE app.jobs SET gender_pref = 'female' WHERE slug = 'j-open-1';`,
   ].join('\n'));
   app = buildApp({ db, jwt: JWT_CFG, clientIp: testClientIp, otpPepper: PEPPER, sms: { async sendOtp() {} , async sendText() {} } });
 });
@@ -44,7 +45,7 @@ test('P2 hides what the company chose to hide: salary and a confidential name', 
 test('P3 shows only what the spec says a visitor may see (no internal fields)', async () => {
   const { body } = await get();
   const keys = Object.keys(body.items[0]!).sort();
-  assert.deepEqual(keys, ['applicants', 'area', 'category', 'city', 'company_name', 'description', 'employment_type', 'expires_at', 'has_logo', 'id', 'industry', 'published_at', 'salary', 'schedule', 'slug', 'title', 'typical_response_days', 'workplace']);
+  assert.deepEqual(keys, ['applicants', 'area', 'category', 'city', 'company_name', 'description', 'employment_type', 'expires_at', 'gender_pref', 'has_logo', 'id', 'industry', 'published_at', 'salary', 'schedule', 'slug', 'title', 'typical_response_days', 'workplace']);
   assert.deepEqual(body.items[0]!.schedule, { work_days: [0, 1, 2, 3, 4], shift: 'none', start_time: '09:00', end_time: '17:00', weekly_hours: 40 });
 });
 
@@ -116,4 +117,13 @@ test('P9 the company page opens from a listed job, shows only that company\'s op
   assert.equal((await co('00000000-0000-4000-8000-000000000000')).statusCode, 404);
   assert.equal((await co('not-an-id')).statusCode, 404);
   assert.equal(((await co(id('j-open-3'))).json() as { jobs: unknown[] }).jobs.length, 1);
+});
+
+test('P-gender shows who the job is for on the list and the job page, any when the company set nothing', async () => {
+  const { body } = await get();
+  const by = (slug: string) => body.items.find((i) => i.slug === slug);
+  assert.equal(by('j-open-1')?.gender_pref, 'female');
+  assert.equal(by('j-open-3')?.gender_pref, 'any');
+  const one = await inject(app, { method: 'GET', url: '/v1/public/jobs/j-open-1', headers: {} });
+  assert.equal((one.json() as { gender_pref: string }).gender_pref, 'female');
 });

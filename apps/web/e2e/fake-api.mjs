@@ -46,6 +46,7 @@ const JOBS = {
       benefits: ['تأمين صحي'],
     },
     title: 'مندوب مبيعات تجريبي',
+    gender_pref: 'female',
     salary: { min: 8000, max: 10000, basis: 'net' },
     typical_response_days: 3,
     applicants: 12,

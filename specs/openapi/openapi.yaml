@@ -2049,6 +2049,7 @@ components:
              software_development, it_support, data_analytics, engineering, construction_architecture, manufacturing, quality, logistics, purchasing, drivers_delivery, technicians, healthcare, pharmacy, education, translation, legal, finance_banking, real_estate, hospitality_tourism, restaurants, retail, security, project_management, beauty_fitness]
     EmploymentType: { type: string, enum: [full_time, part_time, freelance, internship] }
     Workplace: { type: string, enum: [onsite, remote, hybrid] }
+    GenderPref: { type: string, enum: [any, male, female], description: 'الوظيفة لمين: الاتنين، ذكور، أو إناث. بتتعرض بس ومبتمنعش التقديم' }
     JobStatus: { type: string, enum: [draft, pending_review, published, paused, hidden, closed, expired] }
     ApplyMethod: { type: string, enum: [cv, voice, manual] }
     ApplicationStatus: { type: string, enum: [draft, submitted, voice_requested, under_review, shortlisted, interview_scheduled, offer, hired, offer_declined, rejected, withdrawn, job_closed] }
@@ -2087,6 +2088,7 @@ components:
         published_at: { type: string, format: date-time }
         expires_at: { type: [string, 'null'], format: date-time }
         typical_response_days: { type: [number, 'null'], description: 'من بيانات فعلية فقط؛ null = مايظهرش أي وعد' }
+        gender_pref: { $ref: '#/components/schemas/GenderPref' }
         has_logo: { type: boolean, description: 'true لو الشركة موثّقة ورفعت شعار، والوظيفة مش سرية: الصورة في GET /public/jobs/{id}/logo' }
         applicants: { type: integer, minimum: 0, description: 'عدد الطلبات اللي اتبعتت على الوظيفة (رقم بس، من غير أي بيانات). موجود في قايمة الوظايف العامة وتفاصيل الوظيفة.' }
 
@@ -2426,6 +2428,7 @@ components:
         area: { type: [string, 'null'] }
         employment_type: { $ref: '#/components/schemas/EmploymentType' }
         workplace: { $ref: '#/components/schemas/Workplace' }
+        gender_pref: { $ref: '#/components/schemas/GenderPref' }
         schedule: { $ref: '#/components/schemas/WorkSchedule' }
         salary:
           type: object

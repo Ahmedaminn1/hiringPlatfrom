@@ -14,6 +14,7 @@ export interface JobRow extends ScheduleColumns {
   area: string | null;
   employment_type: string;
   workplace: string;
+  gender_pref: string;
   schedule_is_must: boolean;
   salary_min: number | null;
   salary_max: number | null;
@@ -34,7 +35,7 @@ export interface JobRow extends ScheduleColumns {
 // the company of the token, and for a department manager only the jobs assigned to them.
 const JOB_SELECT = `
   SELECT j.id, j.slug, j.status::text AS status, j.category::text AS category, j.job_title_id, j.title, j.description, j.city, j.area,
-         j.employment_type::text AS employment_type, j.workplace::text AS workplace, j.work_days::int[] AS work_days,
+         j.employment_type::text AS employment_type, j.workplace::text AS workplace, j.gender_pref, j.work_days::int[] AS work_days,
          to_char(j.start_time, 'HH24:MI') AS start_time, to_char(j.end_time, 'HH24:MI') AS end_time, j.shift::text AS shift,
          j.weekly_hours::float8 AS weekly_hours, j.schedule_is_must, j.salary_min::float8 AS salary_min, j.salary_max::float8 AS salary_max,
          j.salary_basis::text AS salary_basis, j.salary_structure::text AS salary_structure, j.show_salary, j.confidential,
@@ -78,6 +79,7 @@ function jobParams(j: JobInput): unknown[] {
     j.confidential,
     j.track,
     j.shortlist_size,
+    j.gender_pref,
   ];
 }
 
@@ -100,12 +102,12 @@ export class JobRepository extends BaseRepository {
     const row = await this.one<{ id: string }>(
       `INSERT INTO app.jobs(company_id, slug, category, job_title_id, title, description, city, area, employment_type, workplace,
                             work_days, start_time, end_time, shift, weekly_hours, schedule_is_must, salary_min, salary_max,
-                            salary_basis, salary_structure, show_salary, confidential, track, shortlist_size, status, created_by)
+                            salary_basis, salary_structure, show_salary, confidential, track, shortlist_size, gender_pref, status, created_by)
        VALUES (app.current_company(), $23, $1::app.job_category, $2, $3, $4, $5, $6, $7::app.employment_type, $8::app.workplace_type,
                $9::smallint[], $10::time, $11::time, $12::app.shift_type, $13, $14, $15, $16, $17::app.salary_basis,
-               $18::app.salary_structure, $19, $20, $21::app.job_track, $22, 'draft', app.current_user_id())
+               $18::app.salary_structure, $19, $20, $21::app.job_track, $22, $24, 'draft', app.current_user_id())
        RETURNING id`,
-      [...jobParams(input), slug],
+      [...jobParams(input).slice(0, 22), slug, input.gender_pref],
       'internal_error',
     );
     return row.id;
@@ -117,7 +119,7 @@ export class JobRepository extends BaseRepository {
               employment_type = $8::app.employment_type, workplace = $9::app.workplace_type, work_days = $10::smallint[],
               start_time = $11::time, end_time = $12::time, shift = $13::app.shift_type, weekly_hours = $14, schedule_is_must = $15,
               salary_min = $16, salary_max = $17, salary_basis = $18::app.salary_basis, salary_structure = $19::app.salary_structure,
-              show_salary = $20, confidential = $21, track = $22::app.job_track, shortlist_size = $23
+              show_salary = $20, confidential = $21, track = $22::app.job_track, shortlist_size = $23, gender_pref = $24
         WHERE id = $1`,
       [id, ...jobParams(input)],
     );

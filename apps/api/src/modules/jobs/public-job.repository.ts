@@ -143,6 +143,16 @@ export class PublicJobRepository extends BaseRepository {
     return new Set(rows.map((r) => r.job_id));
   }
 
+  /** The gender each of these listed jobs is meant for (any, male or female). */
+  async genderOf(ids: string[]): Promise<Map<string, string>> {
+    if (ids.length === 0) return new Map();
+    const rows = await this.many<{ job_id: string; gender_pref: string }>(
+      'SELECT job_id, gender_pref FROM app.public_job_genders($1::uuid[])',
+      [ids],
+    );
+    return new Map(rows.map((r) => [r.job_id, r.gender_pref]));
+  }
+
   /** True when a job with this slug was published once and is no longer listed (410), false when it never was (404). */
   async gone(slug: string): Promise<boolean> {
     return this.scalar<boolean>('SELECT app.public_job_gone($1) AS v', [slug]);

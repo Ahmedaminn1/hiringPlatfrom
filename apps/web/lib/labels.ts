@@ -6,6 +6,9 @@ const WORKPLACE: Record<string, string> = { onsite: 'من مقر الشركة', 
 const BASIS: Record<string, string> = { net: 'صافي', gross: 'إجمالي' };
 
 export const employmentLabel = (code: string): string => EMPLOYMENT[code] ?? code;
+/** Who the job is for; null when for everyone (nothing is shown). */
+export const genderLabel = (code: string | undefined | null): string | null =>
+  code === 'male' ? 'ذكور' : code === 'female' ? 'إناث' : null;
 export const workplaceLabel = (code: string): string => WORKPLACE[code] ?? code;
 
 /** The visitor's language and its translator, as `getLangAndT()` returns them. Left out, a label is Arabic. */

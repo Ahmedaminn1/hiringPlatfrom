@@ -4,7 +4,7 @@ import { CompanyContact } from '../../../company-contact';
 import { MIcon } from '../../../material-icons';
 import { getCompanyOfJob, getPublicJob, type CompanyPage } from '../../../../lib/candidate';
 import { ApiError } from '../../../../lib/api';
-import { employmentLabel, numberLabel, salaryLabel } from '../../../../lib/labels';
+import { employmentLabel, genderLabel, numberLabel, salaryLabel } from '../../../../lib/labels';
 import { getLangAndT } from '../../../../lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
@@ -121,7 +121,14 @@ export default async function CompanyPublicPage({ params }: { params: Promise<{ 
                         <div className="flex flex-col gap-gutter-xs">
                           <h3 className="font-title text-title-lg text-light-on-surface">{j.title}</h3>
                           <p className="font-body text-body-md text-light-on-surface-variant">
-                            {[t(employmentLabel(j.employment_type)), j.city, salary].filter(Boolean).join(' • ')}
+                            {[
+                              t(employmentLabel(j.employment_type)),
+                              j.city,
+                              salary,
+                              genderLabel(j.gender_pref) ? t(genderLabel(j.gender_pref) ?? '') : null,
+                            ]
+                              .filter(Boolean)
+                              .join(' • ')}
                           </p>
                         </div>
                         <span className="font-label text-label-lg text-light-primary shrink-0">{t('التفاصيل ←')}</span>

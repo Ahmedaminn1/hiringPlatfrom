@@ -1,3 +1,4 @@
+import { GenderBadge } from './gender-badge';
 import Link from 'next/link';
 import { MIcon } from './material-icons';
 import { ApiError, listPublicJobs, type PublicJob } from '../lib/api';
@@ -350,6 +351,7 @@ export default async function Home() {
                         {x}
                       </span>
                     ))}
+                    <GenderBadge code={job.gender_pref} t={t} />
                   </div>
                   <footer className="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
                     <span className="font-label text-label-lg text-light-on-surface tabular-nums">{salary ?? t('المرتب غير معلن')}</span>

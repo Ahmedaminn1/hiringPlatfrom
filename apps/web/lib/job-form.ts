@@ -89,6 +89,7 @@ export function jobToValues(j: CompanyJob): FormValues {
     area: j.area ?? '',
     employment_type: j.employment_type,
     workplace: j.workplace,
+    gender_pref: j.gender_pref ?? 'any',
     work_days: (j.schedule?.work_days ?? []).map(String),
     start_time: j.schedule?.start_time ?? '',
     end_time: j.schedule?.end_time ?? '',
@@ -213,6 +214,7 @@ export function parseJobForm(v: FormValues): Parsed {
       area: s(v, 'area') || null,
       employment_type: employment,
       workplace,
+      gender_pref: ['male', 'female'].includes(s(v, 'gender_pref')) ? s(v, 'gender_pref') : 'any',
       schedule: {
         work_days: [...new Set(days)].sort((a, b) => a - b),
         ...(start ? { start_time: start, end_time: end } : {}),

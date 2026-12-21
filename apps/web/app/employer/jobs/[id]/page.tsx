@@ -12,6 +12,7 @@ import {
   numberLabel,
   jobReturnReasonLabel,
   jobStatusLabel,
+  genderLabel,
   workplaceLabel,
 } from '../../../../lib/labels';
 import { MIcon } from '../../../material-icons';
@@ -76,6 +77,7 @@ export default async function EmployerJob({
           <h1 className="font-headline text-headline-lg text-light-on-surface">{job.title}</h1>
           <p className="facts font-body text-body-md text-light-on-surface-variant">
             {job.city} · {t(employmentLabel(job.employment_type))} · {t(workplaceLabel(job.workplace))}
+            {genderLabel(job.gender_pref) ? ` · ${t(genderLabel(job.gender_pref) ?? '')}` : ''}
           </p>
         </div>
         <div className="flex flex-wrap items-start gap-gutter-sm">

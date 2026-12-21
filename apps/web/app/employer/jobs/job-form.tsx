@@ -19,6 +19,11 @@ const WORKPLACE = [
   ['remote', msg('عن بُعد')],
   ['hybrid', msg('هجين')],
 ];
+const GENDER = [
+  ['any', msg('ذكور وإناث')],
+  ['male', msg('ذكور')],
+  ['female', msg('إناث')],
+];
 const SHIFT = [
   ['none', msg('من غير ورديات')],
   ['morning_evening', msg('صباحي ومسائي')],
@@ -54,6 +59,7 @@ function JobPreview({ formRef, initial }: { formRef: RefObject<HTMLFormElement |
       city: get('city'),
       category: get('category'),
       workplace: get('workplace'),
+      gender: get('gender_pref'),
       employment: get('employment_type'),
       min: get('salary_min'),
       max: get('salary_max'),
@@ -78,7 +84,8 @@ function JobPreview({ formRef, initial }: { formRef: RefObject<HTMLFormElement |
   const workplace = WORKPLACE.find(([c]) => c === d.workplace)?.[1];
   const employment = EMPLOYMENT.find(([c]) => c === d.employment)?.[1];
   const category = d.category ? CATEGORY_LABELS[d.category] : null;
-  const chips = [workplace, employment, category].filter(Boolean) as string[];
+  const gender = d.gender === 'male' || d.gender === 'female' ? GENDER.find(([c]) => c === d.gender)?.[1] : null;
+  const chips = [workplace, employment, category, gender].filter(Boolean) as string[];
   return (
     <aside className="jf-preview flex flex-col gap-gutter-md" aria-label={t('معاينة الكارت على الموقع')}>
       <h2 className="font-title text-title-md text-light-on-surface-variant">{t('معاينة الكارت على الموقع')}</h2>
@@ -222,6 +229,15 @@ export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
                 {t('اختار')}
               </option>
               {WORKPLACE.map(([c, l]) => (
+                <option key={c} value={c}>
+                  {t(l ?? '')}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field k="gender_pref" label={t('الوظيفة لمين؟')}>
+            <select id="gender_pref" name="gender_pref" defaultValue={str('gender_pref') || 'any'}>
+              {GENDER.map(([c, l]) => (
                 <option key={c} value={c}>
                   {t(l ?? '')}
                 </option>
