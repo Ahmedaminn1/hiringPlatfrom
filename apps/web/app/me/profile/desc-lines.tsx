@@ -6,15 +6,15 @@ export function DescLines({ text, className = '', style }: { text: string; class
     .filter(Boolean);
   if (lines.length <= 1) {
     return (
-      <p className={`${className} [unicode-bidi:plaintext]`} style={style}>
+      <p className={className} dir="auto" style={style}>
         {lines[0] ?? ''}
       </p>
     );
   }
   return (
-    <ul className={`${className} list-disc ps-5 flex flex-col gap-1`} style={style}>
+    <ul className={`${className} list-disc list-inside flex flex-col gap-1`} style={style}>
       {lines.map((l, i) => (
-        <li key={i} className="[unicode-bidi:plaintext]">
+        <li key={i} dir="auto">
           {l}
         </li>
       ))}
