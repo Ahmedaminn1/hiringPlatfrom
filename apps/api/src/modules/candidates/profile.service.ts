@@ -1,7 +1,15 @@
 import type { Tx } from '../../db/session.js';
 import { fail } from '../../http/errors/index.js';
 import { ProfileRepository, type FactRow, type ProfileRow } from './profile.repository.js';
-import { EducationValue, ExperienceValue, LinkValue, SkillValue, type FactAction, type FactCreate, type ProfileUpdate } from './profile.schemas.js';
+import {
+  EducationValue,
+  ExperienceValue,
+  LinkValue,
+  SkillValue,
+  type FactAction,
+  type FactCreate,
+  type ProfileUpdate,
+} from './profile.schemas.js';
 
 const iso = (v: Date | string | null): string | null => (v === null ? null : new Date(v).toISOString());
 const CONFIRMED = new Set(['candidate_confirmed', 'candidate_corrected', 'verified']);
