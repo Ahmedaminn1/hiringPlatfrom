@@ -1308,6 +1308,26 @@ html body .experience-list > li > p {
   grid-column: 1;
   margin: 0;
 }
+html body .experience-list > li > h3 {
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+html body .experience-list > li > p.company {
+  color: var(--brand);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+html body .experience-list > li > p.hint {
+  color: var(--field);
+  font-size: 0.85rem;
+}
+html body .experience-list > li > ul,
+html body .experience-list > li > p:not(.company):not(.hint) {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
 html body .experience-list > li > ul {
   grid-column: 1 / -1;
   margin: 0.2rem 0 0;
