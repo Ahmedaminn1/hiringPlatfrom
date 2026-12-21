@@ -66,7 +66,7 @@ export async function ApplicantCardInfo({ card }: { card: ApplicantRow['card'] }
           {links.map((l) => (
             <li key={l.url}>
               <a
-                className="font-label text-label-sm text-light-primary hover:underline"
+                className="inline-flex items-center min-h-[44px] font-label text-label-sm text-light-primary hover:underline"
                 href={l.url}
                 target="_blank"
                 rel="noopener noreferrer nofollow"

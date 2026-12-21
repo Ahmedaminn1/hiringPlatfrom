@@ -2,14 +2,15 @@ import Link from 'next/link';
 import { MIcon } from '../../material-icons';
 import { ApiError } from '../../../lib/api';
 import { unwrapForPage } from '../../../lib/candidate';
-import { JOB_SEARCH, numberLabel } from '../../../lib/labels';
+import { FACT_STATUS, FACT_TYPES, JOB_SEARCH, numberLabel } from '../../../lib/labels';
 import { listMyOffers, type MyOffer } from '../../../lib/post-hire';
 import { getMyCv } from '../../../lib/cv';
 import { getMyPhoto } from '../../../lib/photo';
 import { listMyAbsences, listMyInterviews, type MyAbsence, type MyInterview } from '../../../lib/links';
-import { getProfile } from '../../../lib/profile';
+import { getProfile, type Fact } from '../../../lib/profile';
 import { requireAccessToken } from '../../../lib/session';
 import { ProfileSections } from './view-sections';
+import { factAction } from './actions';
 import { getLangAndT } from '../../../lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
@@ -19,6 +20,11 @@ export async function generateMetadata() {
 }
 
 const HERE = '/me/profile';
+
+const text = (f: Fact) =>
+  Object.values(f.value)
+    .filter((v) => typeof v === 'string' || typeof v === 'number')
+    .join(' — ');
 
 async function load(token: string) {
   try {
@@ -35,6 +41,8 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
   const sp = await searchParams;
   const token = await requireAccessToken(HERE);
   const profile = await load(token);
+  // Only what was read from the CV and still waits for the candidate to say it is right; the section is not shown otherwise.
+  const pending = (profile?.facts ?? []).filter((f) => f.status === 'extracted');
   const cv = await getMyCv(token).catch(() => null);
   const photo = await getMyPhoto(token).catch(() => null);
   const hasPhoto = photo?.ok ? photo.data.has_photo : false;
@@ -175,6 +183,29 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
             ) : null}
             {profile.needs_refresh ? <p className="notice">{t('بياناتك بقالها أكتر من 6 شهور. راجعها واحفظها.')}</p> : null}
             <ProfileSections facts={profile.facts} />
+            {pending.length > 0 ? (
+              <section className={card} id="pending-facts">
+                <h2 className="font-headline text-headline-md text-light-on-surface">{t('مستنية تأكيدك')}</h2>
+                <ul className="flex flex-col divide-y divide-light-outline-variant">
+                  {pending.map((f) => (
+                    <li key={f.id} className="py-3 flex flex-col gap-1">
+                      <h3 className="font-title text-title-md text-light-on-surface">{t(FACT_TYPES[f.fact_type] ?? f.fact_type)}</h3>
+                      <p className="text-body-md text-light-on-surface">{text(f)}</p>
+                      <p className="text-label-sm text-light-on-surface-variant">{t(FACT_STATUS[f.status] ?? f.status)}</p>
+                      <form action={factAction} className="flex gap-2 mt-1">
+                        <input type="hidden" name="id" value={f.id} />
+                        <button className="button" type="submit" name="action" value="confirm">
+                          {t('صح')}
+                        </button>
+                        <button className="button secondary" type="submit" name="action" value="delete">
+                          {t('امسحها')}
+                        </button>
+                      </form>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
           </div>
           <div className="flex flex-col gap-gutter-lg">
             <section className={card}>

@@ -2538,3 +2538,10 @@ html body .cv-links a:hover {
 html[data-theme='dark'] body .bell > summary {
   color: #eef2f2;
 }
+
+/* a row of a facts list on a phone takes the whole width: label above value (a long address was squeezed to a sliver) */
+@media (max-width: 40rem) {
+  html body :not(.job-page) > dl.facts-list > div {
+    grid-column: 1 / -1;
+  }
+}
