@@ -2,7 +2,7 @@ import type { Fact } from '../../../lib/profile';
 import { getLangAndT } from '../../../lib/i18n/server';
 import { factAction, saveEducationAction, saveSkillAction } from './actions';
 import { MIcon } from '../../material-icons';
-import { BTN, BTN_SMALL_DANGER, CARD_LG, ERROR, FIELD, FOOT, GRID2, H2, H3, INPUT, ITEM, LABEL, NOTICE, SUB } from './edit-ui';
+import { BTN, BTN_SMALL_DANGER, CARD_LG, ERROR, FIELD, GRID2, H2, H3, INPUT, ITEM, LABEL, NOTICE, SUB } from './edit-ui';
 
 const val = (f: Fact, k: string) => (typeof f.value[k] === 'string' ? (f.value[k] as string) : '');
 export const LEVELS: Record<string, string> = { '1': 'مبتدئ', '2': 'كويس', '3': 'محترف' };
