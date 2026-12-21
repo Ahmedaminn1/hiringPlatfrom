@@ -4058,8 +4058,9 @@ html[lang='en'] .hero h1 {
   gap: 0.35rem;
   padding: 0.25rem 0.8rem;
   border-radius: 999px;
-  background: var(--brand-dark);
-  color: #fff;
+  border: 1px solid #e3c98a;
+  background: #fbf1d6;
+  color: #5c3d00;
   font-size: 0.8rem;
   font-weight: 700;
 }

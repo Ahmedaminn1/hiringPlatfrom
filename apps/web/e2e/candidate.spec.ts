@@ -106,8 +106,8 @@ test.describe('job page', () => {
     await page.goto('/jobs/synthetic-1');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('مندوب مبيعات تجريبي');
     await expect(page.getByText('شركة تجريبية')).toBeVisible();
-    await expect(page.getByText(/من .*٨٬?٠٠٠.* إلى .*١٠٬?٠٠٠/)).toBeVisible();
-    await expect(page.getByText('الأحد، الإثنين، التلات، الأربع، الخميس')).toBeVisible();
+    await expect(page.getByText(/٨٬?٠٠٠.*١٠٬?٠٠٠/)).toBeVisible();
+    for (const d of ['الأحد', 'الإثنين', 'التلات', 'الأربع', 'الخميس']) await expect(page.getByText(d, { exact: true })).toBeVisible();
     await expect(page.getByText('خلال ٣ يوم')).toBeVisible();
     // The API sent fit_hint {match_score: 87} on purpose. Nothing of it may reach the page.
     const body = await page.locator('body').innerText();

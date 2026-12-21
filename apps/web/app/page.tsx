@@ -336,11 +336,14 @@ export default async function Home() {
                         <p className="font-body text-body-md text-light-on-surface-variant">{job.company_name ?? t('شركة غير معلنة')}</p>
                       </div>
                     </div>
-                    {fresh ? (
-                      <span className="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
-                        {t('جديدة')}
-                      </span>
-                    ) : null}
+                    <div className="flex flex-col items-start gap-gutter-sm">
+                      {fresh ? (
+                        <span className="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                          {t('جديدة')}
+                        </span>
+                      ) : null}
+                      <GenderBadge code={job.gender_pref} t={t} />
+                    </div>
                   </header>
                   <div className="flex flex-wrap items-center gap-gutter-sm">
                     {[job.city, t(employmentLabel(job.employment_type)), t(workplaceLabel(job.workplace))].filter(Boolean).map((x, i) => (
@@ -351,7 +354,6 @@ export default async function Home() {
                         {x}
                       </span>
                     ))}
-                    <GenderBadge code={job.gender_pref} t={t} />
                   </div>
                   <footer className="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
                     <span className="font-label text-label-lg text-light-on-surface tabular-nums">{salary ?? t('المرتب غير معلن')}</span>

@@ -319,13 +319,16 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
                           </p>
                         </div>
                       </Link>
-                      <div className="flex items-center gap-gutter-sm">
-                        {days !== null && days <= 2 ? (
-                          <span className="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
-                            {t('جديدة')}
-                          </span>
-                        ) : null}
-                        <SaveButton jobId={job.id} saved={saved.has(job.id)} next={here} variant="stitch" />
+                      <div className="flex flex-col items-start gap-gutter-sm">
+                        <div className="flex items-center gap-gutter-sm">
+                          {days !== null && days <= 2 ? (
+                            <span className="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                              {t('جديدة')}
+                            </span>
+                          ) : null}
+                          <SaveButton jobId={job.id} saved={saved.has(job.id)} next={here} variant="stitch" />
+                        </div>
+                        <GenderBadge code={job.gender_pref} t={t} />
                       </div>
                     </div>
                     <div className="flex flex-wrap items-center gap-gutter-sm">
@@ -337,7 +340,6 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
                           {x}
                         </span>
                       ))}
-                      <GenderBadge code={job.gender_pref} t={t} />
                     </div>
                     <div className="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
                       <span className="font-label text-label-lg text-light-on-surface tabular-nums">{salary ?? t('المرتب غير معلن')}</span>
