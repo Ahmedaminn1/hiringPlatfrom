@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Icon, type IconName } from '../../../icons';
 import { MIcon } from '../../../material-icons';
 import { ApiError } from '../../../../lib/api';
 import { unwrapForPage } from '../../../../lib/candidate';
@@ -20,14 +21,14 @@ export async function generateMetadata() {
   return { title: t('عدّل ملفك — وظفني') };
 }
 
-const TABS = [
-  { id: 'general', label: 'البيانات الشخصية' },
-  { id: 'cv', label: 'السيرة الذاتية (CV)' },
-  { id: 'experience', label: 'الخبرات العملية' },
-  { id: 'skills', label: 'المهارات' },
-  { id: 'education', label: 'التعليم' },
-  { id: 'links', label: 'اللينكات' },
-] as const;
+const TABS: readonly { id: string; label: string; icon: IconName }[] = [
+  { id: 'general', label: 'البيانات الشخصية', icon: 'user' },
+  { id: 'cv', label: 'السيرة الذاتية (CV)', icon: 'clipboard' },
+  { id: 'experience', label: 'الخبرات العملية', icon: 'briefcase' },
+  { id: 'skills', label: 'المهارات', icon: 'sliders' },
+  { id: 'education', label: 'التعليم', icon: 'cap' },
+  { id: 'links', label: 'اللينكات', icon: 'link' },
+];
 
 export default async function EditProfile({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { t } = await getLangAndT();
@@ -55,7 +56,10 @@ export default async function EditProfile({ searchParams }: { searchParams: Prom
         <MIcon name="arrow_forward" size={16} />
         {t('← رجوع لملفي')}
       </Link>
-      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('عدّل ملفك')}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
+        <h1 className="font-headline text-headline-lg text-light-on-surface">{t('عدّل ملفك')}</h1>
+        {profile ? <span className="edit-pct">{t('اكتمال الملف {n}%', { n: profile.completeness_pct })}</span> : null}
+      </div>
       {!profile ? (
         <p className="error" role="alert">
           {t('مقدرناش نحمّل ملفك دلوقتي. جرّب تاني.')}
@@ -64,15 +68,16 @@ export default async function EditProfile({ searchParams }: { searchParams: Prom
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-gutter-lg items-start">
           <nav
             aria-label={t('أقسام الملف')}
-            className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-2 flex lg:flex-col gap-1 overflow-x-auto"
+            className="edit-tabs rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-2 flex lg:flex-col gap-1 overflow-x-auto"
           >
             {TABS.map((x) => (
               <Link
                 key={x.id}
                 href={`/me/profile/edit?tab=${x.id}`}
                 aria-current={x.id === tab ? 'page' : undefined}
-                className={`inline-flex items-center min-h-[44px] px-4 rounded-md whitespace-nowrap font-label text-label-lg ${x.id === tab ? 'bg-light-secondary-container text-light-on-secondary-container' : 'text-light-on-surface-variant hover:text-light-primary'}`}
+                className="edit-tab inline-flex items-center gap-2 min-h-[44px] px-4 rounded-md whitespace-nowrap font-label text-label-lg"
               >
+                <Icon name={x.icon} />
                 {t(x.label)}
               </Link>
             ))}

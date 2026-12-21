@@ -10205,3 +10205,44 @@ html body .stitch .admin-actions details > summary.button {
   line-height: 1.2;
   white-space: nowrap;
 }
+
+/* edit profile: a menu with icons and a filled active section, the completeness beside the title */
+html body .edit-tab {
+  color: #3f4849;
+}
+html body .edit-tab svg {
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  flex: none;
+}
+html body .edit-tab:hover {
+  background: #eef3f2;
+  color: #004549;
+}
+html body .edit-tab[aria-current='page'] {
+  background: #004549;
+  color: #fff;
+}
+html body .edit-pct {
+  padding: 0.25rem 0.85rem;
+  border-radius: 999px;
+  background: #c9f4e0;
+  color: #00513a;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+html[data-theme='dark'] body .edit-tab {
+  color: #d0d8d9;
+}
+html[data-theme='dark'] body .edit-tab:hover {
+  background: #384040;
+  color: #fff;
+}
+html[data-theme='dark'] body .edit-tab[aria-current='page'] {
+  background: #c8f0f3;
+  color: #003c3f;
+}
+html[data-theme='dark'] body .edit-pct {
+  background: #1d5558;
+  color: #c9f4e0;
+}

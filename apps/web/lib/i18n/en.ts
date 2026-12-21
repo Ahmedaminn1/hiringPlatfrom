@@ -2154,4 +2154,5 @@ export const EN: Record<string, string> = {
   'لسه مضفتش لينكات.': 'You have not added any links yet.',
   اللينك: 'Link',
   'ضيف اللينك': 'Add the link',
+  'اكتمال الملف {n}%': 'Profile {n}% complete',
 };
