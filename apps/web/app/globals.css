@@ -3866,3 +3866,189 @@ html[lang='en'] .hero h1 {
     justify-content: center;
   }
 }
+
+/* job page: pay in the header, then place, kind of work, days and hours */
+.stitch .jd {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin: 0;
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid var(--line);
+}
+.stitch .jd-box,
+.stitch .jd-wide {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #eef1f1;
+}
+.stitch .jc {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+}
+.stitch .jc-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.stitch .jc-title h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.stitch .jc-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin: 0;
+}
+.stitch .jd-logo {
+  overflow: hidden;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.stitch .jd-logo img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.stitch .jd-link:hover {
+  border-color: var(--brand);
+}
+.stitch .jd-k {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.stitch .jd-v {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.stitch .jd-pay {
+  display: block;
+  margin-block-start: 0.15rem;
+  color: var(--brand-dark);
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.stitch .jd-text dd a {
+  color: var(--brand);
+}
+.stitch .jd-box {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+}
+.stitch .jd-ico {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--brand);
+}
+.stitch .jd-text {
+  min-inline-size: 0;
+}
+.stitch .jd-text dt,
+.stitch .jd-wide > dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.stitch .jd-text dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.6rem;
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.stitch .jd-tag {
+  padding: 0.05rem 0.7rem;
+  border-radius: 999px;
+  background: #6cf8bb;
+  color: #002114;
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.stitch .jd-wide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.85rem 1rem;
+}
+.stitch .jd-wide > dt {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.stitch .jd-wide > dd {
+  margin: 0;
+}
+.stitch .jd-days-cell {
+  flex-basis: 100%;
+}
+.stitch .jd-days,
+.stitch .jd-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.stitch .jd-days li,
+.stitch .jd-meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.stitch .jd-days li.on {
+  border-color: var(--brand-dark);
+  background: var(--brand-dark);
+  color: #fff;
+  font-weight: 600;
+}
+.stitch .jd-meta li.strong {
+  border-color: #6cf8bb;
+  background: #6cf8bb;
+  color: #002114;
+  font-weight: 600;
+}
+.stitch .jd-meta .icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+@media (min-width: 640px) {
+  .stitch .jc-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .stitch .jd {
+    grid-template-columns: 1fr 1fr;
+  }
+  .stitch .jd-wide {
+    grid-column: 1 / -1;
+  }
+}

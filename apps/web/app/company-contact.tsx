@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+import { Icon, type IconName } from './icons';
 import { MapView } from './map-view';
 
 export interface PublicContact {
@@ -14,31 +16,44 @@ export function CompanyContact({ contact, t }: { contact: PublicContact | null |
   const { phone, email, address, lat, lng } = contact;
   const hasMap = lat != null && lng != null;
   if (!phone && !email && !address && !hasMap) return null;
+  const Row = ({ icon, label, children }: { icon: IconName; label: string; children: ReactNode }) => (
+    <div className="jd-box">
+      <span className="jd-ico">
+        <Icon name={icon} />
+      </span>
+      <div className="jd-text">
+        <dt>{label}</dt>
+        <dd>{children}</dd>
+      </div>
+    </div>
+  );
   return (
-    <section className="panel" aria-labelledby="contact">
-      <h2 id="contact">{t('تواصل مع الشركة')}</h2>
-      <dl className="facts-list">
+    <section className="jc" aria-labelledby="contact">
+      <div className="jc-title">
+        <span className="jd-ico">
+          <Icon name="building" />
+        </span>
+        <h2 id="contact">{t('تواصل مع الشركة')}</h2>
+      </div>
+      <dl className="jc-grid">
         {phone ? (
-          <div>
-            <dt>{t('الموبايل')}</dt>
-            <dd dir="ltr">
-              <a href={`tel:${phone.replace(/[^+0-9]/g, '')}`}>{phone}</a>
-            </dd>
-          </div>
+          <Row icon="phone" label={t('الموبايل')}>
+            <a dir="ltr" href={`tel:${phone.replace(/[^+0-9]/g, '')}`}>
+              {phone}
+            </a>
+          </Row>
         ) : null}
         {email ? (
-          <div>
-            <dt>{t('الإيميل')}</dt>
-            <dd dir="ltr">
-              <a href={`mailto:${email}`}>{email}</a>
-            </dd>
-          </div>
+          <Row icon="mail" label={t('الإيميل')}>
+            <a dir="ltr" href={`mailto:${email}`}>
+              {email}
+            </a>
+          </Row>
         ) : null}
         {address ? (
-          <div>
-            <dt>{t('العنوان')}</dt>
-            <dd>{address}</dd>
-          </div>
+          <Row icon="pin" label={t('العنوان')}>
+            {address}
+          </Row>
         ) : null}
       </dl>
       {hasMap ? (

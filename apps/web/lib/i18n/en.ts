@@ -2176,4 +2176,6 @@ export const EN: Record<string, string> = {
   'ملفي الشخصي': 'My profile',
   'الحساب والخصوصية': 'Account and privacy',
   قريبًا: 'Coming soon',
+  'أيام وساعات العمل': 'Working days and hours',
+  إجازة: 'day off',
 };

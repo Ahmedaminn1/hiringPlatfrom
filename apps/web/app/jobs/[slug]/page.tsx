@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Icon } from '../../icons';
 import { MIcon } from '../../material-icons';
 import { SaveButton } from '../../save-button';
 import { ShareButtons } from '../../share-buttons';
@@ -8,8 +9,9 @@ import { accessTokenOrNull } from '../../../lib/session';
 import { notFound } from 'next/navigation';
 import { ApiError, listPublicJobs } from '../../../lib/api';
 import { getPublicJob, type JobDetail } from '../../../lib/candidate';
-import { commaSep, employmentLabel, numberLabel, salaryLabel, shiftLabel, workDaysLabel, workplaceLabel } from '../../../lib/labels';
+import { numberLabel, salaryLabel, salaryParts } from '../../../lib/labels';
 import { getLangAndT } from '../../../lib/i18n/server';
+import { JobDetails } from './job-details';
 
 export const dynamic = 'force-dynamic';
 
@@ -65,10 +67,7 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
     .catch(() => []);
   const saved = (await savedAmong([job.id], await accessTokenOrNull())).has(job.id);
   const jobPath = `/jobs/${encodeURIComponent(job.slug)}`;
-  const salary = salaryLabel(job.salary, loc);
-  const shift = shiftLabel(job.schedule.shift, loc);
-  const hours =
-    job.schedule.start_time && job.schedule.end_time ? t('من {a} إلى {b}', { a: job.schedule.start_time, b: job.schedule.end_time }) : null;
+  const salary = salaryParts(job.salary, loc);
   return (
     <main className="stitch max-lg:pb-20">
       <div className="max-w-7xl w-full mx-auto px-4 sm:px-page-margin py-8 flex flex-col gap-gutter-lg">
@@ -85,7 +84,7 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
         </nav>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
           <div className="lg:col-span-8 flex flex-col gap-gutter-lg">
-            <section className="relative overflow-hidden rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+            <section className="jc relative overflow-hidden flex flex-col gap-gutter-lg">
               <svg
                 className="pointer-events-none absolute top-0 left-0 w-48 h-48 opacity-60"
                 viewBox="0 0 200 200"
@@ -107,7 +106,8 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
                   <div className="flex flex-col gap-1">
                     <div className="flex flex-wrap items-center gap-gutter-sm">
                       <h1 className="font-headline text-headline-lg text-light-on-surface">{job.title}</h1>
-                      <span className="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                      <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                        <MIcon name="verified" size={14} />
                         {t('متراجعة')}
                       </span>
                     </div>
@@ -126,80 +126,59 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
                     </p>
                   </div>
                 </div>
-              </div>
-              <dl className="relative grid grid-cols-2 sm:grid-cols-4 gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
-                <div className="rounded-md bg-light-surface-container-low p-3 flex flex-col gap-1">
-                  <dt className="font-label text-label-sm text-light-on-surface-variant">{t('المكان')}</dt>
-                  <dd className="font-label text-label-lg text-light-on-surface">
-                    {[job.city, job.area].filter(Boolean).join(commaSep(loc))}
-                  </dd>
-                </div>
-                <div className="rounded-md bg-light-surface-container-low p-3 flex flex-col gap-1">
-                  <dt className="font-label text-label-sm text-light-on-surface-variant">{t('نوع الشغل')}</dt>
-                  <dd className="font-label text-label-lg text-light-on-surface">
-                    {[t(employmentLabel(job.employment_type)), t(workplaceLabel(job.workplace))].join(' • ')}
-                  </dd>
-                </div>
-                <div className="rounded-md bg-light-surface-container-low p-3 flex flex-col gap-1">
-                  <dt className="font-label text-label-sm text-light-on-surface-variant">{t('أيام العمل')}</dt>
-                  <dd className="font-label text-label-lg text-light-on-surface">
-                    {[
-                      workDaysLabel(job.schedule.work_days, loc),
-                      hours,
-                      shift,
-                      job.schedule.weekly_hours ? t('{n} ساعة في الأسبوع', { n: numberLabel(job.schedule.weekly_hours, loc) }) : null,
-                    ]
-                      .filter(Boolean)
-                      .join(' • ')}
-                  </dd>
-                </div>
                 {salary ? (
-                  <div className="rounded-md bg-light-surface-variant p-3 flex flex-col gap-1">
-                    <dt className="font-label text-label-sm text-light-primary">{t('المرتب')}</dt>
-                    <dd className="font-label text-label-lg text-light-primary tabular-nums">{salary}</dd>
+                  <div className="jd-box jd-salary">
+                    <span className="jd-ico">
+                      <Icon name="wallet" />
+                    </span>
+                    <div className="jd-text">
+                      <span className="jd-k">{salary.label}</span>
+                      <strong className="jd-v">{salary.value}</strong>
+                    </div>
                   </div>
                 ) : null}
-                {job.typical_response_days != null ? (
-                  <div className="rounded-md bg-light-surface-container-low p-3 flex flex-col gap-1">
-                    <dt className="font-label text-label-sm text-light-on-surface-variant">{t('الرد')}</dt>
-                    <dd className="font-label text-label-lg text-light-on-surface">
-                      {t('الشركة بترد غالبًا خلال {n} يوم', { n: numberLabel(Math.max(1, Math.round(job.typical_response_days)), loc) })}
-                    </dd>
-                  </div>
-                ) : null}
-              </dl>
+              </div>
+              <JobDetails job={job} loc={loc} />
             </section>
             {job.description ? (
-              <section
-                className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-md"
-                aria-labelledby="desc"
-              >
-                <h2 id="desc" className="font-headline text-headline-md text-light-on-surface">
-                  {t('عن الوظيفة')}
-                </h2>
+              <section className="jc" aria-labelledby="desc">
+                <div className="jc-title">
+                  <span className="jd-ico">
+                    <Icon name="clipboard" />
+                  </span>
+                  <h2 id="desc">{t('عن الوظيفة')}</h2>
+                </div>
                 <p className="font-body text-body-lg text-light-on-surface-variant max-w-prose whitespace-pre-line">{job.description}</p>
               </section>
             ) : null}
             <CompanyContact contact={job.company_contact} t={t} />
             {similar.length > 0 ? (
-              <section className="flex flex-col gap-gutter-md" aria-labelledby="similar">
-                <h2 id="similar" className="font-headline text-headline-md text-light-on-surface">
-                  {t('وظايف مشابهة')}
-                </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <section className="jc" aria-labelledby="similar">
+                <div className="jc-title">
+                  <span className="jd-ico">
+                    <Icon name="briefcase" />
+                  </span>
+                  <h2 id="similar">{t('وظايف مشابهة')}</h2>
+                </div>
+                <div className="jc-grid">
                   {similar.map((j) => {
                     const pay = salaryLabel(j.salary, loc);
                     return (
-                      <Link
-                        key={j.id}
-                        href={`/jobs/${encodeURIComponent(j.slug)}`}
-                        className="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm hover:border-light-primary"
-                      >
-                        <h3 className="font-title text-title-md text-light-on-surface">{j.title}</h3>
-                        <p className="font-body text-body-md text-light-on-surface-variant">
-                          {[j.company_name ?? t('شركة غير معلنة'), j.city].filter(Boolean).join(' • ')}
-                        </p>
-                        {pay ? <span className="font-label text-label-md text-light-primary tabular-nums">{pay}</span> : null}
+                      <Link key={j.id} href={`/jobs/${encodeURIComponent(j.slug)}`} className="jd-box jd-link">
+                        <span className="jd-ico jd-logo">
+                          {j.has_logo ? (
+                            <img src={`/logo/${j.id}`} alt="" width={44} height={44} loading="lazy" />
+                          ) : j.company_name ? (
+                            j.company_name.trim().charAt(0)
+                          ) : (
+                            <Icon name="briefcase" />
+                          )}
+                        </span>
+                        <span className="jd-text">
+                          <span className="jd-v">{j.title}</span>
+                          <span className="jd-k">{[j.company_name ?? t('شركة غير معلنة'), j.city].filter(Boolean).join(' • ')}</span>
+                          {pay ? <span className="jd-pay">{pay}</span> : null}
+                        </span>
                       </Link>
                     );
                   })}
@@ -207,7 +186,7 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
               </section>
             ) : null}
           </div>
-          <aside className="lg:col-span-4 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md lg:sticky lg:top-24 shadow-sm">
+          <aside className="jc lg:col-span-4 flex flex-col gap-gutter-md lg:sticky lg:top-24">
             {job.applicants !== undefined ? (
               <div className="rounded-lg bg-light-surface-container-low p-gutter-md flex items-center justify-between">
                 <span className="font-label text-label-md text-light-on-surface-variant">{t('حالة التقديم')}</span>
