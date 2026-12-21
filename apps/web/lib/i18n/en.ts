@@ -2158,4 +2158,5 @@ export const EN: Record<string, string> = {
   'مثال: Excel، خدمة العملاء، TypeScript': 'e.g. Excel, customer service, TypeScript',
   'مثال: بكالوريوس تجارة': 'e.g. Bachelor of Commerce',
   'مثال: جامعة عين شمس': 'e.g. Ain Shams University',
+  إلغاء: 'Cancel',
 };

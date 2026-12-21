@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useActionState } from 'react';
 import { keepFields } from '../../../lib/keep-fields';
 import { JOB_SEARCH } from '../../../lib/labels';
@@ -63,9 +64,14 @@ export function ProfileForm({ profile }: { profile: Profile }) {
           {state.error}
         </p>
       ) : null}
-      <button className="button" type="submit" disabled={pending}>
-        {t('احفظ')}
-      </button>
+      <div className="form-actions">
+        <button className="button" type="submit" disabled={pending}>
+          {t('احفظ')}
+        </button>
+        <Link className="button secondary" href="/me/profile">
+          {t('إلغاء')}
+        </Link>
+      </div>
     </form>
   );
 }
