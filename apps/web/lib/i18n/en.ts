@@ -2175,4 +2175,5 @@ export const EN: Record<string, string> = {
   'ضيف المشروع': 'Add project',
   'ملفي الشخصي': 'My profile',
   'الحساب والخصوصية': 'Account and privacy',
+  قريبًا: 'Coming soon',
 };
