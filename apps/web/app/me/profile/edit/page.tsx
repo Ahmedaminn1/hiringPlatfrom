@@ -12,6 +12,7 @@ import { ExperienceSection } from '../experience-section';
 import { PhotoBox } from '../photo-box';
 import { ProfileForm } from '../profile-form';
 import { LinksEdit } from '../links-edit';
+import { ProjectsEdit } from '../projects-edit';
 import { EducationEdit, SkillsEdit } from '../skills-education';
 
 export const dynamic = 'force-dynamic';
@@ -26,6 +27,7 @@ const TABS: readonly { id: string; label: string; icon: string }[] = [
   { id: 'experience', label: 'الخبرات العملية', icon: 'work' },
   { id: 'skills', label: 'المهارات', icon: 'bolt' },
   { id: 'education', label: 'التعليم', icon: 'school' },
+  { id: 'projects', label: 'المشاريع', icon: 'code' },
   { id: 'links', label: 'اللينكات', icon: 'link' },
 ];
 
@@ -109,6 +111,7 @@ export default async function EditProfile({ searchParams }: { searchParams: Prom
             {tab === 'experience' ? <ExperienceSection facts={profile.facts} result={one('exp')} /> : null}
             {tab === 'skills' ? <SkillsEdit facts={profile.facts} result={one('skill')} /> : null}
             {tab === 'education' ? <EducationEdit facts={profile.facts} result={one('edu')} /> : null}
+            {tab === 'projects' ? <ProjectsEdit facts={profile.facts} result={one('project')} /> : null}
             {tab === 'links' ? <LinksEdit facts={profile.facts} result={one('link')} /> : null}
           </div>
         </div>

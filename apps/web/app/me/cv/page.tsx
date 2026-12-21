@@ -5,6 +5,7 @@ import { JOB_SEARCH } from '../../../lib/labels';
 import { unwrapForPage } from '../../../lib/candidate';
 import { getMyPhoto } from '../../../lib/photo';
 import { getProfile, type Fact } from '../../../lib/profile';
+import { projectsOf } from '../../../lib/profile-projects';
 import { linksOf } from '../../../lib/profile-links';
 import { requireAccessToken } from '../../../lib/session';
 import { getLangAndT } from '../../../lib/i18n/server';
@@ -68,6 +69,7 @@ export default async function MyCv({ searchParams }: { searchParams: Promise<Rec
   const languages = of('language');
   const certificates = of('certificate');
   const links = linksOf(profile.facts.filter(usable));
+  const projects = projectsOf(profile.facts.filter(usable));
   const place = [profile.area, profile.city].filter(Boolean).join('، ');
   const headline = experiences[0]?.title ?? '';
   const imported = Number(Array.isArray(sp.imported) ? sp.imported[0] : sp.imported);
@@ -183,6 +185,22 @@ export default async function MyCv({ searchParams }: { searchParams: Promise<Rec
               </ol>
             )}
           </section>
+          {projects.length > 0 ? (
+            <section>
+              <h3>{t('المشاريع')}</h3>
+              <ol className="cv-timeline">
+                {projects.map((p) => (
+                  <li key={p.id}>
+                    <p className="cv-role">
+                      <strong>{p.name}</strong>
+                      {p.text ? <span dir="ltr">{p.text}</span> : null}
+                    </p>
+                    {p.description ? <DescLines text={p.description} className="cv-text" /> : null}
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ) : null}
           {education.length > 0 ? (
             <section>
               <h3>{t('التعليم')}</h3>

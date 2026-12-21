@@ -8,6 +8,7 @@ import {
   addEducation,
   addExperience,
   addLink,
+  addProject,
   addSkill,
   correctExperience,
   updateProfile,
@@ -20,7 +21,7 @@ import { getT } from '../../../lib/i18n/server';
 const HERE = '/me/profile';
 const EDIT = '/me/profile/edit';
 /** Where a form on the edit page returns to: only these tabs, never an address from the form. */
-const TABS = ['general', 'cv', 'experience', 'skills', 'education', 'links'];
+const TABS = ['general', 'cv', 'experience', 'skills', 'education', 'projects', 'links'];
 const tabOf = (form: FormData, fallback: string) => {
   const v = String(form.get('tab') ?? fallback);
   return TABS.includes(v) ? v : fallback;
@@ -156,4 +157,23 @@ export async function saveLinkAction(form: FormData): Promise<void> {
   if (!r.ok && r.problem.status === 401) redirect(`/session/refresh?next=${encodeURIComponent(`${EDIT}?tab=links`)}`);
   // The API refuses a link that is not https, or not on the site named (a "GitHub" link has to be on github.com).
   redirect(`${EDIT}?tab=links&link=${r.ok ? 'saved' : r.problem.status === 422 || r.problem.status === 400 ? 'invalid' : 'problem'}`);
+}
+
+export async function saveProjectAction(form: FormData): Promise<void> {
+  const here = `${EDIT}?tab=projects`;
+  const token = await requireAccessToken(here);
+  const name = String(form.get('name') ?? '').trim();
+  const description = String(form.get('description') ?? '').trim();
+  const rawUrl = String(form.get('url') ?? '').trim();
+  const url = rawUrl ? normalizeLink(rawUrl) : '';
+  if (!name || name.length > 120 || description.length > 1000 || (rawUrl && !url)) redirect(`${here}&project=invalid`);
+  let r: Result<unknown>;
+  try {
+    r = await addProject({ name, ...(description ? { description } : {}), ...(url ? { url } : {}) }, token);
+  } catch (e) {
+    if (!(e instanceof ApiError)) throw e;
+    redirect(`${here}&project=problem`);
+  }
+  if (!r.ok && r.problem.status === 401) redirect(`/session/refresh?next=${encodeURIComponent(here)}`);
+  redirect(`${here}&project=${r.ok ? 'saved' : r.problem.status === 422 || r.problem.status === 400 ? 'invalid' : 'problem'}`);
 }

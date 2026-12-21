@@ -4,7 +4,7 @@ import { ProfileRepository, type FactRow, type ProfileRow } from './profile.repo
 import {
   EducationValue,
   ExperienceValue,
-  LinkValue,
+  OtherValue,
   SkillValue,
   type FactAction,
   type FactCreate,
@@ -64,7 +64,7 @@ export class ProfileService {
           ? await this.repo.insertSimpleFact('skill', a.value, null)
           : a.fact_type === 'education'
             ? await this.repo.insertSimpleFact('education', a.value, a.value.year)
-            : await this.repo.insertSimpleFact('other', a.value, null);
+            : await this.repo.insertSimpleFact('other', a.value, null, a.value.kind);
     await this.repo.touch();
     return out;
   }
@@ -92,7 +92,7 @@ export class ProfileService {
         if (!parsed.success) throw fail('invalid_fact');
         value = parsed.data;
       } else if (f.fact_type === 'other') {
-        const parsed = LinkValue.safeParse(value);
+        const parsed = OtherValue.safeParse(value);
         if (!parsed.success) throw fail('invalid_fact');
         value = parsed.data;
       }

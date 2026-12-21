@@ -1,6 +1,7 @@
 import { DescLines } from '../../../me/profile/desc-lines';
 import { getLangAndT } from '../../../../lib/i18n/server';
 import { FACT_TYPES } from '../../../../lib/labels';
+import { isProject, projectsOf } from '../../../../lib/profile-projects';
 import { LINK_SITES, linksOf } from '../../../../lib/profile-links';
 
 type FactRow = { id: string; fact_type: string; value: Record<string, unknown> };
@@ -16,7 +17,10 @@ export async function ProfileFacts({ facts }: { facts: FactRow[] }) {
   const education = of('education');
   const skills = of('skill');
   const links = linksOf(facts);
-  const rest = facts.filter((f) => !['experience', 'education', 'skill'].includes(f.fact_type) && !links.some((l) => l.id === f.id));
+  const projects = projectsOf(facts);
+  const rest = facts.filter(
+    (f) => !['experience', 'education', 'skill'].includes(f.fact_type) && !links.some((l) => l.id === f.id) && !isProject(f),
+  );
   if (facts.length === 0)
     return <p className="font-body text-body-md text-light-on-surface-variant">{t('المتقدم لسه ما كتبش حاجة في ملفه.')}</p>;
   const card = 'rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs';
@@ -74,6 +78,30 @@ export async function ProfileFacts({ facts }: { facts: FactRow[] }) {
                 {str(f.value.year) ? (
                   <span className="font-label text-label-sm text-light-on-surface-variant tabular-nums">{str(f.value.year)}</span>
                 ) : null}
+              </li>
+            ))}
+          </ul>
+        </article>
+      ) : null}
+      {projects.length > 0 ? (
+        <article className={card}>
+          <h3 className={h}>{t('المشاريع')}</h3>
+          <ul className="flex flex-col divide-y divide-light-outline-variant">
+            {projects.map((p) => (
+              <li key={p.id} className="py-3 first:pt-0 last:pb-0 flex flex-col gap-1">
+                <p className="font-title text-title-md text-light-on-surface">{p.name}</p>
+                {p.url ? (
+                  <a
+                    href={p.url}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
+                    dir="ltr"
+                    className="font-body text-body-md text-light-primary hover:underline self-start"
+                  >
+                    {p.text}
+                  </a>
+                ) : null}
+                {p.description ? <DescLines text={p.description} className="font-body text-body-md text-light-on-surface-variant" /> : null}
               </li>
             ))}
           </ul>

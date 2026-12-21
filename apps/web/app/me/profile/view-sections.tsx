@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Fact } from '../../../lib/profile';
 import { getLangAndT } from '../../../lib/i18n/server';
 import { monthLabel, read } from './experience-section';
+import { projectsOf } from '../../../lib/profile-projects';
 import { LINK_SITES, linksOf } from '../../../lib/profile-links';
 import { DescLines } from './desc-lines';
 import { degreesOf, levelOf, skillsOf } from './skills-education';
@@ -24,6 +25,7 @@ export async function ProfileSections({ facts }: { facts: Fact[] }) {
   const skills = skillsOf(facts);
   const degrees = degreesOf(facts);
   const links = linksOf(facts);
+  const projects = projectsOf(facts);
   const experiences = facts
     .filter((f) => f.fact_type === 'experience' && ['candidate_confirmed', 'candidate_corrected', 'verified'].includes(f.status))
     .map(read)
@@ -77,6 +79,28 @@ export async function ProfileSections({ facts }: { facts: Fact[] }) {
                 <h3>{val(f, 'degree')}</h3>
                 <p className="company">{val(f, 'school')}</p>
                 <p className="hint">{val(f, 'year')}</p>
+              </li>
+            ))}
+          </ol>
+        )}
+      </section>
+      <section className="panel" id="projects" aria-labelledby="v-projects">
+        <Head id="v-projects" title={t('المشاريع')} tab="projects" add={t('ضيف أو عدّل')} />
+        {projects.length === 0 ? (
+          <p className="hint">{t('لسه مضفتش مشاريع.')}</p>
+        ) : (
+          <ol className="experience-list">
+            {projects.map((p) => (
+              <li key={p.id}>
+                <h3>{p.name}</h3>
+                {p.url ? (
+                  <p className="company" dir="ltr">
+                    <a href={p.url} target="_blank" rel="noopener noreferrer nofollow">
+                      {p.text}
+                    </a>
+                  </p>
+                ) : null}
+                {p.description ? <DescLines text={p.description} /> : null}
               </li>
             ))}
           </ol>

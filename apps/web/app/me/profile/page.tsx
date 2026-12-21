@@ -1,3 +1,4 @@
+import { isProject } from '../../../lib/profile-projects';
 import Link from 'next/link';
 import { MIcon } from '../../material-icons';
 import { ApiError } from '../../../lib/api';
@@ -43,7 +44,7 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
   const profile = await load(token);
   // Skills, education and experience have their own sections; anything still waiting for a confirmation stays here.
   const about = (profile?.facts ?? []).filter(
-    (f) => f.status === 'extracted' || !['experience', 'skill', 'education'].includes(f.fact_type),
+    (f) => f.status === 'extracted' || (!['experience', 'skill', 'education'].includes(f.fact_type) && !isProject(f)),
   );
   const cv = await getMyCv(token).catch(() => null);
   const photo = await getMyPhoto(token).catch(() => null);

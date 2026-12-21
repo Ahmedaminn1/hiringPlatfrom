@@ -2160,6 +2160,17 @@ export const EN: Record<string, string> = {
   'مثال: جامعة عين شمس': 'e.g. Ain Shams University',
   إلغاء: 'Cancel',
   'اسحب الملف هنا أو اضغط للاختيار': 'Drag the file here or click to choose',
-  'اختر ملفاً (PNG, JPG, WebP)': "Choose a file (PNG, JPG, WebP)",
+  'اختر ملفاً (PNG, JPG, WebP)': 'Choose a file (PNG, JPG, WebP)',
   'اختار ملف': 'Choose file',
+  المشاريع: 'Projects',
+  'أي شغل عملته بنفسك: موقع أو تطبيق أو تصميم. اكتب كل نقطة في سطر، وحط اللينك لو في.':
+    'Anything you built yourself: a site, an app or a design. Write each point on its own line, and add the link if there is one.',
+  'حفظنا المشروع.': 'Project saved.',
+  'راجع المشروع: الاسم لازم يتكتب، واللينك يبدأ بـ https. (12 مشروع بالكتير)':
+    'Check the project: the name is required and the link must start with https. (12 projects at most)',
+  'لسه مضفتش مشاريع.': 'You have not added any projects yet.',
+  'اسم المشروع': 'Project name',
+  'لينك المشروع (اختياري)': 'Project link (optional)',
+  'وصف المشروع (اختياري)': 'Project description (optional)',
+  'ضيف المشروع': 'Add project',
 };

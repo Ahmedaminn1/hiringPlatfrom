@@ -509,7 +509,7 @@ paths:
                 fact_type: { type: string, enum: [experience, skill, education, other] }
                 value:
                   type: object
-                  description: الخبرة title وcompany وfrom وto وdescription. المهارة name. المؤهل degree وschool وyear. اللينك (other) kind=link وsite (linkedin وgithub وportfolio وbehance وother) وurl (https).
+                  description: الخبرة title وcompany وfrom وto وdescription. المهارة name. المؤهل degree وschool وyear. اللينك (other) kind=link وsite (linkedin وgithub وportfolio وbehance وother) وurl (https). المشروع (other) kind=project وname وdescription (اختياري) وurl (https، اختياري).
                   properties:
                     title: { type: string }
                     company: { type: string }
@@ -520,7 +520,7 @@ paths:
                     degree: { type: string }
                     school: { type: string }
                     year: { type: string, description: YYYY }
-                    kind: { type: string, enum: [link] }
+                    kind: { type: string, enum: [link, project] }
                     site: { type: string, enum: [linkedin, github, portfolio, behance, other] }
                     url: { type: string, description: https فقط }
       responses:
