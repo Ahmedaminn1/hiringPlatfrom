@@ -1,5 +1,6 @@
 import { getLangAndT } from '../../../../lib/i18n/server';
 import { FACT_TYPES } from '../../../../lib/labels';
+import { LINK_SITES, linksOf } from '../../../../lib/profile-links';
 
 type FactRow = { id: string; fact_type: string; value: Record<string, unknown> };
 
@@ -13,7 +14,8 @@ export async function ProfileFacts({ facts }: { facts: FactRow[] }) {
   const experience = of('experience');
   const education = of('education');
   const skills = of('skill');
-  const rest = facts.filter((f) => !['experience', 'education', 'skill'].includes(f.fact_type));
+  const links = linksOf(facts);
+  const rest = facts.filter((f) => !['experience', 'education', 'skill'].includes(f.fact_type) && !links.some((l) => l.id === f.id));
   if (facts.length === 0)
     return <p className="font-body text-body-md text-light-on-surface-variant">{t('المتقدم لسه ما كتبش حاجة في ملفه.')}</p>;
   const card = 'rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs';
@@ -69,6 +71,21 @@ export async function ProfileFacts({ facts }: { facts: FactRow[] }) {
                 {str(f.value.year) ? (
                   <span className="font-label text-label-sm text-light-on-surface-variant tabular-nums">{str(f.value.year)}</span>
                 ) : null}
+              </li>
+            ))}
+          </ul>
+        </article>
+      ) : null}
+      {links.length > 0 ? (
+        <article className={card}>
+          <h3 className={h}>{t('اللينكات')}</h3>
+          <ul className="flex flex-col gap-gutter-xs">
+            {links.map((l) => (
+              <li key={l.id} className="font-body text-body-md text-light-on-surface">
+                <span className="text-light-on-surface-variant">{t(LINK_SITES[l.site] as string)}: </span>
+                <a href={l.url} target="_blank" rel="noopener noreferrer nofollow" dir="ltr" className="text-light-primary hover:underline">
+                  {l.text}
+                </a>
               </li>
             ))}
           </ul>

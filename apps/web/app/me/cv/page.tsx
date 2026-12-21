@@ -4,6 +4,7 @@ import { JOB_SEARCH } from '../../../lib/labels';
 import { unwrapForPage } from '../../../lib/candidate';
 import { getMyPhoto } from '../../../lib/photo';
 import { getProfile, type Fact } from '../../../lib/profile';
+import { linksOf } from '../../../lib/profile-links';
 import { requireAccessToken } from '../../../lib/session';
 import { getLangAndT } from '../../../lib/i18n/server';
 import { PrintButton } from './print-button';
@@ -65,6 +66,7 @@ export default async function MyCv({ searchParams }: { searchParams: Promise<Rec
   const skills = of('skill');
   const languages = of('language');
   const certificates = of('certificate');
+  const links = linksOf(profile.facts.filter(usable));
   const place = [profile.area, profile.city].filter(Boolean).join('، ');
   const headline = experiences[0]?.title ?? '';
   const imported = Number(Array.isArray(sp.imported) ? sp.imported[0] : sp.imported);
@@ -111,6 +113,20 @@ export default async function MyCv({ searchParams }: { searchParams: Promise<Rec
               {place ? <li>{place}</li> : null}
             </ul>
           </section>
+          {links.length > 0 ? (
+            <section>
+              <h3>{t('اللينكات')}</h3>
+              <ul className="cv-links">
+                {links.map((l) => (
+                  <li key={l.id}>
+                    <a href={l.url} dir="ltr">
+                      {l.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
           {skills.length > 0 ? (
             <section>
               <h3>{t('المهارات')}</h3>

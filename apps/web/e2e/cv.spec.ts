@@ -47,3 +47,14 @@ test('a file that is not a LinkedIn export is refused with a reason', async ({ p
   await page.getByRole('button', { name: 'اقرا الملف' }).click();
   await expect(page.locator('p.error')).toContainText('مالقيناش', { timeout: 15000 });
 });
+
+test('links added in the profile show on the profile and on the CV', async ({ page }) => {
+  await signIn(page, `01098${digits(6)}`, '/me/profile/edit?tab=links');
+  await page.getByLabel('اللينك', { exact: true }).fill('github.com/ahmed-demo');
+  await page.getByLabel('النوع').selectOption('github');
+  await page.getByRole('button', { name: 'ضيف اللينك' }).click();
+  await expect(page.getByRole('status')).toContainText('حفظنا اللينك');
+  await expect(page.getByRole('link', { name: 'github.com/ahmed-demo' })).toHaveAttribute('href', 'https://github.com/ahmed-demo');
+  await page.goto('/me/cv');
+  await expect(page.locator('.cv-links a')).toHaveText('github.com/ahmed-demo');
+});

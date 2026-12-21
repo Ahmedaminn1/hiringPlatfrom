@@ -11,6 +11,7 @@ import { CvBox } from '../cv-box';
 import { ExperienceSection } from '../experience-section';
 import { PhotoBox } from '../photo-box';
 import { ProfileForm } from '../profile-form';
+import { LinksEdit } from '../links-edit';
 import { EducationEdit, SkillsEdit } from '../skills-education';
 
 export const dynamic = 'force-dynamic';
@@ -25,6 +26,7 @@ const TABS = [
   { id: 'experience', label: 'الخبرات العملية' },
   { id: 'skills', label: 'المهارات' },
   { id: 'education', label: 'التعليم' },
+  { id: 'links', label: 'اللينكات' },
 ] as const;
 
 export default async function EditProfile({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
@@ -93,6 +95,7 @@ export default async function EditProfile({ searchParams }: { searchParams: Prom
             {tab === 'experience' ? <ExperienceSection facts={profile.facts} result={one('exp')} /> : null}
             {tab === 'skills' ? <SkillsEdit facts={profile.facts} result={one('skill')} /> : null}
             {tab === 'education' ? <EducationEdit facts={profile.facts} result={one('edu')} /> : null}
+            {tab === 'links' ? <LinksEdit facts={profile.facts} result={one('link')} /> : null}
           </div>
         </div>
       )}

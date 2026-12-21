@@ -7,18 +7,20 @@ import {
   actOnFact,
   addEducation,
   addExperience,
+  addLink,
   addSkill,
   correctExperience,
   updateProfile,
   type ExperienceInput,
 } from '../../../lib/profile';
+import { LINK_SITES, normalizeLink } from '../../../lib/profile-links';
 import { requireAccessToken } from '../../../lib/session';
 import { getT } from '../../../lib/i18n/server';
 
 const HERE = '/me/profile';
 const EDIT = '/me/profile/edit';
 /** Where a form on the edit page returns to: only these tabs, never an address from the form. */
-const TABS = ['general', 'cv', 'experience', 'skills', 'education'];
+const TABS = ['general', 'cv', 'experience', 'skills', 'education', 'links'];
 const tabOf = (form: FormData, fallback: string) => {
   const v = String(form.get('tab') ?? fallback);
   return TABS.includes(v) ? v : fallback;
@@ -137,4 +139,21 @@ export async function saveEducationAction(form: FormData): Promise<void> {
   }
   if (!r.ok && r.problem.status === 401) redirect(`/session/refresh?next=${encodeURIComponent(`${EDIT}?tab=education`)}`);
   redirect(`${EDIT}?tab=education&edu=${r.ok ? 'saved' : 'problem'}`);
+}
+
+export async function saveLinkAction(form: FormData): Promise<void> {
+  const token = await requireAccessToken(`${EDIT}?tab=links`);
+  const site = String(form.get('site') ?? '');
+  const url = normalizeLink(String(form.get('url') ?? ''));
+  if (!(site in LINK_SITES) || !url) redirect(`${EDIT}?tab=links&link=invalid`);
+  let r: Result<unknown>;
+  try {
+    r = await addLink({ site, url }, token);
+  } catch (e) {
+    if (!(e instanceof ApiError)) throw e;
+    redirect(`${EDIT}?tab=links&link=problem`);
+  }
+  if (!r.ok && r.problem.status === 401) redirect(`/session/refresh?next=${encodeURIComponent(`${EDIT}?tab=links`)}`);
+  // The API refuses a link that is not https, or not on the site named (a "GitHub" link has to be on github.com).
+  redirect(`${EDIT}?tab=links&link=${r.ok ? 'saved' : r.problem.status === 422 || r.problem.status === 400 ? 'invalid' : 'problem'}`);
 }

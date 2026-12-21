@@ -36,3 +36,17 @@ test('X3 an experience, a skill and a degree can be added by hand; nothing else'
   assert.equal(FactCreate.safeParse({ fact_type: 'language', value: { name: 'English' } }).success, false);
   assert.equal(FactCreate.safeParse({ fact_type: 'experience', value: { ...ok, description: 'x'.repeat(1001) } }).success, false);
 });
+
+test('X4 a link is kept as an "other" fact: https only, and the named site must match its host', () => {
+  const link = (site: string, url: string) => FactCreate.safeParse({ fact_type: 'other', value: { kind: 'link', site, url } });
+  assert.equal(link('linkedin', 'https://www.linkedin.com/in/someone').success, true);
+  assert.equal(link('github', 'https://github.com/someone').success, true);
+  assert.equal(link('portfolio', 'https://someone.dev/work').success, true);
+  assert.equal(link('github', 'https://gitlab.com/someone').success, false);
+  assert.equal(link('linkedin', 'https://evil-linkedin.com/in/x').success, false);
+  assert.equal(link('portfolio', 'http://someone.dev').success, false);
+  assert.equal(link('portfolio', 'javascript:alert(1)').success, false);
+  assert.equal(link('portfolio', 'https://user:pw@someone.dev').success, false);
+  assert.equal(link('portfolio', 'not a link').success, false);
+  assert.equal(FactCreate.safeParse({ fact_type: 'other', value: { name: 'x' } }).success, false);
+});
