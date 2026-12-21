@@ -36,7 +36,9 @@ export async function ProfileFacts({ facts }: { facts: FactRow[] }) {
                     {str(v.company) ? ` — ${str(v.company)}` : ''}
                   </p>
                   {str(v.from) ? <p className="font-label text-label-sm text-light-on-surface-variant tabular-nums">{period}</p> : null}
-                  {str(v.description) ? <p className="font-body text-body-md text-light-on-surface-variant">{str(v.description)}</p> : null}
+                  {str(v.description) ? (
+                    <p className="font-body text-body-md text-light-on-surface-variant whitespace-pre-line">{str(v.description)}</p>
+                  ) : null}
                 </li>
               );
             })}
