@@ -17,11 +17,11 @@ export function CompanyContact({ contact, t }: { contact: PublicContact | null |
   const hasMap = lat != null && lng != null;
   if (!address && !hasMap) return null;
   const Row = ({ icon, label, dir, children }: { icon: IconName; label: string; dir: 'rtl' | 'ltr'; children: ReactNode }) => (
-    <div className="jd-box">
+    <div className="jd-box" dir={dir}>
       <span className="jd-ico">
         <Icon name={icon} />
       </span>
-      <div className="jd-text" dir={dir}>
+      <div className="jd-text">
         <dt>{label}</dt>
         <dd>{children}</dd>
       </div>
