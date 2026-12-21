@@ -93,7 +93,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                   >
                     {t('الوظايف')}
                   </Link>
-                  <span className="hidden sm:inline-flex">
+                  <span className="inline-flex">
                     <ThemeToggle />
                   </span>
                   <LangSwitch lang={lang} />
