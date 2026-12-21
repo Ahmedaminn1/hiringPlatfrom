@@ -56,7 +56,7 @@ before(async () => {
   tokens.senior = await token({ actor_kind: 'admin', sub: SENIOR });
 });
 
-test('AC1 an admin lists a company\'s jobs with applicant counts; a company user cannot', async () => {
+test("AC1 an admin lists a company's jobs with applicant counts; a company user cannot", async () => {
   assert.equal((await call('GET', `/admin/companies/${A}/jobs`, 'ownerA')).statusCode, 403);
   const r = await call('GET', `/admin/companies/${A}/jobs`, 'plain', undefined, 'listAdminCompanyJobs');
   assert.equal(r.statusCode, 200, r.body);
@@ -71,7 +71,8 @@ test('AC2 an admin sees who applied to a job, by name, with no contact details; 
   assert.equal(r.statusCode, 200, r.body);
   assert.equal(r.json().job.id, JOB);
   assert.equal(r.json().applicants.length, 2);
-  for (const a of r.json().applicants) assert.deepEqual(Object.keys(a).sort(), ['candidate_city', 'candidate_name', 'id', 'status', 'submitted_at']);
+  for (const a of r.json().applicants)
+    assert.deepEqual(Object.keys(a).sort(), ['candidate_city', 'candidate_name', 'id', 'status', 'submitted_at']);
   assert.equal((await call('GET', '/admin/jobs/a2000000-0000-0000-0000-00000000ffff/applicants', 'plain')).statusCode, 404);
 });
 
@@ -85,7 +86,10 @@ test('AC3 a plain admin cannot suspend a company alone; a senior admin can, and 
   assert.equal((await call('POST', '/admin/actions', 'senior', body)).statusCode, 201);
   const company = (await call('GET', '/admin/companies', 'senior')).json().find((c: { id: string }) => c.id === A);
   assert.equal(company.status, 'suspended');
-  assert.equal((await call('GET', '/public/jobs', null)).json().items.some((j: { slug: string }) => j.slug === 'ac-open'), false);
+  assert.equal(
+    (await call('GET', '/public/jobs', null)).json().items.some((j: { slug: string }) => j.slug === 'ac-open'),
+    false,
+  );
   // what the company already has stays readable
   assert.equal((await call('GET', `/admin/jobs/${JOB}/applicants`, 'senior')).json().applicants.length, 2);
 });
@@ -99,4 +103,27 @@ test('AC4 unsuspending brings the company and its jobs back', async () => {
   });
   assert.equal(r.statusCode, 201, r.body);
   assert.ok((await call('GET', '/public/jobs', null)).json().items.some((j: { slug: string }) => j.slug === 'ac-open'));
+});
+
+test('AC5 the company list carries job and applicant counts', async () => {
+  const c = (await call('GET', '/admin/companies', 'plain')).json().find((x: { id: string }) => x.id === A);
+  assert.equal(c.jobs_count, 1);
+  assert.equal(c.applicants_count, 2);
+});
+
+test('AC6 an admin lists applicants with how many jobs each applied to, and opens a profile without contact details', async () => {
+  assert.equal((await call('GET', '/admin/applicants', 'ownerA')).statusCode, 403);
+  const list = await call('GET', '/admin/applicants', 'plain', undefined, 'listAdminApplicants');
+  assert.equal(list.statusCode, 200, list.body);
+  const omar = list.json().find((p: { id: string }) => p.id === CAND2);
+  assert.equal(omar.applications_count, 1);
+  assert.deepEqual(Object.keys(omar).sort(), ['applications_count', 'city', 'full_name', 'id', 'last_applied_at']);
+  assert.equal((await call('GET', '/admin/applicants?q=zzzz', 'plain')).json().length, 0);
+
+  const r = await call('GET', `/admin/applicants/${CAND2}`, 'plain', undefined, 'getAdminApplicant');
+  assert.equal(r.statusCode, 200, r.body);
+  assert.equal(r.json().candidate.full_name, 'Omar');
+  assert.equal(r.json().applications[0].job_title, 'Sales rep');
+  assert.equal('phone_e164' in r.json().candidate, false);
+  assert.equal((await call('GET', '/admin/applicants/c0000000-0000-0000-0000-00000000ffff', 'plain')).statusCode, 404);
 });

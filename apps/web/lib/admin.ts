@@ -135,6 +135,8 @@ export interface AdminCompany {
   plan_code: string | null;
   subscription_status: string | null;
   current_period_end: string | null;
+  jobs_count: number;
+  applicants_count: number;
 }
 export interface Plan {
   code: string;
@@ -202,3 +204,28 @@ export const setCompanySuspended = (id: string, suspended: boolean, body: { reas
     token,
     body: { action: suspended ? 'suspend_company' : 'unsuspend_company', target_type: 'company', target_id: id, ...body },
   });
+
+export interface Applicant {
+  id: string;
+  full_name: string;
+  city: string | null;
+  applications_count: number;
+  last_applied_at: string;
+}
+export interface ApplicantProfile {
+  candidate: { id: string; full_name: string; city: string | null; job_search_status: string | null };
+  facts: { id: string; fact_type: string; value: Record<string, unknown> }[];
+  applications: {
+    id: string;
+    job_id: string;
+    job_title: string;
+    company_id: string;
+    company_name: string;
+    status: string;
+    submitted_at: string;
+  }[];
+}
+export const getApplicants = (q: string, token: string) =>
+  call<Applicant[]>(`/v1/admin/applicants${q ? `?q=${encodeURIComponent(q)}` : ''}`, { token });
+export const getApplicantProfile = (id: string, token: string) =>
+  call<ApplicantProfile>(`/v1/admin/applicants/${encodeURIComponent(id)}`, { token });

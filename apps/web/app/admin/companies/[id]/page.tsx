@@ -37,7 +37,7 @@ export default async function AdminCompany({
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
       <p>
-        <Link href="/admin/companies/all" className="font-label text-label-lg text-light-primary hover:underline">
+        <Link href="/admin/browse/companies" className="font-label text-label-lg text-light-primary hover:underline">
           {t('كل الشركات')}
         </Link>
       </p>

@@ -1287,10 +1287,98 @@ createServer(async (req, res) => {
         plan_code: null,
         subscription_status: null,
         current_period_end: null,
+        jobs_count: 2,
+        applicants_count: 3,
         called: false,
       },
     ]);
     if (path === '/v1/admin/companies' && req.method === 'GET') return res.end(JSON.stringify(companies));
+    if (/^\/v1\/admin\/companies\/[^/]+\/jobs$/.test(path))
+      return res.end(
+        JSON.stringify([
+          {
+            id: '72000000-0000-4000-8000-000000000001',
+            slug: 'sales-rep',
+            title: 'مندوب مبيعات',
+            city: 'القاهرة',
+            status: 'published',
+            published_at: '2026-12-10T10:00:00.000Z',
+            created_at: '2026-12-09T10:00:00.000Z',
+            applicants: 3,
+            shortlisted: 1,
+          },
+          {
+            id: '72000000-0000-4000-8000-000000000002',
+            slug: 'cashier',
+            title: 'كاشير',
+            city: 'الجيزة',
+            status: 'closed',
+            published_at: null,
+            created_at: '2026-12-01T10:00:00.000Z',
+            applicants: 0,
+            shortlisted: 0,
+          },
+        ]),
+      );
+    if (/^\/v1\/admin\/jobs\/72000000-0000-4000-8000-000000000001\/applicants$/.test(path))
+      return res.end(
+        JSON.stringify({
+          job: {
+            id: '72000000-0000-4000-8000-000000000001',
+            company_id: '71000000-0000-4000-8000-000000000001',
+            title: 'مندوب مبيعات',
+            status: 'published',
+          },
+          applicants: [
+            {
+              id: '73000000-0000-4000-8000-000000000001',
+              candidate_name: 'منى سامي',
+              candidate_city: 'القاهرة',
+              status: 'shortlisted',
+              submitted_at: '2026-12-12T10:00:00.000Z',
+            },
+          ],
+        }),
+      );
+    if (path === '/v1/admin/applicants')
+      return res.end(
+        JSON.stringify([
+          {
+            id: '74000000-0000-4000-8000-000000000001',
+            full_name: 'منى سامي',
+            city: 'القاهرة',
+            applications_count: 2,
+            last_applied_at: '2026-12-12T10:00:00.000Z',
+          },
+        ]),
+      );
+    if (path === '/v1/admin/applicants/74000000-0000-4000-8000-000000000001')
+      return res.end(
+        JSON.stringify({
+          candidate: { id: '74000000-0000-4000-8000-000000000001', full_name: 'منى سامي', city: 'القاهرة', job_search_status: 'immediate' },
+          facts: [{ id: '75000000-0000-4000-8000-000000000001', fact_type: 'skill', value: { name: 'إكسل' } }],
+          applications: [
+            {
+              id: '73000000-0000-4000-8000-000000000001',
+              job_id: '72000000-0000-4000-8000-000000000001',
+              job_title: 'مندوب مبيعات',
+              company_id: '71000000-0000-4000-8000-000000000001',
+              company_name: 'شركة مستنية توثيق',
+              status: 'shortlisted',
+              submitted_at: '2026-12-12T10:00:00.000Z',
+            },
+            {
+              id: '73000000-0000-4000-8000-000000000002',
+              job_id: '72000000-0000-4000-8000-000000000009',
+              job_title: 'كاشير',
+              company_id: '71000000-0000-4000-8000-000000000001',
+              company_name: 'شركة مستنية توثيق',
+              status: 'submitted',
+              submitted_at: '2026-12-11T10:00:00.000Z',
+            },
+          ],
+        }),
+      );
     if (/^\/v1\/admin\/staff\/[^/]+\/setup-link$/.test(path)) {
       res.statusCode = 201;
       return res.end(
