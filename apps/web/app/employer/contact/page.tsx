@@ -38,6 +38,10 @@ export default async function ContactPage() {
                 about={c.about}
                 city={c.city}
                 benefits={c.benefits}
+                website={c.website}
+                founded_year={c.founded_year}
+                size_band={c.size_band}
+                industry={c.industry}
               />
             </section>
           ) : (

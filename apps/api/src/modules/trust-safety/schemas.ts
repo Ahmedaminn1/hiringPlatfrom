@@ -48,6 +48,9 @@ export type VerificationDecisionInput = z.infer<typeof VerificationDecisionInput
 
 const optionalText = (max: number) => z.string().trim().max(max).optional();
 
+/** How many people work at the company, as the bands the company page shows. */
+export const COMPANY_SIZE_BANDS = ['1-10', '11-50', '51-200', '201-1000', '1000+'] as const;
+
 /** The company's contact details and map point. Phone and email are optional; the point needs both numbers or neither. */
 export const CompanyContactInput = z
   .object({
@@ -64,6 +67,16 @@ export const CompanyContactInput = z
     about: optionalText(1500),
     city: optionalText(60),
     benefits: z.array(z.string().trim().max(120)).max(10).optional(),
+    website: z
+      .string()
+      .trim()
+      .max(200)
+      .regex(/^https?:\/\/[^\s]+$/)
+      .or(z.literal(''))
+      .optional(),
+    founded_year: z.number().int().min(1900).max(new Date().getFullYear()).nullable().optional(),
+    size_band: z.enum(COMPANY_SIZE_BANDS).or(z.literal('')).optional(),
+    industry: optionalText(80),
   })
   .strict()
   .refine((v) => (v.lat == null) === (v.lng == null), { message: 'lat and lng come together', path: ['lat'] });

@@ -120,6 +120,8 @@ export class PublicJobRepository extends BaseRepository {
     city: string | null;
     benefits: string[];
     size_band: string | null;
+    website: string | null;
+    founded_year: number | null;
   } | null> {
     const c = await this.maybeOne<{
       address: string | null;
@@ -129,7 +131,9 @@ export class PublicJobRepository extends BaseRepository {
       city: string | null;
       benefits: string[];
       size_band: string | null;
-    }>('SELECT address, lat, lng, about, city, benefits, size_band FROM app.public_job_contact($1::uuid)', [jobId]);
+      website: string | null;
+      founded_year: number | null;
+    }>('SELECT address, lat, lng, about, city, benefits, size_band, website, founded_year FROM app.public_job_contact($1::uuid)', [jobId]);
     // Applicants see where the company is, not how to reach it outside the platform: phone and email stay with the company.
     return c === null ? null : { ...c, phone: null, email: null };
   }

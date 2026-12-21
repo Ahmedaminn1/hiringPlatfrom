@@ -44,6 +44,9 @@ const JOBS = {
       about: 'شركة تجريبية للاختبارات.',
       city: 'القاهرة',
       benefits: ['تأمين صحي'],
+      website: 'https://example.test',
+      founded_year: 2010,
+      size_band: '51-200',
     },
     title: 'مندوب مبيعات تجريبي',
     gender_pref: 'female',
@@ -1623,12 +1626,29 @@ createServer(async (req, res) => {
           about: b.about || null,
           city: b.city || null,
           benefits: b.benefits ?? [],
+          website: b.website || null,
+          founded_year: b.founded_year ?? null,
+          size_band: b.size_band || null,
+          industry: b.industry || null,
         };
         return res.end('{"saved":true}');
       }
       return res.end(
         JSON.stringify({
-          ...(st.contact ?? { phone: null, email: null, address: null, lat: null, lng: null, about: null, city: null, benefits: [] }),
+          ...(st.contact ?? {
+            phone: null,
+            email: null,
+            address: null,
+            lat: null,
+            lng: null,
+            about: null,
+            city: null,
+            benefits: [],
+            website: null,
+            founded_year: null,
+            size_band: null,
+            industry: null,
+          }),
           can_edit: who !== 'recruiter',
         }),
       );

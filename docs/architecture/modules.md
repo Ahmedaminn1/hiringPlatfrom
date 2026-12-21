@@ -96,4 +96,4 @@ Rule: each function has one owning module, which is the only code that calls it.
 5. Contact data opens only from the shortlist onwards, and each opening is logged.
 6. The candidate experience is free. Rank and the verified badge cannot be bought.
 7. No sharing of candidate data or ratings between companies.
-8. Job requirements may not concern age, gender, religion, marital status or appearance.
+8. Job requirements may not concern age, religion, marital status or appearance. A company may say whom a job is for (men, women or both); it is shown on the job and never blocks applying or changes matching.
