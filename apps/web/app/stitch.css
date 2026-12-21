@@ -10086,3 +10086,180 @@ html body .stitch .admin-actions details > summary.button {
   line-height: 1.2;
   white-space: nowrap;
 }
+
+/* the candidate's account menu: a head with the profile completeness, rows with an icon tile, a red exit row */
+html body .acct .acct-panel {
+  inline-size: 17.5rem;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  color: #14201f;
+  box-shadow: 0 10px 28px rgba(0, 40, 40, 0.14);
+}
+html body .acct .acct-panel a.acct-head {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.15rem;
+  padding: 0.9rem 1rem;
+  background: #f3f6f5;
+  border-block-end: 1px solid var(--line);
+  border-radius: 0;
+  text-decoration: none;
+}
+html body .acct .acct-head-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+html body .acct .acct-head-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #14201f;
+}
+html body .acct .acct-pct {
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: #c9f4e0;
+  color: #00513a;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+html body .acct .acct-head-sub {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #004549;
+}
+html body .acct .acct-head-sub::after {
+  content: ' \2190';
+}
+html[dir='ltr'] body .acct .acct-head-sub::after {
+  content: ' \2192';
+}
+html body .acct .acct-list {
+  display: flex;
+  flex-direction: column;
+  padding: 0.35rem 0.5rem;
+}
+html body .acct .acct-panel a.acct-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  min-block-size: 2.75rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 10px;
+  color: #14201f;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+html body .acct .acct-panel a.acct-row:hover {
+  background: #eef3f2;
+}
+html body .acct .acct-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  inline-size: 2.1rem;
+  block-size: 2.1rem;
+  border-radius: 10px;
+  background: #eaf0ef;
+  color: #004549;
+}
+html body .acct .acct-ico svg {
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+}
+html body .acct .acct-label {
+  flex: 1 1 auto;
+}
+html body .acct .acct-new {
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: #c9f4e0;
+  color: #00513a;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+html body .acct .acct-panel a.acct-row .acct-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 1.4rem;
+  block-size: 1.4rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: #e1e8e7;
+  color: #14201f;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+html body .acct .acct-panel hr {
+  margin: 0;
+  border: 0;
+  border-block-start: 1px solid var(--line);
+}
+html body .acct .acct-out {
+  margin: 0;
+  padding: 0.35rem 0.5rem;
+  border-block-start: 1px solid var(--line);
+}
+html body .acct .acct-out button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding: 0.35rem 0.5rem;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #b3261e;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+html body .acct .acct-out button:hover {
+  background: #fdecea;
+}
+html body .acct .acct-out svg {
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+}
+html[data-theme='dark'] body .acct .acct-panel {
+  background: #2d3434;
+  color: #f0f2f2;
+}
+html[data-theme='dark'] body .acct .acct-panel a.acct-head {
+  background: #323a3a;
+}
+html[data-theme='dark'] body .acct .acct-head-title,
+html[data-theme='dark'] body .acct .acct-panel a.acct-row {
+  color: #f0f2f2;
+}
+html[data-theme='dark'] body .acct .acct-head-sub {
+  color: #7fe3bd;
+}
+html[data-theme='dark'] body .acct .acct-panel a.acct-row:hover {
+  background: #384040;
+}
+html[data-theme='dark'] body .acct .acct-ico {
+  background: #3f4848;
+  color: #7fe3bd;
+}
+html[data-theme='dark'] body .acct .acct-panel a.acct-row .acct-count {
+  background: #475050;
+  color: #f0f2f2;
+}
+html[data-theme='dark'] body .acct .acct-out button {
+  color: #ff8f86;
+}
+html[data-theme='dark'] body .acct .acct-out button:hover {
+  background: #4a2f2d;
+}

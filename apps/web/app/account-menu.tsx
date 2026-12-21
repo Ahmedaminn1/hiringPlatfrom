@@ -8,7 +8,17 @@ import { useT } from '../lib/i18n/client';
 import { logout } from './me/applications/actions';
 
 /** The signed-in candidate's menu in the header: the profile (CV and details) first, then the rest of their account. */
-export function AccountMenu({ offers = 0, interviews = 0, photo = false }: { offers?: number; interviews?: number; photo?: boolean }) {
+export function AccountMenu({
+  offers = 0,
+  interviews = 0,
+  photo = false,
+  completeness = null,
+}: {
+  offers?: number;
+  interviews?: number;
+  photo?: boolean;
+  completeness?: number | null;
+}) {
   const t = useT();
   const total = offers + interviews;
   const ref = useRef<HTMLDetailsElement>(null);
@@ -43,51 +53,82 @@ export function AccountMenu({ offers = 0, interviews = 0, photo = false }: { off
       </summary>
       <div className="acct-panel">
         <Link href="/me/profile" className="acct-head">
-          <span className="acct-head-title">{t('ملفي')}</span>
+          <span className="acct-head-top">
+            <span className="acct-head-title">{t('ملفي الشخصي')}</span>
+            {completeness !== null ? (
+              <span className="acct-pct" aria-label={t('اكتمال الملف {n}%', { n: completeness })}>
+                {completeness}%
+              </span>
+            ) : null}
+          </span>
           <span className="acct-head-sub">{t('السيرة الذاتية والمعلومات')}</span>
         </Link>
-        <Link href="/me/offers" className="acct-row">
-          <Icon name="award" />
-          <span>{t('عروض الشغل')}</span>
-          {offers > 0 ? <span className="acct-count">{offers}</span> : null}
-        </Link>
-        <Link href="/me/interviews" className="acct-row">
-          <Icon name="clock" />
-          <span>{t('المقابلات')}</span>
-          {interviews > 0 ? <span className="acct-count">{interviews}</span> : null}
-        </Link>
-        <Link href="/me/alerts" className="acct-row">
-          <Icon name="chat" />
-          <span>{t('تنبيهات الوظايف')}</span>
-        </Link>
-        <Link href="/me/applications" className="acct-row">
-          <Icon name="briefcase" />
-          <span>{t('طلباتي')}</span>
-        </Link>
-        <Link href="/me/saved" className="acct-row">
-          <Icon name="flag" />
-          <span>{t('المحفوظة')}</span>
-        </Link>
-        <Link href="/me/internships" className="acct-row">
-          <Icon name="cap" />
-          <span>{t('تدريبي')}</span>
-        </Link>
-        <Link href="/me/onboarding" className="acct-row">
-          <Icon name="clipboard" />
-          <span>{t('استلامي')}</span>
-        </Link>
+        <nav aria-label={t('حسابي')} className="acct-list">
+          <Link href="/me/offers" className="acct-row">
+            <span className="acct-ico">
+              <Icon name="award" />
+            </span>
+            <span className="acct-label">{t('عروض الشغل')}</span>
+            {offers > 0 ? <span className="acct-new">{t('{n} جديد', { n: offers })}</span> : null}
+          </Link>
+          <Link href="/me/interviews" className="acct-row">
+            <span className="acct-ico">
+              <Icon name="clock" />
+            </span>
+            <span className="acct-label">{t('المقابلات')}</span>
+            {interviews > 0 ? <span className="acct-count">{interviews}</span> : null}
+          </Link>
+          <Link href="/me/alerts" className="acct-row">
+            <span className="acct-ico">
+              <Icon name="bell" />
+            </span>
+            <span className="acct-label">{t('تنبيهات الوظايف')}</span>
+          </Link>
+          <Link href="/me/applications" className="acct-row">
+            <span className="acct-ico">
+              <Icon name="briefcase" />
+            </span>
+            <span className="acct-label">{t('طلباتي')}</span>
+          </Link>
+          <Link href="/me/saved" className="acct-row">
+            <span className="acct-ico">
+              <Icon name="bookmark" />
+            </span>
+            <span className="acct-label">{t('المحفوظة')}</span>
+          </Link>
+          <Link href="/me/internships" className="acct-row">
+            <span className="acct-ico">
+              <Icon name="cap" />
+            </span>
+            <span className="acct-label">{t('تدريبي')}</span>
+          </Link>
+          <Link href="/me/onboarding" className="acct-row">
+            <span className="acct-ico">
+              <Icon name="clipboard" />
+            </span>
+            <span className="acct-label">{t('استلامي')}</span>
+          </Link>
+        </nav>
         <hr />
-        <Link href="/me/account?reset=1" className="acct-row">
-          <Icon name="shield" />
-          <span>{t('تغيير الباسورد')}</span>
-        </Link>
-        <Link href="/me/privacy" className="acct-row">
-          <Icon name="eye" />
-          <span>{t('بياناتي وخصوصيتي')}</span>
-        </Link>
-        <hr />
-        <form action={logout}>
-          <button type="submit">{t('خروج')}</button>
+        <nav aria-label={t('الحساب والخصوصية')} className="acct-list">
+          <Link href="/me/account?reset=1" className="acct-row">
+            <span className="acct-ico">
+              <Icon name="shield" />
+            </span>
+            <span className="acct-label">{t('تغيير الباسورد')}</span>
+          </Link>
+          <Link href="/me/privacy" className="acct-row">
+            <span className="acct-ico">
+              <Icon name="eye" />
+            </span>
+            <span className="acct-label">{t('بياناتي وخصوصيتي')}</span>
+          </Link>
+        </nav>
+        <form action={logout} className="acct-out">
+          <button type="submit">
+            <Icon name="logout" />
+            <span>{t('خروج')}</span>
+          </button>
         </form>
       </div>
     </details>
