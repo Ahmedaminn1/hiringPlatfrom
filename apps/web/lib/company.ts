@@ -93,6 +93,14 @@ export interface ApplicantRow {
   answered: string;
   has_voice_interview: boolean;
   applied_at: string;
+  /** What shows under the name: the latest job, a few skills, the latest degree, links, and whether there is a photo to show. */
+  card?: {
+    headline: { title: string; company: string } | null;
+    skills: string[];
+    education: { degree: string; school: string; year: string } | null;
+    links: { site: string; url: string }[];
+    has_photo: boolean;
+  };
 }
 export const listJobApplications = (id: string, token: string, opts: { status?: string; cursor?: string } = {}) => {
   const q = new URLSearchParams();

@@ -3,7 +3,7 @@ import { encodeCursor, decodeCursor } from '../../shared/cursor.js';
 import { StaffAccess } from '../../shared/staff-access.js';
 import { fail } from '../../http/errors/index.js';
 import { CompanyApplicationRepository } from './company-application.repository.js';
-import { presentApplicant, presentDetail, presentShortlistEntry } from './company.presenter.js';
+import { presentApplicant, presentCard, presentDetail, presentShortlistEntry, type ApplicantCard } from './company.presenter.js';
 import type { ApplicantsQuery, BulkStageInput, DecisionInput, StageInput } from './schemas.js';
 
 /**
@@ -26,6 +26,33 @@ export class CompanyApplicationService {
     return new CompanyApplicationService(new CompanyApplicationRepository(tx), new StaffAccess(tx));
   }
 
+  /** The card shown under each applicant in a list: one query for the facts and one for the photos, whatever the page size. */
+  private async cards(rows: Array<{ application_id: string; status: string }>): Promise<Map<string, ApplicantCard>> {
+    const ids = rows.map((r) => r.application_id);
+    if (ids.length === 0) return new Map();
+    const [facts, photos] = await Promise.all([this.repo.cardFacts(ids), this.repo.withPhoto(ids)]);
+    return new Map(
+      rows.map((r) => [
+        r.application_id,
+        presentCard(
+          r.status,
+          facts.filter((f) => f.application_id === r.application_id),
+          photos.has(r.application_id),
+        ),
+      ]),
+    );
+  }
+
+  /** The applicant's photo, from the stage where the company sees the full name. */
+  async photo(applicationId: string): Promise<string> {
+    await this.staff.require('company_owner', 'recruiter', 'dept_manager');
+    const row = await this.repo.detail(applicationId);
+    if (!row || !['shortlisted', 'interview_scheduled', 'offer', 'hired'].includes(row.status)) throw fail('not_found');
+    const photo = await this.repo.photoKey(applicationId);
+    if (!photo) throw fail('not_found');
+    return photo.storage_key;
+  }
+
   async list(jobId: string, q: ApplicantsQuery) {
     await this.staff.require('company_owner', 'recruiter', 'dept_manager');
     if (!(await this.repo.jobVisible(jobId))) throw fail('not_found');
@@ -41,8 +68,9 @@ export class CompanyApplicationService {
     });
     const page = rows.slice(0, q.limit);
     const last = page[page.length - 1];
+    const cards = await this.cards(page);
     return {
-      items: page.map(presentApplicant),
+      items: page.map((r) => presentApplicant(r, cards.get(r.application_id))),
       next_cursor: rows.length > q.limit && last ? encodeCursor(last.sort_ts, last.application_id) : null,
     };
   }
@@ -52,10 +80,12 @@ export class CompanyApplicationService {
     if (!(await this.repo.jobVisible(jobId))) throw fail('not_found');
     const rows = await this.repo.shortlist(jobId);
     const checks = await this.repo.checks(rows.map((r) => r.application_id));
+    const cards = await this.cards(rows);
     return rows.map((r) =>
       presentShortlistEntry(
         r,
         checks.filter((c) => c.application_id === r.application_id),
+        cards.get(r.application_id),
       ),
     );
   }
@@ -71,7 +101,8 @@ export class CompanyApplicationService {
       await this.repo.history(id),
       await this.repo.facts(id),
     ];
-    return presentDetail(row, { checks, answers, history, facts });
+    const card = (await this.cards([row])).get(id);
+    return presentDetail(row, { checks, answers, history, facts, card });
   }
 
   async changeStage(id: string, input: StageInput) {

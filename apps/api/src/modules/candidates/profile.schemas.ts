@@ -51,10 +51,72 @@ export type SkillValue = z.infer<typeof SkillValue>;
 export const EducationValue = z.object({ degree: line(120), school: line(120), year: z.string().regex(/^\d{4}$/) }).strict();
 export type EducationValue = z.infer<typeof EducationValue>;
 
-/** addFact: the candidate writes an experience, a skill or a degree themselves. */
+export const LINK_KINDS = ['linkedin', 'github', 'portfolio', 'behance', 'other'] as const;
+/** The host each named kind has to be on, so a "GitHub" link cannot point somewhere else. */
+const LINK_HOSTS: Partial<Record<(typeof LINK_KINDS)[number], string[]>> = {
+  linkedin: ['linkedin.com'],
+  github: ['github.com'],
+  behance: ['behance.net'],
+};
+
+/** A link the candidate shows on the profile and the CV. Kept as an "other" fact: {kind: 'link', site, url}. https only. */
+export const LinkValue = z
+  .object({
+    kind: z.literal('link'),
+    site: z.enum(LINK_KINDS),
+    url: z.string().trim().max(300),
+  })
+  .strict()
+  .superRefine((v, ctx) => {
+    let u: URL;
+    try {
+      u = new URL(v.url);
+    } catch {
+      ctx.addIssue({ code: 'custom', message: 'not a link', path: ['url'] });
+      return;
+    }
+    const host = u.hostname.toLowerCase().replace(/^www\./, '');
+    const allowed = LINK_HOSTS[v.site];
+    const bad =
+      u.protocol !== 'https:' ||
+      u.username !== '' ||
+      u.password !== '' ||
+      !host.includes('.') ||
+      (allowed !== undefined && !allowed.some((h) => host === h || host.endsWith(`.${h}`)));
+    if (bad) ctx.addIssue({ code: 'custom', message: 'link not allowed', path: ['url'] });
+  })
+  .transform((v) => ({ ...v, url: new URL(v.url).toString() }));
+export type LinkValue = z.infer<typeof LinkValue>;
+
+/** A project the candidate built: a name, what it is, and an optional https link (a repo or a live site). Kept as an "other" fact: {kind: 'project', ...}. */
+export const ProjectValue = z
+  .object({
+    kind: z.literal('project'),
+    name: line(120),
+    description: z.string().trim().max(1000).optional(),
+    url: z.string().trim().max(300).optional(),
+  })
+  .strict()
+  .superRefine((v, ctx) => {
+    if (!v.url) return;
+    try {
+      const u = new URL(v.url);
+      if (u.protocol !== 'https:' || u.username !== '' || u.password !== '' || !u.hostname.includes('.')) throw new Error('bad');
+    } catch {
+      ctx.addIssue({ code: 'custom', message: 'link not allowed', path: ['url'] });
+    }
+  })
+  .transform((v) => ({ ...v, url: v.url ? new URL(v.url).toString() : undefined }));
+export type ProjectValue = z.infer<typeof ProjectValue>;
+
+/** What an "other" fact can hold: a link or a project. */
+export const OtherValue = z.union([LinkValue, ProjectValue]);
+
+/** addFact: the candidate writes an experience, a skill, a degree or a link themselves. */
 export const FactCreate = z.discriminatedUnion('fact_type', [
   z.object({ fact_type: z.literal('experience'), value: ExperienceValue }).strict(),
   z.object({ fact_type: z.literal('skill'), value: SkillValue }).strict(),
   z.object({ fact_type: z.literal('education'), value: EducationValue }).strict(),
+  z.object({ fact_type: z.literal('other'), value: OtherValue }).strict(),
 ]);
 export type FactCreate = z.infer<typeof FactCreate>;

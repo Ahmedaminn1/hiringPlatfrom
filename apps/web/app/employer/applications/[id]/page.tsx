@@ -1,3 +1,4 @@
+import { ApplicantAvatar } from '../../applicant-card';
 import { msg } from '../../../../lib/i18n/lang';
 import Link from 'next/link';
 import { MIcon } from '../../../material-icons';
@@ -69,12 +70,7 @@ export default async function EmployerApplication({
       </p>
       <section className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
         <div className="flex items-center gap-gutter-md">
-          <span
-            className="w-14 h-14 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-headline-md shrink-0"
-            aria-hidden="true"
-          >
-            {a.candidate_display_name.trim().charAt(0)}
-          </span>
+          <ApplicantAvatar a={a} size={56} />
           <div className="flex flex-col gap-1">
             <div className="flex flex-wrap items-center gap-gutter-sm">
               <h1 className="font-headline text-headline-md text-light-on-surface">{a.candidate_display_name}</h1>

@@ -41,10 +41,8 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
   const sp = await searchParams;
   const token = await requireAccessToken(HERE);
   const profile = await load(token);
-  // Skills, education and experience have their own sections; anything still waiting for a confirmation stays here.
-  const about = (profile?.facts ?? []).filter(
-    (f) => f.status === 'extracted' || !['experience', 'skill', 'education'].includes(f.fact_type),
-  );
+  // Only what was read from the CV and still waits for the candidate to say it is right; the section is not shown otherwise.
+  const pending = (profile?.facts ?? []).filter((f) => f.status === 'extracted');
   const cv = await getMyCv(token).catch(() => null);
   const photo = await getMyPhoto(token).catch(() => null);
   const hasPhoto = photo?.ok ? photo.data.has_photo : false;
@@ -185,24 +183,20 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
             ) : null}
             {profile.needs_refresh ? <p className="notice">{t('بياناتك بقالها أكتر من 6 شهور. راجعها واحفظها.')}</p> : null}
             <ProfileSections facts={profile.facts} />
-            <section className={card} id="about-you">
-              <h2 className="font-headline text-headline-md text-light-on-surface">{t('معلومات عنك')}</h2>
-              {about.length === 0 ? (
-                <p className="text-light-on-surface-variant">{t('لسه مفيش معلومات متسجلة.')}</p>
-              ) : (
+            {pending.length > 0 ? (
+              <section className={card} id="pending-facts">
+                <h2 className="font-headline text-headline-md text-light-on-surface">{t('مستنية تأكيدك')}</h2>
                 <ul className="flex flex-col divide-y divide-light-outline-variant">
-                  {about.map((f) => (
+                  {pending.map((f) => (
                     <li key={f.id} className="py-3 flex flex-col gap-1">
                       <h3 className="font-title text-title-md text-light-on-surface">{t(FACT_TYPES[f.fact_type] ?? f.fact_type)}</h3>
                       <p className="text-body-md text-light-on-surface">{text(f)}</p>
                       <p className="text-label-sm text-light-on-surface-variant">{t(FACT_STATUS[f.status] ?? f.status)}</p>
                       <form action={factAction} className="flex gap-2 mt-1">
                         <input type="hidden" name="id" value={f.id} />
-                        {f.status === 'extracted' ? (
-                          <button className="button" type="submit" name="action" value="confirm">
-                            {t('صح')}
-                          </button>
-                        ) : null}
+                        <button className="button" type="submit" name="action" value="confirm">
+                          {t('صح')}
+                        </button>
                         <button className="button secondary" type="submit" name="action" value="delete">
                           {t('امسحها')}
                         </button>
@@ -210,8 +204,8 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
                     </li>
                   ))}
                 </ul>
-              )}
-            </section>
+              </section>
+            ) : null}
           </div>
           <div className="flex flex-col gap-gutter-lg">
             <section className={card}>
@@ -239,10 +233,16 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
             </section>
             <section className={card}>
               <h2 className="font-title text-title-md text-light-on-surface">{t('الـ CV بتاعك')}</h2>
-              <p className="text-body-md text-light-on-surface-variant">{t('اعمل CV جاهز من بيانات ملفك ونزّله PDF.')}</p>
+              <p className="text-body-md text-light-on-surface-variant">{t('اعمل CV جاهز ونزّله PDF. اختار تبدأ منين:')}</p>
               <Link className="button" href="/me/cv">
-                {t('اعمل CV من بياناتك')}
+                {t('من بيانات ملفي وصورتي')}
               </Link>
+              <button className="button secondary" type="button" disabled aria-disabled="true">
+                {t('من لينكدإن')}
+                <span className="ms-2 px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                  {t('قريبًا')}
+                </span>
+              </button>
             </section>
           </div>
         </div>

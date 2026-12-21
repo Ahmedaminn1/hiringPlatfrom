@@ -5,6 +5,7 @@ import type {
   AnswerColumns,
   HistoryColumns,
   FactColumns,
+  CardFactColumns,
 } from './company-application.repository.js';
 
 const CONTACT_OPEN = ['shortlisted', 'interview_scheduled', 'offer', 'hired'];
@@ -32,8 +33,43 @@ export function presentScores(r: ApplicantRowColumns) {
   };
 }
 
+export interface ApplicantCard {
+  headline: { title: string; company: string } | null;
+  skills: string[];
+  education: { degree: string; school: string; year: string } | null;
+  links: Array<{ site: string; url: string }>;
+  has_photo: boolean;
+}
+
+const str = (v: unknown): string => (typeof v === 'string' ? v : '');
+
+/**
+ * What the applicants list shows under a name: the latest job, a few skills, the latest degree and the links. The photo only from the
+ * stage where the full name shows (the same rule), so a masked name is never next to a face. Facts arrive newest first.
+ */
+export function presentCard(status: string, facts: CardFactColumns[], hasPhoto: boolean): ApplicantCard {
+  const exp = facts.filter((f) => f.fact_type === 'experience').sort((a, b) => str(b.value.from).localeCompare(str(a.value.from)))[0];
+  const edu = facts.filter((f) => f.fact_type === 'education').sort((a, b) => str(b.value.year).localeCompare(str(a.value.year)))[0];
+  return {
+    headline: exp ? { title: str(exp.value.title), company: str(exp.value.company) } : null,
+    skills: facts
+      .filter((f) => f.fact_type === 'skill')
+      .map((f) => str(f.value.name))
+      .filter(Boolean)
+      .slice(0, 4),
+    education: edu ? { degree: str(edu.value.degree), school: str(edu.value.school), year: str(edu.value.year) } : null,
+    links: facts
+      .filter((f) => f.fact_type === 'other' && str(f.value.url).startsWith('https://'))
+      .map((f) => ({ site: str(f.value.site), url: str(f.value.url) }))
+      .slice(0, 4),
+    has_photo: hasPhoto && CONTACT_OPEN.includes(status),
+  };
+}
+
+const NO_CARD: ApplicantCard = { headline: null, skills: [], education: null, links: [], has_photo: false };
+
 /** ApplicantRow. Scores come from rule-based matching (migration 024); "pending" until it has run for the application. */
-export function presentApplicant(r: ApplicantRowColumns) {
+export function presentApplicant(r: ApplicantRowColumns, card: ApplicantCard = NO_CARD) {
   return {
     application_id: r.application_id,
     candidate_display_name: displayName(r.full_name, r.status),
@@ -45,6 +81,7 @@ export function presentApplicant(r: ApplicantRowColumns) {
     answered: `${r.required_answered}/${r.required_total}`,
     has_voice_interview: r.has_voice_interview,
     applied_at: r.submitted_at,
+    card,
   };
 }
 
@@ -86,16 +123,16 @@ export function presentChecks(rows: CheckColumns[]) {
   });
 }
 
-export function presentShortlistEntry(r: ApplicantRowColumns, checks: CheckColumns[]) {
-  return { ...presentApplicant(r), checks: presentChecks(checks), highlights: [], plus: null, minus: null };
+export function presentShortlistEntry(r: ApplicantRowColumns, checks: CheckColumns[], card?: ApplicantCard) {
+  return { ...presentApplicant(r, card), checks: presentChecks(checks), highlights: [], plus: null, minus: null };
 }
 
 export function presentDetail(
   r: DetailColumns,
-  x: { checks: CheckColumns[]; answers: AnswerColumns[]; history: HistoryColumns[]; facts: FactColumns[] },
+  x: { checks: CheckColumns[]; answers: AnswerColumns[]; history: HistoryColumns[]; facts: FactColumns[]; card?: ApplicantCard },
 ) {
   return {
-    ...presentShortlistEntry(r, x.checks),
+    ...presentShortlistEntry(r, x.checks, x.card),
     facts: x.facts,
     answers: x.answers,
     history: x.history,

@@ -71,6 +71,12 @@ export interface FactColumns {
   fact_date: string | null;
 }
 
+export interface CardFactColumns {
+  application_id: string;
+  fact_type: string;
+  value: Record<string, unknown>;
+}
+
 export interface BulkResult {
   operation_id: string;
   to_status: string;
@@ -223,6 +229,40 @@ export class CompanyApplicationRepository extends BaseRepository {
          FROM app.profile_facts f JOIN app.applications a ON a.candidate_id = f.candidate_id
         WHERE a.id = $1 ORDER BY f.fact_type, f.fact_date DESC NULLS LAST, f.id`,
       [id],
+    );
+  }
+
+  /** The facts a card in the applicants list shows: experience, skills, degrees and links the candidate confirmed or wrote. Newest first. */
+  cardFacts(applicationIds: string[]): Promise<CardFactColumns[]> {
+    return this.many<CardFactColumns>(
+      `SELECT a.id AS application_id, f.fact_type::text AS fact_type, f.value
+         FROM app.profile_facts f JOIN app.applications a ON a.candidate_id = f.candidate_id
+        WHERE a.id = ANY($1::uuid[])
+          AND f.status IN ('candidate_confirmed', 'candidate_corrected', 'verified')
+          AND (f.fact_type IN ('experience', 'skill', 'education') OR (f.fact_type = 'other' AND f.value->>'kind' = 'link'))
+        ORDER BY a.id, f.fact_date DESC NULLS LAST, f.id`,
+      [applicationIds],
+    );
+  }
+
+  /** The applications whose candidate has a profile photo (row-level security: only a company the candidate applied to). */
+  async withPhoto(applicationIds: string[]): Promise<Set<string>> {
+    const rows = await this.many<{ application_id: string }>(
+      `SELECT a.id AS application_id FROM app.applications a
+        WHERE a.id = ANY($1::uuid[])
+          AND EXISTS (SELECT 1 FROM app.candidate_files f WHERE f.candidate_id = a.candidate_id AND f.kind = 'profile_photo')`,
+      [applicationIds],
+    );
+    return new Set(rows.map((x) => x.application_id));
+  }
+
+  photoKey(applicationId: string): Promise<{ storage_key: string } | null> {
+    return this.maybeOne<{ storage_key: string }>(
+      `SELECT f.storage_key FROM app.applications a JOIN app.candidate_files f ON f.candidate_id = a.candidate_id AND f.kind = 'profile_photo'
+        WHERE a.id = $1 AND a.status <> 'draft'
+          AND NOT EXISTS (SELECT 1 FROM app.candidates c WHERE c.id = a.candidate_id AND c.anonymized_at IS NOT NULL)
+        ORDER BY f.created_at DESC LIMIT 1`,
+      [applicationId],
     );
   }
 

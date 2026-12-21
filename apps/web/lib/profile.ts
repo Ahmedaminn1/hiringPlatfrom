@@ -59,3 +59,18 @@ export const addSkill = (value: SkillInput, token: string) =>
   call<unknown>('/v1/me/facts', { method: 'POST', token, body: { fact_type: 'skill', value } });
 export const addEducation = (value: EducationInput, token: string) =>
   call<unknown>('/v1/me/facts', { method: 'POST', token, body: { fact_type: 'education', value } });
+
+export interface ProjectInput {
+  name: string;
+  description?: string;
+  url?: string;
+}
+export const addProject = (value: ProjectInput, token: string) =>
+  call<unknown>('/v1/me/facts', { method: 'POST', token, body: { fact_type: 'other', value: { kind: 'project', ...value } } });
+
+export interface LinkInput {
+  site: string;
+  url: string;
+}
+export const addLink = (value: LinkInput, token: string) =>
+  call<unknown>('/v1/me/facts', { method: 'POST', token, body: { fact_type: 'other', value: { kind: 'link', ...value } } });

@@ -66,3 +66,22 @@ test('skills and degrees are added on the edit page and read on the profile', as
   await expect(page.getByRole('heading', { name: 'بكالوريوس تجارة' })).toBeVisible();
   await expect(page.getByText('جامعة القاهرة')).toBeVisible();
 });
+
+test('a project is added with points and a link, shown on the profile and the CV, and deleted', async ({ page }) => {
+  await signIn(page, `01095${digits(6)}`, '/me/profile/edit?tab=projects');
+  await page.getByLabel('اسم المشروع').fill('متجر إلكتروني');
+  await page.getByLabel('لينك المشروع (اختياري)').fill('github.com/me/shop');
+  await page.getByLabel('وصف المشروع (اختياري)').fill('واجهة بـ Next.js\nدفع أونلاين');
+  await page.getByRole('button', { name: 'ضيف المشروع' }).click();
+  await expect(page.getByText('حفظنا المشروع.')).toBeVisible();
+  await expect(page.locator('#projects li li')).toHaveCount(2);
+
+  await page.goto('/me/profile');
+  await expect(page.locator('#projects').getByRole('heading', { name: 'متجر إلكتروني' })).toBeVisible();
+  await page.goto('/me/cv');
+  await expect(page.getByText('github.com/me/shop')).toBeVisible();
+
+  await page.goto('/me/profile/edit?tab=projects');
+  await page.getByRole('button', { name: 'امسحه' }).click();
+  await expect(page.getByText('لسه مضفتش مشاريع.')).toBeVisible();
+});

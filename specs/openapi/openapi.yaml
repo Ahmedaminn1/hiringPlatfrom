@@ -496,7 +496,7 @@ paths:
     post:
       tags: [candidate]
       operationId: addMyFact
-      summary: المرشح يضيف خبرة أو مهارة أو مؤهل بنفسه
+      summary: المرشح يضيف خبرة أو مهارة أو مؤهل أو لينك بنفسه
       x-roles: [candidate]
       requestBody:
         required: true
@@ -506,10 +506,10 @@ paths:
               type: object
               required: [fact_type, value]
               properties:
-                fact_type: { type: string, enum: [experience, skill, education] }
+                fact_type: { type: string, enum: [experience, skill, education, other] }
                 value:
                   type: object
-                  description: الخبرة title وcompany وfrom وto وdescription. المهارة name. المؤهل degree وschool وyear.
+                  description: الخبرة title وcompany وfrom وto وdescription. المهارة name. المؤهل degree وschool وyear. اللينك (other) kind=link وsite (linkedin وgithub وportfolio وbehance وother) وurl (https). المشروع (other) kind=project وname وdescription (اختياري) وurl (https، اختياري).
                   properties:
                     title: { type: string }
                     company: { type: string }
@@ -520,6 +520,9 @@ paths:
                     degree: { type: string }
                     school: { type: string }
                     year: { type: string, description: YYYY }
+                    kind: { type: string, enum: [link, project] }
+                    site: { type: string, enum: [linkedin, github, portfolio, behance, other] }
+                    url: { type: string, description: https فقط }
       responses:
         '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/ProfileFact' } } } }
   /me/facts/{id}:
@@ -1205,6 +1208,16 @@ paths:
       parameters: [ $ref: '#/components/parameters/Id' ]
       responses:
         '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/ApplicationDetail' } } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /company/applications/{id}/photo:
+    get:
+      tags: [employer]
+      operationId: getApplicantPhoto
+      summary: صورة المتقدم، من مرحلة القايمة المختصرة (نفس قاعدة الاسم الكامل)
+      x-roles: [company_owner, recruiter, dept_manager]
+      parameters: [ $ref: '#/components/parameters/Id' ]
+      responses:
+        '200': { description: الصورة }
         '404': { $ref: '#/components/responses/NotFound' }
   /company/applications/{id}/stage:
     post:
@@ -2512,6 +2525,15 @@ components:
         answered: { type: string, example: '1/2', description: 'الأسئلة الإجبارية اللي اتجاوبت / عددها' }
         has_voice_interview: { type: boolean }
         applied_at: { type: string, format: date-time }
+        card:
+          type: object
+          description: اللي بيظهر تحت الاسم في قايمة المتقدمين. الصورة بتتحسب من مرحلة القايمة المختصرة (نفس قاعدة الاسم الكامل).
+          properties:
+            headline: { type: [object, 'null'], properties: { title: { type: string }, company: { type: string } } }
+            skills: { type: array, items: { type: string }, description: أول 4 مهارات }
+            education: { type: [object, 'null'], properties: { degree: { type: string }, school: { type: string }, year: { type: string } } }
+            links: { type: array, items: { type: object, properties: { site: { type: string }, url: { type: string } } } }
+            has_photo: { type: boolean }
 
     ShortlistEntry:
       allOf:
