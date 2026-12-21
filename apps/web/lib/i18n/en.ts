@@ -2214,4 +2214,10 @@ export const EN: Record<string, string> = {
   'مقدرناش نحمّل البروفايل دلوقتي. جرّب تاني.': 'We could not load the profile now. Try again.',
   البروفايل: 'Profile',
   'غير موثّقة': 'Not verified',
+  'تاريخ التقديم': 'Applied on',
+  'الوظايف اللي قدّم عليها': 'Jobs applied to',
+  'في القايمة المختصرة أو أبعد': 'Shortlisted or further',
+  'وظيفة قدّم عليها': 'Jobs applied to',
+  'قدّم على': 'Applied to',
+  'آخر تقديم': 'Last applied',
 };

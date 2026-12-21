@@ -5,6 +5,7 @@ import { loadForAdmin } from '../../../../lib/admin-page';
 import { dateLabel, jobStatusLabel, numberLabel, SUBSCRIPTION_LABELS, SUSPEND_REASONS, VERIFICATION_LABELS } from '../../../../lib/labels';
 import { getLangAndT } from '../../../../lib/i18n/server';
 import { Outcome } from '../../outcome';
+import { Chip, Figure, Figures, HEAD, ROW, jobTone, verificationTone } from '../../browse/ui';
 import { suspendAction, unsuspendAction } from './actions';
 
 export const dynamic = 'force-dynamic';
@@ -13,6 +14,7 @@ export async function generateMetadata() {
   return { title: t('شركة — وظفني'), robots: { index: false, follow: false } };
 }
 
+const COLS = 'adm-c-jobs';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export default async function AdminCompany({
@@ -35,9 +37,9 @@ export default async function AdminCompany({
   const suspended = company?.status === 'suspended';
 
   return (
-    <main className="stitch flex flex-col gap-gutter-lg py-8">
+    <main className="stitch adm-page">
       <p>
-        <Link href="/admin/browse/companies" className="font-label text-label-lg text-light-primary hover:underline">
+        <Link href="/admin/browse/companies" className="font-label text-label-lg adm-link">
           {t('كل الشركات')}
         </Link>
       </p>
@@ -47,27 +49,80 @@ export default async function AdminCompany({
         </p>
       ) : (
         <>
-          <header className="flex flex-col gap-1 border-b border-light-outline-variant pb-gutter-md">
-            <h1 className="font-headline text-headline-lg text-light-on-surface">{company.name}</h1>
-            {company.owner_email ? (
-              <p className="font-body text-body-md text-light-on-surface-variant">
-                {company.owner_name} — <span dir="ltr">{company.owner_email}</span>
-              </p>
-            ) : null}
-            <p className="font-body text-body-md text-light-on-surface-variant">
-              {t(VERIFICATION_LABELS[company.verification] ?? company.verification)}
-              {' · '}
-              {company.subscription_status
-                ? `${t('الاشتراك')}: ${t(SUBSCRIPTION_LABELS[company.subscription_status] ?? company.subscription_status)}${
-                    company.current_period_end ? ` ${t('لحد {date}', { date: dateLabel(company.current_period_end, loc) ?? '' })}` : ''
-                  }`
-                : t('مفيش اشتراك')}
-            </p>
+          <header className="adm-stack" style={{ gap: '1rem' }}>
+            <div className="adm-stack">
+              <h1 className="font-headline text-headline-lg text-light-on-surface">{company.name}</h1>
+              <div className="adm-chips">
+                <Chip tone={verificationTone(company.verification)}>
+                  {t(VERIFICATION_LABELS[company.verification] ?? company.verification)}
+                </Chip>
+                {suspended ? <Chip tone="bad">{t('موقوفة')}</Chip> : null}
+                <span className="font-body text-body-md text-light-on-surface-variant">
+                  {company.subscription_status
+                    ? `${t(SUBSCRIPTION_LABELS[company.subscription_status] ?? company.subscription_status)}${
+                        company.current_period_end ? ` ${t('لحد {date}', { date: dateLabel(company.current_period_end, loc) ?? '' })}` : ''
+                      }`
+                    : t('مفيش اشتراك')}
+                </span>
+              </div>
+              {company.owner_email ? (
+                <p className="font-body text-body-md text-light-on-surface-variant">
+                  {company.owner_name} <span dir="ltr">{company.owner_email}</span>
+                </p>
+              ) : null}
+            </div>
+            <Figures
+              items={[
+                { label: t('الوظايف'), value: numberLabel(company.jobs_count ?? 0, loc) },
+                { label: t('المتقدمين'), value: numberLabel(company.applicants_count ?? 0, loc) },
+              ]}
+            />
           </header>
 
           <Outcome sp={sp} done={t('اتسجّل.')} />
 
-          <section aria-labelledby="stop-h" className="flex flex-col gap-gutter-sm">
+          <section aria-labelledby="jobs-h" className="adm-section">
+            <h2 id="jobs-h" className="font-title text-title-lg text-light-on-surface">
+              {t('الوظايف')}
+            </h2>
+            {!jobs ? (
+              <p className="error" role="alert">
+                {t('مقدرناش نحمّل الوظايف دلوقتي. جرّب تاني.')}
+              </p>
+            ) : jobs.length === 0 ? (
+              <p className="font-body text-body-md text-light-on-surface-variant">{t('الشركة لسه منزلتش وظايف.')}</p>
+            ) : (
+              <div>
+                <div className={`${HEAD} ${COLS}`} aria-hidden="true">
+                  <span>{t('الوظيفة')}</span>
+                  <span>{t('الحالة')}</span>
+                  <span>{t('المتقدمين')}</span>
+                  <span>{t('القايمة المختصرة')}</span>
+                </div>
+                <ul>
+                  {jobs.map((j) => (
+                    <li key={j.id} className={`${ROW} ${COLS}`}>
+                      <div className="adm-stack">
+                        <Link href={`/admin/companies/${company.id}/jobs/${j.id}`} className="font-title text-title-md adm-link">
+                          {j.title}
+                        </Link>
+                        <span className="font-body text-body-sm text-light-on-surface-variant">
+                          {j.city}
+                          {j.published_at ? ` — ${t('اتنشرت {date}', { date: dateLabel(j.published_at, loc) ?? '' })}` : ''}
+                        </span>
+                      </div>
+                      <span>
+                        <Chip tone={jobTone(j.status)}>{t(jobStatusLabel(j.status))}</Chip>
+                      </span>
+                      <Figure label={t('المتقدمين')} value={numberLabel(j.applicants ?? 0, loc)} />
+                      <Figure label={t('القايمة المختصرة')} value={numberLabel(j.shortlisted ?? 0, loc)} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </section>
+          <section aria-labelledby="stop-h" className="adm-stop">
             <h2 id="stop-h" className="font-title text-title-lg text-light-on-surface">
               {suspended ? t('الشركة موقوفة') : t('وقف الشركة')}
             </h2>
@@ -112,42 +167,6 @@ export default async function AdminCompany({
                   </button>
                 </form>
               </details>
-            )}
-          </section>
-
-          <section aria-labelledby="jobs-h" className="flex flex-col gap-gutter-sm">
-            <h2 id="jobs-h" className="font-title text-title-lg text-light-on-surface">
-              {t('الوظايف')}
-            </h2>
-            {!jobs ? (
-              <p className="error" role="alert">
-                {t('مقدرناش نحمّل الوظايف دلوقتي. جرّب تاني.')}
-              </p>
-            ) : jobs.length === 0 ? (
-              <p className="font-body text-body-md text-light-on-surface-variant">{t('الشركة لسه منزلتش وظايف.')}</p>
-            ) : (
-              <ul className="divide-y divide-light-outline-variant border-y border-light-outline-variant">
-                {jobs.map((j) => (
-                  <li key={j.id} className="flex flex-wrap items-baseline justify-between gap-gutter-sm py-gutter-sm">
-                    <div className="flex flex-col">
-                      <Link
-                        href={`/admin/companies/${company.id}/jobs/${j.id}`}
-                        className="font-label text-label-lg text-light-primary hover:underline"
-                      >
-                        {j.title}
-                      </Link>
-                      <span className="font-body text-body-sm text-light-on-surface-variant">
-                        {j.city} · {t(jobStatusLabel(j.status))}
-                        {j.published_at ? ` · ${t('اتنشرت {date}', { date: dateLabel(j.published_at, loc) ?? '' })}` : ''}
-                      </span>
-                    </div>
-                    <span className="font-body text-body-md text-light-on-surface-variant tabular-nums">
-                      {t('{n} متقدم', { n: numberLabel(j.applicants, loc) })}
-                      {j.shortlisted > 0 ? ` · ${t('{n} في القايمة المختصرة', { n: numberLabel(j.shortlisted, loc) })}` : ''}
-                    </span>
-                  </li>
-                ))}
-              </ul>
             )}
           </section>
         </>
