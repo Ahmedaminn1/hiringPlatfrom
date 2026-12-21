@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useActionState, useState } from 'react';
 import { loginWithPassword, type PasswordLoginState } from './actions';
-import { MIcon } from '../material-icons';
+import { Icon } from '../icons';
 import { useT } from '../../lib/i18n/client';
 
 /** The everyday sign-in: email or phone, and the password of the account made the first time. */
@@ -63,7 +63,7 @@ export function PasswordForm({ next }: { next: string }) {
             onClick={() => setShown((v) => !v)}
             className="absolute right-0 top-1/2 -translate-y-1/2 w-11 h-11 inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-primary"
           >
-            <MIcon name="visibility" size={16} />
+            <Icon name={shown ? 'eyeoff' : 'eye'} />
           </button>
         </div>
       </div>

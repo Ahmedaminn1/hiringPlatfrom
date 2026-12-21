@@ -129,9 +129,9 @@ export default async function CompanyPublicPage({ params }: { params: Promise<{ 
               {facts.length > 0 ? (
                 <dl className="cp-facts">
                   {facts.map(([k, v]) => (
-                    <div key={k}>
+                    <div key={k} dir={/[\u0600-\u06FF]/.test(v) ? 'rtl' : 'ltr'}>
                       <dt>{k}</dt>
-                      <dd dir="auto">{v}</dd>
+                      <dd>{v}</dd>
                     </div>
                   ))}
                 </dl>

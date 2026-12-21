@@ -4424,9 +4424,14 @@ html body .stitch .rt li {
 }
 .stitch .cp-facts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-  gap: 0.75rem 1.5rem;
-  margin: 0;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0 2rem;
+  margin: 0 0 1.25rem;
+}
+.stitch .cp-facts > div {
+  padding-block: 0.7rem;
+  border-block-start: 1px solid var(--line);
+  text-align: start;
 }
 .stitch .cp-facts dt {
   font-size: 0.85rem;

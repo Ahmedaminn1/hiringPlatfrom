@@ -54,16 +54,19 @@ export function JobDetails({ job, loc }: { job: JobDetail; loc: Loc }) {
             {shift ? <li>{shift}</li> : null}
           </ul>
         </dd>
-        <dd className="jd-days-cell">
-          <ul className="jd-days">
-            {days.map((d, i) => (
-              <li key={d} className={works.has(i) ? 'on' : 'off'}>
-                {d}
-                {works.has(i) ? null : <span className="sr-only"> ({t('إجازة')})</span>}
-              </li>
-            ))}
-          </ul>
-        </dd>
+        {works.size > 0 ? (
+          <dd className="jd-days-cell">
+            <ul className="jd-days">
+              {days.map((d, i) =>
+                works.has(i) ? (
+                  <li key={d} className="on">
+                    {d}
+                  </li>
+                ) : null,
+              )}
+            </ul>
+          </dd>
+        ) : null}
       </div>
       {job.typical_response_days != null ? (
         <div className="jd-box">
