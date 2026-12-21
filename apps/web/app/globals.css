@@ -4170,3 +4170,12 @@ html body .stitch .rt li {
   font-size: 0.8rem;
   color: var(--muted);
 }
+.stitch .jd-salary {
+  flex: none;
+}
+.stitch .jd-salary .jd-v {
+  white-space: nowrap;
+}
+.stitch .jd-salary .jd-k {
+  white-space: nowrap;
+}
