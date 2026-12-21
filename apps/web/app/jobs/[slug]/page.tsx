@@ -148,7 +148,7 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
                   </span>
                   <h2 id="desc">{t('عن الوظيفة')}</h2>
                 </div>
-                <p className="font-body text-body-lg text-light-on-surface-variant max-w-prose whitespace-pre-line">{job.description}</p>
+                <p dir="auto" className="font-body text-body-lg text-light-on-surface-variant max-w-prose whitespace-pre-line">{job.description}</p>
               </section>
             ) : null}
             <CompanyContact contact={job.company_contact} t={t} />
