@@ -1,6 +1,7 @@
 import type { Fact } from '../../../lib/profile';
 import { getLangAndT } from '../../../lib/i18n/server';
 import { factAction, saveExperienceAction } from './actions';
+import { DescLines } from './desc-lines';
 import { MIcon } from '../../material-icons';
 import {
   BTN_SM,
@@ -171,9 +172,7 @@ export async function ExperienceSection({ facts, result }: { facts: Fact[]; resu
                     {monthLabel(e.from, lang)} — {e.to ? monthLabel(e.to, lang) : t('لحد دلوقتي')}
                   </span>
                 </div>
-                {e.description ? (
-                  <p className={`${SUB} text-pretty whitespace-pre-line [unicode-bidi:plaintext]`}>{e.description}</p>
-                ) : null}
+                {e.description ? <DescLines text={e.description} className={`${SUB} text-pretty`} /> : null}
                 <div className={`${FOOT} items-start`}>
                   <details className="contents">
                     <summary className={`${BTN_SMALL_OUT} list-none`}>{t('تعديل')}</summary>

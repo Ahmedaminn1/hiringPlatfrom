@@ -1,3 +1,4 @@
+import { DescLines } from '../../../me/profile/desc-lines';
 import { getLangAndT } from '../../../../lib/i18n/server';
 import { FACT_TYPES } from '../../../../lib/labels';
 import { LINK_SITES, linksOf } from '../../../../lib/profile-links';
@@ -37,9 +38,7 @@ export async function ProfileFacts({ facts }: { facts: FactRow[] }) {
                   </p>
                   {str(v.from) ? <p className="font-label text-label-sm text-light-on-surface-variant tabular-nums">{period}</p> : null}
                   {str(v.description) ? (
-                    <p className="font-body text-body-md text-light-on-surface-variant whitespace-pre-line [unicode-bidi:plaintext]">
-                      {str(v.description)}
-                    </p>
+                    <DescLines text={str(v.description)} className="font-body text-body-md text-light-on-surface-variant" />
                   ) : null}
                 </li>
               );

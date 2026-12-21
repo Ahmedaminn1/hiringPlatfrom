@@ -1,3 +1,4 @@
+import { DescLines } from '../profile/desc-lines';
 import Link from 'next/link';
 import { ApiError } from '../../../lib/api';
 import { JOB_SEARCH } from '../../../lib/labels';
@@ -176,11 +177,7 @@ export default async function MyCv({ searchParams }: { searchParams: Promise<Rec
                     <p className="cv-dates">
                       {monthLabel(e.from, lang)} — {e.to ? monthLabel(e.to, lang) : t('لحد دلوقتي')}
                     </p>
-                    {e.description ? (
-                      <p className="cv-text" dir="auto" style={{ whiteSpace: 'pre-line', unicodeBidi: 'plaintext' }}>
-                        {e.description}
-                      </p>
-                    ) : null}
+                    {e.description ? <DescLines text={e.description} className="cv-text" /> : null}
                   </li>
                 ))}
               </ol>

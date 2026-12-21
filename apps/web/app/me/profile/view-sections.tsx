@@ -3,6 +3,7 @@ import type { Fact } from '../../../lib/profile';
 import { getLangAndT } from '../../../lib/i18n/server';
 import { monthLabel, read } from './experience-section';
 import { LINK_SITES, linksOf } from '../../../lib/profile-links';
+import { DescLines } from './desc-lines';
 import { degreesOf, levelOf, skillsOf } from './skills-education';
 
 const EDIT = '/me/profile/edit';
@@ -59,7 +60,7 @@ export async function ProfileSections({ facts }: { facts: Fact[] }) {
                 <p className="hint">
                   {monthLabel(e.from, lang)} — {e.to ? monthLabel(e.to, lang) : t('لحد دلوقتي')}
                 </p>
-                {e.description ? <p className="whitespace-pre-line [unicode-bidi:plaintext]">{e.description}</p> : null}
+                {e.description ? <DescLines text={e.description} /> : null}
               </li>
             ))}
           </ol>
