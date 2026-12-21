@@ -135,6 +135,8 @@ export interface AdminCompany {
   plan_code: string | null;
   subscription_status: string | null;
   current_period_end: string | null;
+  jobs_count: number;
+  applicants_count: number;
 }
 export interface Plan {
   code: string;
@@ -169,3 +171,61 @@ export interface CompanyDocument {
   created_at: string;
 }
 export const listCompanyDocuments = (id: string, token: string) => call<CompanyDocument[]>(companyPath(id, 'documents'), { token });
+
+export interface CompanyJob {
+  id: string;
+  slug: string;
+  title: string;
+  city: string;
+  status: string;
+  published_at: string | null;
+  created_at: string;
+  applicants: number;
+  shortlisted: number;
+}
+export interface JobApplicant {
+  id: string;
+  candidate_name: string;
+  candidate_city: string | null;
+  status: string;
+  submitted_at: string;
+}
+export interface JobApplicants {
+  job: { id: string; company_id: string; title: string; status: string };
+  applicants: JobApplicant[];
+}
+export const getCompanyJobs = (id: string, token: string) => call<CompanyJob[]>(companyPath(id, 'jobs'), { token });
+export const getJobApplicants = (jobId: string, token: string) =>
+  call<JobApplicants>(`/v1/admin/jobs/${encodeURIComponent(jobId)}/applicants`, { token });
+/** Stops a company: its jobs leave the site and it takes no new applicants, interviews or offers. A senior admin does it alone. */
+export const setCompanySuspended = (id: string, suspended: boolean, body: { reason_code: string; note?: string }, token: string) =>
+  call<unknown>('/v1/admin/actions', {
+    method: 'POST',
+    token,
+    body: { action: suspended ? 'suspend_company' : 'unsuspend_company', target_type: 'company', target_id: id, ...body },
+  });
+
+export interface Applicant {
+  id: string;
+  full_name: string;
+  city: string | null;
+  applications_count: number;
+  last_applied_at: string;
+}
+export interface ApplicantProfile {
+  candidate: { id: string; full_name: string; city: string | null; job_search_status: string | null };
+  facts: { id: string; fact_type: string; value: Record<string, unknown> }[];
+  applications: {
+    id: string;
+    job_id: string;
+    job_title: string;
+    company_id: string;
+    company_name: string;
+    status: string;
+    submitted_at: string;
+  }[];
+}
+export const getApplicants = (q: string, token: string) =>
+  call<Applicant[]>(`/v1/admin/applicants${q ? `?q=${encodeURIComponent(q)}` : ''}`, { token });
+export const getApplicantProfile = (id: string, token: string) =>
+  call<ApplicantProfile>(`/v1/admin/applicants/${encodeURIComponent(id)}`, { token });

@@ -2049,6 +2049,140 @@ paths:
       responses:
         '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/CompanyCreated' } } } }
         '409': { description: الإيميل مستخدم }
+  /admin/companies/{id}/jobs:
+    get:
+      tags: [admin]
+      operationId: listAdminCompanyJobs
+      x-roles: [admin, senior_admin]
+      summary: وظايف شركة، الأحدث الأول، مع عدد المتقدمين لكل وظيفة
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required: [id, slug, title, city, status, published_at, created_at, applicants, shortlisted]
+                  properties:
+                    id: { type: string, format: uuid }
+                    slug: { type: string }
+                    title: { type: string }
+                    city: { type: string }
+                    status: { type: string }
+                    published_at: { type: [string, 'null'], format: date-time }
+                    created_at: { type: string, format: date-time }
+                    applicants: { type: integer }
+                    shortlisted: { type: integer }
+  /admin/jobs/{id}/applicants:
+    get:
+      tags: [admin]
+      operationId: listAdminJobApplicants
+      x-roles: [admin, senior_admin]
+      summary: متقدمين وظيفة (الاسم والمدينة والحالة بس، من غير بيانات تواصل)
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [job, applicants]
+                properties:
+                  job:
+                    type: object
+                    required: [id, company_id, title, status]
+                    properties:
+                      id: { type: string, format: uuid }
+                      company_id: { type: string, format: uuid }
+                      title: { type: string }
+                      status: { type: string }
+                  applicants:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, candidate_name, candidate_city, status, submitted_at]
+                      properties:
+                        id: { type: string, format: uuid }
+                        candidate_name: { type: string }
+                        candidate_city: { type: [string, 'null'] }
+                        status: { type: string }
+                        submitted_at: { type: string, format: date-time }
+        '404': { description: الوظيفة مش موجودة }
+  /admin/applicants:
+    get:
+      tags: [admin]
+      operationId: listAdminApplicants
+      x-roles: [admin, senior_admin]
+      summary: المرشحين اللي قدّموا على وظيفة واحدة على الأقل، مع عدد الوظايف اللي قدّموا عليها (بحث بالاسم)
+      parameters:
+        - { name: q, in: query, required: false, schema: { type: string, maxLength: 100 } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required: [id, full_name, city, applications_count, last_applied_at]
+                  properties:
+                    id: { type: string, format: uuid }
+                    full_name: { type: string }
+                    city: { type: [string, 'null'] }
+                    applications_count: { type: integer }
+                    last_applied_at: { type: string, format: date-time }
+  /admin/applicants/{id}:
+    get:
+      tags: [admin]
+      operationId: getAdminApplicant
+      x-roles: [admin, senior_admin]
+      summary: بروفايل مرشح (من غير بيانات تواصل) والوظايف اللي قدّم عليها
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [candidate, facts, applications]
+                properties:
+                  candidate:
+                    type: object
+                    required: [id, full_name, city, job_search_status]
+                    properties:
+                      id: { type: string, format: uuid }
+                      full_name: { type: string }
+                      city: { type: [string, 'null'] }
+                      job_search_status: { type: [string, 'null'] }
+                  facts:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, fact_type, value]
+                      properties:
+                        id: { type: string, format: uuid }
+                        fact_type: { type: string }
+                        value: { type: object, additionalProperties: true }
+                  applications:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, job_id, job_title, company_id, company_name, status, submitted_at]
+                      properties:
+                        id: { type: string, format: uuid }
+                        job_id: { type: string, format: uuid }
+                        job_title: { type: string }
+                        company_id: { type: string, format: uuid }
+                        company_name: { type: string }
+                        status: { type: string }
+                        submitted_at: { type: string, format: date-time }
+        '404': { description: المرشح مش موجود }
   /admin/staff/{id}/setup-link:
     post:
       tags: [admin]
@@ -3032,6 +3166,8 @@ components:
         plan_code: { type: [string, 'null'] }
         subscription_status: { type: [string, 'null'], enum: [trial, active, grace, lapsed, deleted, null] }
         current_period_end: { type: [string, 'null'], format: date-time }
+        jobs_count: { type: integer, description: 'الوظايف غير المسودة' }
+        applicants_count: { type: integer, description: 'الطلبات المقدّمة (غير المسودة)' }
 
     CompanyCreated:
       type: object

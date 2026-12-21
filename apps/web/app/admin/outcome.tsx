@@ -12,6 +12,8 @@ const PROBLEMS: Record<string, string> = {
   setting_out_of_range: msg('الرقم برة الحدود المسموحة.'),
   senior_admin_required: msg('محتاجة مشرف أول.'),
   confirm_required: msg('علّم على التأكيد الأول.'),
+  second_admin_required: msg('إيقاف الشركة محتاج مشرف أول، أو موافقة مشرف أول تاني.'),
+  action_not_applicable: msg('حالة الشركة اتغيّرت قبل كده. حدّث الصفحة.'),
   forbidden: msg('مالكش صلاحية للخطوة دي (محتاجة مشرف أول).'),
   failed: msg('حصل خطأ ومقدرناش نكمّل. جرّب تاني.'),
 };

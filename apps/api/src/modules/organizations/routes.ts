@@ -2,6 +2,7 @@ import { withSession } from '../../db/session.js';
 import { idParam, readBody, readQuery, requireActor, type ModuleDeps } from '../../http/route-kit.js';
 import { sendSetupEmail } from '../../shared/setup-email.js';
 import type { Router } from '../../types.js';
+import { registerAdminCompanyRoutes } from './admin-company.routes.js';
 import { registerHireRoutes } from './hire.routes.js';
 import { registerTalentRoutes } from './talent.routes.js';
 import { registerTeamRoutes } from './team.routes.js';
@@ -11,6 +12,7 @@ import { CompanyInput, LeadInput, LeadsQuery } from './schemas.js';
 /** Company leads and creation, staff setup links, and the company dashboard. */
 export function registerOrganizationRoutes(app: Router, deps: ModuleDeps): void {
   const { db, webBaseUrl, mailer, log } = deps;
+  registerAdminCompanyRoutes(app, deps);
   registerHireRoutes(app, deps);
   registerTeamRoutes(app, deps);
   registerTalentRoutes(app, deps);
