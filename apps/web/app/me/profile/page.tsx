@@ -1,17 +1,15 @@
-import { isProject } from '../../../lib/profile-projects';
 import Link from 'next/link';
 import { MIcon } from '../../material-icons';
 import { ApiError } from '../../../lib/api';
 import { unwrapForPage } from '../../../lib/candidate';
-import { FACT_STATUS, FACT_TYPES, JOB_SEARCH, numberLabel } from '../../../lib/labels';
+import { JOB_SEARCH, numberLabel } from '../../../lib/labels';
 import { listMyOffers, type MyOffer } from '../../../lib/post-hire';
 import { getMyCv } from '../../../lib/cv';
 import { getMyPhoto } from '../../../lib/photo';
 import { listMyAbsences, listMyInterviews, type MyAbsence, type MyInterview } from '../../../lib/links';
-import { getProfile, type Fact } from '../../../lib/profile';
+import { getProfile } from '../../../lib/profile';
 import { requireAccessToken } from '../../../lib/session';
 import { ProfileSections } from './view-sections';
-import { factAction } from './actions';
 import { getLangAndT } from '../../../lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
@@ -21,11 +19,6 @@ export async function generateMetadata() {
 }
 
 const HERE = '/me/profile';
-
-const text = (f: Fact) =>
-  Object.values(f.value)
-    .filter((v) => typeof v === 'string' || typeof v === 'number')
-    .join(' — ');
 
 async function load(token: string) {
   try {
@@ -42,10 +35,6 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
   const sp = await searchParams;
   const token = await requireAccessToken(HERE);
   const profile = await load(token);
-  // Skills, education and experience have their own sections; anything still waiting for a confirmation stays here.
-  const about = (profile?.facts ?? []).filter(
-    (f) => f.status === 'extracted' || (!['experience', 'skill', 'education'].includes(f.fact_type) && !isProject(f)),
-  );
   const cv = await getMyCv(token).catch(() => null);
   const photo = await getMyPhoto(token).catch(() => null);
   const hasPhoto = photo?.ok ? photo.data.has_photo : false;
@@ -186,33 +175,6 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
             ) : null}
             {profile.needs_refresh ? <p className="notice">{t('بياناتك بقالها أكتر من 6 شهور. راجعها واحفظها.')}</p> : null}
             <ProfileSections facts={profile.facts} />
-            <section className={card} id="about-you">
-              <h2 className="font-headline text-headline-md text-light-on-surface">{t('معلومات عنك')}</h2>
-              {about.length === 0 ? (
-                <p className="text-light-on-surface-variant">{t('لسه مفيش معلومات متسجلة.')}</p>
-              ) : (
-                <ul className="flex flex-col divide-y divide-light-outline-variant">
-                  {about.map((f) => (
-                    <li key={f.id} className="py-3 flex flex-col gap-1">
-                      <h3 className="font-title text-title-md text-light-on-surface">{t(FACT_TYPES[f.fact_type] ?? f.fact_type)}</h3>
-                      <p className="text-body-md text-light-on-surface">{text(f)}</p>
-                      <p className="text-label-sm text-light-on-surface-variant">{t(FACT_STATUS[f.status] ?? f.status)}</p>
-                      <form action={factAction} className="flex gap-2 mt-1">
-                        <input type="hidden" name="id" value={f.id} />
-                        {f.status === 'extracted' ? (
-                          <button className="button" type="submit" name="action" value="confirm">
-                            {t('صح')}
-                          </button>
-                        ) : null}
-                        <button className="button secondary" type="submit" name="action" value="delete">
-                          {t('امسحها')}
-                        </button>
-                      </form>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </section>
           </div>
           <div className="flex flex-col gap-gutter-lg">
             <section className={card}>
