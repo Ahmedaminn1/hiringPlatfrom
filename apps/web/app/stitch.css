@@ -10380,9 +10380,12 @@ html body .edit-main .cv-file {
   border: 1px solid var(--line);
   border-radius: 12px;
   background: #f1f4f3;
-  font-family: ui-monospace, monospace;
   font-weight: 600;
   overflow-wrap: anywhere;
+}
+html body .edit-main .cv-file .file-name {
+  font-family: ui-monospace, monospace;
+  font-weight: 700;
 }
 html body .edit-main .cv-file-ico {
   display: inline-flex;
@@ -10607,4 +10610,11 @@ html[data-theme='dark'] body .edit-main .done-pill,
 html[data-theme='dark'] body .edit-main .edit-pct {
   background: #1d5558;
   color: #c9f4e0;
+}
+
+/* the design is drawn at the smaller scale: the site's larger type is taken back on this page */
+@media (min-width: 64rem) {
+  html body .edit-main {
+    zoom: 0.89;
+  }
 }
