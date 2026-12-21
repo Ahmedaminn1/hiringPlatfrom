@@ -116,6 +116,12 @@ paths:
                               address: { type: [string, 'null'] },
                               lat: { type: [number, 'null'] },
                               lng: { type: [number, 'null'] },
+                              about: { type: [string, 'null'] },
+                              city: { type: [string, 'null'] },
+                              benefits: { type: [array, 'null'], items: { type: string } },
+                              size_band: { type: [string, 'null'] },
+                              website: { type: [string, 'null'] },
+                              founded_year: { type: [integer, 'null'] },
                             },
                         }
                       job_posting_jsonld:

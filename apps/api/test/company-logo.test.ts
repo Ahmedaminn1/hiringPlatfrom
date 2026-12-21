@@ -125,7 +125,7 @@ test('L5 contact details: the owner saves them, anyone in the team reads them, l
     { ...body, founded_year: 1850 },
   ])
     assert.equal((await put('ownerA', bad)).status, 400, JSON.stringify(bad));
-  const profile = { website: 'https://example.test', founded_year: 2010, size_band: '101-500', industry: 'تصنيع وتغليف' };
+  const profile = { website: 'https://example.test', founded_year: 2010, size_band: '51-200', industry: 'تصنيع وتغليف' };
   assert.equal((await put('ownerA', { ...body, ...profile })).status, 200);
   const mine = (await (await getAs('/employer/company/contact', 'recruiterA')).json()) as Record<string, unknown>;
   assert.equal(mine.email, 'hr@example.test');
@@ -137,7 +137,7 @@ test('L5 contact details: the owner saves them, anyone in the team reads them, l
   assert.equal(job.company_contact?.lat, 29.96);
   assert.equal(job.company_contact?.website, 'https://example.test');
   assert.equal(job.company_contact?.founded_year, 2010);
-  assert.equal(job.company_contact?.size_band, '101-500');
+  assert.equal(job.company_contact?.size_band, '51-200');
   const hidden = (await (await getAs('/public/jobs/logo-conf')).json()) as { company_contact: unknown };
   assert.equal(hidden.company_contact, null); // a confidential job shows nothing about the company
   const page = (await (await getAs(`/public/jobs/${OPEN}/company`)).json()) as { contact: { email: string | null } | null };

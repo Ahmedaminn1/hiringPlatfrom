@@ -46,7 +46,7 @@ const JOBS = {
       benefits: ['تأمين صحي'],
       website: 'https://example.test',
       founded_year: 2010,
-      size_band: '101-500',
+      size_band: '51-200',
     },
     title: 'مندوب مبيعات تجريبي',
     gender_pref: 'female',

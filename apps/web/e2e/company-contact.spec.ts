@@ -42,7 +42,7 @@ test('CC3 the owner writes the industry, size, founding year and website, with a
   await signIn(page);
   await page.goto('/employer/contact');
   await page.getByLabel('مجال الشركة').fill('تصنيع وتغليف');
-  await page.getByLabel('عدد العاملين').selectOption('101-500');
+  await page.getByLabel('عدد العاملين').selectOption('51-200');
   await page.getByLabel('سنة التأسيس').fill('2010');
   await page.getByLabel('موقع الشركة على الإنترنت').fill('www.company.test');
   await page.getByRole('button', { name: 'احفظ' }).click();
@@ -61,7 +61,7 @@ test('CC4 the company page shows the profile like a profile page: industry, city
   await expect(profile.getByText('مبيعات', { exact: true })).toBeVisible();
   await expect(profile.getByText('القاهرة', { exact: true })).toBeVisible();
   await expect(profile.getByText('٢٠١٠', { exact: true })).toBeVisible();
-  await expect(profile.getByText('١٠١ – ٥٠٠ موظف')).toBeVisible();
+  await expect(profile.getByText('من ٥١ إلى ٢٠٠ موظف')).toBeVisible();
   await expect(page.getByRole('link', { name: 'example.test' })).toHaveAttribute('href', 'https://example.test');
   await expect(page.getByRole('navigation', { name: 'أقسام صفحة الشركة' }).getByRole('link')).toHaveCount(2);
   await expect(page.getByRole('button', { name: 'شارك صفحة الشركة' })).toBeVisible();

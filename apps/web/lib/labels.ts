@@ -10,19 +10,18 @@ export const employmentLabel = (code: string): string => EMPLOYMENT[code] ?? cod
 export const SIZE_BANDS: Record<string, [number, number | null]> = {
   '1-10': [1, 10],
   '11-50': [11, 50],
-  '51-100': [51, 100],
-  '101-500': [101, 500],
-  '501-1000': [501, 1000],
+  '51-200': [51, 200],
+  '201-1000': [201, 1000],
   '1000+': [1000, null],
 };
-/** "١٠١ – ٥٠٠ موظف", or "أكتر من ١٬٠٠٠ موظف" for the last band; the code as it is when unknown. */
+/** "من ٥١ إلى ٢٠٠ موظف", or "أكتر من ١٬٠٠٠ موظف" for the last band; the code as it is when unknown. Worded with من/إلى so the order of the numbers reads right in Arabic. */
 export function sizeBandLabel(code: string | null | undefined, l: Loc = ARABIC): string | null {
   if (!code) return null;
   const b = SIZE_BANDS[code];
   if (!b) return code;
   return b[1] === null
     ? l.t('أكتر من {n} موظف', { n: numberLabel(b[0], l) })
-    : l.t('{a} – {b} موظف', { a: numberLabel(b[0], l), b: numberLabel(b[1], l) });
+    : l.t('من {a} إلى {b} موظف', { a: numberLabel(b[0], l), b: numberLabel(b[1], l) });
 }
 
 /** Who the job is for; null when for everyone (nothing is shown). */

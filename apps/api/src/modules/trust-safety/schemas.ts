@@ -49,7 +49,7 @@ export type VerificationDecisionInput = z.infer<typeof VerificationDecisionInput
 const optionalText = (max: number) => z.string().trim().max(max).optional();
 
 /** How many people work at the company, as the bands the company page shows. */
-export const COMPANY_SIZE_BANDS = ['1-10', '11-50', '51-100', '101-500', '501-1000', '1000+'] as const;
+export const COMPANY_SIZE_BANDS = ['1-10', '11-50', '51-200', '201-1000', '1000+'] as const;
 
 /** The company's contact details and map point. Phone and email are optional; the point needs both numbers or neither. */
 export const CompanyContactInput = z

@@ -1958,7 +1958,7 @@ export const EN: Record<string, string> = {
   'موقع الشركة على الإنترنت': 'Company website',
   'مش محدد': 'Not set',
   'أكتر من {n} موظف': 'More than {n} employees',
-  '{a} – {b} موظف': '{a} – {b} employees',
+  'من {a} إلى {b} موظف': '{a} to {b} employees',
   'الموقع لازم يبدأ بـ https:// أو http://': 'The website must start with https:// or http://',
   'رابط الموقع طويل (200 حرف بالكتير).': 'The website address is too long (200 characters at most).',
   'سنة التأسيس مش مظبوطة.': 'The founding year is not valid.',

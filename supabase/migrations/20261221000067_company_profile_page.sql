@@ -47,7 +47,7 @@ CREATE FUNCTION app.public_job_contact(p_job uuid) RETURNS TABLE (
   phone text, email text, address text, lat double precision, lng double precision, about text, city text, benefits text[], size_band text,
   website text, founded_year smallint
 ) LANGUAGE sql STABLE SECURITY DEFINER SET search_path = app, public, pg_temp AS $$
-SELECT c.phone, c.email, c.address, c.lat, c.lng, c.about, c.city, c.benefits, co.size_band, c.website, c.founded_year
+SELECT c.phone, c.email, c.address, c.lat, c.lng, c.about, c.city, coalesce(c.benefits, '{}'), co.size_band, c.website, c.founded_year
   FROM app.public_job_list() p
   JOIN app.jobs j ON j.id = p.id
   JOIN app.companies co ON co.id = j.company_id
