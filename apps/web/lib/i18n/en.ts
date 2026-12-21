@@ -2159,4 +2159,6 @@ export const EN: Record<string, string> = {
   'مثال: بكالوريوس تجارة': 'e.g. Bachelor of Commerce',
   'مثال: جامعة عين شمس': 'e.g. Ain Shams University',
   إلغاء: 'Cancel',
+  'اسحب الملف هنا أو اضغط للاختيار': 'Drag the file here or click to choose',
+  'اختار ملف': 'Choose file',
 };

@@ -10478,3 +10478,133 @@ html body .edit-main .form-actions .button {
     grid-template-columns: 1fr;
   }
 }
+
+/* edit profile, CV: the file row, a drop zone, upload and delete on one footer line */
+html body .edit-main .cv-file {
+  align-items: flex-start;
+}
+html body .edit-main .cv-file-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-inline-size: 0;
+}
+html body .edit-main .cv-file-text p {
+  margin: 0;
+  font-family: inherit;
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: #3f4849;
+}
+html body .edit-main .cv-drop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-block-size: 3.4rem;
+  padding: 0.5rem 1rem;
+  border: 1px dashed #8a9696;
+  border-radius: 12px;
+  background: #f1f4f3;
+  color: #3f4849;
+}
+html body .edit-main .cv-drop svg {
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  flex: none;
+}
+html body .edit-main .cv-drop-text {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+html body .edit-main .cv-drop-btn {
+  padding: 0.3rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: #14201f;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+html body .edit-main .cv-drop-input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+}
+html body .edit-main .cv-drop:focus-within {
+  outline: 2px solid #004549;
+  outline-offset: 2px;
+}
+html body .edit-main .cv-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-block-start: 0.75rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--line);
+}
+html body .edit-main .cv-footer .button {
+  min-block-size: 2.6rem;
+  padding-inline: 1.5rem;
+}
+html body .edit-main .cv-footer .cv-delete {
+  background: #fff;
+  border: 1px solid #e3a09a;
+  color: #b3261e;
+}
+html body .edit-main .cv-footer .cv-delete:hover {
+  background: #fdecea;
+}
+html[data-theme='dark'] body .edit-main .cv-drop {
+  background: #323a3a;
+  color: #f0f2f2;
+}
+html[data-theme='dark'] body .edit-main .cv-drop-btn,
+html[data-theme='dark'] body .edit-main .cv-footer .cv-delete {
+  background: #2d3434;
+  color: #f0f2f2;
+}
+html[data-theme='dark'] body .edit-main .cv-footer .cv-delete {
+  color: #ff8f86;
+}
+html[data-theme='dark'] body .edit-main .cv-file-text p {
+  color: #d0d8d9;
+}
+html body .edit-main .cv-file-text p,
+html body .edit-main .cv-file-text .hint {
+  font-family: inherit !important;
+  letter-spacing: normal;
+  line-height: 1.6;
+}
+html body .edit-main .cv-footer .button.cv-delete {
+  color: #b3261e !important;
+  background: #fff !important;
+  border: 1px solid #e3a09a !important;
+}
+html body .edit-main .done-pill,
+html body .edit-main .edit-pct {
+  background: #6ffbbe;
+  color: #002114;
+}
+html body .edit-main .done-pill {
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+html[data-theme='dark'] body .edit-main .cv-footer .button.cv-delete {
+  color: #ff8f86 !important;
+  background: #2d3434 !important;
+  border-color: #7a4a46 !important;
+}
+html[data-theme='dark'] body .edit-main .done-pill,
+html[data-theme='dark'] body .edit-main .edit-pct {
+  background: #1d5558;
+  color: #c9f4e0;
+}
