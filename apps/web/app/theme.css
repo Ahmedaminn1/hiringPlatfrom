@@ -901,6 +901,11 @@ html body .cv-side ul {
   display: grid;
   gap: 0.4rem;
   font-size: 0.9rem;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+html body .cv-contact li[dir='ltr'] {
+  font-size: 0.82rem;
   overflow-wrap: anywhere;
 }
 html body .cv-skills li {
@@ -1025,10 +1030,22 @@ html body .cv-text {
     padding: 0 !important;
     max-inline-size: none !important;
   }
+  /* Whatever else the page has (header, menus, banners), only the sheet is printed. */
+  html body * {
+    visibility: hidden !important;
+  }
+  html body .cv-doc,
+  html body .cv-doc * {
+    visibility: visible !important;
+  }
   html body .cv-doc {
+    position: absolute;
+    inset: 0 0 auto 0;
+    inline-size: 100%;
     border: 0;
     border-radius: 0;
     max-inline-size: none;
+    margin: 0;
     min-block-size: 297mm;
   }
 }
