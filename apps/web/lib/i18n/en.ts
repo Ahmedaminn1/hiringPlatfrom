@@ -2173,4 +2173,6 @@ export const EN: Record<string, string> = {
   'لينك المشروع (اختياري)': 'Project link (optional)',
   'وصف المشروع (اختياري)': 'Project description (optional)',
   'ضيف المشروع': 'Add project',
+  'ملفي الشخصي': 'My profile',
+  'الحساب والخصوصية': 'Account and privacy',
 };

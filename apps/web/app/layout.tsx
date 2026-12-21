@@ -13,6 +13,7 @@ import './theme.css';
 import './stitch.css';
 import { accessTokenOrNull, hasSession } from '../lib/session';
 import { getMyPhoto } from '../lib/photo';
+import { getProfile } from '../lib/profile';
 import { myInbox } from '../lib/inbox';
 import { dirOf } from '../lib/i18n/lang';
 import { LangProvider } from '../lib/i18n/client';
@@ -44,6 +45,12 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const photoToken = signedIn ? await accessTokenOrNull() : undefined;
   const photo = photoToken ? await getMyPhoto(photoToken).catch(() => null) : null;
   const hasPhoto = photo?.ok ? photo.data.has_photo : false;
+  const completeness = photoToken
+    ? await getProfile(photoToken).then(
+        (r) => (r.ok ? r.data.completeness_pct : null),
+        () => null,
+      )
+    : null;
   return (
     <html lang={lang} dir={dirOf(lang)} data-theme={theme} suppressHydrationWarning>
       <head>
@@ -99,7 +106,12 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                     </Link>
                   )}
                   {signedIn ? (
-                    <AccountMenu photo={hasPhoto} offers={inbox.offers} interviews={inbox.interviews + inbox.absences} />
+                    <AccountMenu
+                      photo={hasPhoto}
+                      completeness={completeness}
+                      offers={inbox.offers}
+                      interviews={inbox.interviews + inbox.absences}
+                    />
                   ) : (
                     <Link
                       href="/login"
