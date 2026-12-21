@@ -4178,6 +4178,7 @@ html body .stitch .rt li {
 }
 .stitch .jd-salary .jd-k {
   white-space: nowrap;
+}
 /* admin: companies and applicants lists, profile and company pages */
 .stitch.adm-page {
   display: flex;
