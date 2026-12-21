@@ -171,7 +171,9 @@ export async function ExperienceSection({ facts, result }: { facts: Fact[]; resu
                     {monthLabel(e.from, lang)} — {e.to ? monthLabel(e.to, lang) : t('لحد دلوقتي')}
                   </span>
                 </div>
-                {e.description ? <p className={`${SUB} text-pretty whitespace-pre-line`}>{e.description}</p> : null}
+                {e.description ? (
+                  <p className={`${SUB} text-pretty whitespace-pre-line [unicode-bidi:plaintext]`}>{e.description}</p>
+                ) : null}
                 <div className={`${FOOT} items-start`}>
                   <details className="contents">
                     <summary className={`${BTN_SMALL_OUT} list-none`}>{t('تعديل')}</summary>

@@ -59,7 +59,7 @@ export async function ProfileSections({ facts }: { facts: Fact[] }) {
                 <p className="hint">
                   {monthLabel(e.from, lang)} — {e.to ? monthLabel(e.to, lang) : t('لحد دلوقتي')}
                 </p>
-                {e.description ? <p className="whitespace-pre-line">{e.description}</p> : null}
+                {e.description ? <p className="whitespace-pre-line [unicode-bidi:plaintext]">{e.description}</p> : null}
               </li>
             ))}
           </ol>

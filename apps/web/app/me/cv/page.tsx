@@ -177,7 +177,7 @@ export default async function MyCv({ searchParams }: { searchParams: Promise<Rec
                       {monthLabel(e.from, lang)} — {e.to ? monthLabel(e.to, lang) : t('لحد دلوقتي')}
                     </p>
                     {e.description ? (
-                      <p className="cv-text" dir="auto" style={{ whiteSpace: 'pre-line' }}>
+                      <p className="cv-text" dir="auto" style={{ whiteSpace: 'pre-line', unicodeBidi: 'plaintext' }}>
                         {e.description}
                       </p>
                     ) : null}
