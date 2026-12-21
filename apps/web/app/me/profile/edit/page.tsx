@@ -48,7 +48,7 @@ export default async function EditProfile({ searchParams }: { searchParams: Prom
   const photo = tab === 'general' ? await getMyPhoto(token).catch(() => null) : null;
   const one = (k: string) => (typeof sp[k] === 'string' ? (sp[k] as string) : undefined);
   return (
-    <main className="stitch flex-1 max-w-6xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-lg">
+    <main className="stitch edit-main flex-1 max-w-6xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-lg">
       <Link
         href="/me/profile"
         className="inline-flex items-center gap-1 min-h-[44px] self-start font-label text-label-md text-light-primary hover:underline"

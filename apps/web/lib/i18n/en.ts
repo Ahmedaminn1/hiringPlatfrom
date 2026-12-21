@@ -2155,4 +2155,7 @@ export const EN: Record<string, string> = {
   اللينك: 'Link',
   'ضيف اللينك': 'Add the link',
   'اكتمال الملف {n}%': 'Profile {n}% complete',
+  'مثال: Excel، خدمة العملاء، TypeScript': 'e.g. Excel, customer service, TypeScript',
+  'مثال: بكالوريوس تجارة': 'e.g. Bachelor of Commerce',
+  'مثال: جامعة عين شمس': 'e.g. Ain Shams University',
 };

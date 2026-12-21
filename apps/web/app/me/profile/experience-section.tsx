@@ -87,7 +87,7 @@ export async function ExperienceSection({ facts, result }: { facts: Fact[]; resu
       ) : null}
       <p className="hint">{t('الشركات اللي بتقدّم عليها بس هي اللي بتشوف خبراتك.')}</p>
       {items.length === 0 ? (
-        <p className="hint">{t('لسه مضفتش خبرات.')}</p>
+        <p className="hint empty">{t('لسه مضفتش خبرات.')}</p>
       ) : (
         <ol className="experience-list">
           {items.map((e) => (

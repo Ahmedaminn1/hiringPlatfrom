@@ -39,7 +39,7 @@ export async function SkillsEdit({ facts, result }: { facts: Fact[]; result?: st
         </p>
       ) : null}
       {skills.length === 0 ? (
-        <p className="hint">{t('لسه مضفتش مهارات.')}</p>
+        <p className="hint empty">{t('لسه مضفتش مهارات.')}</p>
       ) : (
         <ul className="skill-list">
           {skills.map((f) => (
@@ -55,7 +55,14 @@ export async function SkillsEdit({ facts, result }: { facts: Fact[]; result?: st
       )}
       <form action={saveSkillAction} className="form">
         <label htmlFor="skill-name">{t('اسم المهارة')}</label>
-        <input id="skill-name" name="name" required maxLength={80} autoComplete="off" />
+        <input
+          id="skill-name"
+          name="name"
+          required
+          maxLength={80}
+          autoComplete="off"
+          placeholder={t('مثال: Excel، خدمة العملاء، TypeScript')}
+        />
         <label htmlFor="skill-level">{t('مستواك فيها')}</label>
         <select id="skill-level" name="level" defaultValue="">
           <option value="">{t('اختار')}</option>
@@ -89,7 +96,7 @@ export async function EducationEdit({ facts, result }: { facts: Fact[]; result?:
         </p>
       ) : null}
       {degrees.length === 0 ? (
-        <p className="hint">{t('لسه مضفتش مؤهلات.')}</p>
+        <p className="hint empty">{t('لسه مضفتش مؤهلات.')}</p>
       ) : (
         <ol className="experience-list">
           {degrees.map((f) => (
@@ -104,11 +111,20 @@ export async function EducationEdit({ facts, result }: { facts: Fact[]; result?:
       )}
       <form action={saveEducationAction} className="form">
         <label htmlFor="edu-degree">{t('المؤهل')}</label>
-        <input id="edu-degree" name="degree" required maxLength={120} autoComplete="off" />
+        <input id="edu-degree" name="degree" required maxLength={120} autoComplete="off" placeholder={t('مثال: بكالوريوس تجارة')} />
         <label htmlFor="edu-school">{t('الجامعة أو المعهد')}</label>
-        <input id="edu-school" name="school" required maxLength={120} autoComplete="off" />
+        <input id="edu-school" name="school" required maxLength={120} autoComplete="off" placeholder={t('مثال: جامعة عين شمس')} />
         <label htmlFor="edu-year">{t('سنة التخرج')}</label>
-        <input id="edu-year" name="year" required inputMode="numeric" pattern="[0-9]{4}" maxLength={4} autoComplete="off" />
+        <input
+          id="edu-year"
+          name="year"
+          placeholder="2024"
+          required
+          inputMode="numeric"
+          pattern="[0-9]{4}"
+          maxLength={4}
+          autoComplete="off"
+        />
         <button type="submit" className="button">
           {t('ضيف المؤهل')}
         </button>

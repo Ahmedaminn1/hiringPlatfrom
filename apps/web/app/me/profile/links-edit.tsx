@@ -20,7 +20,7 @@ export async function LinksEdit({ facts, result }: { facts: Fact[]; result?: str
         </p>
       ) : null}
       {links.length === 0 ? (
-        <p className="hint">{t('لسه مضفتش لينكات.')}</p>
+        <p className="hint empty">{t('لسه مضفتش لينكات.')}</p>
       ) : (
         <ul className="skill-list">
           {links.map((l) => (
