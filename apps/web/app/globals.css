@@ -3806,7 +3806,7 @@ html body .acct-panel .acct-row {
   padding: 0.75rem 1rem;
   border: 1.5px solid var(--red, #d7262e);
   border-radius: 14px;
-  background: #fdecea;
+  background: var(--danger-soft);
   font-weight: 600;
 }
 .inbox-banner a {
@@ -3881,7 +3881,7 @@ html[lang='en'] .hero h1 {
   margin: 0;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: #eef1f1;
+  background: var(--surface-2);
 }
 .stitch .jc {
   display: flex;
@@ -3890,7 +3890,7 @@ html[lang='en'] .hero h1 {
   padding: 1.5rem;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: #fff;
+  background: var(--surface);
 }
 .stitch .jc-title {
   display: flex;
@@ -3959,7 +3959,7 @@ html[lang='en'] .hero h1 {
   block-size: 2.75rem;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: #fff;
+  background: var(--surface);
   color: var(--brand);
 }
 .stitch .jd-text {
@@ -4024,14 +4024,14 @@ html[lang='en'] .hero h1 {
   padding: 0.2rem 0.8rem;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: #fff;
+  background: var(--surface);
   font-size: 0.8rem;
   font-weight: 500;
 }
 .stitch .jd-days li.on {
   border-color: var(--brand-dark);
   background: var(--brand-dark);
-  color: #fff;
+  color: var(--on-brand);
   font-weight: 600;
 }
 .stitch .jd-meta li.strong {
@@ -4083,7 +4083,7 @@ html[lang='en'] .hero h1 {
   margin: 0;
   padding: 0.35rem;
   list-style: none;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 12px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
@@ -4142,7 +4142,7 @@ html body .stitch .rt li {
   padding: 0.25rem 0.8rem;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: #fff;
+  background: var(--surface);
   font-size: 0.85rem;
   cursor: pointer;
 }
@@ -4162,7 +4162,7 @@ html body .stitch .rt li {
   padding: 1rem 1.25rem;
   border: 1px dashed var(--line);
   border-radius: 12px;
-  background: #fafbfb;
+  background: var(--surface-2);
 }
 .stitch .df-preview > span {
   display: block;
@@ -4344,7 +4344,7 @@ html body .stitch .rt li {
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: #fff;
+  background: var(--surface);
 }
 .stitch .cp-band {
   block-size: 6.5rem;
@@ -4364,7 +4364,7 @@ html body .stitch .rt li {
   margin-block-start: -2.75rem;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: #fff;
+  background: var(--surface);
   object-fit: cover;
 }
 .stitch .cp-logo-letter {
@@ -4404,7 +4404,7 @@ html body .stitch .rt li {
   min-block-size: 44px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: #fff;
+  background: var(--surface);
   font-weight: 600;
   cursor: pointer;
 }
@@ -4440,4 +4440,9 @@ html body .stitch .rt li {
 .stitch .cp-facts dd {
   margin: 0;
   font-weight: 700;
+}
+html[data-theme='dark'] .stitch .gender-badge {
+  border-color: #8a6a1f;
+  background: #3a2d17;
+  color: #f4d9a0;
 }
