@@ -37,3 +37,33 @@ test('CC2 a visitor sees the address, never the phone or email, on the job page,
   await page.goto('/jobs/synthetic-2');
   await expect(page.getByRole('region', { name: 'عنوان الشركة' })).toHaveCount(0);
 });
+
+test('CC3 the owner writes the industry, size, founding year and website, with a refused bad website', async ({ page }) => {
+  await signIn(page);
+  await page.goto('/employer/contact');
+  await page.getByLabel('مجال الشركة').fill('تصنيع وتغليف');
+  await page.getByLabel('عدد العاملين').selectOption('101-500');
+  await page.getByLabel('سنة التأسيس').fill('2010');
+  await page.getByLabel('موقع الشركة على الإنترنت').fill('www.company.test');
+  await page.getByRole('button', { name: 'احفظ' }).click();
+  await expect(page.locator('p.error')).toContainText('https://');
+  await page.getByLabel('موقع الشركة على الإنترنت').fill('https://www.company.test');
+  await page.getByRole('button', { name: 'احفظ' }).click();
+  await expect(page.getByRole('status')).toContainText('حفظنا بيانات الشركة');
+});
+
+test('CC4 the company page shows the profile like a profile page: industry, city, size, founding year, website, tabs, share', async ({
+  page,
+}) => {
+  await page.goto('/jobs/synthetic-1/company');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('شركة تجريبية');
+  const profile = page.locator('#profile');
+  await expect(profile.getByText('مبيعات', { exact: true })).toBeVisible();
+  await expect(profile.getByText('القاهرة', { exact: true })).toBeVisible();
+  await expect(profile.getByText('٢٠١٠', { exact: true })).toBeVisible();
+  await expect(profile.getByText('١٠١ – ٥٠٠ موظف')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'example.test' })).toHaveAttribute('href', 'https://example.test');
+  await expect(page.getByRole('navigation', { name: 'أقسام صفحة الشركة' }).getByRole('link')).toHaveCount(2);
+  await expect(page.getByRole('button', { name: 'شارك صفحة الشركة' })).toBeVisible();
+  await expect(page.locator('#open').getByRole('link', { name: /مندوب مبيعات تجريبي/ })).toBeVisible();
+});

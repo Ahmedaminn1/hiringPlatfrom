@@ -15,13 +15,19 @@ interface ContactRow {
   about: string | null;
   city: string | null;
   benefits: string[];
+  website: string | null;
+  founded_year: number | null;
+  size_band: string | null;
+  industry: string | null;
 }
 
 /** The contact row is reachable only through the functions of migration 045. */
 class ContactRepository extends BaseRepository {
   async mine(): Promise<ContactRow> {
     return (
-      (await this.maybeOne<ContactRow>('SELECT phone, email, address, lat, lng, about, city, benefits FROM app.my_company_contact()')) ?? {
+      (await this.maybeOne<ContactRow>(
+        'SELECT phone, email, address, lat, lng, about, city, benefits, website, founded_year, size_band, industry FROM app.my_company_contact()',
+      )) ?? {
         phone: null,
         email: null,
         address: null,
@@ -30,6 +36,10 @@ class ContactRepository extends BaseRepository {
         about: null,
         city: null,
         benefits: [],
+        website: null,
+        founded_year: null,
+        size_band: null,
+        industry: null,
       }
     );
   }
@@ -37,7 +47,7 @@ class ContactRepository extends BaseRepository {
     return (await this.scalar<string | null>('SELECT app.current_staff_role()::text AS v')) === 'company_owner';
   }
   set(i: CompanyContactInput): Promise<void> {
-    return this.exec('SELECT app.company_contact_set($1, $2, $3, $4, $5, $6, $7, $8::text[])', [
+    return this.exec('SELECT app.company_contact_set($1, $2, $3, $4, $5, $6, $7, $8::text[], $9, $10::smallint, $11, $12)', [
       i.phone ?? null,
       i.email ?? null,
       i.address ?? null,
@@ -46,6 +56,10 @@ class ContactRepository extends BaseRepository {
       i.about ?? null,
       i.city ?? null,
       i.benefits ?? [],
+      i.website ?? null,
+      i.founded_year ?? null,
+      i.size_band ?? null,
+      i.industry ?? null,
     ]);
   }
 }

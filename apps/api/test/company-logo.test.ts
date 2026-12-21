@@ -42,8 +42,7 @@ const put = (who: string, bytes: Uint8Array<ArrayBuffer>, target: Router = app) 
   f.set('file', new Blob([bytes], { type: 'image/png' }), 'logo.png');
   return target.request('/v1/employer/company/logo', { method: 'PUT', body: f, headers: { authorization: `Bearer ${auth[who]}` } });
 };
-const getAs = (path: string, who?: string) =>
-  app.request(`/v1${path}`, { headers: who ? { authorization: `Bearer ${auth[who]}` } : {} });
+const getAs = (path: string, who?: string) => app.request(`/v1${path}`, { headers: who ? { authorization: `Bearer ${auth[who]}` } : {} });
 
 test('L1 the type is read from the bytes: PNG, JPEG and WebP pass, SVG and text do not', () => {
   assert.equal(sniffLogo(PNG)?.extension, 'png');
@@ -67,7 +66,11 @@ test('L3 a verified company shows its logo on a listed job, never on a confident
   assert.equal((await getAs(`/public/jobs/${OPEN}/logo`)).status, 404); // no logo yet
   assert.equal((await put('ownerA', PNG)).status, 200);
   assert.equal(stored.size, 1);
-  const mine = (await (await getAs('/employer/company/logo', 'recruiterA')).json()) as { has_logo: boolean; verified: boolean; can_edit: boolean };
+  const mine = (await (await getAs('/employer/company/logo', 'recruiterA')).json()) as {
+    has_logo: boolean;
+    verified: boolean;
+    can_edit: boolean;
+  };
   assert.deepEqual(mine, { has_logo: true, verified: true, can_edit: false, name: 'A' });
   const owner = (await (await getAs('/employer/company/logo', 'ownerA')).json()) as { can_edit: boolean };
   assert.equal(owner.can_edit, true);
@@ -117,16 +120,24 @@ test('L5 contact details: the owner saves them, anyone in the team reads them, l
     { ...body, email: 'not-an-email' },
     { ...body, lat: 50, lng: 31 }, // outside Egypt
     { ...body, lat: 29.9, lng: null }, // a point needs both numbers
+    { ...body, website: 'javascript:alert(1)' },
+    { ...body, size_band: '5 people' },
+    { ...body, founded_year: 1850 },
   ])
     assert.equal((await put('ownerA', bad)).status, 400, JSON.stringify(bad));
-  assert.equal((await put('ownerA', body)).status, 200);
+  const profile = { website: 'https://example.test', founded_year: 2010, size_band: '101-500', industry: 'تصنيع وتغليف' };
+  assert.equal((await put('ownerA', { ...body, ...profile })).status, 200);
   const mine = (await (await getAs('/employer/company/contact', 'recruiterA')).json()) as Record<string, unknown>;
   assert.equal(mine.email, 'hr@example.test');
   assert.equal(mine.can_edit, false);
+  for (const [k, v] of Object.entries(profile)) assert.equal(mine[k], v, k);
   const job = (await (await getAs('/public/jobs/logo-open')).json()) as { company_contact: Record<string, unknown> | null };
   assert.equal(job.company_contact?.phone, null); // phone and email stay with the company
   assert.equal(job.company_contact?.address, 'المعادي، القاهرة');
   assert.equal(job.company_contact?.lat, 29.96);
+  assert.equal(job.company_contact?.website, 'https://example.test');
+  assert.equal(job.company_contact?.founded_year, 2010);
+  assert.equal(job.company_contact?.size_band, '101-500');
   const hidden = (await (await getAs('/public/jobs/logo-conf')).json()) as { company_contact: unknown };
   assert.equal(hidden.company_contact, null); // a confidential job shows nothing about the company
   const page = (await (await getAs(`/public/jobs/${OPEN}/company`)).json()) as { contact: { email: string | null } | null };

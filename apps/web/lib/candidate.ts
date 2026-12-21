@@ -114,6 +114,8 @@ export interface CompanyPage {
     city?: string | null;
     benefits?: string[];
     size_band?: string | null;
+    website?: string | null;
+    founded_year?: number | null;
   } | null;
   name: string;
   industry: string | null;

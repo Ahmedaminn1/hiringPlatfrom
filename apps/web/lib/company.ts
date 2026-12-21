@@ -288,6 +288,10 @@ export interface CompanyContact {
   about: string | null;
   city: string | null;
   benefits: string[];
+  website: string | null;
+  founded_year: number | null;
+  size_band: string | null;
+  industry: string | null;
   can_edit: boolean;
 }
 export const getMyContact = (token: string) => call<CompanyContact>('/v1/employer/company/contact', { token });
@@ -301,6 +305,10 @@ export const setMyContact = (
     about: string;
     city: string;
     benefits: string[];
+    website: string;
+    founded_year: number | null;
+    size_band: string;
+    industry: string;
   },
   token: string,
 ) => call<{ saved: boolean }>('/v1/employer/company/contact', { method: 'PUT', token, body });

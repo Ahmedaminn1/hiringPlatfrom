@@ -6,6 +6,25 @@ const WORKPLACE: Record<string, string> = { onsite: 'من مقر الشركة', 
 const BASIS: Record<string, string> = { net: 'صافي', gross: 'إجمالي' };
 
 export const employmentLabel = (code: string): string => EMPLOYMENT[code] ?? code;
+/** The size bands a company picks from, in order: [from, to] people (to is null for the last, open band). */
+export const SIZE_BANDS: Record<string, [number, number | null]> = {
+  '1-10': [1, 10],
+  '11-50': [11, 50],
+  '51-100': [51, 100],
+  '101-500': [101, 500],
+  '501-1000': [501, 1000],
+  '1000+': [1000, null],
+};
+/** "١٠١ – ٥٠٠ موظف", or "أكتر من ١٬٠٠٠ موظف" for the last band; the code as it is when unknown. */
+export function sizeBandLabel(code: string | null | undefined, l: Loc = ARABIC): string | null {
+  if (!code) return null;
+  const b = SIZE_BANDS[code];
+  if (!b) return code;
+  return b[1] === null
+    ? l.t('أكتر من {n} موظف', { n: numberLabel(b[0], l) })
+    : l.t('{a} – {b} موظف', { a: numberLabel(b[0], l), b: numberLabel(b[1], l) });
+}
+
 /** Who the job is for; null when for everyone (nothing is shown). */
 export const genderLabel = (code: string | undefined | null): string | null =>
   code === 'male' ? 'ذكور' : code === 'female' ? 'إناث' : null;
