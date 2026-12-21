@@ -44,6 +44,7 @@ export function linksOf(facts: { id: string; fact_type: string; value: Record<st
 export function normalizeLink(raw: string): string {
   const v = raw.trim();
   if (!v || /\s/.test(v)) return '';
-  const withScheme = /^[a-z][a-z0-9+.-]*:/i.test(v) ? v : `https://${v}`;
+  // http and no scheme both become https: the link is only ever stored and opened over https.
+  const withScheme = /^http:\/\//i.test(v) ? v.replace(/^http:/i, 'https:') : /^[a-z][a-z0-9+.-]*:/i.test(v) ? v : `https://${v}`;
   return withScheme.length <= 300 ? withScheme : '';
 }

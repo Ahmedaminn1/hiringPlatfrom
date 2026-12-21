@@ -57,4 +57,11 @@ test('links added in the profile show on the profile and on the CV', async ({ pa
   await expect(page.getByRole('link', { name: 'github.com/ahmed-demo' })).toHaveAttribute('href', 'https://github.com/ahmed-demo');
   await page.goto('/me/cv');
   await expect(page.locator('.cv-links a')).toHaveText('github.com/ahmed-demo');
+
+  // a link typed with http:// is kept, and stored as https
+  await page.goto('/me/profile/edit?tab=links');
+  await page.getByLabel('اللينك', { exact: true }).fill('http://ahmed-demo.dev');
+  await page.getByLabel('النوع').selectOption('portfolio');
+  await page.getByRole('button', { name: 'ضيف اللينك' }).click();
+  await expect(page.getByRole('link', { name: 'ahmed-demo.dev' })).toHaveAttribute('href', /^https:\/\/ahmed-demo\.dev\/?$/);
 });
