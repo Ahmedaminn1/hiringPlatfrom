@@ -41,6 +41,7 @@ export const CATEGORIES = [
   'security',
   'project_management',
   'beauty_fitness',
+  'public_relations',
 ] as const;
 export const EMPLOYMENT_TYPES = ['full_time', 'part_time', 'freelance', 'internship'] as const;
 export const WORKPLACES = ['onsite', 'remote', 'hybrid'] as const;

@@ -4069,3 +4069,38 @@ html[lang='en'] .hero h1 {
   inline-size: 0.95rem;
   block-size: 0.95rem;
 }
+
+.stitch .ss {
+  position: relative;
+}
+.stitch .ss-list {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% + 4px);
+  z-index: 30;
+  max-block-size: 16rem;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0.35rem;
+  list-style: none;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+.stitch .ss-opt,
+.stitch .ss-empty {
+  padding: 0.55rem 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.stitch .ss-empty {
+  cursor: default;
+  color: var(--muted);
+}
+.stitch .ss-opt.active {
+  background: var(--brand-soft);
+}
+.stitch .ss-opt[aria-selected='true'] {
+  font-weight: 700;
+}

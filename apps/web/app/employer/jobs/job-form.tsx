@@ -1,5 +1,6 @@
 'use client';
 
+import { SearchSelect } from '../../search-select';
 import { GenderBadge } from '../../gender-badge';
 import { msg } from '../../../lib/i18n/lang';
 import { Fragment, useActionState, useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
@@ -179,16 +180,15 @@ export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
         </h2>
         <div className="jf-grid">
           <Field k="category" label={t('القطاع')}>
-            <select id="category" name="category" defaultValue={str('category')} {...invalid('category')}>
-              <option value="" disabled>
-                {t('اختار القطاع')}
-              </option>
-              {Object.entries(CATEGORY_LABELS).map(([c, l]) => (
-                <option key={c} value={c}>
-                  {t(l ?? '')}
-                </option>
-              ))}
-            </select>
+            <SearchSelect
+              id="category"
+              name="category"
+              defaultValue={str('category')}
+              placeholder={t('اختار القطاع')}
+              emptyText={t('مفيش قطاع بالاسم ده')}
+              options={Object.entries(CATEGORY_LABELS).map(([value, label]) => ({ value, label: t(label ?? '') }))}
+              {...invalid('category')}
+            />
           </Field>
           <Field k="title" label={t('مسمى الوظيفة')}>
             <input id="title" name="title" type="text" maxLength={120} defaultValue={str('title')} {...invalid('title')} />

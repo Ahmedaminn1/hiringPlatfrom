@@ -193,7 +193,8 @@ test.describe('E9 layout', () => {
 
 // ---- create and edit a job (criteria E11-E15 of docs/phase-4/BATCH-3-COMPANY.md)
 async function fillMinimalJob(page: Page, title: string) {
-  await page.getByLabel('القطاع').selectOption('sales');
+  await page.getByLabel('القطاع').click();
+  await page.getByRole('option', { name: 'مبيعات' }).click();
   await page.getByLabel('مسمى الوظيفة').fill(title);
   await page.getByLabel('وصف الوظيفة').fill('وصف تجريبي للوظيفة');
   await page.getByLabel('المدينة', { exact: true }).fill('القاهرة');
@@ -238,8 +239,8 @@ test.describe('E11-E15 create and edit a job', () => {
     await page.getByLabel('أعلى مرتب (جنيه)').fill('');
     await page.getByRole('button', { name: 'احفظ كمسودة' }).click();
     await expect(page.locator('#salary_max-error')).toBeVisible();
+    await expect(page.getByLabel('القطاع')).toHaveValue('مبيعات');
     for (const [label, value] of [
-      ['القطاع', 'sales'],
       ['نوع التوظيف', 'full_time'],
       ['مكان الشغل', 'onsite'],
       ['الورديات', 'rotating'],
@@ -665,5 +666,25 @@ test.describe('E33-E40 team and hire results', () => {
     const nav = page.getByRole('navigation', { name: 'قايمة الشركة' });
     await expect(nav.getByRole('link', { name: 'الفريق' })).toBeVisible();
     await expect(nav.getByRole('link', { name: 'نتايج التعيين' })).toBeVisible();
+  });
+});
+
+test.describe('job form sector search', () => {
+  test('typing the first letter narrows the list to sectors that start with it, and one can be picked', async ({ page }) => {
+    await signIn(page);
+    await page.goto('/employer/jobs/new');
+    await page.getByLabel('القطاع').fill('م');
+    const names = await page.getByRole('listbox').getByRole('option').allInnerTexts();
+    expect(names.length, names.join('|')).toBeGreaterThan(1);
+    for (const n of names)
+      expect(
+        n.split(/[\s/،-]+/).some((w) => w.startsWith('م')),
+        n,
+      ).toBe(true);
+    await page.getByLabel('القطاع').fill('علاقات');
+    await page.getByRole('option', { name: 'علاقات عامة' }).click();
+    await expect(page.getByLabel('القطاع')).toHaveValue('علاقات عامة');
+    await page.getByLabel('القطاع').fill('زززز');
+    await expect(page.getByText('مفيش قطاع بالاسم ده')).toBeVisible();
   });
 });

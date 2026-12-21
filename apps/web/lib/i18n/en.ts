@@ -1944,6 +1944,8 @@ export const EN: Record<string, string> = {
   'أمن وحراسة': 'Security',
   'إدارة مشروعات': 'Project management',
   'تجميل ولياقة': 'Beauty and fitness',
+  'علاقات عامة': 'Public relations',
+  'مفيش قطاع بالاسم ده': 'No sector with that name',
   'اختار الساعة': 'Pick a time',
   'من غير ميعاد ثابت': 'No fixed time',
   'نسخ أقدم ({n})': 'Older copies ({n})',

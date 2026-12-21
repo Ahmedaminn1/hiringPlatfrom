@@ -46,6 +46,7 @@ export const CATEGORY_LABELS: Record<string, string> = {
   security: 'أمن وحراسة',
   project_management: 'إدارة مشروعات',
   beauty_fitness: 'تجميل ولياقة',
+  public_relations: 'علاقات عامة',
 };
 export const CATEGORIES = Object.keys(CATEGORY_LABELS);
 const EMPLOYMENT = ['full_time', 'part_time', 'freelance', 'internship'];

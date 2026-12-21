@@ -90,11 +90,11 @@ before(async () => {
   tokens.admin = await token({ actor_kind: 'admin', sub: ADMIN });
 });
 
-test('PO1 anyone reads the 36 sectors, focus first', async () => {
+test('PO1 anyone reads the 37 sectors, focus first', async () => {
   const r = await call('GET', '/public/categories', null, undefined, 'listCategories');
   assert.equal(r.statusCode, 200);
   const items = r.json();
-  assert.equal(items.length, 36);
+  assert.equal(items.length, 37);
   assert.equal(items[0].category, 'social_media');
   assert.equal(items[0].track, 'focus');
   assert.equal(items[35].track, 'office');
