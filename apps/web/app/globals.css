@@ -4054,6 +4054,7 @@ html[lang='en'] .hero h1 {
 }
 .stitch .gender-badge {
   display: inline-flex;
+  margin-block-start: 0.75rem;
   align-items: center;
   gap: 0.35rem;
   padding: 0.25rem 0.8rem;
