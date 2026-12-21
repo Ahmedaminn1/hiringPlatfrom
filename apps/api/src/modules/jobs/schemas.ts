@@ -69,6 +69,7 @@ export const JobInput = z.object({
   area: line(100).nullable().optional(),
   employment_type: z.enum(EMPLOYMENT_TYPES),
   workplace: z.enum(WORKPLACES),
+  gender_pref: z.enum(['any', 'male', 'female']).default('any'),
   schedule: Schedule,
   salary: Salary,
   confidential: z.boolean().default(false),

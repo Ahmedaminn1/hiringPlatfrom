@@ -73,6 +73,8 @@ export interface PublicJob {
   applicants?: number;
   /** True when the company is verified and added a logo: the picture is at /logo/{id}. */
   has_logo?: boolean;
+  /** Who the job is for: any, male or female. */
+  gender_pref?: string;
 }
 
 export interface JobsPage {

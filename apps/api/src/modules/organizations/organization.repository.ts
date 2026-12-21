@@ -31,6 +31,8 @@ export interface CompanyRow {
   plan_code: string | null;
   subscription_status: string | null;
   current_period_end: Date | string | null;
+  jobs_count: number;
+  applicants_count: number;
 }
 
 /** Leads, companies and setup links. Every write goes through a migration 025 function, which checks who may do it. */
@@ -83,6 +85,8 @@ export class OrganizationRepository extends BaseRepository {
       `SELECT c.id, c.name, c.industry, c.status::text AS status, c.verification::text AS verification, c.created_at,
               o.id AS owner_staff_id, o.full_name AS owner_name, o.email::text AS owner_email,
               s.plan_code, s.current_period_end,
+              (SELECT count(*) FROM app.jobs j WHERE j.company_id = c.id AND j.status <> 'draft')::int AS jobs_count,
+              (SELECT count(*) FROM app.applications a WHERE a.company_id = c.id AND a.status <> 'draft')::int AS applicants_count,
               CASE WHEN s.id IS NULL THEN NULL ELSE app.effective_subscription_status(c.id)::text END AS subscription_status
          FROM app.companies c
          LEFT JOIN LATERAL (SELECT u.id, u.full_name, u.email FROM app.staff_users u

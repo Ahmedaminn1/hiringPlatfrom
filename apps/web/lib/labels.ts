@@ -6,6 +6,9 @@ const WORKPLACE: Record<string, string> = { onsite: 'من مقر الشركة', 
 const BASIS: Record<string, string> = { net: 'صافي', gross: 'إجمالي' };
 
 export const employmentLabel = (code: string): string => EMPLOYMENT[code] ?? code;
+/** Who the job is for; null when for everyone (nothing is shown). */
+export const genderLabel = (code: string | undefined | null): string | null =>
+  code === 'male' ? 'ذكور' : code === 'female' ? 'إناث' : null;
 export const workplaceLabel = (code: string): string => WORKPLACE[code] ?? code;
 
 /** The visitor's language and its translator, as `getLangAndT()` returns them. Left out, a label is Arabic. */
@@ -35,6 +38,17 @@ export function salaryLabel(s: { min: number; max: number; basis: string } | nul
   return l.t('{range} جنيه ({basis})', { range, basis: l.t(BASIS[s.basis] ?? s.basis) });
 }
 
+/** The pay as the job header shows it: "المرتب (صافي)" over "٨٬٠٠٠ – ١٠٬٠٠٠ ج.م". */
+export function salaryParts(
+  s: { min: number; max: number; basis: string } | null | undefined,
+  l: Loc = ARABIC,
+): { label: string; value: string } | null {
+  if (!s) return null;
+  const m = moneyFmt(l);
+  const range = s.min === s.max ? m.format(s.min) : `${m.format(s.min)} – ${m.format(s.max)}`;
+  return { label: `${l.t('المرتب')} (${l.t(BASIS[s.basis] ?? s.basis)})`, value: `${range} ${l.t('ج.م')}` };
+}
+
 const DAYS = ['الأحد', 'الإثنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة', 'السبت'];
 const SHIFT: Record<string, string> = { morning_evening: 'صباحي ومسائي', rotating: 'ورديات متغيرة' };
 
@@ -44,6 +58,8 @@ export const workDaysLabel = (days: number[], l: Loc = ARABIC): string =>
     .sort((a, b) => a - b)
     .map((d) => l.t(DAYS[d] ?? String(d)))
     .join(l.lang === 'en' ? ', ' : '، ');
+/** The seven days, Sunday first, as the API numbers them (0 = Sunday). */
+export const weekDayLabels = (l: Loc = ARABIC): string[] => DAYS.map((d) => l.t(d));
 export const shiftLabel = (code: string | undefined, l: Loc = ARABIC): string | null => (code && SHIFT[code] ? l.t(SHIFT[code]) : null);
 
 export const dateLabel = (iso: string | null | undefined, l: Loc = ARABIC): string | null =>
@@ -287,6 +303,13 @@ export const VERIFICATION_LABELS: Record<string, string> = {
   verified: 'موثّقة',
   needs_correction: 'محتاجة تصحيح',
   rejected: 'التوثيق اترفض',
+};
+export const SUSPEND_REASONS: Record<string, string> = {
+  fraud: 'احتيال أو بيانات مزوّرة',
+  fake_company: 'شركة وهمية',
+  abuse: 'إساءة للمرشحين',
+  payment: 'مشكلة في الدفع',
+  other: 'سبب تاني',
 };
 export const SUBSCRIPTION_LABELS: Record<string, string> = {
   trial: 'فترة تجريبية',

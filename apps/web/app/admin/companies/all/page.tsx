@@ -281,7 +281,16 @@ export default async function AllCompanies({ searchParams }: { searchParams: Pro
             >
               <div className="flex flex-wrap items-start justify-between gap-gutter-sm">
                 <div className="flex flex-col gap-1">
-                  <h2 className="font-title text-title-lg text-light-on-surface">{c.name}</h2>
+                  <h2 className="font-title text-title-lg text-light-on-surface">
+                    <Link href={`/admin/companies/${c.id}`} className="hover:underline">
+                      {c.name}
+                    </Link>
+                    {c.status === 'suspended' ? (
+                      <span className="ms-2 px-2 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">
+                        {t('موقوفة')}
+                      </span>
+                    ) : null}
+                  </h2>
                   {c.owner_email ? (
                     <p className="font-body text-body-md text-light-on-surface-variant">
                       {c.owner_name} — <span dir="ltr">{c.owner_email}</span>

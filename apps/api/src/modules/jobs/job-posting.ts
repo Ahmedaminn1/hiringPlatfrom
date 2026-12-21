@@ -7,6 +7,13 @@ const EMPLOYMENT: Record<string, string> = {
   internship: 'INTERN',
 };
 
+/** The description without its marks (## heading, - bullet, **bold**): search engines read plain text. */
+const plainDescription = (d: string): string =>
+  d
+    .replace(/^#{2,}\s+/gm, '')
+    .replace(/^-\s+/gm, '• ')
+    .replace(/\*+/g, '');
+
 /**
  * schema.org JobPosting for search engines (Google for Jobs). Google requires the hiring organisation, so a confidential job
  * (no company name) gets null rather than a posting that breaks the rules. The salary is included only when the company shows it.
@@ -17,7 +24,7 @@ export function jobPosting(r: PublicJobColumns, url: string): Record<string, unk
     '@context': 'https://schema.org/',
     '@type': 'JobPosting',
     title: r.title,
-    description: r.description,
+    description: plainDescription(r.description),
     datePosted: r.published_at === null ? undefined : new Date(r.published_at).toISOString(),
     validThrough: r.expires_at === null ? undefined : new Date(r.expires_at).toISOString(),
     employmentType: EMPLOYMENT[r.employment_type] ?? 'OTHER',

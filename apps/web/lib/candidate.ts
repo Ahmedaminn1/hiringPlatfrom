@@ -100,6 +100,7 @@ export interface JobDetail {
   typical_response_days?: number | null;
   applicants?: number;
   has_logo?: boolean;
+  gender_pref?: string;
   // fit_hint is deliberately not typed: the candidate screens never show a match percentage (rule C1).
 }
 export interface CompanyPage {
@@ -130,6 +131,7 @@ export interface CompanyPage {
     salary?: { min: number; max: number; basis: string } | null;
     published_at?: string | null;
     has_logo?: boolean;
+    gender_pref?: string;
   }>;
 }
 export const getCompanyOfJob = (jobId: string) => call<CompanyPage>(`/v1/public/jobs/${encodeURIComponent(jobId)}/company`);

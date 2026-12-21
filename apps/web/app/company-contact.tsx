@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+import { Icon, type IconName } from './icons';
 import { MapView } from './map-view';
 
 export interface PublicContact {
@@ -8,37 +10,36 @@ export interface PublicContact {
   lng?: number | null;
 }
 
-/** The company's phone, email, address and map, as given by the company. Shows nothing when there is nothing to show. */
+/** The company's address and map, as given by the company. Phone and email are not shown to applicants. */
 export function CompanyContact({ contact, t }: { contact: PublicContact | null | undefined; t: (k: string) => string }) {
   if (!contact) return null;
-  const { phone, email, address, lat, lng } = contact;
+  const { address, lat, lng } = contact;
   const hasMap = lat != null && lng != null;
-  if (!phone && !email && !address && !hasMap) return null;
+  if (!address && !hasMap) return null;
+  const Row = ({ icon, label, dir, children }: { icon: IconName; label: string; dir: 'rtl' | 'ltr'; children: ReactNode }) => (
+    <div className="jd-box">
+      <span className="jd-ico">
+        <Icon name={icon} />
+      </span>
+      <div className="jd-text" dir={dir}>
+        <dt>{label}</dt>
+        <dd>{children}</dd>
+      </div>
+    </div>
+  );
   return (
-    <section className="panel" aria-labelledby="contact">
-      <h2 id="contact">{t('تواصل مع الشركة')}</h2>
-      <dl className="facts-list">
-        {phone ? (
-          <div>
-            <dt>{t('الموبايل')}</dt>
-            <dd dir="ltr">
-              <a href={`tel:${phone.replace(/[^+0-9]/g, '')}`}>{phone}</a>
-            </dd>
-          </div>
-        ) : null}
-        {email ? (
-          <div>
-            <dt>{t('الإيميل')}</dt>
-            <dd dir="ltr">
-              <a href={`mailto:${email}`}>{email}</a>
-            </dd>
-          </div>
-        ) : null}
+    <section className="jc" aria-labelledby="contact">
+      <div className="jc-title">
+        <span className="jd-ico">
+          <Icon name="building" />
+        </span>
+        <h2 id="contact">{t('عنوان الشركة')}</h2>
+      </div>
+      <dl className="jc-grid">
         {address ? (
-          <div>
-            <dt>{t('العنوان')}</dt>
-            <dd>{address}</dd>
-          </div>
+          <Row icon="pin" label={t('العنوان')} dir={/[\u0600-\u06FF]/.test(address) ? 'rtl' : 'ltr'}>
+            {address}
+          </Row>
         ) : null}
       </dl>
       {hasMap ? (

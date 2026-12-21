@@ -23,6 +23,9 @@ const PATHS = {
   bell: 'M6 16v-5a6 6 0 1112 0v5l2 2H4zM10 21h4',
   bookmark: 'M6 3h12v18l-6-4-6 4z',
   logout: 'M10 21H4V3h6M16 7l5 5-5 5M21 12H9',
+  phone: 'M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z',
+  mail: 'M3 6h18v12H3zM3 7l9 6 9-6',
+  calendar: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
   pin: 'M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11zM12 12a2.5 2.5 0 100-5 2.5 2.5 0 000 5z',
 } as const;
 

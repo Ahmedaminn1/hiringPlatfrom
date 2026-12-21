@@ -110,7 +110,7 @@ export class PublicJobRepository extends BaseRepository {
   }
 
   /** The company's contact details and map point for a listed, non-confidential job (null when there are none). */
-  contactOfJob(jobId: string): Promise<{
+  async contactOfJob(jobId: string): Promise<{
     phone: string | null;
     email: string | null;
     address: string | null;
@@ -121,9 +121,17 @@ export class PublicJobRepository extends BaseRepository {
     benefits: string[];
     size_band: string | null;
   } | null> {
-    return this.maybeOne('SELECT phone, email, address, lat, lng, about, city, benefits, size_band FROM app.public_job_contact($1::uuid)', [
-      jobId,
-    ]);
+    const c = await this.maybeOne<{
+      address: string | null;
+      lat: number | null;
+      lng: number | null;
+      about: string | null;
+      city: string | null;
+      benefits: string[];
+      size_band: string | null;
+    }>('SELECT address, lat, lng, about, city, benefits, size_band FROM app.public_job_contact($1::uuid)', [jobId]);
+    // Applicants see where the company is, not how to reach it outside the platform: phone and email stay with the company.
+    return c === null ? null : { ...c, phone: null, email: null };
   }
 
   /** How many applications each listed job has (a number only, no names). Jobs that are not listed are left out. */
@@ -141,6 +149,16 @@ export class PublicJobRepository extends BaseRepository {
     if (ids.length === 0) return new Set();
     const rows = await this.many<{ job_id: string }>('SELECT job_id FROM app.public_job_logos($1::uuid[])', [ids]);
     return new Set(rows.map((r) => r.job_id));
+  }
+
+  /** The gender each of these listed jobs is meant for (any, male or female). */
+  async genderOf(ids: string[]): Promise<Map<string, string>> {
+    if (ids.length === 0) return new Map();
+    const rows = await this.many<{ job_id: string; gender_pref: string }>(
+      'SELECT job_id, gender_pref FROM app.public_job_genders($1::uuid[])',
+      [ids],
+    );
+    return new Map(rows.map((r) => [r.job_id, r.gender_pref]));
   }
 
   /** True when a job with this slug was published once and is no longer listed (410), false when it never was (404). */

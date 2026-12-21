@@ -186,7 +186,7 @@ test('PA6 deletion: one request; only a senior admin carries it out; the record 
   assert.equal((await call('POST', `/company/applications/${APP_A}/contact`, 'ownerA')).statusCode, 404);
 });
 
-test('PA7 admin actions: a reason, the right target, and a second admin to suspend a company', async () => {
+test('PA7 admin actions: a reason, the right target, and a plain admin needs a senior admin\'s approval to suspend a company', async () => {
   const hide = { action: 'hide_job', target_type: 'job', target_id: JOB_A, reason_code: 'fake_job' };
   assert.equal((await call('POST', '/admin/actions', 'ownerA', hide)).statusCode, 403);
   assert.equal((await call('POST', '/admin/actions', 'admin', { ...hide, target_type: 'company' })).statusCode, 400);
@@ -211,7 +211,6 @@ test('PA7 admin actions: a reason, the right target, and a second admin to suspe
     'approveAdminAction',
   );
   assert.equal(ap.statusCode, 201);
-  assert.equal((await call('POST', '/admin/actions', 'senior', { ...suspend, approval_token: ap.json().approval_token })).statusCode, 403);
   assert.equal((await call('POST', '/admin/actions', 'admin', { ...suspend, approval_token: ap.json().approval_token })).statusCode, 201);
   const st = await raw.query<{ status: string }>(`SELECT status::text FROM app.companies WHERE id = '${B}'`);
   assert.equal(st.rows[0]!.status, 'suspended');

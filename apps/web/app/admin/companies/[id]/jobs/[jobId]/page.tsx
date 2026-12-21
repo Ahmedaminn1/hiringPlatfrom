@@ -1,0 +1,79 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { getJobApplicants } from '../../../../../../lib/admin';
+import { loadForAdmin } from '../../../../../../lib/admin-page';
+import { appStatusLabel, dateLabel, jobStatusLabel, numberLabel } from '../../../../../../lib/labels';
+import { getLangAndT } from '../../../../../../lib/i18n/server';
+import { Chip, Figures, HEAD, ROW, applicationTone, jobTone } from '../../../../browse/ui';
+
+export const dynamic = 'force-dynamic';
+export async function generateMetadata() {
+  const { t } = await getLangAndT();
+  return { title: t('متقدمين الوظيفة — وظفني'), robots: { index: false, follow: false } };
+}
+
+const COLS = 'adm-c-apps';
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export default async function AdminJobApplicants({ params }: { params: Promise<{ id: string; jobId: string }> }) {
+  const loc = await getLangAndT();
+  const { t } = loc;
+  const { id, jobId } = await params;
+  if (!UUID.test(id) || !UUID.test(jobId)) notFound();
+  const data = await loadForAdmin(`/admin/companies/${id}/jobs/${jobId}`, (tk) => getJobApplicants(jobId, tk));
+  if (data && data.job.company_id !== id) notFound();
+
+  return (
+    <main className="stitch adm-page">
+      <p>
+        <Link href={`/admin/companies/${id}`} className="font-label text-label-lg adm-link">
+          {t('رجوع للشركة')}
+        </Link>
+      </p>
+      {!data ? (
+        <p className="error" role="alert">
+          {t('مقدرناش نحمّل المتقدمين دلوقتي. جرّب تاني.')}
+        </p>
+      ) : (
+        <>
+          <header className="adm-stack" style={{ gap: '1rem' }}>
+            <div className="adm-stack">
+              <h1 className="font-headline text-headline-lg text-light-on-surface">{data.job.title}</h1>
+              <span>
+                <Chip tone={jobTone(data.job.status)}>{t(jobStatusLabel(data.job.status))}</Chip>
+              </span>
+            </div>
+            <Figures items={[{ label: t('المتقدمين'), value: numberLabel(data.applicants.length, loc) }]} />
+          </header>
+          {data.applicants.length === 0 ? (
+            <p className="font-body text-body-md text-light-on-surface-variant">{t('محدش قدّم على الوظيفة دي لسه.')}</p>
+          ) : (
+            <div>
+              <div className={`${HEAD} ${COLS}`} aria-hidden="true">
+                <span>{t('الاسم')}</span>
+                <span>{t('الحالة')}</span>
+                <span>{t('تاريخ التقديم')}</span>
+              </div>
+              <ul>
+                {data.applicants.map((a) => (
+                  <li key={a.id} className={`${ROW} ${COLS}`}>
+                    <span className="adm-stack">
+                      <strong className="font-label text-label-lg text-light-on-surface">{a.candidate_name}</strong>
+                      {a.candidate_city ? (
+                        <span className="font-body text-body-sm text-light-on-surface-variant">{a.candidate_city}</span>
+                      ) : null}
+                    </span>
+                    <span>
+                      <Chip tone={applicationTone(a.status)}>{t(appStatusLabel(a.status))}</Chip>
+                    </span>
+                    <span className="font-body text-body-md text-light-on-surface-variant">{dateLabel(a.submitted_at, loc)}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </>
+      )}
+    </main>
+  );
+}

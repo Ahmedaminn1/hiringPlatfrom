@@ -123,8 +123,8 @@ DO $$ BEGIN
   IF app.public_job_gone('po-open') OR NOT app.public_job_gone('po-closed') OR app.public_job_gone('po-draft') OR app.public_job_gone('nope') THEN
     RAISE EXCEPTION 'P9 FAIL'; END IF;
   RAISE NOTICE 'PASS P9 a closed job is gone (410); a draft or unknown slug is not found (404); an open job is neither';
-  IF (SELECT count(*) FROM app.category_settings)  <> 36 THEN RAISE EXCEPTION 'P10 FAIL'; END IF;
-  RAISE NOTICE 'PASS P10 anyone reads the 36 categories';
+  IF (SELECT count(*) FROM app.category_settings)  <> 37 THEN RAISE EXCEPTION 'P10 FAIL'; END IF;
+  RAISE NOTICE 'PASS P10 anyone reads the 37 categories';
 END $$;
 
 -- ---------- final decisions ----------

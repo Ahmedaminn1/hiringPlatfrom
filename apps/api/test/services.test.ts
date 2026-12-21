@@ -32,7 +32,7 @@ const input = JobInput.parse({
 function row(over: Partial<JobRow> = {}): JobRow {
   return {
     id: ID, slug: 'j-x', status: 'draft', category: 'sales', job_title_id: null, title: 'Sales rep', description: 'Sell things',
-    city: 'Cairo', area: null, employment_type: 'full_time', workplace: 'onsite', work_days: [0, 1, 2, 3, 4], start_time: null,
+    city: 'Cairo', area: null, employment_type: 'full_time', workplace: 'onsite', gender_pref: 'any', work_days: [0, 1, 2, 3, 4], start_time: null,
     end_time: null, shift: 'none', weekly_hours: 40, schedule_is_must: false, salary_min: 8000, salary_max: 10000, salary_basis: 'net',
     salary_structure: 'fixed', show_salary: false, confidential: false, track: 'standard', shortlist_size: 5, published_at: null,
     requirements: [{ kind: 'must', text: 'Arabic', weight: 1, is_uncertain: false }], screening_questions: [], counts: {}, review: null,

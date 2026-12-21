@@ -29,6 +29,7 @@ export interface JobBody {
   area: string | null;
   employment_type: string;
   workplace: string;
+  gender_pref: string;
   schedule: { work_days: number[]; start_time?: string; end_time?: string; shift: string; weekly_hours: number };
   salary: { min: number; max: number; basis: string; structure: string; show_in_ad: boolean };
   confidential: boolean;
@@ -49,6 +50,7 @@ export interface CompanyJob {
   area?: string | null;
   employment_type: string;
   workplace: string;
+  gender_pref?: string;
   schedule?: { work_days: number[]; start_time?: string; end_time?: string; shift?: string; weekly_hours?: number };
   salary?: { min: number; max: number; basis: string; structure?: string; show_in_ad?: boolean } | null;
   confidential?: boolean;

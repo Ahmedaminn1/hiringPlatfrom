@@ -1,5 +1,8 @@
 'use client';
 
+import { DescriptionField } from './description-field';
+import { SearchSelect } from '../../search-select';
+import { GenderBadge } from '../../gender-badge';
 import { msg } from '../../../lib/i18n/lang';
 import { Fragment, useActionState, useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { CATEGORY_LABELS, MUST_ROWS, NICE_ROWS, QUESTION_ROWS, type FormValues } from '../../../lib/job-form';
@@ -18,6 +21,11 @@ const WORKPLACE = [
   ['onsite', msg('من مقر الشركة')],
   ['remote', msg('عن بُعد')],
   ['hybrid', msg('هجين')],
+];
+const GENDER = [
+  ['any', msg('ذكور وإناث')],
+  ['male', msg('ذكور')],
+  ['female', msg('إناث')],
 ];
 const SHIFT = [
   ['none', msg('من غير ورديات')],
@@ -54,6 +62,7 @@ function JobPreview({ formRef, initial }: { formRef: RefObject<HTMLFormElement |
       city: get('city'),
       category: get('category'),
       workplace: get('workplace'),
+      gender: get('gender_pref'),
       employment: get('employment_type'),
       min: get('salary_min'),
       max: get('salary_max'),
@@ -95,7 +104,7 @@ function JobPreview({ formRef, initial }: { formRef: RefObject<HTMLFormElement |
             <p className="font-body text-body-md text-light-on-surface-variant">{d.city.trim() || t('المدينة')}</p>
           </div>
         </div>
-        {chips.length > 0 ? (
+        {chips.length > 0 || d.gender === 'male' || d.gender === 'female' ? (
           <div className="flex flex-wrap gap-gutter-xs">
             {chips.map((c) => (
               <span
@@ -105,6 +114,7 @@ function JobPreview({ formRef, initial }: { formRef: RefObject<HTMLFormElement |
                 {t(c)}
               </span>
             ))}
+            <GenderBadge code={d.gender} t={t} />
           </div>
         ) : null}
         <div className="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
@@ -171,31 +181,22 @@ export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
         </h2>
         <div className="jf-grid">
           <Field k="category" label={t('القطاع')}>
-            <select id="category" name="category" defaultValue={str('category')} {...invalid('category')}>
-              <option value="" disabled>
-                {t('اختار القطاع')}
-              </option>
-              {Object.entries(CATEGORY_LABELS).map(([c, l]) => (
-                <option key={c} value={c}>
-                  {t(l ?? '')}
-                </option>
-              ))}
-            </select>
+            <SearchSelect
+              id="category"
+              name="category"
+              defaultValue={str('category')}
+              placeholder={t('اختار القطاع')}
+              emptyText={t('مفيش قطاع بالاسم ده')}
+              options={Object.entries(CATEGORY_LABELS).map(([value, label]) => ({ value, label: t(label ?? '') }))}
+              {...invalid('category')}
+            />
           </Field>
           <Field k="title" label={t('مسمى الوظيفة')}>
             <input id="title" name="title" type="text" maxLength={120} defaultValue={str('title')} {...invalid('title')} />
           </Field>
         </div>
         <Field k="description" label={t('وصف الوظيفة')} wide>
-          <textarea
-            id="description"
-            name="description"
-            dir="auto"
-            rows={6}
-            maxLength={5000}
-            defaultValue={str('description')}
-            {...invalid('description')}
-          />
+          <DescriptionField defaultValue={str('description')} {...invalid('description')} />
         </Field>
         <div className="jf-grid jf-grid-4">
           <Field k="city" label={t('المدينة')}>
@@ -222,6 +223,15 @@ export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
                 {t('اختار')}
               </option>
               {WORKPLACE.map(([c, l]) => (
+                <option key={c} value={c}>
+                  {t(l ?? '')}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field k="gender_pref" label={t('الوظيفة لمين؟')}>
+            <select id="gender_pref" name="gender_pref" defaultValue={str('gender_pref') || 'any'}>
+              {GENDER.map(([c, l]) => (
                 <option key={c} value={c}>
                   {t(l ?? '')}
                 </option>
