@@ -3904,7 +3904,7 @@ html[lang='en'] .hero h1 {
 }
 .stitch .jc-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
   gap: 0.75rem;
   margin: 0;
 }
@@ -3942,6 +3942,8 @@ html[lang='en'] .hero h1 {
 }
 .stitch .jd-text dd a {
   color: var(--brand);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 .stitch .jd-box {
   display: flex;
@@ -3961,6 +3963,7 @@ html[lang='en'] .hero h1 {
   color: var(--brand);
 }
 .stitch .jd-text {
+  flex: 1;
   min-inline-size: 0;
 }
 .stitch .jd-text dt,
@@ -4042,9 +4045,6 @@ html[lang='en'] .hero h1 {
   block-size: 1rem;
 }
 @media (min-width: 640px) {
-  .stitch .jc-grid {
-    grid-template-columns: 1fr 1fr;
-  }
   .stitch .jd {
     grid-template-columns: 1fr 1fr;
   }

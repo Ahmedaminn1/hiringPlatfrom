@@ -27,12 +27,13 @@ test('CC1 the owner saves the contact details and picks a place on the map', asy
   await expect(page.getByRole('status')).toContainText('حفظنا بيانات الشركة');
 });
 
-test('CC2 a visitor sees the phone, email and address on the job page, and none on a confidential job', async ({ page }) => {
+test('CC2 a visitor sees the address, never the phone or email, on the job page, and none on a confidential job', async ({ page }) => {
   await page.goto('/jobs/synthetic-1');
-  const box = page.getByRole('region', { name: 'تواصل مع الشركة' });
-  await expect(box.getByRole('link', { name: '+20 100 123 4567' })).toHaveAttribute('href', 'tel:+201001234567');
-  await expect(box.getByRole('link', { name: 'hr@example.test' })).toHaveAttribute('href', 'mailto:hr@example.test');
+  const box = page.getByRole('region', { name: 'عنوان الشركة' });
+  await expect(box.getByText('المعادي، القاهرة')).toBeVisible();
+  await expect(page.getByText('hr@example.test')).toHaveCount(0);
+  await expect(page.getByText('+20 100 123 4567')).toHaveCount(0);
   await expect(box.getByText('المعادي، القاهرة')).toBeVisible();
   await page.goto('/jobs/synthetic-2');
-  await expect(page.getByRole('region', { name: 'تواصل مع الشركة' })).toHaveCount(0);
+  await expect(page.getByRole('region', { name: 'عنوان الشركة' })).toHaveCount(0);
 });

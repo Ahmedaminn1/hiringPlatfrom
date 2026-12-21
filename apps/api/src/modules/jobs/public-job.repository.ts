@@ -110,7 +110,7 @@ export class PublicJobRepository extends BaseRepository {
   }
 
   /** The company's contact details and map point for a listed, non-confidential job (null when there are none). */
-  contactOfJob(jobId: string): Promise<{
+  async contactOfJob(jobId: string): Promise<{
     phone: string | null;
     email: string | null;
     address: string | null;
@@ -121,9 +121,17 @@ export class PublicJobRepository extends BaseRepository {
     benefits: string[];
     size_band: string | null;
   } | null> {
-    return this.maybeOne('SELECT phone, email, address, lat, lng, about, city, benefits, size_band FROM app.public_job_contact($1::uuid)', [
-      jobId,
-    ]);
+    const c = await this.maybeOne<{
+      address: string | null;
+      lat: number | null;
+      lng: number | null;
+      about: string | null;
+      city: string | null;
+      benefits: string[];
+      size_band: string | null;
+    }>('SELECT address, lat, lng, about, city, benefits, size_band FROM app.public_job_contact($1::uuid)', [jobId]);
+    // Applicants see where the company is, not how to reach it outside the platform: phone and email stay with the company.
+    return c === null ? null : { ...c, phone: null, email: null };
   }
 
   /** How many applications each listed job has (a number only, no names). Jobs that are not listed are left out. */

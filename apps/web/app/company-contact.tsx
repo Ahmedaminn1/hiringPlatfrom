@@ -10,18 +10,18 @@ export interface PublicContact {
   lng?: number | null;
 }
 
-/** The company's phone, email, address and map, as given by the company. Shows nothing when there is nothing to show. */
+/** The company's address and map, as given by the company. Phone and email are not shown to applicants. */
 export function CompanyContact({ contact, t }: { contact: PublicContact | null | undefined; t: (k: string) => string }) {
   if (!contact) return null;
-  const { phone, email, address, lat, lng } = contact;
+  const { address, lat, lng } = contact;
   const hasMap = lat != null && lng != null;
-  if (!phone && !email && !address && !hasMap) return null;
-  const Row = ({ icon, label, children }: { icon: IconName; label: string; children: ReactNode }) => (
+  if (!address && !hasMap) return null;
+  const Row = ({ icon, label, dir, children }: { icon: IconName; label: string; dir: 'rtl' | 'ltr'; children: ReactNode }) => (
     <div className="jd-box">
       <span className="jd-ico">
         <Icon name={icon} />
       </span>
-      <div className="jd-text">
+      <div className="jd-text" dir={dir}>
         <dt>{label}</dt>
         <dd>{children}</dd>
       </div>
@@ -33,25 +33,11 @@ export function CompanyContact({ contact, t }: { contact: PublicContact | null |
         <span className="jd-ico">
           <Icon name="building" />
         </span>
-        <h2 id="contact">{t('تواصل مع الشركة')}</h2>
+        <h2 id="contact">{t('عنوان الشركة')}</h2>
       </div>
       <dl className="jc-grid">
-        {phone ? (
-          <Row icon="phone" label={t('الموبايل')}>
-            <a dir="ltr" href={`tel:${phone.replace(/[^+0-9]/g, '')}`}>
-              {phone}
-            </a>
-          </Row>
-        ) : null}
-        {email ? (
-          <Row icon="mail" label={t('الإيميل')}>
-            <a dir="ltr" href={`mailto:${email}`}>
-              {email}
-            </a>
-          </Row>
-        ) : null}
         {address ? (
-          <Row icon="pin" label={t('العنوان')}>
+          <Row icon="pin" label={t('العنوان')} dir={/[\u0600-\u06FF]/.test(address) ? 'rtl' : 'ltr'}>
             {address}
           </Row>
         ) : null}

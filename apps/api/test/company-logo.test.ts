@@ -124,12 +124,13 @@ test('L5 contact details: the owner saves them, anyone in the team reads them, l
   assert.equal(mine.email, 'hr@example.test');
   assert.equal(mine.can_edit, false);
   const job = (await (await getAs('/public/jobs/logo-open')).json()) as { company_contact: Record<string, unknown> | null };
-  assert.equal(job.company_contact?.phone, '+20 100 123 4567');
+  assert.equal(job.company_contact?.phone, null); // phone and email stay with the company
+  assert.equal(job.company_contact?.address, 'المعادي، القاهرة');
   assert.equal(job.company_contact?.lat, 29.96);
   const hidden = (await (await getAs('/public/jobs/logo-conf')).json()) as { company_contact: unknown };
   assert.equal(hidden.company_contact, null); // a confidential job shows nothing about the company
-  const page = (await (await getAs(`/public/jobs/${OPEN}/company`)).json()) as { contact: { email: string } | null };
-  assert.equal(page.contact?.email, 'hr@example.test');
+  const page = (await (await getAs(`/public/jobs/${OPEN}/company`)).json()) as { contact: { email: string | null } | null };
+  assert.equal(page.contact?.email, null);
   assert.equal((await put('ownerA', { phone: '', email: '', address: '', lat: null, lng: null })).status, 200); // clearing works
   const cleared = (await (await getAs('/public/jobs/logo-open')).json()) as { company_contact: Record<string, unknown> | null };
   assert.equal(cleared.company_contact?.phone ?? null, null);
