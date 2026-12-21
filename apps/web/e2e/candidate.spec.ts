@@ -340,3 +340,14 @@ test('a candidate with nothing waiting sees the two sections empty, not missing'
   await page.goto('/me/interviews');
   await expect(page.getByText('لسه مفيش مقابلات مستنية ردّك')).toBeVisible();
 });
+
+test.describe('front page tracker', () => {
+  test('signed out it is empty and invents no job; after applying it shows the latest application', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByText('تابع طلباتك هنا')).toBeVisible();
+    await expect(page.getByText('متابعة الطلب')).toHaveCount(0);
+    await signIn(page, phone('8888'), '/');
+    await expect(page.getByRole('link', { name: 'طلباتي' }).filter({ hasText: 'مندوب مبيعات تجريبي' })).toBeVisible();
+    await expect(page.getByText('تابع طلباتك هنا')).toHaveCount(0);
+  });
+});

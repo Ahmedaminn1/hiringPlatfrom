@@ -1952,6 +1952,8 @@ export const EN: Record<string, string> = {
   'دوس «قسم جديد» واكتب اسمه، وبعدين Enter وابدأ نقاطك. كل Enter بيعمل نقطة جديدة، ودبل Enter بيقفل القايمة.':
     'Press New section and type its name, then Enter and start your bullets. Each Enter makes a new bullet; Enter on an empty bullet ends the list.',
   'قسم جديد': 'New section',
+  'تابع طلباتك هنا': 'Track your applications here',
+  'أول ما تقدّم على وظيفة، هتشوف وصلت لحد فين.': 'Once you apply to a job, you will see how far it has got.',
   'شكلها في صفحة الوظيفة': 'How it looks on the job page',
   'اختار الساعة': 'Pick a time',
   'من غير ميعاد ثابت': 'No fixed time',

@@ -14,10 +14,10 @@ const REACHED: Record<string, number> = {
 };
 
 /** How far an open application has got. A closed one shows only its status; the words above say it all, so this is not read out. */
-export async function Progress({ status }: { status: string }) {
+export async function Progress({ status, idle = false }: { status: string; idle?: boolean }) {
   const { t } = await getLangAndT();
-  const reached = REACHED[status];
-  if (!reached) return null;
+  const reached = idle ? 0 : REACHED[status];
+  if (reached === undefined || (!idle && !reached)) return null;
   const icons = ['check', 'manage_search', 'groups', 'handshake'] as const;
   return (
     <ol className="rounded-lg bg-light-surface-container-low p-gutter-md grid grid-cols-4 gap-gutter-sm text-center" aria-hidden="true">

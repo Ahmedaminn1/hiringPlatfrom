@@ -1,6 +1,10 @@
 import { GenderBadge } from './gender-badge';
 import Link from 'next/link';
 import { MIcon } from './material-icons';
+import { CompanyLogo } from './me/applications/company-logo';
+import { Progress } from './me/applications/progress';
+import { listMyApplications, type MyApplication } from '../lib/candidate';
+import { accessTokenOrNull } from '../lib/session';
 import { ApiError, listPublicJobs, type PublicJob } from '../lib/api';
 import { CATEGORY_LABELS } from '../lib/job-form';
 import { getLangAndT } from '../lib/i18n/server';
@@ -23,13 +27,23 @@ async function latestJobs(): Promise<{ items: PublicJob[]; total: number }> {
   }
 }
 
+/** The candidate's most recent sent application, for the tracker on the front page; nothing when signed out or none yet. */
+async function lastApplication(): Promise<MyApplication | null> {
+  const token = await accessTokenOrNull();
+  if (!token) return null;
+  const r = await listMyApplications(token).catch(() => null);
+  if (!r?.ok) return null;
+  const sent = r.data.filter((a) => a.submitted_at);
+  sent.sort((x, y) => String(y.submitted_at).localeCompare(String(x.submitted_at)));
+  return sent[0] ?? null;
+}
+
 export default async function Home() {
   const loc = await getLangAndT();
   const { t } = loc;
   const { items: jobs, total } = await latestJobs();
   const cities = [...new Set(jobs.map((j) => j.city).filter((c): c is string => Boolean(c)))];
-  const featured = jobs[Math.floor(Math.random() * jobs.length)];
-  const initial = (featured?.company_name ?? 'W').trim().charAt(0).toUpperCase();
+  const last = await lastApplication();
   const topMid = Math.max(...MARKET_SALARIES.map((r) => (r.mid[0] + r.mid[1]) / 2));
   const rangeLabel = ([a, b]: [number, number]) => t('من {a} إلى {b}', { a: numberLabel(a, loc), b: numberLabel(b, loc) });
   return (
@@ -162,46 +176,45 @@ export default async function Home() {
           </div>
           <div className="lg:col-span-5 relative flex flex-col gap-gutter-md">
             <article className="relative rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-md flex flex-col gap-gutter-md">
-              <header className="flex items-center justify-between gap-gutter-sm">
-                <div className="flex items-center gap-gutter-sm min-w-0">
-                  <div className="w-11 h-11 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-title-lg shrink-0">
-                    {initial}
-                  </div>
-                  <div className="min-w-0">
-                    <h2 className="font-title text-title-md text-light-on-surface">{featured?.title ?? ''}</h2>
-                    <p className="font-body text-body-md text-light-on-surface-variant">
-                      {featured?.company_name ? `${featured.company_name} • ` : ''}متابعة الطلب
-                    </p>
-                  </div>
-                </div>
-                <span className="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md shrink-0">
-                  {t('تمت المشاهدة')}
-                </span>
-              </header>
-              <div className="rounded-lg bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-sm">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex flex-col items-center gap-1 flex-1">
-                    <span className="w-7 h-7 rounded-full bg-light-secondary text-light-on-secondary flex items-center justify-center">
-                      <MIcon name="check" size={14} />
+              {last ? (
+                <Link href="/me/applications" className="flex flex-col gap-gutter-md" aria-label={t('طلباتي')}>
+                  <header className="flex items-center justify-between gap-gutter-sm">
+                    <div className="flex items-center gap-gutter-sm min-w-0">
+                      <CompanyLogo jobId={last.job.id} name={last.job.company_name ?? 'W'} hasLogo={last.job.has_logo === true} />
+                      <div className="min-w-0">
+                        <h2 className="font-title text-title-md text-light-on-surface" dir="auto">
+                          {last.job.title}
+                        </h2>
+                        <p className="font-body text-body-md text-light-on-surface-variant" dir="auto">
+                          {last.job.company_name ?? t('شركة غير معلنة')}
+                        </p>
+                      </div>
+                    </div>
+                    <span className="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md shrink-0">
+                      {t(last.status_label_ar)}
                     </span>
-                    <span className="font-label text-label-sm text-light-on-surface">{t('تم التقديم')}</span>
-                  </div>
-                  <div className="h-1 flex-1 rounded-full bg-light-secondary"></div>
-                  <div className="flex flex-col items-center gap-1 flex-1">
-                    <span className="w-7 h-7 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center">
-                      <MIcon name="manage_search" size={14} />
+                  </header>
+                  <Progress status={last.status} />
+                </Link>
+              ) : (
+                <>
+                  <header className="flex items-center gap-gutter-sm">
+                    <span
+                      className="w-12 h-12 rounded-md bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0"
+                      aria-hidden="true"
+                    >
+                      <MIcon name="manage_search" size={22} />
                     </span>
-                    <span className="font-label text-label-sm text-light-primary">{t('تحت المراجعة')}</span>
-                  </div>
-                  <div className="h-1 flex-1 rounded-full bg-light-outline-variant"></div>
-                  <div className="flex flex-col items-center gap-1 flex-1">
-                    <span className="w-7 h-7 rounded-full bg-light-surface-container-highest text-light-on-surface-variant flex items-center justify-center">
-                      <MIcon name="groups" size={14} />
-                    </span>
-                    <span className="font-label text-label-sm text-light-on-surface-variant">{t('المقابلة')}</span>
-                  </div>
-                </div>
-              </div>
+                    <div className="min-w-0">
+                      <h2 className="font-title text-title-md text-light-on-surface">{t('تابع طلباتك هنا')}</h2>
+                      <p className="font-body text-body-md text-light-on-surface-variant">
+                        {t('أول ما تقدّم على وظيفة، هتشوف وصلت لحد فين.')}
+                      </p>
+                    </div>
+                  </header>
+                  <Progress status="" idle />
+                </>
+              )}
             </article>
             <div className="grid grid-cols-2 gap-gutter-md">
               <div className="rounded-lg bg-light-primary text-light-on-primary p-gutter-md flex flex-col justify-between gap-gutter-sm relative overflow-hidden">
