@@ -1,5 +1,6 @@
 'use client';
 
+import { GenderBadge } from '../../gender-badge';
 import { msg } from '../../../lib/i18n/lang';
 import { Fragment, useActionState, useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { CATEGORY_LABELS, MUST_ROWS, NICE_ROWS, QUESTION_ROWS, type FormValues } from '../../../lib/job-form';
@@ -84,8 +85,7 @@ function JobPreview({ formRef, initial }: { formRef: RefObject<HTMLFormElement |
   const workplace = WORKPLACE.find(([c]) => c === d.workplace)?.[1];
   const employment = EMPLOYMENT.find(([c]) => c === d.employment)?.[1];
   const category = d.category ? CATEGORY_LABELS[d.category] : null;
-  const gender = d.gender === 'male' || d.gender === 'female' ? GENDER.find(([c]) => c === d.gender)?.[1] : null;
-  const chips = [workplace, employment, category, gender].filter(Boolean) as string[];
+  const chips = [workplace, employment, category].filter(Boolean) as string[];
   return (
     <aside className="jf-preview flex flex-col gap-gutter-md" aria-label={t('معاينة الكارت على الموقع')}>
       <h2 className="font-title text-title-md text-light-on-surface-variant">{t('معاينة الكارت على الموقع')}</h2>
@@ -102,7 +102,7 @@ function JobPreview({ formRef, initial }: { formRef: RefObject<HTMLFormElement |
             <p className="font-body text-body-md text-light-on-surface-variant">{d.city.trim() || t('المدينة')}</p>
           </div>
         </div>
-        {chips.length > 0 ? (
+        {chips.length > 0 || d.gender === 'male' || d.gender === 'female' ? (
           <div className="flex flex-wrap gap-gutter-xs">
             {chips.map((c) => (
               <span
@@ -112,6 +112,7 @@ function JobPreview({ formRef, initial }: { formRef: RefObject<HTMLFormElement |
                 {t(c)}
               </span>
             ))}
+            <GenderBadge code={d.gender} t={t} />
           </div>
         ) : null}
         <div className="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
