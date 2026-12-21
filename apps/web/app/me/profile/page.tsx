@@ -239,9 +239,12 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
             </section>
             <section className={card}>
               <h2 className="font-title text-title-md text-light-on-surface">{t('الـ CV بتاعك')}</h2>
-              <p className="text-body-md text-light-on-surface-variant">{t('اعمل CV جاهز من بيانات ملفك ونزّله PDF.')}</p>
+              <p className="text-body-md text-light-on-surface-variant">{t('اعمل CV جاهز ونزّله PDF. اختار تبدأ منين:')}</p>
               <Link className="button" href="/me/cv">
-                {t('اعمل CV من بياناتك')}
+                {t('من بيانات ملفي وصورتي')}
+              </Link>
+              <Link className="button secondary" href="/me/cv/linkedin">
+                {t('من لينكدإن')}
               </Link>
             </section>
           </div>
