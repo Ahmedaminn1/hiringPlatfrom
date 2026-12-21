@@ -1,3 +1,4 @@
+import { RichText } from '../../rich-text';
 import Link from 'next/link';
 import { Icon } from '../../icons';
 import { MIcon } from '../../material-icons';
@@ -148,9 +149,7 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
                   </span>
                   <h2 id="desc">{t('عن الوظيفة')}</h2>
                 </div>
-                <p dir="auto" className="font-body text-body-lg text-light-on-surface-variant whitespace-pre-line">
-                  {job.description}
-                </p>
+                <RichText text={job.description} />
               </section>
             ) : null}
             <CompanyContact contact={job.company_contact} t={t} />

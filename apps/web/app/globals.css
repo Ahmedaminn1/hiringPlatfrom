@@ -4104,3 +4104,69 @@ html[lang='en'] .hero h1 {
 .stitch .ss-opt[aria-selected='true'] {
   font-weight: 700;
 }
+
+.stitch .rt > * + * {
+  margin-block-start: 0.75rem;
+}
+.stitch .rt h3 {
+  margin-block-start: 1.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.stitch .rt p,
+.stitch .rt li {
+  line-height: 1.8;
+  color: var(--muted);
+}
+.stitch .rt strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+.stitch .rt ul {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+html body .stitch .rt ul {
+  list-style: disc;
+}
+html body .stitch .rt li {
+  display: list-item;
+}
+.stitch .df-bar {
+  display: flex;
+  gap: 0.4rem;
+  margin-block-end: 0.4rem;
+}
+.stitch .df-bar button {
+  padding: 0.25rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.stitch .df-bar button:hover {
+  background: var(--brand-soft);
+}
+.stitch .df-bold {
+  font-weight: 700;
+}
+.stitch .df-hint {
+  margin-block-start: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.stitch .df-preview {
+  margin-block-start: 0.75rem;
+  padding: 1rem 1.25rem;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  background: #fafbfb;
+}
+.stitch .df-preview > span {
+  display: block;
+  margin-block-end: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}

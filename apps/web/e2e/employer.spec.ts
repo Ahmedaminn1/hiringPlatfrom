@@ -688,3 +688,57 @@ test.describe('job form sector search', () => {
     await expect(page.getByText('مفيش قطاع بالاسم ده')).toBeVisible();
   });
 });
+
+test.describe('job description formatting', () => {
+  test('the buttons put the marks in and the preview shows heading, bullets and bold', async ({ page }) => {
+    await signIn(page);
+    await page.goto('/employer/jobs/new');
+    const box = page.locator('#description');
+    await box.fill('المتطلبات\nخبرة سنتين\nإنجليزي كويس');
+    await box.click();
+    await page.keyboard.press('Control+A');
+    await page.getByRole('button', { name: 'نقطة' }).click();
+    await expect(box).toHaveValue('- المتطلبات\n- خبرة سنتين\n- إنجليزي كويس');
+    await page.getByRole('button', { name: 'نقطة' }).click();
+    await box.fill('كلمة مهمة');
+    await page.keyboard.press('Control+A');
+    await page.getByRole('button', { name: 'عريض' }).click();
+    await expect(box).toHaveValue('**كلمة مهمة**');
+    await box.fill('## المسؤوليات\n- نشر المحتوى\n- متابعة الأرقام\n\nالدوام **مرن**');
+    const preview = page.locator('.df-preview');
+    await expect(preview.locator('h3')).toHaveText('المسؤوليات');
+    await expect(preview.locator('li')).toHaveCount(2);
+    await expect(preview.locator('strong')).toHaveText('مرن');
+  });
+});
+
+test.describe('job description stars', () => {
+  test('stray asterisks never show, and a bold mark with extra stars is still bold', async ({ page }) => {
+    await signIn(page);
+    await page.goto('/employer/jobs/new');
+    await page.locator('#description').fill('- ***Required**\n- **Open*\n- *Fine*');
+    const preview = page.locator('.df-preview');
+    await expect(preview.locator('strong')).toHaveText('Required');
+    expect(await preview.innerText()).not.toContain('*');
+  });
+});
+
+test.describe('job description sections', () => {
+  test('a new section is typed by the company, and Enter keeps the list going', async ({ page }) => {
+    await signIn(page);
+    await page.goto('/employer/jobs/new');
+    const box = page.locator('#description');
+    await page.getByRole('button', { name: '+ قسم جديد' }).click();
+    await expect(box).toHaveValue('## ');
+    await page.keyboard.type('المتطلبات');
+    await page.keyboard.press('Enter');
+    await page.keyboard.type('خبرة سنتين');
+    await page.keyboard.press('Enter');
+    await page.keyboard.type('إنجليزي كويس');
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Enter');
+    await expect(box).toHaveValue('## المتطلبات\n- خبرة سنتين\n- إنجليزي كويس\n');
+    await page.getByRole('button', { name: '+ قسم جديد' }).click();
+    await expect(box).toHaveValue('## المتطلبات\n- خبرة سنتين\n- إنجليزي كويس\n\n## ');
+  });
+});

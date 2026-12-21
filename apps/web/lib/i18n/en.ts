@@ -1946,6 +1946,13 @@ export const EN: Record<string, string> = {
   'تجميل ولياقة': 'Beauty and fitness',
   'علاقات عامة': 'Public relations',
   'مفيش قطاع بالاسم ده': 'No sector with that name',
+  'تنسيق الوصف': 'Description formatting',
+  نقطة: 'Bullet',
+  عريض: 'Bold',
+  'دوس «قسم جديد» واكتب اسمه، وبعدين Enter وابدأ نقاطك. كل Enter بيعمل نقطة جديدة، ودبل Enter بيقفل القايمة.':
+    'Press New section and type its name, then Enter and start your bullets. Each Enter makes a new bullet; Enter on an empty bullet ends the list.',
+  'قسم جديد': 'New section',
+  'شكلها في صفحة الوظيفة': 'How it looks on the job page',
   'اختار الساعة': 'Pick a time',
   'من غير ميعاد ثابت': 'No fixed time',
   'نسخ أقدم ({n})': 'Older copies ({n})',

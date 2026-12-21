@@ -1,5 +1,6 @@
 'use client';
 
+import { DescriptionField } from './description-field';
 import { SearchSelect } from '../../search-select';
 import { GenderBadge } from '../../gender-badge';
 import { msg } from '../../../lib/i18n/lang';
@@ -195,15 +196,7 @@ export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
           </Field>
         </div>
         <Field k="description" label={t('وصف الوظيفة')} wide>
-          <textarea
-            id="description"
-            name="description"
-            dir="auto"
-            rows={6}
-            maxLength={5000}
-            defaultValue={str('description')}
-            {...invalid('description')}
-          />
+          <DescriptionField defaultValue={str('description')} {...invalid('description')} />
         </Field>
         <div className="jf-grid jf-grid-4">
           <Field k="city" label={t('المدينة')}>
