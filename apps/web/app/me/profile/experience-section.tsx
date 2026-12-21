@@ -130,12 +130,22 @@ export async function ExperienceSection({ facts, result }: { facts: Fact[]; resu
     .sort((a, b) => (b.from > a.from ? 1 : b.from < a.from ? -1 : 0));
   const msg = result && RESULT[result] ? t(RESULT[result] as string) : null;
   return (
-    <section className={CARD_LG} id="experience" aria-labelledby="experience-h">
-      <div className="flex flex-col gap-1">
-        <h2 id="experience-h" className={H2}>
-          {t('الخبرات العملية')}
-        </h2>
-        <p className={SUB}>{t('الشركات اللي بتقدّم عليها بس هي اللي بتشوف خبراتك.')}</p>
+    <section className={`${CARD_LG} experience-card`} id="experience" aria-labelledby="experience-h">
+      <input id="exp-toggle" type="checkbox" className="peer sr-only" defaultChecked={items.length === 0} />
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+        <div className="flex flex-col gap-1">
+          <h2 id="experience-h" className={H2}>
+            {t('الخبرات العملية')}
+          </h2>
+          <p className={SUB}>{t('الشركات اللي بتقدّم عليها بس هي اللي بتشوف خبراتك.')}</p>
+        </div>
+        <label
+          htmlFor="exp-toggle"
+          className={`${BTN_SM} inline-flex items-center gap-1 cursor-pointer self-start sm:self-auto peer-focus-visible:outline`}
+        >
+          <MIcon name="add" size={20} />
+          {t('ضيف خبرة')}
+        </label>
       </div>
       {msg ? (
         <p className={result === 'saved' ? NOTICE : ERROR} role={result === 'saved' ? 'status' : 'alert'}>
@@ -162,33 +172,29 @@ export async function ExperienceSection({ facts, result }: { facts: Fact[]; resu
                   </span>
                 </div>
                 {e.description ? <p className={`${SUB} text-pretty`}>{e.description}</p> : null}
-                <details>
-                  <summary className={`${BTN_SMALL_OUT} inline-block list-none`}>{t('تعديل')}</summary>
-                  <div className="pt-gutter-md">
-                    <ExperienceForm exp={e} t={t} />
-                  </div>
-                </details>
-                <form action={factAction} className={FOOT}>
-                  <input type="hidden" name="id" value={e.id} />
-                  <input type="hidden" name="tab" value="experience" />
-                  <button className={BTN_SMALL_DANGER} type="submit" name="action" value="delete">
-                    {t('امسحها')}
-                  </button>
-                </form>
+                <div className={`${FOOT} items-start`}>
+                  <details className="contents">
+                    <summary className={`${BTN_SMALL_OUT} list-none`}>{t('تعديل')}</summary>
+                    <div className="order-last basis-full pt-gutter-md">
+                      <ExperienceForm exp={e} t={t} />
+                    </div>
+                  </details>
+                  <form action={factAction}>
+                    <input type="hidden" name="id" value={e.id} />
+                    <input type="hidden" name="tab" value="experience" />
+                    <button className={BTN_SMALL_DANGER} type="submit" name="action" value="delete">
+                      {t('امسحها')}
+                    </button>
+                  </form>
+                </div>
               </article>
             </li>
           ))}
         </ol>
       )}
-      <details open={items.length === 0} className="group">
-        <summary className={`${BTN_SM} inline-flex items-center gap-1 list-none cursor-pointer`}>
-          <MIcon name="add" size={20} />
-          {t('ضيف خبرة')}
-        </summary>
-        <div className="rounded-lg border border-light-outline-variant p-gutter-md bg-light-surface mt-gutter-md">
-          <ExperienceForm t={t} />
-        </div>
-      </details>
+      <div className="hidden peer-checked:block rounded-lg border border-light-outline-variant p-gutter-md bg-light-surface">
+        <ExperienceForm t={t} />
+      </div>
     </section>
   );
 }
