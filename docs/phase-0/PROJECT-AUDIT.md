@@ -70,7 +70,7 @@ Source in brackets. These are safe to build.
 - **C3** Salary statistic = **median** of min and of max separately, net salary, ≥ 10 jobs, last 90 days.
 - **C4** Two main fields changeable every 30 days plus a 14-day exploration field with the same quota.
 - **C5** Absence: free SMS apology until 2 hours before; the company may mark "no-show" only if the candidate had confirmed; candidate answers within 48 h; **no quota penalty**, but unapologised absences are recorded for later review. A company's opinion on absence is never shown to other companies.
-- **C6** Requirements: 2–5 must-have plus nice-to-have; experience counted in-field; experience is a **warning flag**, not a lock; "uncertain" requirements become a mandatory yes/no question at apply time; no age, gender, religion, marital-status or appearance requirements (admin rejects at review).
+- **C6** Requirements: 2–5 must-have plus nice-to-have; experience counted in-field; experience is a **warning flag**, not a lock; "uncertain" requirements become a mandatory yes/no question at apply time; no age, religion, marital-status or appearance requirements (admin rejects at review). Gender: the company may state men, women or both for a job; it is displayed only and never blocks applying or affects matching.
 - **C7** The company may change the default match threshold in both directions (it is only a filter).
 - **C8** Salary is mandatory at publish; "to be set in interview" needs admin approval.
 - **C9** Multi-apply inside the pilot: per-application consent and question, an idempotency key per application, partial success.
