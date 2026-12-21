@@ -23,6 +23,13 @@ export default async function EmployerLogin({ searchParams }: { searchParams: Pr
   if (signedIn && sp.new !== '1' && !(await staffSessionOver())) redirect(next);
   return (
     <AuthShell
+      tabs={{
+        label: t('نوع الحساب'),
+        items: [
+          { label: t('باحث عن شغل'), href: '/login' },
+          { label: t('شركة'), href: '/employer/login', active: true },
+        ],
+      }}
       title={t('دخول الشركات')}
       lead={t('ادخل بالإيميل والباسورد بتوعك عشان تتابع وظايفك والمتقدمين.')}
       below={
