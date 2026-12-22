@@ -299,41 +299,48 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
                     className="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md hover:border-light-primary hover:shadow-md transition-colors duration-state-change"
                   >
                     <div className="flex items-start justify-between gap-gutter-md">
-                      <Link href={`/jobs/${encodeURIComponent(job.slug)}`} className="flex items-center gap-gutter-md group">
-                        {job.has_logo ? (
-                          <img
-                            src={`/logo/${job.id}`}
-                            alt=""
-                            width={48}
-                            height={48}
-                            loading="lazy"
-                            className="w-12 h-12 rounded-md object-cover shrink-0"
-                          />
-                        ) : (
-                          <span className="w-12 h-12 rounded-md bg-light-surface-variant text-light-primary flex items-center justify-center font-headline text-title-lg shrink-0">
-                            {company.trim().charAt(0)}
-                          </span>
-                        )}
-                        <div>
-                          <h2 dir="auto" className="font-title text-title-lg text-light-on-surface group-hover:text-light-primary">
-                            {job.title}
-                          </h2>
-                          <p className="font-body text-body-md text-light-on-surface-variant">
-                            {company}
-                            {posted ? ` • ${posted}` : ''}
-                          </p>
-                        </div>
-                      </Link>
-                      <div className="flex flex-col items-start gap-gutter-sm">
-                        <div className="flex items-center gap-gutter-sm">
-                          {days !== null && days <= 2 ? (
-                            <span className="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
-                              {t('جديدة')}
+                      <div className="flex items-center gap-gutter-md">
+                        {(() => {
+                          const mark = job.has_logo ? (
+                            <img
+                              src={`/logo/${job.id}`}
+                              alt=""
+                              width={48}
+                              height={48}
+                              loading="lazy"
+                              className="w-12 h-12 rounded-md object-cover shrink-0"
+                            />
+                          ) : (
+                            <span className="w-12 h-12 rounded-md bg-light-surface-variant text-light-primary flex items-center justify-center font-headline text-title-lg shrink-0">
+                              {company.trim().charAt(0)}
                             </span>
-                          ) : null}
-                          <SaveButton jobId={job.id} saved={saved.has(job.id)} next={here} variant="stitch" />
-                        </div>
+                          );
+                          return job.company_name ? (
+                            <Link href={`/jobs/${encodeURIComponent(job.slug)}/company`} className="company-logo-link" aria-label={company}>
+                              {mark}
+                            </Link>
+                          ) : (
+                            mark
+                          );
+                        })()}
+                        <Link href={`/jobs/${encodeURIComponent(job.slug)}`} className="group flex flex-col gap-0.5">
+                          <h2 className="font-title text-title-lg text-light-on-surface group-hover:text-light-primary">
+                            <bdi>{job.title}</bdi>
+                          </h2>
+                          <p className="card-company">
+                            <bdi>{company}</bdi>
+                            {posted ? <span className="card-posted"> • {posted}</span> : null}
+                          </p>
+                        </Link>
+                      </div>
+                      <div className="flex flex-wrap items-center justify-end gap-gutter-sm">
+                        {days !== null && days <= 2 ? (
+                          <span className="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                            {t('جديدة')}
+                          </span>
+                        ) : null}
                         <GenderBadge code={job.gender_pref} t={t} />
+                        <SaveButton jobId={job.id} saved={saved.has(job.id)} next={here} variant="stitch" />
                       </div>
                     </div>
                     <div className="flex flex-wrap items-center gap-gutter-sm">

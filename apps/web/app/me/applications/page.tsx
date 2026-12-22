@@ -167,13 +167,13 @@ export default async function MyApplications({ searchParams }: { searchParams: P
                     <div className="flex items-center gap-gutter-md">
                       <CompanyLogo jobId={a.job.id} name={a.job.company_name ?? 'W'} hasLogo={a.job.has_logo} />
                       <div>
-                        <h2 dir="auto" className="font-title text-title-lg text-light-on-surface">
+                        <h2 className="font-title text-title-lg text-light-on-surface">
                           <Link href={`/jobs/${encodeURIComponent(a.job.slug)}`} className="hover:text-light-primary">
-                            {a.job.title}
+                            <bdi>{a.job.title}</bdi>
                           </Link>
                         </h2>
-                        <p dir="auto" className="font-body text-body-md text-light-on-surface-variant">
-                          {a.job.company_name ?? t('شركة غير معلنة')}
+                        <p className="font-body text-body-md text-light-on-surface-variant">
+                          <bdi>{a.job.company_name ?? t('شركة غير معلنة')}</bdi>
                           {a.submitted_at ? ` • ${t('اتبعت {date}', { date: dateLabel(a.submitted_at, loc) ?? '' })}` : ''}
                         </p>
                       </div>

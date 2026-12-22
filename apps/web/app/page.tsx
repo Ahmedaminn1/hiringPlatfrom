@@ -182,11 +182,11 @@ export default async function Home() {
                     <div className="flex items-center gap-gutter-sm min-w-0">
                       <CompanyLogo jobId={last.job.id} name={last.job.company_name ?? 'W'} hasLogo={last.job.has_logo === true} />
                       <div className="min-w-0">
-                        <h2 className="font-title text-title-md text-light-on-surface" dir="auto">
-                          {last.job.title}
+                        <h2 className="font-title text-title-md text-light-on-surface">
+                          <bdi>{last.job.title}</bdi>
                         </h2>
-                        <p className="font-body text-body-md text-light-on-surface-variant" dir="auto">
-                          {last.job.company_name ?? t('شركة غير معلنة')}
+                        <p className="font-body text-body-md text-light-on-surface-variant">
+                          <bdi>{last.job.company_name ?? t('شركة غير معلنة')}</bdi>
                         </p>
                       </div>
                     </div>
@@ -323,37 +323,51 @@ export default async function Home() {
               const days = daysSince(job.published_at);
               const fresh = days !== null && days <= 3;
               return (
-                <Link
+                <article
                   key={job.id}
-                  href={`/jobs/${encodeURIComponent(job.slug)}`}
-                  className="group h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary hover:shadow-md transition-colors duration-state-change ease-state-change"
+                  className="group relative h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md hover:border-light-primary hover:shadow-md transition-colors duration-state-change ease-state-change"
                 >
                   <header className="flex items-start justify-between gap-gutter-md">
                     <div className="flex items-center gap-gutter-md">
-                      {job.has_logo ? (
-                        <img
-                          src={`/logo/${job.id}`}
-                          alt=""
-                          width={48}
-                          height={48}
-                          loading="lazy"
-                          className="w-12 h-12 rounded-md object-cover shrink-0"
-                        />
-                      ) : (
-                        <span className="w-12 h-12 rounded-md bg-light-surface-variant text-light-primary flex items-center justify-center font-headline text-title-lg shrink-0">
-                          {(job.company_name ?? 'W').trim().charAt(0)}
-                        </span>
-                      )}
+                      {(() => {
+                        const mark = job.has_logo ? (
+                          <img
+                            src={`/logo/${job.id}`}
+                            alt=""
+                            width={48}
+                            height={48}
+                            loading="lazy"
+                            className="w-12 h-12 rounded-md object-cover shrink-0"
+                          />
+                        ) : (
+                          <span className="w-12 h-12 rounded-md bg-light-surface-variant text-light-primary flex items-center justify-center font-headline text-title-lg shrink-0">
+                            {(job.company_name ?? 'W').trim().charAt(0)}
+                          </span>
+                        );
+                        return job.company_name ? (
+                          <Link
+                            href={`/jobs/${encodeURIComponent(job.slug)}/company`}
+                            className="company-logo-link"
+                            aria-label={job.company_name}
+                          >
+                            {mark}
+                          </Link>
+                        ) : (
+                          mark
+                        );
+                      })()}
                       <div className="flex flex-col gap-0.5">
-                        <h3 dir="auto" className="font-title text-title-lg text-light-on-surface group-hover:text-light-primary">
-                          {job.title}
+                        <h3 className="font-title text-title-lg text-light-on-surface group-hover:text-light-primary">
+                          <Link href={`/jobs/${encodeURIComponent(job.slug)}`} className="card-stretch">
+                            <bdi>{job.title}</bdi>
+                          </Link>
                         </h3>
-                        <p dir="auto" className="font-body text-body-md text-light-on-surface-variant">
-                          {job.company_name ?? t('شركة غير معلنة')}
+                        <p className="card-company">
+                          <bdi>{job.company_name ?? t('شركة غير معلنة')}</bdi>
                         </p>
                       </div>
                     </div>
-                    <div className="flex flex-col items-start gap-gutter-sm">
+                    <div className="flex flex-wrap items-center justify-end gap-gutter-sm">
                       {fresh ? (
                         <span className="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
                           {t('جديدة')}
@@ -372,7 +386,7 @@ export default async function Home() {
                       </span>
                     ))}
                   </div>
-                  <footer className="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                  <footer className="mt-auto pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
                     <span className="font-label text-label-lg text-light-on-surface tabular-nums">{salary ?? t('المرتب غير معلن')}</span>
                     <span
                       className={`font-label text-label-sm ${(job.applicants ?? 0) > 0 ? 'text-light-on-surface-variant' : 'text-light-secondary'}`}
@@ -382,7 +396,7 @@ export default async function Home() {
                         : t('كن أول المتقدمين')}
                     </span>
                   </footer>
-                </Link>
+                </article>
               );
             })}
           </div>
