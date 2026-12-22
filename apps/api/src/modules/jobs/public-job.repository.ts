@@ -168,6 +168,11 @@ export class PublicJobRepository extends BaseRepository {
     return new Set(rows.map((r) => r.job_id));
   }
 
+  /** Whether the company of this listed job has a cover the public may see. */
+  async hasCover(jobId: string): Promise<boolean> {
+    return (await this.many('SELECT 1 FROM app.public_job_cover($1)', [jobId])).length > 0;
+  }
+
   /** The gender each of these listed jobs is meant for (any, male or female). */
   async genderOf(ids: string[]): Promise<Map<string, string>> {
     if (ids.length === 0) return new Map();

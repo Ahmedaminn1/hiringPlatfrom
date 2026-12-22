@@ -79,7 +79,9 @@ export default async function Onboarding({
             {documents.map((i) => (
               <li key={i.id} className="row-head">
                 <div>
-                  <h3 className="font-title text-title-md text-light-on-surface">{i.title}</h3>
+                  <h3 dir="auto" className="font-title text-title-md text-light-on-surface">
+                    {i.title}
+                  </h3>
                   {i.reject_note ? <p className="font-body text-body-md text-light-on-surface-variant">{i.reject_note}</p> : null}
                 </div>
                 <span className={`pill ${done(i) ? 'on' : 'off'}`}>{t(ITEM_STATUS[i.status])}</span>
@@ -137,7 +139,9 @@ export default async function Onboarding({
             {tasks.map((i) => (
               <li key={i.id} className="row-head">
                 <div>
-                  <h3 className="font-title text-title-md text-light-on-surface">{i.title}</h3>
+                  <h3 dir="auto" className="font-title text-title-md text-light-on-surface">
+                    {i.title}
+                  </h3>
                   <p className="font-body text-body-md text-light-on-surface-variant">{t(WHO[i.assignee])}</p>
                 </div>
                 <span className={`pill ${done(i) ? 'on' : 'off'}`}>{t(ITEM_STATUS[i.status])}</span>

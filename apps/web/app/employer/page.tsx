@@ -143,7 +143,11 @@ export default async function EmployerJobs({ searchParams }: { searchParams: Pro
                 {jobs.map((j) => (
                   <tr key={j.id} className="hover:bg-light-surface-container-low">
                     <td className="px-gutter-lg py-4 font-title text-title-md text-light-on-surface">
-                      <Link href={`/employer/jobs/${j.id}`} className="inline-flex items-center min-h-[44px] hover:text-light-primary">
+                      <Link
+                        dir="auto"
+                        href={`/employer/jobs/${j.id}`}
+                        className="inline-flex items-center min-h-[44px] hover:text-light-primary"
+                      >
                         {j.title}
                       </Link>
                       <p className="font-label text-label-sm text-light-on-surface-variant">{j.city}</p>

@@ -42,7 +42,9 @@ export async function ApplicantCardInfo({ card }: { card: ApplicantRow['card'] }
     <div className="flex flex-col gap-1">
       {headline ? (
         <p className="font-body text-body-md text-light-on-surface">
-          <span className="font-label">{headline.title}</span>
+          <span dir="auto" className="font-label">
+            {headline.title}
+          </span>
           {headline.company ? <span className="text-light-on-surface-variant"> · {headline.company}</span> : null}
         </p>
       ) : null}

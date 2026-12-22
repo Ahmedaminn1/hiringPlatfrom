@@ -61,7 +61,9 @@ export default async function AdminInternships({ searchParams }: { searchParams:
             {items.map((i) => (
               <li key={i.id} className="row-head">
                 <div>
-                  <h3 className="font-title text-title-md text-light-on-surface">{i.title}</h3>
+                  <h3 dir="auto" className="font-title text-title-md text-light-on-surface">
+                    {i.title}
+                  </h3>
                   <p className="font-body text-body-md text-light-on-surface-variant">
                     {i.company_name} · {i.program_title ?? t('من غير دفعة')} · يبدأ {dateLabel(i.starts_on, loc)} ·{' '}
                     {numberLabel(i.seats, loc)} أماكن · {t('{n} جنيه في الشهر', { n: numberLabel(i.stipend_monthly, loc) })}

@@ -58,7 +58,9 @@ export default async function AdminJobApplicants({ params }: { params: Promise<{
                 {data.applicants.map((a) => (
                   <li key={a.id} className={`${ROW} ${COLS}`}>
                     <span className="adm-stack">
-                      <strong className="font-label text-label-lg text-light-on-surface">{a.candidate_name}</strong>
+                      <strong dir="auto" className="font-label text-label-lg text-light-on-surface">
+                        {a.candidate_name}
+                      </strong>
                       {a.candidate_city ? (
                         <span className="font-body text-body-sm text-light-on-surface-variant">{a.candidate_city}</span>
                       ) : null}

@@ -51,7 +51,9 @@ export default async function AdminCompany({
         <>
           <header className="adm-stack" style={{ gap: '1rem' }}>
             <div className="adm-stack">
-              <h1 className="font-headline text-headline-lg text-light-on-surface">{company.name}</h1>
+              <h1 dir="auto" className="font-headline text-headline-lg text-light-on-surface">
+                {company.name}
+              </h1>
               <div className="adm-chips">
                 <Chip tone={verificationTone(company.verification)}>
                   {t(VERIFICATION_LABELS[company.verification] ?? company.verification)}
@@ -103,7 +105,7 @@ export default async function AdminCompany({
                   {jobs.map((j) => (
                     <li key={j.id} className={`${ROW} ${COLS}`}>
                       <div className="adm-stack">
-                        <Link href={`/admin/companies/${company.id}/jobs/${j.id}`} className="font-title text-title-md adm-link">
+                        <Link dir="auto" href={`/admin/companies/${company.id}/jobs/${j.id}`} className="font-title text-title-md adm-link">
                           {j.title}
                         </Link>
                         <span className="font-body text-body-sm text-light-on-surface-variant">

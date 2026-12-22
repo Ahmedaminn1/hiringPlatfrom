@@ -72,7 +72,9 @@ export default async function TalentPool({ searchParams }: { searchParams: Promi
                       {e.candidate_name.trim().charAt(0)}
                     </span>
                     <div>
-                      <h2 className="font-title text-title-lg text-light-on-surface">{e.candidate_name}</h2>
+                      <h2 dir="auto" className="font-title text-title-lg text-light-on-surface">
+                        {e.candidate_name}
+                      </h2>
                       <p className="font-body text-body-md text-light-on-surface-variant">{e.city ?? t('مدينة غير محددة')}</p>
                     </div>
                     {e.needs_update ? <span className="pill off">{t('محتاج تحديث')}</span> : null}

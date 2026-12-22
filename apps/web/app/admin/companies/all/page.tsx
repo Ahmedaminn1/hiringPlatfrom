@@ -282,7 +282,7 @@ export default async function AllCompanies({ searchParams }: { searchParams: Pro
               <div className="flex flex-wrap items-start justify-between gap-gutter-sm">
                 <div className="flex flex-col gap-1">
                   <h2 className="font-title text-title-lg text-light-on-surface">
-                    <Link href={`/admin/companies/${c.id}`} className="hover:underline">
+                    <Link dir="auto" href={`/admin/companies/${c.id}`} className="hover:underline">
                       {c.name}
                     </Link>
                     {c.status === 'suspended' ? (

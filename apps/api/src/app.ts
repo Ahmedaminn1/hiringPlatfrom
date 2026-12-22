@@ -56,6 +56,7 @@ export const PUBLIC_ROUTES: ReadonlySet<string> = new Set([
   'GET /v1/public/internships/:id',
   'GET /v1/public/jobs/:slug',
   'GET /v1/public/jobs/:id/logo',
+  'GET /v1/public/jobs/:id/cover',
   'GET /v1/public/jobs/:id/company',
   'POST /v1/public/company-leads',
   'POST /v1/auth/refresh',
@@ -116,7 +117,11 @@ export function buildApp(opts: AppOptions): Hono<AppEnv> {
   const onError = (c: Ctx) => problemFor(c, 'payload_too_large');
   const jsonLimit = bodyLimit({ maxSize: MAX_BODY_BYTES, onError });
   const uploadLimit = bodyLimit({ maxSize: MAX_DOCUMENT_BYTES + 64 * 1024, onError });
-  const isUpload = (path: string) => path === UPLOAD_PATH || path === '/v1/me/cv' || /^\/v1\/me\/onboarding\/[^/]+\/upload$/.test(path);
+  const isUpload = (path: string) =>
+    path === UPLOAD_PATH ||
+    path === '/v1/me/cv' ||
+    path === '/v1/employer/company/cover' ||
+    /^\/v1\/me\/onboarding\/[^/]+\/upload$/.test(path);
   app.use('*', (c, next) => (isUpload(c.req.path) ? uploadLimit(c, next) : jsonLimit(c, next)));
 
   // Registered before any /v1 route so that it runs first.

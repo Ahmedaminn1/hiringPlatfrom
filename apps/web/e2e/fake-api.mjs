@@ -1671,6 +1671,27 @@ createServer(async (req, res) => {
       }
       return res.end(JSON.stringify({ has_logo: Boolean(st.logo), verified: true, can_edit: true }));
     }
+    if (path === '/v1/employer/company/cover') {
+      if (req.method === 'PUT') {
+        let raw = '';
+        for await (const chunk of req) raw += chunk.toString('latin1');
+        if (!raw.includes('PNG')) return problem(res, 422, 'file_type_not_allowed', 'الملف لازم يكون PDF أو صورة JPG أو PNG.');
+        st.cover = true;
+        return res.end('{"has_cover":true}');
+      }
+      if (req.method === 'DELETE') {
+        st.cover = false;
+        return res.end('{"has_cover":false}');
+      }
+      return res.end(JSON.stringify({ has_cover: Boolean(st.cover), verified: true, can_edit: true }));
+    }
+    if (path === '/v1/employer/company/cover/file') {
+      if (!st.cover) return problem(res, 404, 'not_found', 'مش موجود.');
+      res.setHeader('content-type', 'image/png');
+      return res.end(
+        Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==', 'base64'),
+      );
+    }
     if (path === '/v1/employer/company/logo/file') {
       if (!st.logo) return problem(res, 404, 'not_found', 'مش موجود.');
       res.setHeader('content-type', 'image/png');

@@ -90,7 +90,7 @@ export default async function Employees({ searchParams }: { searchParams: Promis
                   </span>
                   <div>
                     <h2 className="font-title text-title-lg text-light-on-surface">
-                      <Link href={`/employer/employees/${e.id}/${e.status === 'onboarding' ? 'onboarding' : 'probation'}`}>
+                      <Link dir="auto" href={`/employer/employees/${e.id}/${e.status === 'onboarding' ? 'onboarding' : 'probation'}`}>
                         {e.full_name}
                       </Link>
                     </h2>

@@ -105,7 +105,9 @@ export default async function AdminHome() {
                     <tr key={c.id}>
                       <td className="px-gutter-lg py-4 font-title text-title-md text-light-on-surface">
                         {c.name}
-                        <span className="block font-body text-body-md text-light-on-surface-variant">{c.owner_name}</span>
+                        <span dir="auto" className="block font-body text-body-md text-light-on-surface-variant">
+                          {c.owner_name}
+                        </span>
                       </td>
                       <td className="px-gutter-lg py-4">
                         <Link

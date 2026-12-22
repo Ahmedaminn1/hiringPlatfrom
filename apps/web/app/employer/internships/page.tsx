@@ -52,7 +52,7 @@ export default async function Internships({ searchParams }: { searchParams: Prom
             <li key={i.id} className="row-head">
               <div>
                 <h2 className="font-title text-title-lg text-light-on-surface">
-                  <Link className="tap" href={`${HERE}/${i.id}`}>
+                  <Link dir="auto" className="tap" href={`${HERE}/${i.id}`}>
                     {i.title}
                   </Link>
                 </h2>

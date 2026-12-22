@@ -4446,3 +4446,48 @@ html[data-theme='dark'] .stitch .gender-badge {
   background: #3a2d17;
   color: #f4d9a0;
 }
+html[data-theme='dark'] .stitch .cp-band {
+  background: var(--brand-soft);
+}
+html[data-theme='dark'] html body .stitch .adm-toolbar .filters a:not([aria-current]),
+html[data-theme='dark'] body .stitch .adm-toolbar .filters a:not([aria-current]) {
+  background: var(--surface-2);
+  border-color: var(--line);
+  color: var(--ink);
+}
+.stitch .new-mark {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: #6cf8bb;
+  color: #002114;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+html[data-theme='dark'] body .stitch .filters a:not([aria-current]) {
+  background: var(--surface-2);
+  border-color: var(--line);
+  color: var(--ink);
+}
+html[data-theme='dark'] body .stitch form.form .button.secondary {
+  background: transparent;
+  border-color: var(--brand);
+  color: var(--brand);
+}
+.stitch .cp-band {
+  position: relative;
+}
+.stitch .cp-cover {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.stitch .cover-preview {
+  inline-size: 100%;
+  max-inline-size: 36rem;
+  aspect-ratio: 4 / 1;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}

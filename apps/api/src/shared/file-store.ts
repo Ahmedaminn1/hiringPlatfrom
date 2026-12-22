@@ -34,6 +34,8 @@ export const r2FileStore = (bucket: R2Like): FileStore => ({
 /** The largest upload, of any kind. */
 export const MAX_DOCUMENT_BYTES = 5 * 1024 * 1024;
 export const MAX_LOGO_BYTES = 1024 * 1024;
+/** A cover is a wide picture, so it may be larger than a logo. */
+export const MAX_COVER_BYTES = 2 * 1024 * 1024;
 /** A person's own photo: PNG, JPEG or WebP, up to 2 MB. */
 export const MAX_PHOTO_BYTES = 2 * 1024 * 1024;
 

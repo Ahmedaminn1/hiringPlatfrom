@@ -227,7 +227,10 @@ test('OF-news the bell counts what a company moved since the candidate last look
   const before = (await call('GET', '/me/inbox', 'cand', undefined, 'getMyInbox')).json();
   assert.equal(before.updates, 1);
   assert.equal(before.total, 1);
+  const listed = (await call('GET', '/me/applications', 'cand')).json() as { id: string; has_news: boolean }[];
+  assert.equal(listed.find((x) => x.id === APP)?.has_news, true, 'the moved application is marked');
   assert.equal((await call('POST', '/me/inbox/seen', 'ownerA')).statusCode, 403);
   assert.equal((await call('POST', '/me/inbox/seen', 'cand', undefined, 'markMyInboxSeen')).statusCode, 204);
   assert.equal((await call('GET', '/me/inbox', 'cand')).json().updates, 0);
+  assert.equal(((await call('GET', '/me/applications', 'cand')).json() as { has_news: boolean }[]).some((x) => x.has_news), false);
 });

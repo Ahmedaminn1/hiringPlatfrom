@@ -418,10 +418,11 @@ export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
         </fieldset>
       </section>
 
+      {/* Before the save button: on a phone the company sees the card just before saving; on a wide screen the grid puts it beside the form. */}
+      <JobPreview formRef={formRef} initial={initial} />
       <button className="button" type="submit" disabled={pending}>
         {pending ? t('بنحفظ…') : id ? t('احفظ التعديل') : t('احفظ كمسودة')}
       </button>
-      <JobPreview formRef={formRef} initial={initial} />
     </form>
   );
 }

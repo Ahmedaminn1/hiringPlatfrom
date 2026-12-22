@@ -58,7 +58,7 @@ export default async function BrowseApplicants({ searchParams }: { searchParams:
             {people.map((p) => (
               <li key={p.id} className={`${ROW} ${COLS}`}>
                 <div className="adm-stack">
-                  <Link href={`${HERE}/${p.id}`} className="font-title text-title-md adm-link">
+                  <Link dir="auto" href={`${HERE}/${p.id}`} className="font-title text-title-md adm-link">
                     {p.full_name}
                   </Link>
                   {p.city ? <span className="font-body text-body-sm text-light-on-surface-variant">{p.city}</span> : null}

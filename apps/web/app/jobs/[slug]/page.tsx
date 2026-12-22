@@ -70,7 +70,7 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
   const jobPath = `/jobs/${encodeURIComponent(job.slug)}`;
   const salary = salaryParts(job.salary, loc);
   return (
-    <main className="stitch max-lg:pb-20">
+    <main className="stitch max-lg:pb-24">
       <div className="max-w-7xl w-full mx-auto px-4 sm:px-page-margin py-8 flex flex-col gap-gutter-lg">
         <nav
           aria-label={t('مسار الصفحة')}
@@ -81,7 +81,9 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
             {t('كل الوظايف')}
           </Link>
           <span>/</span>
-          <span className="text-light-on-surface">{job.title}</span>
+          <span dir="auto" className="text-light-on-surface">
+            {job.title}
+          </span>
         </nav>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
           <div className="lg:col-span-8 flex flex-col gap-gutter-lg">
@@ -92,7 +94,7 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
                 fill="none"
                 aria-hidden="true"
               >
-                <circle cx="20" cy="20" r="110" fill="#F2F4F4" />
+                <circle cx="20" cy="20" r="110" style={{ fill: 'var(--surface-2)' }} />
                 <circle cx="20" cy="20" r="70" stroke="#6CF8BB" strokeWidth="4" opacity="0.5" />
               </svg>
               <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
@@ -106,7 +108,9 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
                   )}
                   <div className="flex flex-col gap-1">
                     <div className="flex flex-wrap items-center gap-gutter-sm">
-                      <h1 className="font-headline text-headline-lg text-light-on-surface">{job.title}</h1>
+                      <h1 dir="auto" className="font-headline text-headline-lg text-light-on-surface">
+                        {job.title}
+                      </h1>
                       <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
                         <MIcon name="verified" size={14} />
                         {t('متراجعة')}
@@ -176,7 +180,9 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
                           )}
                         </span>
                         <span className="jd-text">
-                          <span className="jd-v">{j.title}</span>
+                          <span dir="auto" className="jd-v">
+                            {j.title}
+                          </span>
                           <span className="jd-k">{[j.company_name ?? t('شركة غير معلنة'), j.city].filter(Boolean).join(' • ')}</span>
                           {pay ? <span className="jd-pay">{pay}</span> : null}
                         </span>

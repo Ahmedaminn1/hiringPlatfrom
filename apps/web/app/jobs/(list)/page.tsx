@@ -97,7 +97,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
           fill="none"
           aria-hidden="true"
         >
-          <circle cx="80" cy="40" r="140" fill="#F2F4F4" />
+          <circle cx="80" cy="40" r="140" style={{ fill: 'var(--surface-2)' }} />
           <path d="M-20 200C60 120 150 120 230 200" stroke="#6CF8BB" strokeWidth="18" strokeLinecap="round" opacity="0.35" />
         </svg>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-page-margin py-8 flex flex-col gap-gutter-md">
@@ -315,7 +315,9 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
                           </span>
                         )}
                         <div>
-                          <h2 className="font-title text-title-lg text-light-on-surface group-hover:text-light-primary">{job.title}</h2>
+                          <h2 dir="auto" className="font-title text-title-lg text-light-on-surface group-hover:text-light-primary">
+                            {job.title}
+                          </h2>
                           <p className="font-body text-body-md text-light-on-surface-variant">
                             {company}
                             {posted ? ` • ${posted}` : ''}

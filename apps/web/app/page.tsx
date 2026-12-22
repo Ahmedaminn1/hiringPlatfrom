@@ -56,7 +56,7 @@ export default async function Home() {
           preserveAspectRatio="xMidYMid slice"
           aria-hidden="true"
         >
-          <circle cx="140" cy="110" r="240" fill="#F2F4F4" />
+          <circle cx="140" cy="110" r="240" style={{ fill: 'var(--surface-2)' }} />
           <circle cx="140" cy="110" r="170" stroke="#DBE4E5" strokeWidth="2" strokeDasharray="6 8" />
           <path d="M-40 520C80 390 230 390 350 520" stroke="#6CF8BB" strokeWidth="24" strokeLinecap="round" opacity="0.35" />
           <rect x="70" y="420" width="96" height="20" rx="10" fill="#0F5E63" opacity="0.12" />
@@ -345,8 +345,12 @@ export default async function Home() {
                         </span>
                       )}
                       <div className="flex flex-col gap-0.5">
-                        <h3 className="font-title text-title-lg text-light-on-surface group-hover:text-light-primary">{job.title}</h3>
-                        <p className="font-body text-body-md text-light-on-surface-variant">{job.company_name ?? t('شركة غير معلنة')}</p>
+                        <h3 dir="auto" className="font-title text-title-lg text-light-on-surface group-hover:text-light-primary">
+                          {job.title}
+                        </h3>
+                        <p dir="auto" className="font-body text-body-md text-light-on-surface-variant">
+                          {job.company_name ?? t('شركة غير معلنة')}
+                        </p>
                       </div>
                     </div>
                     <div className="flex flex-col items-start gap-gutter-sm">

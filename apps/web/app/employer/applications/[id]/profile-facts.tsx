@@ -89,7 +89,9 @@ export async function ProfileFacts({ facts }: { facts: FactRow[] }) {
           <ul className="flex flex-col divide-y divide-light-outline-variant">
             {projects.map((p) => (
               <li key={p.id} className="py-3 first:pt-0 last:pb-0 flex flex-col gap-1">
-                <p className="font-title text-title-md text-light-on-surface">{p.name}</p>
+                <p dir="auto" className="font-title text-title-md text-light-on-surface">
+                  {p.name}
+                </p>
                 {p.url ? (
                   <a
                     href={p.url}

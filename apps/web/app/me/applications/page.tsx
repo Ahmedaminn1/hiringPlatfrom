@@ -167,19 +167,22 @@ export default async function MyApplications({ searchParams }: { searchParams: P
                     <div className="flex items-center gap-gutter-md">
                       <CompanyLogo jobId={a.job.id} name={a.job.company_name ?? 'W'} hasLogo={a.job.has_logo} />
                       <div>
-                        <h2 className="font-title text-title-lg text-light-on-surface">
+                        <h2 dir="auto" className="font-title text-title-lg text-light-on-surface">
                           <Link href={`/jobs/${encodeURIComponent(a.job.slug)}`} className="hover:text-light-primary">
                             {a.job.title}
                           </Link>
                         </h2>
-                        <p className="font-body text-body-md text-light-on-surface-variant">
+                        <p dir="auto" className="font-body text-body-md text-light-on-surface-variant">
                           {a.job.company_name ?? t('شركة غير معلنة')}
                           {a.submitted_at ? ` • ${t('اتبعت {date}', { date: dateLabel(a.submitted_at, loc) ?? '' })}` : ''}
                         </p>
                       </div>
                     </div>
-                    <span className="px-3.5 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md self-start sm:self-auto">
-                      {t(a.status_label_ar)}
+                    <span className="flex items-center gap-2 self-start sm:self-auto">
+                      {a.has_news ? <span className="new-mark">{t('جديد')}</span> : null}
+                      <span className="px-3.5 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
+                        {t(a.status_label_ar)}
+                      </span>
                     </span>
                   </div>
                   <Progress status={a.status} />
