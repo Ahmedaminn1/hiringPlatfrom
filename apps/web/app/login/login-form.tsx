@@ -67,7 +67,7 @@ export function LoginForm({ next, reset }: { next: string; reset?: boolean }) {
             {pending ? t('بنتأكد…') : t('دخول')}
           </button>
           <button className="button secondary" type="submit" name="intent" value="back" formNoValidate disabled={pending}>
-            {t('غيّر الرقم')}
+            {t('غير الرقم')}
           </button>
         </>
       )}

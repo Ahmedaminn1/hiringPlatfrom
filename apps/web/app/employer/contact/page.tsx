@@ -66,7 +66,7 @@ export default async function ContactPage() {
                   </div>
                 ) : null}
               </dl>
-              <p className="font-body text-body-md text-light-on-surface-variant">{t('صاحب الشركة بس هو اللي يقدر يغيّر البيانات دي.')}</p>
+              <p className="font-body text-body-md text-light-on-surface-variant">{t('صاحب الشركة بس هو اللي يقدر يغير البيانات دي.')}</p>
             </section>
           )}
         </>

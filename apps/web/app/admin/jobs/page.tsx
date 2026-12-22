@@ -27,12 +27,12 @@ const HERE = '/admin/jobs';
 const DONE: Record<string, string> = { publish: msg('الوظيفة اتنشرت.'), return_to_company: msg('الوظيفة رجعت للشركة ومعاها السبب.') };
 const PROBLEMS: Record<string, string> = {
   reason_required: msg('اختار سبب الإرجاع.'),
-  company_not_verified: msg('مينفعش تتنشر: الشركة لسه مش موثّقة.'),
+  company_not_verified: msg('مينفعش تتنشر: الشركة لسه مش موثقة.'),
   plan_job_posts_limit: msg('مينفعش تتنشر: الشركة خلصت إعلانات الوظايف اللي في باقتها.'),
   plan_open_jobs_limit: msg('مينفعش تتنشر: الشركة وصلت للحد الأقصى للوظايف المفتوحة في باقتها.'),
   job_not_pending_review: msg('الوظيفة دي مبقتش في المراجعة.'),
-  job_title_required: msg('مينفعش تتنشر: لازم الشركة تختار المسمى الوظيفي من القايمة. رجّعها لها.'),
-  failed: msg('حصل خطأ ومقدرناش نكمّل. جرّب تاني.'),
+  job_title_required: msg('مينفعش تتنشر: لازم الشركة تختار المسمى الوظيفي من القايمة. رجعها لها.'),
+  failed: msg('حصل خطأ ومقدرناش نكمل. جرب تاني.'),
 };
 
 export default async function ReviewQueue({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
@@ -67,7 +67,7 @@ export default async function ReviewQueue({ searchParams }: { searchParams: Prom
       ) : null}
       {!jobs ? (
         <section className="state" role="alert">
-          <p>{t('مقدرناش نحمّل القايمة دلوقتي. حدّث الصفحة وجرّب تاني.')}</p>
+          <p>{t('مقدرناش نحمل القايمة دلوقتي. حدث الصفحة وجرب تاني.')}</p>
         </section>
       ) : jobs.length === 0 ? (
         <section className="state">
@@ -178,7 +178,7 @@ async function Job({ job: j }: { job: ReviewItem }) {
             </button>
           </form>
           <details className="flex-1 min-w-[16rem]">
-            <summary className="button secondary cursor-pointer">{msg('رجّعها للشركة')}</summary>
+            <summary className="button secondary cursor-pointer">{msg('رجعها للشركة')}</summary>
             <form action={reviewAction} className="form mt-gutter-sm">
               <input type="hidden" name="id" value={j.id} />
               <input type="hidden" name="decision" value="return_to_company" />

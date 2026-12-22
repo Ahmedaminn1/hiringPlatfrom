@@ -18,23 +18,23 @@ export default function Page() {
       </ul>
       <h2 className="font-headline text-headline-md text-light-on-surface mt-gutter-md">بنستخدمها في إيه</h2>
       <ul>
-        <li>توصيل طلبك للشركة اللي قدّمت عندها، ومتابعته.</li>
+        <li>توصيل طلبك للشركة اللي قدمت عندها، ومتابعته.</li>
         <li>مراجعة الوظايف والبلاغات والاعتراضات وحماية المنصة.</li>
         <li>مفيش رفض أوتوماتيك لأي طلب.</li>
       </ul>
       <h2 className="font-headline text-headline-md text-light-on-surface mt-gutter-md">مين بيشوفها</h2>
       <ul>
-        <li>الشركة اللي قدّمت عندها، بعد موافقتك.</li>
-        <li>كل مرة شركة تفتح بياناتك بتتسجّل، وتقدر تشوفها.</li>
+        <li>الشركة اللي قدمت عندها، بعد موافقتك.</li>
+        <li>كل مرة شركة تفتح بياناتك بتتسجل، وتقدر تشوفها.</li>
         <li>إدارة المنصة عند المراجعة أو البلاغ.</li>
-        <li>مقدمي خدمة الاستضافة وقواعد البيانات اللي بيشغّلوا المنصة.</li>
+        <li>مقدمي خدمة الاستضافة وقواعد البيانات اللي بيشغلوا المنصة.</li>
       </ul>
       <h2 className="font-headline text-headline-md text-light-on-surface mt-gutter-md">حقوقك</h2>
       <ul>
         <li>تشوف موافقاتك وتسحب أي واحدة.</li>
-        <li>تنزّل نسخة من بياناتك.</li>
+        <li>تنزل نسخة من بياناتك.</li>
         <li>تطلب مسح ملفك، وبيتنفذ خلال 30 يوم.</li>
-        <li>تعترض على أي طلب قدّمته.</li>
+        <li>تعترض على أي طلب قدمته.</li>
       </ul>
       <h2 className="font-headline text-headline-md text-light-on-surface mt-gutter-md">الكوكيز</h2>
       <ul>

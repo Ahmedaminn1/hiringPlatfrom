@@ -75,11 +75,12 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
     },
   ];
   const filtered = Object.keys(chosen).length > 0;
+  // The searched words are already in the box above, so they get no removable tag of their own.
+  const chips = Object.entries(chosen).filter(([k]) => k !== 'q');
   const cities = Object.entries(page?.facets?.city ?? {})
     .sort((a, b) => b[1] - a[1])
     .map(([c]) => c);
   const activeLabel = (k: string, v: string): string => {
-    if (k === 'q') return `“${v}”`;
     if (k === 'city') return v;
     if (k === 'category') return t(CATEGORY_LABELS[v] ?? v);
     if (k === 'employment_type') return t(employmentLabel(v));
@@ -106,7 +107,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
             <div>
               <h1 className="font-headline text-headline-lg text-light-on-surface">{t('الوظايف المتاحة')}</h1>
               <p className="font-body text-body-md text-light-on-surface-variant">
-                {t('بتدوّر على تدريب مدفوع؟')}{' '}
+                {t('بتدور على تدريب مدفوع؟')}{' '}
                 <Link href="/internships" className="inline-flex items-center min-h-[44px] text-light-primary font-label hover:underline">
                   {t('شوف التدريب المدفوع')}
                 </Link>
@@ -141,8 +142,8 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
                 defaultValue={q ?? ''}
                 maxLength={100}
                 autoComplete="off"
-                placeholder={t('دوّر على وظيفة، شركة، أو مهارة...')}
-                aria-label={t('دوّر على وظيفة')}
+                placeholder={t('دور على وظيفة، شركة، أو مهارة...')}
+                aria-label={t('دور على وظيفة')}
                 className="w-full border-0 bg-transparent text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:ring-0 py-2 min-h-[44px]"
               />
             </div>
@@ -251,9 +252,9 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
           ))}
         </nav>
         <div className="lg:col-span-9 flex flex-col gap-gutter-md">
-          {filtered ? (
+          {chips.length > 0 ? (
             <ul className="flex flex-wrap gap-gutter-xs" aria-label={t('الفلاتر المختارة')}>
-              {Object.entries(chosen).map(([k, v]) => (
+              {chips.map(([k, v]) => (
                 <li key={k}>
                   <Link
                     href={href({ [k]: undefined })}
@@ -271,7 +272,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
               className="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col items-start gap-gutter-md"
               role="alert"
             >
-              <p className="font-body text-body-md text-light-on-surface">{t('مقدرناش نحمّل الوظايف دلوقتي. جرّب تاني.')}</p>
+              <p className="font-body text-body-md text-light-on-surface">{t('مقدرناش نحمل الوظايف دلوقتي. جرب تاني.')}</p>
               <Link
                 className="inline-flex items-center px-gutter-lg py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg"
                 href={here}
@@ -361,7 +362,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
                         className={`font-label text-label-sm ${(job.applicants ?? 0) > 0 ? 'text-light-on-surface-variant' : 'text-light-secondary'}`}
                       >
                         {(job.applicants ?? 0) > 0
-                          ? t('{n} قدّموا على الوظيفة دي', { n: numberLabel(job.applicants ?? 0, loc) })
+                          ? t('{n} قدموا على الوظيفة دي', { n: numberLabel(job.applicants ?? 0, loc) })
                           : t('كن أول المتقدمين')}
                       </span>
                     </div>
@@ -383,7 +384,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
               aria-live="polite"
             >
               <p className="font-body text-body-md text-light-on-surface">
-                {filtered ? t('مفيش وظايف بتطابق بحثك. جرّب كلمة تانية.') : t('مفيش وظايف متاحة دلوقتي. ارجع تاني قريب.')}
+                {filtered ? t('مفيش وظايف بتطابق بحثك. جرب كلمة تانية.') : t('مفيش وظايف متاحة دلوقتي. ارجع تاني قريب.')}
               </p>
               <Link
                 className="inline-flex items-center px-gutter-lg py-2.5 rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg"

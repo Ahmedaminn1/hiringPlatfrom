@@ -70,7 +70,7 @@ export default async function OfferPage({
       {sp.sent ? (
         <p className={sp.sent === 'nosms' ? 'error' : 'notice'} role="status">
           {sp.sent === 'nosms'
-            ? t('العرض اتسجّل بس الرسالة ماراحتش. اسحبه وابعته تاني.')
+            ? t('العرض اتسجل بس الرسالة ماراحتش. اسحبه وابعته تاني.')
             : t('العرض ظهر في ملف المرشح على وظفني، وهيشوفه ويرد عليه من هناك.')}
         </p>
       ) : null}
@@ -81,13 +81,13 @@ export default async function OfferPage({
       ) : null}
       {sp.problem ? (
         <p className="error" role="alert">
-          {t('مقدرناش نكمّل. جرّب تاني.')}
+          {t('مقدرناش نكمل. جرب تاني.')}
         </p>
       ) : null}
 
       {!offers ? (
         <p className="error" role="alert">
-          {t('مقدرناش نحمّل العرض دلوقتي. جرّب تاني.')}
+          {t('مقدرناش نحمل العرض دلوقتي. جرب تاني.')}
         </p>
       ) : !open || open.status === 'draft' ? (
         <OfferForm key={open?.id ?? 'new'} applicationId={id} name={application.candidate_display_name} draft={open} />
@@ -116,7 +116,7 @@ export default async function OfferPage({
             ) : null}
             <li>{t('المواعيد: {text}', { text: open.schedule_text })}</li>
             {open.status === 'sent' && open.expires_at ? (
-              <li>{t('العرض سارٍ لحد {date}', { date: dateLabel(open.expires_at, loc) ?? '' })}</li>
+              <li>{t('العرض سار لحد {date}', { date: dateLabel(open.expires_at, loc) ?? '' })}</li>
             ) : null}
           </ul>
           {questions.length ? (

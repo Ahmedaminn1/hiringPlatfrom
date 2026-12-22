@@ -43,7 +43,7 @@ export default async function InternApplicants({
         </h1>
         <span className={`pill ${item.status === 'published' ? 'on' : 'off'}`}>{t(INTERNSHIP_STATUS[item.status])}</span>
       </div>
-      <EmployeeFlash sp={sp} done={t('اتسجّل.')} />
+      <EmployeeFlash sp={sp} done={t('اتسجل.')} />
       {sp.saved ? (
         <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {t('حفظنا التعديل.')}
@@ -76,7 +76,7 @@ export default async function InternApplicants({
         ) : null}
         {item.learning_plan && item.learning_plan.length > 0 ? (
           <>
-            <h3 className="font-title text-title-md text-light-on-surface">{t('خطة التعلّم')}</h3>
+            <h3 className="font-title text-title-md text-light-on-surface">{t('خطة التعلم')}</h3>
             <ul className="grid grid-cols-1 gap-gutter-md">
               {item.learning_plan.map((o, n) => (
                 <li key={n}>
@@ -88,18 +88,18 @@ export default async function InternApplicants({
         ) : null}
         {item.status === 'draft' ? (
           <Link className="button" href={`${here}/edit`}>
-            {t('عدّل التدريب وانشره')}
+            {t('عدل التدريب وانشره')}
           </Link>
         ) : (
           <p className="font-body text-body-md text-light-on-surface-variant">
-            {t('التدريب منشور، فالشروط ثابتة. لو محتاج تغيير كلّم فريق المنصة.')}
+            {t('التدريب منشور، فالشروط ثابتة. لو محتاج تغيير كلم فريق المنصة.')}
           </p>
         )}
       </section>
       <h2 className="font-title text-title-lg text-light-on-surface">{t('المتقدمين للتدريب')}</h2>
       {list.length === 0 ? (
         <section className="state">
-          <p>{t('لسه محدش قدّم.')}</p>
+          <p>{t('لسه محدش قدم.')}</p>
         </section>
       ) : (
         <ul className="plain" aria-label={t('متقدمين التدريب')}>
@@ -113,7 +113,7 @@ export default async function InternApplicants({
               </div>
               <p className="font-body text-body-md text-light-on-surface-variant">
                 {a.city ? `${a.city} · ` : ''}
-                {t('قدّم {date}', { date: dateLabel(a.created_at, loc) ?? '' })}
+                {t('قدم {date}', { date: dateLabel(a.created_at, loc) ?? '' })}
               </p>
               {a.motivation ? <p>{a.motivation}</p> : null}
               {a.entry_task_answer ? (
@@ -131,7 +131,7 @@ export default async function InternApplicants({
                   </button>
                   {a.status === 'submitted' ? (
                     <button className="button secondary" type="submit" name="decision" value="shortlist">
-                      {t('ضمّه للقايمة المختصرة')}
+                      {t('ضمه للقايمة المختصرة')}
                     </button>
                   ) : null}
                   <button className="button secondary danger" type="submit" name="decision" value="reject">

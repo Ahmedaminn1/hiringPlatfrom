@@ -28,14 +28,14 @@ export default async function SessionExpired({ searchParams }: { searchParams: P
           </div>
           <div className="flex flex-col gap-gutter-lg p-gutter-xl">
             <p className="font-body text-body-md text-light-on-surface-variant text-center">
-              {t('عشان أمان حسابك بنقفل الجلسة بعد 45 دقيقة. سجّل دخولك تاني وكمّل من مكانك.')}
+              {t('عشان أمان حسابك بنقفل الجلسة بعد 45 دقيقة. سجل دخولك تاني وكمل من مكانك.')}
             </p>
             <div className="flex flex-col gap-gutter-sm">
               <Link
                 href={login}
                 className="inline-flex items-center justify-center min-h-[48px] rounded-md bg-light-primary text-light-on-primary font-label text-label-lg"
               >
-                {t('سجّل دخول تاني')}
+                {t('سجل دخول تاني')}
               </Link>
               <Link
                 href="/"

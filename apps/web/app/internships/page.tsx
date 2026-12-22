@@ -35,7 +35,7 @@ export default async function PublicInternships() {
       <main>
         <h1>{t('التدريب المدفوع')}</h1>
         <section className="state">
-          <p>{t('التدريب المدفوع هيتفتح قريبًا. هنظهر هنا أول ما يتفتح التقديم.')}</p>
+          <p>{t('التدريب المدفوع هيتفتح قريبا. هنظهر هنا أول ما يتفتح التقديم.')}</p>
           <Link className="button" href="/jobs">
             {t('شوف الوظايف دلوقتي')}
           </Link>
@@ -49,7 +49,7 @@ export default async function PublicInternships() {
       <main>
         <h1>{t('التدريب المدفوع')}</h1>
         <section className="state" role="alert">
-          <p>{t('مقدرناش نحمّل التدريبات دلوقتي. جرّب تاني.')}</p>
+          <p>{t('مقدرناش نحمل التدريبات دلوقتي. جرب تاني.')}</p>
           <Link className="button" href="/internships">
             {t('حاول تاني')}
           </Link>
@@ -139,7 +139,7 @@ export default async function PublicInternships() {
             {[
               'المكافأة ومواعيدها مكتوبين، وبتوافق عليهم قبل ما تبدأ.',
               'الشركة بتدفعلك مباشرة، ولو ما وصلتش بنراجع البلاغ.',
-              'التدريب بيقوّي فرصتك، بس مش وعد بشغل.',
+              'التدريب بيقوي فرصتك، بس مش وعد بشغل.',
             ].map((x) => (
               <li key={x} className="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface-variant">
                 <MIcon name="check_circle" size={18} className="text-light-secondary shrink-0" />

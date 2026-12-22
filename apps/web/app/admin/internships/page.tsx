@@ -25,8 +25,8 @@ export default async function AdminInternships({ searchParams }: { searchParams:
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
       <h1 className="font-headline text-headline-lg text-light-on-surface">{t('دفعات التدريب')}</h1>
-      <p>{t('افتح دفعة جديدة، والشركات تضيف تدريباتها جواها. الصفحة العامة بتظهر بس لما الإطلاق يتفعّل.')}</p>
-      <Outcome sp={sp} done={t('تمام، اتسجّل.')} />
+      <p>{t('افتح دفعة جديدة، والشركات تضيف تدريباتها جواها. الصفحة العامة بتظهر بس لما الإطلاق يتفعل.')}</p>
+      <Outcome sp={sp} done={t('تمام، اتسجل.')} />
       <section className="panel" aria-labelledby="launch">
         <h2 id="launch" className="font-title text-title-lg text-light-on-surface">
           {t('الإطلاق للجمهور')}
@@ -34,7 +34,7 @@ export default async function AdminInternships({ searchParams }: { searchParams:
         <p>
           {launched
             ? t('التدريب المدفوع ظاهر للجمهور. الدفعة بتظهر لما يبقى فيها شركات منشورة كفاية.')
-            : t('التدريب المدفوع لسه مقفول عن الجمهور: صفحة «التدريب» بتقول «هيتفتح قريبًا».')}
+            : t('التدريب المدفوع لسه مقفول عن الجمهور: صفحة «التدريب» بتقول «هيتفتح قريبا».')}
         </p>
         <form action={launchAction} className="inline-form">
           <input type="hidden" name="on" value={launched ? '0' : '1'} />
@@ -50,7 +50,7 @@ export default async function AdminInternships({ searchParams }: { searchParams:
         </h2>
         {!items ? (
           <p className="error" role="alert">
-            {t('مقدرناش نحمّل التدريبات دلوقتي. جرّب تاني.')}
+            {t('مقدرناش نحمل التدريبات دلوقتي. جرب تاني.')}
           </p>
         ) : items.length === 0 ? (
           <section className="state">

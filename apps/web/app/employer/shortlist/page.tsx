@@ -44,7 +44,7 @@ export default async function CompanyShortlist() {
         <div>
           <h1 className="font-headline text-headline-lg text-light-on-surface">{t('القايمة المختصرة')}</h1>
           <p className="font-body text-body-md text-light-on-surface-variant">
-            {t('المرشحين اللي ضمّيتهم لكل وظيفة، مجمّعين في مكان واحد.')}
+            {t('المرشحين اللي ضميتهم لكل وظيفة، مجمعين في مكان واحد.')}
           </p>
         </div>
         {jobs && total > 0 ? (
@@ -58,7 +58,7 @@ export default async function CompanyShortlist() {
           className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md items-start"
           role="alert"
         >
-          <p>{t('مقدرناش نحمّل القايمة دلوقتي. جرّب تاني.')}</p>
+          <p>{t('مقدرناش نحمل القايمة دلوقتي. جرب تاني.')}</p>
           <Link className="button" href={HERE}>
             {t('حاول تاني')}
           </Link>
@@ -68,7 +68,7 @@ export default async function CompanyShortlist() {
           className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg"
           aria-live="polite"
         >
-          <p className="text-light-on-surface-variant">{t('لسه مفيش حد في القايمة المختصرة. ضمّ مرشحين من صفحة الوظيفة.')}</p>
+          <p className="text-light-on-surface-variant">{t('لسه مفيش حد في القايمة المختصرة. ضم مرشحين من صفحة الوظيفة.')}</p>
           <Link
             className="inline-flex items-center min-h-[44px] font-label text-label-md text-light-primary hover:underline"
             href="/employer"
@@ -98,7 +98,7 @@ export default async function CompanyShortlist() {
             </div>
             {!list ? (
               <p className="error" role="alert">
-                {t('مقدرناش نحمّل القايمة دلوقتي. جرّب تاني.')}
+                {t('مقدرناش نحمل القايمة دلوقتي. جرب تاني.')}
               </p>
             ) : (
               <ul className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md" aria-label={j.title}>

@@ -95,7 +95,7 @@ export function NotificationBell({ initial }: { initial: Counts }) {
     { n: counts.offers, href: '/me/offers', text: t('عروض شغل مستنياك') },
     { n: counts.interviews, href: '/me/interviews', text: t('مقابلات مستنية ردك') },
     { n: counts.absences, href: '/me/interviews', text: t('مقابلات فاتتك محتاجة رد') },
-    { n: counts.updates, href: '/me/applications', text: t('طلبات حالتها اتغيّرت') },
+    { n: counts.updates, href: '/me/applications', text: t('طلبات حالتها اتغيرت') },
   ].filter((i) => i.n > 0);
 
   return (

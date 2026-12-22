@@ -60,11 +60,11 @@ export async function saveContactAction(_prev: ContactState, form: FormData): Pr
     );
     if (!r.ok) {
       if (r.problem.status === 401) redirect(`/employer/session/refresh?next=${encodeURIComponent(HERE)}`);
-      if (r.problem.status === 403) return { error: t('صاحب الشركة بس هو اللي يقدر يغيّر البيانات دي.') };
+      if (r.problem.status === 403) return { error: t('صاحب الشركة بس هو اللي يقدر يغير البيانات دي.') };
       return { error: r.problem.message_ar };
     }
   } catch (e) {
-    if (e instanceof ApiError) return { error: t('مقدرناش نحفظ البيانات دلوقتي. جرّب تاني بعد شوية.') };
+    if (e instanceof ApiError) return { error: t('مقدرناش نحفظ البيانات دلوقتي. جرب تاني بعد شوية.') };
     throw e;
   }
   revalidatePath(HERE);

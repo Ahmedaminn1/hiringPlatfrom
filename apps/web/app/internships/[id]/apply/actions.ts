@@ -26,14 +26,14 @@ export async function applyAction(_prev: ApplyState, form: FormData): Promise<Ap
       return {
         error:
           r.problem.code === 'consent_required'
-            ? t('محتاج توافق على معالجة بياناتك الأول: قدّم على أي وظيفة ووافق، وبعدها ارجع.')
+            ? t('محتاج توافق على معالجة بياناتك الأول: قدم على أي وظيفة ووافق، وبعدها ارجع.')
             : r.problem.code === 'conflict'
-              ? t('إنت قدّمت على التدريب ده قبل كده.')
+              ? t('إنت قدمت على التدريب ده قبل كده.')
               : r.problem.message_ar,
       };
     }
   } catch (e) {
-    if (e instanceof ApiError) return { error: t('مقدرناش نوصّل للخدمة دلوقتي. جرّب تاني.') };
+    if (e instanceof ApiError) return { error: t('مقدرناش نوصل للخدمة دلوقتي. جرب تاني.') };
     throw e;
   }
   redirect('/me/internships?applied=1');

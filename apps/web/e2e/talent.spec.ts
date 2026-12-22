@@ -11,7 +11,7 @@ test('E86 the company searches its pool, rates and files a person, and removes t
   await page.getByLabel('تقييم الفريق').selectOption('4');
   await page.getByLabel('الفولدر').fill('مبيعات');
   await page.getByRole('button', { name: 'احفظ' }).click();
-  await expect(page.getByRole('status')).toContainText('اتسجّل');
+  await expect(page.getByRole('status')).toContainText('اتسجل');
   await expect(page.getByRole('navigation', { name: 'الفولدرات' })).toContainText('مبيعات');
   await page.getByText('شيله من البنك').click();
   await page.getByRole('button', { name: 'أيوه، شيله' }).click();
@@ -27,9 +27,9 @@ test('E87 a candidate reads the wording and agrees only by ticking', async ({ pa
   await page.getByRole('button', { name: 'دخول' }).click();
   await expect(page.getByText('نص موافقة بنك المواهب التجريبي.')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
-  await page.getByRole('button', { name: 'سجّل موافقتي' }).click();
-  await expect(page.locator('p.error')).toContainText('علّم على الموافقة');
+  await page.getByRole('button', { name: 'سجل موافقتي' }).click();
+  await expect(page.locator('p.error')).toContainText('علم على الموافقة');
   await page.getByLabel('أيوه، موافق').check();
-  await page.getByRole('button', { name: 'سجّل موافقتي' }).click();
+  await page.getByRole('button', { name: 'سجل موافقتي' }).click();
   await expect(page.getByRole('status')).toContainText('إنت موافق');
 });

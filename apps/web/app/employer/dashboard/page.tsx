@@ -38,7 +38,7 @@ export default async function DashboardPage() {
           <div>
             <h1 className="font-headline text-headline-lg text-light-on-surface">{t('المؤشرات')}</h1>
             <p className="font-body text-body-md text-light-on-surface-variant">
-              {t('كل رقم من القياس الفعلي، ولو مفيش بيانات كفاية بنقولك بدل ما نخمّن.')}
+              {t('كل رقم من القياس الفعلي، ولو مفيش بيانات كفاية بنقولك بدل ما نخمن.')}
             </p>
           </div>
           <Link
@@ -76,7 +76,7 @@ export default async function DashboardPage() {
                 </dd>
               </div>
               <div className="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
-                <dt className="font-label text-label-md text-light-on-surface-variant">{t('استمرار المعيّنين بعد 90 يوم')}</dt>
+                <dt className="font-label text-label-md text-light-on-surface-variant">{t('استمرار المعينين بعد 90 يوم')}</dt>
                 <dd className="font-headline text-headline-md tabular-nums text-light-on-surface">
                   {d.retention_90d
                     ? t('{a} من {b}', { a: numberLabel(d.retention_90d.retained, loc), b: numberLabel(d.retention_90d.total, loc) })
@@ -118,7 +118,7 @@ export default async function DashboardPage() {
                           {t('الحالة')}
                         </th>
                         <th scope="col" className="px-gutter-lg py-3.5 text-light-on-surface-variant font-label text-label-md">
-                          {t('قدّموا')}
+                          {t('قدموا')}
                         </th>
                         <th scope="col" className="px-gutter-lg py-3.5 text-light-on-surface-variant font-label text-label-md">
                           {t('جداد')}

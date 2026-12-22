@@ -59,7 +59,7 @@ test('A10 السياق مابيتسربش بعد الطلب (S2) ومن غير �
   const ctx = await withSession(db, null, async (tx) => (await tx.query<{ c: string | null }>("SELECT app.ctx('company_id') AS c")).rows[0]!.c);
   assert.equal(ctx, null);
 });
-test('A11 أخطاء الداتابيز بتتحوّل لكود ثابت ورسالة عربي من غير ما تكشف تفاصيل', async () => {
+test('A11 أخطاء الداتابيز بتتحول لكود ثابت ورسالة عربي من غير ما تكشف تفاصيل', async () => {
   const l = await get('/__boom_limit'); assert.equal(l.statusCode, 429); assert.equal(l.json().code, 'weekly_application_limit_reached');
   assert.match(l.json().message_ar, /حصة/);
   assert.equal((await get('/__boom_perm')).statusCode, 403);

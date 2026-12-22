@@ -104,7 +104,7 @@ test.describe('jobs list', () => {
     await expect(cards.nth(0)).toContainText('دوام كامل');
     await expect(cards.nth(0)).toContainText('جنيه (صافي)');
     await expect(cards.nth(1)).toContainText('شركة غير معلنة');
-    await expect(cards.nth(1)).toContainText('عن بُعد');
+    await expect(cards.nth(1)).toContainText('عن بعد');
     await expect(cards.nth(1)).not.toContainText('جنيه'); // hidden salary shows no number
   });
 
@@ -124,7 +124,7 @@ test.describe('jobs list', () => {
 
   test('when the API fails the page says so, shows a retry, and leaks nothing about the failure', async ({ page }) => {
     const { errors } = await open(page, '/jobs?q=boom');
-    await expect(page.locator('main section[role="alert"]')).toContainText('مقدرناش نحمّل الوظايف');
+    await expect(page.locator('main section[role="alert"]')).toContainText('مقدرناش نحمل الوظايف');
     await expect(page.getByRole('link', { name: 'حاول تاني' })).toBeVisible();
     const text = await page.locator('body').innerText();
     expect(text).not.toMatch(/500|internal_error|127\.0\.0\.1/);

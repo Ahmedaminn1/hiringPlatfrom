@@ -155,7 +155,7 @@ test.describe('why an application was refused', () => {
     expect(refusalToast(problem('weekly_application_limit_reached'), t, 'job-1').message).toContain('السبت');
     expect(refusalToast(problem('already_applied'), t, 'job-1').action?.href).toBe('/me/applications');
     expect(refusalToast(problem('job_not_open'), t, 'job-1').action?.href).toBe('/jobs');
-    expect(refusalToast(problem('policy_version_not_current'), t, 'job-1').action?.label).toBe('حدّث الصفحة');
+    expect(refusalToast(problem('policy_version_not_current'), t, 'job-1').action?.label).toBe('حدث الصفحة');
   });
   test('a reason it does not know keeps the API wording and offers no button', () => {
     const other = refusalToast(problem('something_new'), t, 'job-1');

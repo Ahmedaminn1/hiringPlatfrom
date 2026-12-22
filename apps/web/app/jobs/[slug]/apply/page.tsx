@@ -59,7 +59,7 @@ export default async function Apply({ params }: { params: Promise<{ slug: string
       <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
         <h1 className="font-headline text-headline-lg text-light-on-surface">{t('التقديم')}</h1>
         <section className="state" role={failed ? 'alert' : undefined} aria-live="polite">
-          <p>{gone ? t('الوظيفة دي مش متاحة للتقديم دلوقتي.') : t('مقدرناش نحمّل صفحة التقديم دلوقتي. جرّب تاني.')}</p>
+          <p>{gone ? t('الوظيفة دي مش متاحة للتقديم دلوقتي.') : t('مقدرناش نحمل صفحة التقديم دلوقتي. جرب تاني.')}</p>
           <Link className="button" href={gone ? '/jobs' : here}>
             {gone ? t('شوف وظايف تانية') : t('حاول تاني')}
           </Link>
@@ -74,9 +74,9 @@ export default async function Apply({ params }: { params: Promise<{ slug: string
         <p>
           <Link href={`/jobs/${encodeURIComponent(slug)}`}>{t('← الوظيفة')}</Link>
         </p>
-        <h1 className="font-headline text-headline-lg text-light-on-surface">{t('قبل ما تقدّم: ارفع سيرتك الذاتية')}</h1>
+        <h1 className="font-headline text-headline-lg text-light-on-surface">{t('قبل ما تقدم: ارفع سيرتك الذاتية')}</h1>
         <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
-          {t('عشان تقدّم على «{title}» لازم يكون عندك سيرة ذاتية (CV) مرفوعة. بعد الرفع هترجع لصفحة التقديم على طول.', { title })}
+          {t('عشان تقدم على «{title}» لازم يكون عندك سيرة ذاتية (CV) مرفوعة. بعد الرفع هترجع لصفحة التقديم على طول.', { title })}
         </p>
         <CvBox has={false} next={here} />
       </main>
@@ -88,7 +88,7 @@ export default async function Apply({ params }: { params: Promise<{ slug: string
       <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
         <h1 className="font-headline text-headline-lg text-light-on-surface">{title}</h1>
         <section className="state" aria-live="polite">
-          <p>{t('إنت قدّمت على الوظيفة دي قبل كده.')}</p>
+          <p>{t('إنت قدمت على الوظيفة دي قبل كده.')}</p>
           <Link className="button" href="/me/applications">
             {t('طلباتي')}
           </Link>
@@ -104,8 +104,8 @@ export default async function Apply({ params }: { params: Promise<{ slug: string
         <h1 className="font-headline text-headline-lg text-light-on-surface">{title}</h1>
         <section className="state" aria-live="polite">
           <p>
-            {t('خلّصت حصتك الأسبوعية ({n} طلبات).', { n: numberLabel(form.quota.weekly_limit, loc) })}
-            {resets ? ` ${t('بتتجدد {date}.', { date: resets })}` : ''} {t('تقدر تسحب طلب مفتوح، بس السحب مابيرجّعش الحصة.')}
+            {t('خلصت حصتك الأسبوعية ({n} طلبات).', { n: numberLabel(form.quota.weekly_limit, loc) })}
+            {resets ? ` ${t('بتتجدد {date}.', { date: resets })}` : ''} {t('تقدر تسحب طلب مفتوح، بس السحب مابيرجعش الحصة.')}
           </p>
           <Link className="button secondary" href="/me/applications">
             {t('طلباتي')}
@@ -122,7 +122,7 @@ export default async function Apply({ params }: { params: Promise<{ slug: string
         <p>
           <Link href={`/jobs/${encodeURIComponent(slug)}`}>{t('← الوظيفة')}</Link>
         </p>
-        <h1 className="font-headline text-headline-lg text-light-on-surface">{t('قبل ما تقدّم: كمّل ملفك')}</h1>
+        <h1 className="font-headline text-headline-lg text-light-on-surface">{t('قبل ما تقدم: كمل ملفك')}</h1>
         <p>{t('الشركة بتشوف ملفك مع طلبك، فمحتاجين الأساسيات الأول.')}</p>
         <Toast inline toast={toast} />
       </main>

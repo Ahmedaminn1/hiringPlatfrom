@@ -19,7 +19,7 @@ test('E53-E56 who saw my data, a copy of it, an appeal and a deletion request', 
   await expect(page.getByRole('table', { name: 'مين شاف بياناتي' })).toContainText('شركة تجريبية');
 
   const download = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'نزّل كل بياناتي' }).click();
+  await page.getByRole('button', { name: 'نزل كل بياناتي' }).click();
   expect((await download).suggestedFilename()).toBe('my-data.json');
 
   await page.getByRole('button', { name: 'ابعت الاعتراض' }).click();
@@ -27,21 +27,21 @@ test('E53-E56 who saw my data, a copy of it, an appeal and a deletion request', 
   await page.getByLabel('أنهي طلب؟').selectOption({ index: 1 });
   await page.getByLabel('اشرح').fill('عايز حد يراجع طلبي تاني لو سمحتم');
   await page.getByRole('button', { name: 'ابعت الاعتراض' }).click();
-  await expect(page.getByRole('status')).toContainText('الاعتراض اتسجّل');
+  await expect(page.getByRole('status')).toContainText('الاعتراض اتسجل');
   await expect(page.getByRole('list', { name: 'اعتراضاتي' })).toContainText('عايز إنسان يراجع طلبي');
 
   await page.getByRole('button', { name: 'اطلب مسح بياناتي' }).click();
   await expect(page.locator('p.error')).toContainText('التأكيد');
   await page.getByLabel('فاهم إن بياناتي هتتمسح وطلباتي المفتوحة هتتسحب').check();
   await page.getByRole('button', { name: 'اطلب مسح بياناتي' }).click();
-  await expect(page.getByText('طلب المسح اتسجّل')).toBeVisible();
+  await expect(page.getByText('طلب المسح اتسجل')).toBeVisible();
 });
 
 test('E57 reporting a job needs a sign-in and a reason', async ({ page }, info) => {
   await page.goto('/jobs/synthetic-1');
-  await page.getByRole('link', { name: 'بلّغ عن الوظيفة' }).click();
+  await page.getByRole('link', { name: 'بلغ عن الوظيفة' }).click();
   await expect(page).toHaveURL(/\/login\?next=/);
-  await page.getByRole('link', { name: 'سجّل برقم موبايلك' }).click();
+  await page.getByRole('link', { name: 'سجل برقم موبايلك' }).click();
   await enterCode(page, phone(info.project.name, 2));
   await expect(page).toHaveURL(/\/jobs\/synthetic-1\/report$/);
   await page.getByRole('button', { name: 'ابعت البلاغ' }).click();
@@ -53,7 +53,7 @@ test('E57 reporting a job needs a sign-in and a reason', async ({ page }, info) 
 
 test('E58 a company with no account leaves its details', async ({ page }) => {
   await page.goto('/employer/login');
-  await page.getByRole('main').getByRole('link', { name: 'سجّل شركتك' }).click();
+  await page.getByRole('main').getByRole('link', { name: 'سجل شركتك' }).click();
   await page.getByLabel('اسم الشركة').fill('مصنع تجريبي');
   await page.getByLabel('اسمك').fill('هالة التجريبية');
   await page.getByLabel('رقم الموبايل').fill('123');
@@ -67,7 +67,7 @@ test('E58 a company with no account leaves its details', async ({ page }) => {
   await expect(page.locator('p.error')).toContainText('سنة تأسيس');
   await page.getByLabel('الشركة بدأت سنة كام؟ (اختياري)').fill('2015');
   await page.getByLabel('مجال الشركة (اختياري)').fill('مصانع');
-  await page.getByLabel('نبذة عن الشركة (اختياري)').fill('بنصنّع قطع غيار من سنة 2015.');
+  await page.getByLabel('نبذة عن الشركة (اختياري)').fill('بنصنع قطع غيار من سنة 2015.');
   await page.getByRole('button', { name: 'ابعت الطلب' }).click();
   await expect(page.getByRole('status')).toContainText('طلبكم وصل');
 });

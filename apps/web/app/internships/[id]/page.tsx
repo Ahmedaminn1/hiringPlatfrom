@@ -29,7 +29,7 @@ export default async function InternshipDetails({ params }: { params: Promise<{ 
     if (e instanceof ApiError)
       return (
         <main className="stitch max-w-3xl w-full mx-auto px-4 py-10">
-          <p>{t('مقدرناش نحمّل التدريب دلوقتي. جرّب تاني.')}</p>
+          <p>{t('مقدرناش نحمل التدريب دلوقتي. جرب تاني.')}</p>
         </main>
       );
     throw e;
@@ -40,7 +40,7 @@ export default async function InternshipDetails({ params }: { params: Promise<{ 
     [t('مكان التدريب'), `${t(workplaceLabel(item.workplace))}${item.city ? ` • ${item.city}` : ''}`],
     [t('بيبدأ'), dateLabel(item.starts_on, loc) ?? item.starts_on],
     [t('المدة'), t('{n} أسابيع', { n: numberLabel(item.weeks, loc) })],
-    [t('الساعات أسبوعيًا'), numberLabel(item.hours_per_week, loc)],
+    [t('الساعات أسبوعيا'), numberLabel(item.hours_per_week, loc)],
     [t('الأماكن المتاحة'), numberLabel(item.seats_left, loc)],
   ];
   return (
@@ -76,7 +76,7 @@ export default async function InternshipDetails({ params }: { params: Promise<{ 
       </section>
       {item.learning_plan.length > 0 ? (
         <section className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
-          <h2 className="font-headline text-headline-md text-light-on-surface">{t('هتتعلم إيه وهتسلّم إيه')}</h2>
+          <h2 className="font-headline text-headline-md text-light-on-surface">{t('هتتعلم إيه وهتسلم إيه')}</h2>
           <ol className="flex flex-col gap-gutter-sm">
             {item.learning_plan.map((o, n) => (
               <li key={n} className="rounded-lg bg-light-surface-container-low p-gutter-md flex flex-col gap-1">
@@ -101,7 +101,7 @@ export default async function InternshipDetails({ params }: { params: Promise<{ 
       </section>
       <div>
         <Link href={`/internships/${encodeURIComponent(item.id)}/apply`} className="button">
-          <MIcon name="send" size={18} /> {t('قدّم على التدريب')}
+          <MIcon name="send" size={18} /> {t('قدم على التدريب')}
         </Link>
       </div>
     </main>

@@ -52,7 +52,7 @@ export default async function SavedJobs({ searchParams }: { searchParams: Promis
         <div className="flex flex-col gap-gutter-md">
           {!items ? (
             <section className="rounded-lg border border-light-outline-variant p-gutter-lg" role="alert">
-              <p>{t('مقدرناش نحمّل الوظايف المحفوظة دلوقتي. جرّب تاني.')}</p>
+              <p>{t('مقدرناش نحمل الوظايف المحفوظة دلوقتي. جرب تاني.')}</p>
             </section>
           ) : items.length === 0 ? (
             <section

@@ -39,7 +39,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
       <p>
         {reset
           ? t('اكتب باسورد جديد. بعد كده تدخل بيه مع الإيميل أو الموبايل.')
-          : t('تأكدنا من رقمك. كمّل بياناتك مرة واحدة، وبعد كده تدخل بالإيميل أو الموبايل والباسورد.')}
+          : t('تأكدنا من رقمك. كمل بياناتك مرة واحدة، وبعد كده تدخل بالإيميل أو الموبايل والباسورد.')}
       </p>
       <AccountForm next={next} name={account.full_name ?? ''} email={account.email ?? ''} reset={reset} alertsText={alertsText} />
     </main>

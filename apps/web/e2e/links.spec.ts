@@ -73,13 +73,13 @@ test.describe('interview page /i/{token}', () => {
     const token = tok('prop');
     await page.goto(`/i/${token}`);
     await expect(page.locator('input[name="slot"]')).toHaveCount(3);
-    await page.getByRole('button', { name: 'أكّد الميعاد' }).click();
+    await page.getByRole('button', { name: 'أكد الميعاد' }).click();
     await expect(page.locator('p.error')).toHaveText('اختار ميعاد الأول.');
     expect((await received(page, token)).interview).toEqual([]);
 
     const label = (await page.locator('label.choice').nth(1).innerText()).trim();
     await page.locator('input[name="slot"]').nth(1).check();
-    await page.getByRole('button', { name: 'أكّد الميعاد' }).click();
+    await page.getByRole('button', { name: 'أكد الميعاد' }).click();
     await expect(page.locator('p.notice')).toContainText('الميعاد اتأكد');
     await expect(page.locator('p.status')).toHaveText('اتأكدت');
     await expect(page.locator('dl')).toContainText(label); // I3: the chosen time and the place
@@ -91,7 +91,7 @@ test.describe('interview page /i/{token}', () => {
   test('I2 a single proposed time is already selected', async ({ page }) => {
     await page.goto(`/i/${tok('one')}`);
     await expect(page.locator('input[name="slot"]')).toBeChecked();
-    await page.getByRole('button', { name: 'أكّد الميعاد' }).click();
+    await page.getByRole('button', { name: 'أكد الميعاد' }).click();
     await expect(page.locator('p.status')).toHaveText('اتأكدت');
   });
 
@@ -101,7 +101,7 @@ test.describe('interview page /i/{token}', () => {
     await page.getByText('الميعاد مش مناسب').click();
     await page.getByLabel('ميعاد يناسبك').fill('الخميس بعد الضهر');
     await page.getByRole('button', { name: 'ابعت للشركة' }).click();
-    await expect(page.locator('p.notice')).toContainText('بلّغنا الشركة');
+    await expect(page.locator('p.notice')).toContainText('بلغنا الشركة');
     await expect(page.locator('p.status')).toHaveText('طلبت ميعاد تاني');
     await expect(page.locator('input[name="slot"]')).toHaveCount(3);
     await expect(page.getByText('الميعاد مش مناسب', { exact: true })).toHaveCount(0); // the notice above contains the phrase, the button does not
@@ -112,7 +112,7 @@ test.describe('interview page /i/{token}', () => {
     await page.goto(`/i/${tok('resc')}`);
     await expect(page.locator('p.status')).toHaveText('طلبت ميعاد تاني');
     await page.locator('input[name="slot"]').first().check();
-    await page.getByRole('button', { name: 'أكّد الميعاد' }).click();
+    await page.getByRole('button', { name: 'أكد الميعاد' }).click();
     await expect(page.locator('p.status')).toHaveText('اتأكدت');
   });
 
@@ -120,10 +120,10 @@ test.describe('interview page /i/{token}', () => {
     const token = tok('prop');
     await page.goto(`/i/${token}`);
     await page.getByText('مش هقدر أحضر').click();
-    await expect(page.getByText('لو اعتذرت، الشركة هتتبلّغ')).toBeVisible();
+    await expect(page.getByText('لو اعتذرت، الشركة هتتبلغ')).toBeVisible();
     await page.getByLabel('السبب').fill('سفر');
     await page.getByRole('button', { name: 'أيوه، هعتذر' }).click();
-    await expect(page.locator('p.notice')).toContainText('سجّلنا اعتذارك');
+    await expect(page.locator('p.notice')).toContainText('سجلنا اعتذارك');
     await expect(page.locator('p.status')).toHaveText('إنت اعتذرت عن المقابلة');
     await expect(page.locator('main button')).toHaveCount(0);
     expect((await received(page, token)).interview).toEqual([{ action: 'cancel', reason: 'سفر' }]);
@@ -137,7 +137,7 @@ test.describe('interview page /i/{token}', () => {
     await page.getByText('أعتذر عن المقابلة').click();
     await expect(page.getByText('مش بيأثر على حصة التقديم')).toBeVisible();
     await page.getByRole('button', { name: 'أيوه، أعتذر' }).click();
-    await expect(page.locator('p.notice')).toContainText('سجّلنا اعتذارك');
+    await expect(page.locator('p.notice')).toContainText('سجلنا اعتذارك');
     await expect(page.locator('p.status')).toHaveText('إنت اعتذرت عن المقابلة');
     expect((await received(page, token)).interview).toEqual([{ action: 'cancel', reason: null }]);
   });
@@ -163,12 +163,12 @@ test.describe('interview page /i/{token}', () => {
 
   test('I8 a deadline or time that has passed is explained, and the page stays usable', async ({ page }) => {
     for (const [scn, message] of [
-      ['dlpass', 'آخر ميعاد للتأكيد عدّى.'],
-      ['spass', 'الميعاد ده عدّى. اختار ميعاد تاني.'],
+      ['dlpass', 'آخر ميعاد للتأكيد عدى.'],
+      ['spass', 'الميعاد ده عدى. اختار ميعاد تاني.'],
     ] as const) {
       await page.goto(`/i/${tok(scn)}`);
       await page.locator('input[name="slot"]').first().check();
-      await page.getByRole('button', { name: 'أكّد الميعاد' }).click();
+      await page.getByRole('button', { name: 'أكد الميعاد' }).click();
       await expect(page.locator('p.error')).toHaveText(message);
       await expect(page.locator('input[name="slot"]')).toHaveCount(3);
     }
@@ -182,10 +182,10 @@ test.describe('interview page /i/{token}', () => {
     await first.goto(`/i/${token}`);
     await second.goto(`/i/${token}`);
     await first.locator('input[name="slot"]').first().check();
-    await first.getByRole('button', { name: 'أكّد الميعاد' }).click();
+    await first.getByRole('button', { name: 'أكد الميعاد' }).click();
     await expect(first.locator('p.status')).toHaveText('اتأكدت');
     await second.locator('input[name="slot"]').first().check();
-    await second.getByRole('button', { name: 'أكّد الميعاد' }).click();
+    await second.getByRole('button', { name: 'أكد الميعاد' }).click();
     await expect(second.locator('p.error')).toHaveText('المقابلة دي مابقتش مفتوحة للتعديل.');
     await expect(second.locator('p.status')).toHaveText('اتأكدت'); // and it shows the state as it is now
     await ctx.close();
@@ -207,14 +207,14 @@ test.describe('absence page /a/{token}', () => {
   test('B2 an answer is needed; a sent answer is saved once and the form goes', async ({ page }) => {
     const token = tok('abs');
     await page.goto(`/a/${token}`);
-    await page.getByRole('button', { name: 'ابعت ردّي' }).click();
+    await page.getByRole('button', { name: 'ابعت ردي' }).click();
     await expect(page.locator('p.error')).toHaveText('اختار رد من القايمة.');
     expect((await received(page, token)).absence).toEqual([]);
 
     await page.getByLabel('حصلت لي ظرف طارئ').check();
     await page.getByLabel('ملاحظة').fill('حادثة في الطريق');
-    await page.getByRole('button', { name: 'ابعت ردّي' }).click();
-    await expect(page.locator('p.notice')).toContainText('ردّك اتسجّل');
+    await page.getByRole('button', { name: 'ابعت ردي' }).click();
+    await expect(page.locator('p.notice')).toContainText('ردك اتسجل');
     await expect(page.locator('input[name="response"]')).toHaveCount(0);
     await expect(page.locator('main button')).toHaveCount(0);
     expect((await received(page, token)).absence).toEqual([{ response: 'emergency', note: 'حادثة في الطريق' }]);
@@ -222,7 +222,7 @@ test.describe('absence page /a/{token}', () => {
 
   test('B3 opening the link after answering shows the saved state and no form', async ({ page }) => {
     await page.goto(`/a/${tok('absd')}`);
-    await expect(page.locator('p.notice')).toContainText('ردّك اتسجّل');
+    await expect(page.locator('p.notice')).toContainText('ردك اتسجل');
     await expect(page.locator('input[name="response"]')).toHaveCount(0);
   });
 
@@ -235,7 +235,7 @@ test.describe('absence page /a/{token}', () => {
   test('B5 an answer sent after the window closed, or after one already sent, is explained', async ({ page, browser }) => {
     await page.goto(`/a/${tok('absrace')}`);
     await page.getByLabel('سبب تاني').check();
-    await page.getByRole('button', { name: 'ابعت ردّي' }).click();
+    await page.getByRole('button', { name: 'ابعت ردي' }).click();
     await expect(page.locator('p.error')).toHaveText('مهلة الرد خلصت.');
 
     const token = tok('abs');
@@ -245,10 +245,10 @@ test.describe('absence page /a/{token}', () => {
     await first.goto(`/a/${token}`);
     await second.goto(`/a/${token}`);
     await first.getByLabel('أنا حضرت المقابلة').check();
-    await first.getByRole('button', { name: 'ابعت ردّي' }).click();
-    await expect(first.locator('p.notice')).toContainText('ردّك اتسجّل');
+    await first.getByRole('button', { name: 'ابعت ردي' }).click();
+    await expect(first.locator('p.notice')).toContainText('ردك اتسجل');
     await second.getByLabel('سبب تاني').check();
-    await second.getByRole('button', { name: 'ابعت ردّي' }).click();
+    await second.getByRole('button', { name: 'ابعت ردي' }).click();
     await expect(second.locator('p.error')).toHaveText('إنت رديت قبل كده.');
     await ctx.close();
   });

@@ -37,7 +37,7 @@ export default async function MyOnboarding() {
       <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
         <div>
           <h1 className="font-headline text-headline-lg text-light-on-surface">{t('استلامي')}</h1>
-          <p className="font-body text-body-md text-light-on-surface-variant">{t('جهّز الأوراق المطلوبة قبل أول يوم عمل')}</p>
+          <p className="font-body text-body-md text-light-on-surface-variant">{t('جهز الأوراق المطلوبة قبل أول يوم عمل')}</p>
         </div>
         {documents.length > 0 ? (
           <span className="px-3.5 py-1.5 rounded-full bg-light-surface-variant text-light-primary font-label text-label-md self-start sm:self-auto tabular-nums">
@@ -47,7 +47,7 @@ export default async function MyOnboarding() {
       </header>
       {!items ? (
         <p className="error" role="alert">
-          {t('مقدرناش نحمّل الصفحة دلوقتي. جرّب تاني.')}
+          {t('مقدرناش نحمل الصفحة دلوقتي. جرب تاني.')}
         </p>
       ) : documents.length === 0 ? (
         <section className="state">
@@ -55,7 +55,7 @@ export default async function MyOnboarding() {
         </section>
       ) : (
         <>
-          <p>{t('المستندات دي الشركة اللي اتعيّنت فيها محتاجاها. بتتمسح بعد مدة الاحتفاظ من قبولها.')}</p>
+          <p>{t('المستندات دي الشركة اللي اتعينت فيها محتاجاها. بتتمسح بعد مدة الاحتفاظ من قبولها.')}</p>
           <ul className="plain" aria-label={t('المستندات المطلوبة')}>
             {documents.map((i) => (
               <li key={i.id} className="panel">

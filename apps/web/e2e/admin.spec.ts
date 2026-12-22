@@ -34,12 +34,12 @@ test.describe('E44-E52 admin screens', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('مراجعة الوظايف');
     const good = page.getByRole('article', { name: 'محاسب تجريبي' });
     const bad = page.getByRole('article', { name: 'سواق تجريبي' });
-    await expect(bad.getByRole('list', { name: 'حاجات تتراجع' })).toContainText('الشركة مش موثّقة');
+    await expect(bad.getByRole('list', { name: 'حاجات تتراجع' })).toContainText('الشركة مش موثقة');
 
     await bad.getByRole('button', { name: 'انشر الوظيفة' }).click();
-    await expect(page.locator('p.error')).toContainText('لسه مش موثّقة');
+    await expect(page.locator('p.error')).toContainText('لسه مش موثقة');
 
-    await bad.getByText('رجّعها للشركة').click();
+    await bad.getByText('رجعها للشركة').click();
     await bad.getByLabel('السبب').selectOption('missing_info');
     await bad.getByLabel('ملاحظة للشركة (اختياري)').fill('اكتب مواعيد الشغل');
     await bad.getByRole('button', { name: 'ابعت الإرجاع' }).click();
@@ -88,7 +88,7 @@ test.describe('E44-E52 admin screens', () => {
     await expect(page.getByText('طلبوا فلوس قبل المقابلة')).toBeVisible();
     await page.getByLabel('سبب القرار').fill('اتأكدنا من الشكوى بالتليفون');
     await page.getByRole('button', { name: 'البلاغ صحيح' }).click();
-    await expect(page.getByRole('status')).toContainText('القرار اتسجّل');
+    await expect(page.getByRole('status')).toContainText('القرار اتسجل');
     await expect(page.getByText('مفيش بلاغات مفتوحة')).toBeVisible();
 
     await menu.getByRole('link', { name: 'الاعتراضات' }).click();
@@ -97,7 +97,7 @@ test.describe('E44-E52 admin screens', () => {
     await expect(page.getByText('مفيش اعتراضات مفتوحة')).toBeVisible();
 
     await menu.getByRole('link', { name: 'مسح البيانات' }).click();
-    await page.getByLabel('متأكد إني عايز أمسح البيانات نهائيًا').check();
+    await page.getByLabel('متأكد إني عايز أمسح البيانات نهائيا').check();
     await page.getByRole('button', { name: 'امسح البيانات' }).click();
     await expect(page.getByRole('status')).toContainText('البيانات اتمسحت');
     await expect(page.getByText('مفيش طلبات مستنية')).toBeVisible();
@@ -120,19 +120,19 @@ test.describe('E44-E52 admin screens', () => {
     const company = page.getByRole('listitem', { name: 'شركة مستنية توثيق' });
     await company.getByText('مراجعة التوثيق', { exact: true }).click();
     const download = page.waitForEvent('download');
-    await company.getByRole('button', { name: /^نزّل البطاقة الضريبية/ }).click();
+    await company.getByRole('button', { name: /^نزل البطاقة الضريبية/ }).click();
     expect((await download).suggestedFilename()).toBe('tax_card.pdf');
 
-    await company.getByRole('button', { name: 'وثّق الشركة' }).click();
+    await company.getByRole('button', { name: 'وثق الشركة' }).click();
     await expect(page.locator('p.error')).toContainText('مكالمة ناجحة');
 
     await company.getByText('مراجعة التوثيق', { exact: true }).click();
     await company.getByLabel('الرقم اللي اتصلت بيه').fill('01000000001');
-    await company.getByRole('button', { name: 'سجّل المكالمة' }).click();
-    await expect(page.getByRole('status')).toContainText('اتسجّل');
+    await company.getByRole('button', { name: 'سجل المكالمة' }).click();
+    await expect(page.getByRole('status')).toContainText('اتسجل');
     await company.getByText('مراجعة التوثيق', { exact: true }).click();
-    await company.getByRole('button', { name: 'وثّق الشركة' }).click();
-    await expect(company.getByText('موثّقة', { exact: true })).toBeVisible();
+    await company.getByRole('button', { name: 'وثق الشركة' }).click();
+    await expect(company.getByText('موثقة', { exact: true })).toBeVisible();
 
     // Opened with the keyboard: on the CI phone viewport a pointer click on this button was reported as covered by the heading.
     await company.getByText('الاشتراك', { exact: true }).focus();
@@ -161,7 +161,7 @@ test.describe('E44-E52 admin screens', () => {
   test('E73 the company list is searched by name and filtered by verification', async ({ page }, info) => {
     await signIn(page, adminOf(info.project.name));
     await page.goto('/admin/companies/all');
-    await page.getByLabel('دوّر باسم الشركة أو صاحبها').fill('مفيش شركة بالاسم ده');
+    await page.getByLabel('دور باسم الشركة أو صاحبها').fill('مفيش شركة بالاسم ده');
     await page.getByRole('button', { name: 'بحث' }).click();
     await expect(page.getByText('مفيش شركات بالبحث ده.')).toBeVisible();
   });

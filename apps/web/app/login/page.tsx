@@ -139,7 +139,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<Re
               href={`/login?new=1&${q}`}
               className="inline-flex items-center min-h-[44px] font-label text-light-primary hover:underline"
             >
-              {t('سجّل برقم موبايلك')}
+              {t('سجل برقم موبايلك')}
             </Link>
           </p>
         </div>

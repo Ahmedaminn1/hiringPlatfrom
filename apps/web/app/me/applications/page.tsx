@@ -20,7 +20,7 @@ export async function generateMetadata() {
 type Params = Record<string, string | string[] | undefined>;
 const PROBLEMS: Record<string, string> = {
   not_withdrawable: msg('الطلب ده مينفعش يتسحب في حالته الحالية.'),
-  failed: msg('مقدرناش نسحب الطلب. جرّب تاني.'),
+  failed: msg('مقدرناش نسحب الطلب. جرب تاني.'),
   bad_request: msg('الطلب مش صح.'),
 };
 
@@ -55,7 +55,7 @@ export default async function MyApplications({ searchParams }: { searchParams: P
   const shown = items?.filter((a) => show === 'all' || ended(a) === (show === 'ended')) ?? [];
   const tabs = [
     { key: 'all', label: t('الكل'), count: items?.length ?? 0 },
-    { key: 'open', label: t('شغّالة'), count: items?.filter((a) => !ended(a)).length ?? 0 },
+    { key: 'open', label: t('شغالة'), count: items?.filter((a) => !ended(a)).length ?? 0 },
     { key: 'ended', label: t('منتهية'), count: items?.filter(ended).length ?? 0 },
   ];
   const chip =
@@ -66,7 +66,7 @@ export default async function MyApplications({ searchParams }: { searchParams: P
         <section className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
           <div>
             <h1 className="font-headline text-headline-lg text-light-on-surface">{t('طلباتي')}</h1>
-            <p className="font-body text-body-md text-light-on-surface-variant">{t('تابع حالة كل طلب قدّمت عليه لحظة بلحظة')}</p>
+            <p className="font-body text-body-md text-light-on-surface-variant">{t('تابع حالة كل طلب قدمت عليه لحظة بلحظة')}</p>
           </div>
           <nav className="flex flex-wrap items-center gap-gutter-sm" aria-label={t('حسابي')}>
             <Link href="/me/profile" className={chip}>
@@ -121,7 +121,7 @@ export default async function MyApplications({ searchParams }: { searchParams: P
             className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
             role="alert"
           >
-            <p className="font-body text-body-md text-light-on-surface">{t('مقدرناش نحمّل طلباتك دلوقتي. جرّب تاني.')}</p>
+            <p className="font-body text-body-md text-light-on-surface">{t('مقدرناش نحمل طلباتك دلوقتي. جرب تاني.')}</p>
             <Link
               className="inline-flex items-center px-gutter-lg py-2.5 rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low"
               href={here}
@@ -134,7 +134,7 @@ export default async function MyApplications({ searchParams }: { searchParams: P
             className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
             aria-live="polite"
           >
-            <p className="font-body text-body-md text-light-on-surface">{t('لسه ما قدّمتش على أي وظيفة.')}</p>
+            <p className="font-body text-body-md text-light-on-surface">{t('لسه ما قدمتش على أي وظيفة.')}</p>
             <Link
               className="inline-flex items-center px-gutter-lg py-2.5 rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low"
               href="/jobs"
@@ -223,7 +223,7 @@ export default async function MyApplications({ searchParams }: { searchParams: P
                           className="inline-flex items-center px-gutter-lg py-2.5 rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low"
                           href="/me/offers"
                         >
-                          {t('شوف العرض واردّ عليه')}
+                          {t('شوف العرض وارد عليه')}
                         </Link>
                       </>
                     ) : null}

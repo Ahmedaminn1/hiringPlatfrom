@@ -41,7 +41,7 @@ export default async function SubscriptionPage({ searchParams }: { searchParams:
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
       <h1 className="font-headline text-headline-lg text-light-on-surface">{t('الاشتراك')}</h1>
-      <Flash sp={sp} done={{ cancelled: t('وقّفنا التجديد. الاشتراك بيفضل شغال لحد آخر الفترة.') }} />
+      <Flash sp={sp} done={{ cancelled: t('وقفنا التجديد. الاشتراك بيفضل شغال لحد آخر الفترة.') }} />
       {!s ? (
         <Unavailable here={here} forbidden={forbidden} what={t('الاشتراك')} />
       ) : (
@@ -63,7 +63,7 @@ export default async function SubscriptionPage({ searchParams }: { searchParams:
           <div className="lg:col-span-2 flex flex-col gap-gutter-lg">
             {lapsed ? (
               <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
-                {t('الاشتراك انتهى. الوظايف المنشورة بتفضل ظاهرة، لكن مينفعش تنشر جديد لحد ما تجدد. كلّم فريق الدعم للتجديد.')}
+                {t('الاشتراك انتهى. الوظايف المنشورة بتفضل ظاهرة، لكن مينفعش تنشر جديد لحد ما تجدد. كلم فريق الدعم للتجديد.')}
               </p>
             ) : null}
             <section className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
@@ -86,7 +86,7 @@ export default async function SubscriptionPage({ searchParams }: { searchParams:
                 </p>
                 <form action={cancelSubscriptionAction}>
                   <button className="button secondary" type="submit">
-                    {t('أيوه، وقّف التجديد')}
+                    {t('أيوه، وقف التجديد')}
                   </button>
                 </form>
               </details>

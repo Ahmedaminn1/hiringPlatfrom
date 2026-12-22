@@ -18,7 +18,7 @@ export const STATUS_AR: Record<string, string> = {
   shortlisted: 'في القايمة المختصرة',
   interview_scheduled: 'ميعاد مقابلة',
   offer: 'عرض شغل',
-  hired: 'اتعيّنت',
+  hired: 'اتعينت',
   offer_declined: 'العرض اترفض',
   rejected: 'مش مناسب المرة دي',
   withdrawn: 'سحبت الطلب',

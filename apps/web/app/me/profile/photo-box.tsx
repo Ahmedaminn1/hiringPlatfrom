@@ -39,7 +39,7 @@ export function PhotoBox({ has, initial, stamp }: { has: boolean; initial: strin
           <div className="flex items-center gap-gutter-sm min-w-0">
             <MIcon name="add_a_photo" size={22} className="text-light-primary shrink-0" />
             <span className="font-body text-body-md text-light-on-surface-variant truncate">
-              {chosen || `${has ? t('غيّر الصورة') : t('ارفع صورة')} — ${t('اختر ملفاً (PNG, JPG, WebP)')}`}
+              {chosen || `${has ? t('غير الصورة') : t('ارفع صورة')} — ${t('اختر ملفا (PNG, JPG, WebP)')}`}
             </span>
           </div>
           <span className="px-3 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-primary shrink-0">
@@ -51,7 +51,7 @@ export function PhotoBox({ has, initial, stamp }: { has: boolean; initial: strin
             type="file"
             accept="image/png,image/jpeg,image/webp"
             className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-            aria-label={has ? t('غيّر الصورة') : t('ارفع صورة')}
+            aria-label={has ? t('غير الصورة') : t('ارفع صورة')}
             onChange={(e) => setChosen(e.target.files?.[0]?.name ?? '')}
           />
         </label>

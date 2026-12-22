@@ -102,7 +102,7 @@ export function MapView({ lat, lng, editable, label }: Props) {
           <input type="hidden" name="lat" value={point ? String(point[0]) : ''} />
           <input type="hidden" name="lng" value={point ? String(point[1]) : ''} />
           <p className="hint">
-            {point ? t('اتحدد مكان الشركة على الخريطة. دوس على مكان تاني لو عايز تغيّره.') : t('دوس على الخريطة عشان تحدد مكان الشركة.')}
+            {point ? t('اتحدد مكان الشركة على الخريطة. دوس على مكان تاني لو عايز تغيره.') : t('دوس على الخريطة عشان تحدد مكان الشركة.')}
           </p>
           <div className="map-actions">
             <button type="button" className="button secondary" onClick={useMyPlace}>

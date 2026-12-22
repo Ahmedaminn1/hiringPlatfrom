@@ -42,12 +42,12 @@ export default async function BrowseCompanies({ searchParams }: { searchParams: 
       <div className="adm-toolbar">
         <nav className="filters" aria-label={t('حالة التوثيق')}>
           {tab(HERE, t('الكل'), !show)}
-          {tab(`${HERE}?show=verified`, t('موثّقة'), show === 'verified')}
-          {tab(`${HERE}?show=unverified`, t('غير موثّقة'), show === 'unverified')}
+          {tab(`${HERE}?show=verified`, t('موثقة'), show === 'verified')}
+          {tab(`${HERE}?show=unverified`, t('غير موثقة'), show === 'unverified')}
         </nav>
         <form action={HERE} method="get" className="adm-search" role="search">
           <label htmlFor="q" className="sr-only">
-            {t('دوّر باسم الشركة أو صاحبها')}
+            {t('دور باسم الشركة أو صاحبها')}
           </label>
           <input
             id="q"
@@ -56,7 +56,7 @@ export default async function BrowseCompanies({ searchParams }: { searchParams: 
             defaultValue={q}
             maxLength={100}
             autoComplete="off"
-            placeholder={t('دوّر باسم الشركة أو صاحبها')}
+            placeholder={t('دور باسم الشركة أو صاحبها')}
           />
           {show ? <input type="hidden" name="show" value={show} /> : null}
           <button type="submit" className="button secondary">
@@ -66,7 +66,7 @@ export default async function BrowseCompanies({ searchParams }: { searchParams: 
       </div>
       {!companies ? (
         <p className="error" role="alert">
-          {t('مقدرناش نحمّل الشركات دلوقتي. جرّب تاني.')}
+          {t('مقدرناش نحمل الشركات دلوقتي. جرب تاني.')}
         </p>
       ) : companies.length === 0 ? (
         <p className="font-body text-body-md text-light-on-surface-variant">

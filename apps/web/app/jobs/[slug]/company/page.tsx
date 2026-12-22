@@ -46,7 +46,7 @@ export default async function CompanyPublicPage({
     return (
       <main>
         <section className="state" role="alert">
-          <p>{t('مقدرناش نحمّل صفحة الشركة دلوقتي. جرّب تاني.')}</p>
+          <p>{t('مقدرناش نحمل صفحة الشركة دلوقتي. جرب تاني.')}</p>
           <Link className="button" href={`/jobs/${encodeURIComponent(slug)}/company`}>
             {t('حاول تاني')}
           </Link>
@@ -97,7 +97,7 @@ export default async function CompanyPublicPage({
                 </h1>
                 {page.verified ? (
                   <span className="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
-                    {t('شركة موثّقة')}
+                    {t('شركة موثقة')}
                   </span>
                 ) : null}
               </div>
@@ -114,7 +114,7 @@ export default async function CompanyPublicPage({
               ) : null}
               {page.typical_response_days != null ? (
                 <p className="font-body text-body-sm text-light-on-surface-variant">
-                  {t('بترد غالبًا خلال {n} يوم', { n: numberLabel(Math.max(1, Math.round(page.typical_response_days)), loc) })}
+                  {t('بترد غالبا خلال {n} يوم', { n: numberLabel(Math.max(1, Math.round(page.typical_response_days)), loc) })}
                 </p>
               ) : null}
             </div>
@@ -163,7 +163,7 @@ export default async function CompanyPublicPage({
                   <span className="jd-ico">
                     <Icon name="briefcase" />
                   </span>
-                  <h2 id="open-title">{t('الوظايف المفتوحة حالياً')}</h2>
+                  <h2 id="open-title">{t('الوظايف المفتوحة حاليا')}</h2>
                 </div>
                 {page.jobs.length === 0 ? (
                   <p className="font-body text-body-md text-light-on-surface-variant">{t('مفيش وظايف مفتوحة دلوقتي.')}</p>

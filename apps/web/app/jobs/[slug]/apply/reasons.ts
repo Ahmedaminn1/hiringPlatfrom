@@ -26,9 +26,9 @@ export function profileToast(missing: string[], t: T, slug: string): ToastData {
   const back = `/jobs/${encodeURIComponent(slug)}/apply`;
   return {
     key: Date.now(),
-    message: t('ملفك لسه ناقص، كمّله وبعدين قدّم.'),
+    message: t('ملفك لسه ناقص، كمله وبعدين قدم.'),
     items: missing.map((m) => t(MISSING_LABELS[m] ?? m)),
-    action: { label: t('كمّل ملفك'), href: `/me/profile/edit?tab=${tabFor(missing)}&back=${encodeURIComponent(back)}` },
+    action: { label: t('كمل ملفك'), href: `/me/profile/edit?tab=${tabFor(missing)}&back=${encodeURIComponent(back)}` },
   };
 }
 
@@ -48,17 +48,17 @@ export function refusalToast(p: Problem, t: T, slug: string): ToastData {
     case 'weekly_application_limit_reached':
       return {
         key,
-        message: t('خلّصت حصة التقديم لهذا الأسبوع. بتتجدد يوم السبت.'),
+        message: t('خلصت حصة التقديم لهذا الأسبوع. بتتجدد يوم السبت.'),
         action: { label: t('شوف طلباتك'), href: '/me/applications' },
       };
     case 'already_applied':
-      return { key, message: t('إنت قدّمت على الوظيفة دي قبل كده.'), action: { label: t('شوف طلباتك'), href: '/me/applications' } };
+      return { key, message: t('إنت قدمت على الوظيفة دي قبل كده.'), action: { label: t('شوف طلباتك'), href: '/me/applications' } };
     case 'job_not_open':
       return { key, message: t('الوظيفة دي مش متاحة للتقديم دلوقتي.'), action: { label: t('شوف وظايف تانية'), href: '/jobs' } };
     case 'consent_text_not_current':
     case 'policy_version_not_current':
     case 'consent_version_required':
-      return { key, message: t('الصفحة قديمة. حدّثها وحاول تاني.'), action: { label: t('حدّث الصفحة'), href: here } };
+      return { key, message: t('الصفحة قديمة. حدثها وحاول تاني.'), action: { label: t('حدث الصفحة'), href: here } };
     default:
       return { key, message: p.message_ar };
   }

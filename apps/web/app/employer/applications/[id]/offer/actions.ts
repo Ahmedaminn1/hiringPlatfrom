@@ -58,7 +58,7 @@ export async function offerAction(_prev: OfferState, form: FormData): Promise<Of
       outcome = sent.data.sms === 'failed' ? 'sent=nosms' : 'sent=1';
     }
   } catch (e) {
-    if (e instanceof ApiError) return { error: t('مقدرناش نوصّل للخدمة دلوقتي. جرّب تاني.') };
+    if (e instanceof ApiError) return { error: t('مقدرناش نوصل للخدمة دلوقتي. جرب تاني.') };
     throw e;
   }
   redirect(`${here}?${outcome}`);

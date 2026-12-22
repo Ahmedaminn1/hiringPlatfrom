@@ -22,11 +22,11 @@ const daysLeft = (iso: string | null) => (iso ? Math.max(0, Math.ceil((new Date(
 
 const OFFER_ANSWER: Record<string, string> = {
   accepted: msg('قبلت العرض. مبروك! الشركة هتتواصل معاك بخطوات الاستلام.'),
-  declined: msg('سجّلنا اعتذارك عن العرض.'),
-  expired: msg('العرض ده انتهى. كلّم الشركة لو لسه مهتم.'),
+  declined: msg('سجلنا اعتذارك عن العرض.'),
+  expired: msg('العرض ده انتهى. كلم الشركة لو لسه مهتم.'),
   asked: msg('بعتنا سؤالك للشركة. هتشوفه وترد عليك.'),
   question_invalid: msg('اكتب سؤالك في سطر أو اتنين (من 3 لـ 500 حرف).'),
-  problem: msg('مقدرناش نسجّل ردك. جرّب تاني.'),
+  problem: msg('مقدرناش نسجل ردك. جرب تاني.'),
 };
 const OFFER_STATUS: Record<string, string> = {
   accepted: msg('قبلت العرض'),
@@ -102,12 +102,12 @@ export default async function MyInbox({ searchParams }: { searchParams: Promise<
       </h2>
       {offersFailed ? (
         <p className="error" role="alert">
-          {t('مقدرناش نحمّل العروض دلوقتي. جرّب تاني.')}
+          {t('مقدرناش نحمل العروض دلوقتي. جرب تاني.')}
         </p>
       ) : null}
       {openOffers.length === 0 ? (
         <p className="rounded-lg border border-light-outline-variant p-gutter-lg text-light-on-surface-variant">
-          {t('لسه مفيش عروض مستنية ردّك. لما شركة تبعتلك عرض هيظهر هنا وتقبله أو تعتذر عنه.')}
+          {t('لسه مفيش عروض مستنية ردك. لما شركة تبعتلك عرض هيظهر هنا وتقبله أو تعتذر عنه.')}
         </p>
       ) : null}
       {openOffers.map((o) => (

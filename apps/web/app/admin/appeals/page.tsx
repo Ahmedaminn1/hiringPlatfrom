@@ -20,10 +20,10 @@ export default async function Appeals({ searchParams }: { searchParams: Promise<
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
       <h1 className="font-headline text-headline-lg text-light-on-surface">{t('الاعتراضات')}</h1>
-      <Outcome sp={sp} done={t('الرد اتسجّل.')} />
+      <Outcome sp={sp} done={t('الرد اتسجل.')} />
       {!all ? (
         <p className="error" role="alert">
-          {t('مقدرناش نحمّل الاعتراضات دلوقتي. جرّب تاني.')}
+          {t('مقدرناش نحمل الاعتراضات دلوقتي. جرب تاني.')}
         </p>
       ) : open.length === 0 ? (
         <p className="rounded-lg border border-light-outline-variant p-gutter-lg text-light-on-surface-variant">

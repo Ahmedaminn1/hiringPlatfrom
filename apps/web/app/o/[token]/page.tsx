@@ -15,8 +15,8 @@ export const metadata = {
 
 const CLOSED: Record<string, string> = {
   accepted: 'قبلت العرض. مبروك! الشركة هتتواصل معاك بخطوات الاستلام.',
-  declined: 'سجّلنا اعتذارك عن العرض.',
-  expired: 'العرض ده انتهى. كلّم الشركة لو لسه مهتم.',
+  declined: 'سجلنا اعتذارك عن العرض.',
+  expired: 'العرض ده انتهى. كلم الشركة لو لسه مهتم.',
   withdrawn: 'الشركة سحبت العرض ده.',
 };
 
@@ -46,7 +46,7 @@ export default async function OfferByLink({
       <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
         <h1 className="font-headline text-headline-lg text-light-on-surface">عرض شغل</h1>
         <section className="state" role="alert">
-          <p>مقدرناش نحمّل العرض دلوقتي. جرّب تاني.</p>
+          <p>مقدرناش نحمل العرض دلوقتي. جرب تاني.</p>
           <Link className="button" href={`/o/${token}`}>
             حاول تاني
           </Link>
@@ -76,7 +76,7 @@ export default async function OfferByLink({
 
       {sp.problem ? (
         <p className="error" role="alert">
-          مقدرناش نسجّل ردك. جرّب تاني.
+          مقدرناش نسجل ردك. جرب تاني.
         </p>
       ) : null}
       {offer.status !== 'sent' ? (

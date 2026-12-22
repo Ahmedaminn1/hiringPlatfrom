@@ -31,9 +31,9 @@ export default async function BrowseApplicants({ searchParams }: { searchParams:
         </div>
         <form action={HERE} method="get" className="adm-search" role="search">
           <label htmlFor="q" className="sr-only">
-            {t('دوّر باسم المتقدم')}
+            {t('دور باسم المتقدم')}
           </label>
-          <input id="q" name="q" type="search" defaultValue={q} maxLength={100} autoComplete="off" placeholder={t('دوّر باسم المتقدم')} />
+          <input id="q" name="q" type="search" defaultValue={q} maxLength={100} autoComplete="off" placeholder={t('دور باسم المتقدم')} />
           <button type="submit" className="button secondary">
             {t('بحث')}
           </button>
@@ -41,17 +41,17 @@ export default async function BrowseApplicants({ searchParams }: { searchParams:
       </header>
       {!people ? (
         <p className="error" role="alert">
-          {t('مقدرناش نحمّل المتقدمين دلوقتي. جرّب تاني.')}
+          {t('مقدرناش نحمل المتقدمين دلوقتي. جرب تاني.')}
         </p>
       ) : people.length === 0 ? (
         <p className="font-body text-body-md text-light-on-surface-variant">
-          {q ? t('مفيش متقدمين بالاسم ده.') : t('محدش قدّم على أي وظيفة لسه.')}
+          {q ? t('مفيش متقدمين بالاسم ده.') : t('محدش قدم على أي وظيفة لسه.')}
         </p>
       ) : (
         <div>
           <div className={`${HEAD} ${COLS}`} aria-hidden="true">
             <span>{t('الاسم')}</span>
-            <span>{t('قدّم على')}</span>
+            <span>{t('قدم على')}</span>
             <span>{t('آخر تقديم')}</span>
           </div>
           <ul>

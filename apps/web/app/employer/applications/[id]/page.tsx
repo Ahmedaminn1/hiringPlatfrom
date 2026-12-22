@@ -78,7 +78,7 @@ export default async function EmployerApplication({
               </span>
             </div>
             <p className="font-body text-body-md text-light-on-surface-variant">
-              {a.city ?? t('مدينة غير محددة')} · قدّم {dateLabel(a.applied_at, loc)}
+              {a.city ?? t('مدينة غير محددة')} · قدم {dateLabel(a.applied_at, loc)}
             </p>
           </div>
         </div>
@@ -109,12 +109,12 @@ export default async function EmployerApplication({
       ) : null}
       {sp.attendance ? (
         <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
-          {t('سجّلنا الحضور.')}
+          {t('سجلنا الحضور.')}
         </p>
       ) : null}
       {sp.decided ? (
         <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
-          {t('سجّلنا القرار.')}
+          {t('سجلنا القرار.')}
         </p>
       ) : null}
       {problem ? (
@@ -171,7 +171,7 @@ export default async function EmployerApplication({
                       {t('المتقدم بيشوف إنه اتستبعد، مش السبب ولا الملاحظة.')}
                     </p>
                     <button className="button secondary" type="submit">
-                      {t('أكّد الاستبعاد')}
+                      {t('أكد الاستبعاد')}
                     </button>
                   </form>
                 </details>
@@ -184,7 +184,7 @@ export default async function EmployerApplication({
               <h2 className="font-title text-title-lg text-light-on-surface">{t('المقابلات')}</h2>
               {interviews === null ? (
                 <p className="error" role="alert">
-                  {t('مقدرناش نحمّل المقابلات دلوقتي.')}
+                  {t('مقدرناش نحمل المقابلات دلوقتي.')}
                 </p>
               ) : interviews.length === 0 ? (
                 <p>{t('لسه مفيش مقابلات.')}</p>
@@ -242,7 +242,7 @@ export default async function EmployerApplication({
                     <input type="hidden" name="id" value={a.application_id} />
                     <p className="font-body text-body-md text-light-on-surface-variant">
                       {t(
-                        'حدّد المواعيد اللي تناسبك (لحد 6 بتوقيت القاهرة، والميعاد لحد 24 ساعة). لو ما كتبتش النهاية الميعاد بيبقى ساعة. المرشح بيختار ويأكد من ملفه على وظفني (مفيش رسالة بتتبعت).',
+                        'حدد المواعيد اللي تناسبك (لحد 6 بتوقيت القاهرة، والميعاد لحد 24 ساعة). لو ما كتبتش النهاية الميعاد بيبقى ساعة. المرشح بيختار ويأكد من ملفه على وظفني (مفيش رسالة بتتبعت).',
                       )}
                     </p>
                     {[1, 2, 3].map((n) => (
@@ -310,7 +310,7 @@ export default async function EmployerApplication({
                 <form action={decisionAction} className="form">
                   <input type="hidden" name="id" value={a.application_id} />
                   <p className="font-body text-body-md text-light-on-surface-variant">
-                    {t('التعيين بيجدول تقييم الـ 90 يوم تلقائيًا (داخلي).')}
+                    {t('التعيين بيجدول تقييم الـ 90 يوم تلقائيا (داخلي).')}
                   </p>
                   <label htmlFor="decision">{t('القرار')}</label>
                   <select id="decision" name="decision" defaultValue="hired">
@@ -332,7 +332,7 @@ export default async function EmployerApplication({
                     ))}
                   </select>
                   <button className="button" type="submit">
-                    {t('سجّل القرار')}
+                    {t('سجل القرار')}
                   </button>
                 </form>
               </details>
@@ -344,7 +344,7 @@ export default async function EmployerApplication({
             <section aria-label={t('ملف المتقدم')} className="flex flex-col gap-gutter-sm">
               <h2 className="font-title text-title-lg text-light-on-surface">{t('الـ CV مقفول')}</h2>
               <p className="font-body text-body-md text-light-on-surface-variant">
-                {t('رصيد الـ CVs في باقتكم خلص أو الاشتراك انتهى. كلّموا إدارة وظفني تجدد الباقة.')}
+                {t('رصيد الـ CVs في باقتكم خلص أو الاشتراك انتهى. كلموا إدارة وظفني تجدد الباقة.')}
               </p>
             </section>
           ) : (
@@ -352,7 +352,7 @@ export default async function EmployerApplication({
               <section aria-label={t('ملف المتقدم')} className="flex flex-col gap-gutter-md">
                 <h2 className="font-title text-title-lg text-light-on-surface">{t('ملف المتقدم')}</h2>
                 <p className="font-body text-body-md text-light-on-surface-variant">
-                  {t('ده اللي المتقدم كاتبه في ملفه. هو اللي بيعدّله.')}
+                  {t('ده اللي المتقدم كاتبه في ملفه. هو اللي بيعدله.')}
                 </p>
                 <ProfileFacts facts={a.facts} />
               </section>
@@ -369,7 +369,7 @@ export default async function EmployerApplication({
                         className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
                       >
                         <p>
-                          {c.requirement} ({c.kind === 'must' ? t('أساسي') : t('مفضّل')})
+                          {c.requirement} ({c.kind === 'must' ? t('أساسي') : t('مفضل')})
                         </p>
                         <p className="status">{t(checkLabel(c.result))}</p>
                         {c.evidence_text ? <p className="facts">{c.evidence_text}</p> : null}

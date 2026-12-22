@@ -37,7 +37,7 @@ export default async function LogoPage({ searchParams }: { searchParams: Promise
             {logo.has_logo ? (
               <>
                 <img className="logo-preview" src={`/employer/logo/file?v=${shown}`} alt={t('شعار الشركة')} width={96} height={96} />
-                <p className="status">{logo.verified ? t('ظاهر للناس على وظايفك.') : t('هيظهر للناس لما الشركة تتوثّق.')}</p>
+                <p className="status">{logo.verified ? t('ظاهر للناس على وظايفك.') : t('هيظهر للناس لما الشركة تتوثق.')}</p>
                 {logo.can_edit ? (
                   <form action={removeLogoAction}>
                     <button className="button secondary" type="submit">
@@ -53,15 +53,15 @@ export default async function LogoPage({ searchParams }: { searchParams: Promise
           {logo.can_edit ? (
             <section className="panel" aria-labelledby="logo-up">
               <h2 id="logo-up" className="font-title text-title-lg text-light-on-surface">
-                {logo.has_logo ? t('غيّر الشعار') : t('ارفع شعار')}
+                {logo.has_logo ? t('غير الشعار') : t('ارفع شعار')}
               </h2>
               <p className="font-body text-body-md text-light-on-surface-variant">
-                {t('صورة مربعة وواضحة أحسن حاجة. صاحب الشركة بس هو اللي يقدر يغيّره.')}
+                {t('صورة مربعة وواضحة أحسن حاجة. صاحب الشركة بس هو اللي يقدر يغيره.')}
               </p>
               <LogoForm />
             </section>
           ) : (
-            <p className="font-body text-body-md text-light-on-surface-variant">{t('صاحب الشركة بس هو اللي يقدر يرفع الشعار أو يغيّره.')}</p>
+            <p className="font-body text-body-md text-light-on-surface-variant">{t('صاحب الشركة بس هو اللي يقدر يرفع الشعار أو يغيره.')}</p>
           )}
           {cover ? (
             <section className="panel" aria-labelledby="cover-now">
@@ -69,7 +69,7 @@ export default async function LogoPage({ searchParams }: { searchParams: Promise
                 {t('غلاف صفحة الشركة')}
               </h2>
               <p className="font-body text-body-md text-light-on-surface-variant">
-                {t('صورة عريضة بتظهر فوق صفحة شركتك. بتظهر للناس لما الشركة تتوثّق.')}
+                {t('صورة عريضة بتظهر فوق صفحة شركتك. بتظهر للناس لما الشركة تتوثق.')}
               </p>
               {cover.has_cover ? (
                 <>

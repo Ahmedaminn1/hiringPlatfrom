@@ -51,7 +51,7 @@ export async function applyImportAction(_prev: ApplyState, form: FormData): Prom
     if (!(e instanceof ApiError)) throw e;
     return null;
   });
-  if (!profile || !profile.ok) return { error: t('مقدرناش نحمّل ملفك دلوقتي. جرّب تاني.') };
+  if (!profile || !profile.ok) return { error: t('مقدرناش نحمل ملفك دلوقتي. جرب تاني.') };
   const have = profile.data.facts;
   let added = 0;
   let failed = 0;
@@ -102,6 +102,6 @@ export async function applyImportAction(_prev: ApplyState, form: FormData): Prom
     if (!name || have.some((f) => f.fact_type === 'skill' && same(text(f, 'name'), name))) continue;
     await run(() => addSkill({ name }, token));
   }
-  if (added === 0 && failed > 0) return { error: t('مقدرناش نضيف اللي اخترته. جرّب تاني بعد شوية.') };
+  if (added === 0 && failed > 0) return { error: t('مقدرناش نضيف اللي اخترته. جرب تاني بعد شوية.') };
   redirect(`/me/cv?imported=${added}`);
 }

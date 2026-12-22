@@ -42,7 +42,7 @@ export default async function AdminCompanies({ searchParams }: { searchParams: P
       <h2 className="font-title text-title-lg text-light-on-surface">{t('طلبات الشركات')}</h2>
       {!leads ? (
         <p className="error" role="alert">
-          {t('مقدرناش نحمّل الطلبات دلوقتي. حدّث الصفحة وجرّب تاني.')}
+          {t('مقدرناش نحمل الطلبات دلوقتي. حدث الصفحة وجرب تاني.')}
         </p>
       ) : open.length === 0 ? (
         <p className="font-body text-body-md text-light-on-surface-variant">{t('مفيش طلبات مستنية.')}</p>

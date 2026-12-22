@@ -2,7 +2,7 @@ import { fill, type Lang, type Translate } from './i18n/lang';
 
 // Arabic labels for the codes the API sends. A code we do not know is shown as it is rather than hidden.
 const EMPLOYMENT: Record<string, string> = { full_time: 'دوام كامل', part_time: 'دوام جزئي', freelance: 'عمل حر', internship: 'تدريب' };
-const WORKPLACE: Record<string, string> = { onsite: 'من مقر الشركة', remote: 'عن بُعد', hybrid: 'هجين' };
+const WORKPLACE: Record<string, string> = { onsite: 'من مقر الشركة', remote: 'عن بعد', hybrid: 'هجين' };
 const BASIS: Record<string, string> = { net: 'صافي', gross: 'إجمالي' };
 
 export const employmentLabel = (code: string): string => EMPLOYMENT[code] ?? code;
@@ -96,7 +96,7 @@ const JOB_STATUS: Record<string, string> = {
   draft: 'مسودة',
   pending_review: 'في المراجعة',
   published: 'منشورة',
-  paused: 'موقوفة مؤقتًا',
+  paused: 'موقوفة مؤقتا',
   hidden: 'مخفية',
   closed: 'مقفولة',
   expired: 'منتهية',
@@ -109,13 +109,13 @@ const APP_STATUS: Record<string, string> = {
   shortlisted: 'في القايمة المختصرة',
   interview_scheduled: 'مقابلة متحددة',
   offer: 'عرض',
-  hired: 'اتعيّن',
+  hired: 'اتعين',
   offer_declined: 'رفض العرض',
   rejected: 'مستبعد',
   withdrawn: 'سحب الطلب',
   job_closed: 'الوظيفة اتقفلت',
 };
-const MOVE: Record<string, string> = { under_review: 'نقل للمراجعة', shortlisted: 'ضمّ للقايمة المختصرة', rejected: 'استبعاد' };
+const MOVE: Record<string, string> = { under_review: 'نقل للمراجعة', shortlisted: 'ضم للقايمة المختصرة', rejected: 'استبعاد' };
 const CHECK: Record<string, string> = { met: 'متحقق', not_met: 'غير متحقق', unverified: 'مش متأكد منه', partial: 'جزئي' };
 export const jobStatusLabel = (c: string): string => JOB_STATUS[c] ?? c;
 export const appStatusLabel = (c: string): string => APP_STATUS[c] ?? c;
@@ -151,20 +151,20 @@ const CANDIDATE_INTERVIEW_STATUS: Record<string, string> = {
   cancelled_by_company: 'الشركة لغت المقابلة',
   cancelled_by_candidate: 'إنت اعتذرت عن المقابلة',
   attended: 'المقابلة اتعملت',
-  no_show: 'اتسجّل إنك ماحضرتش',
+  no_show: 'اتسجل إنك ماحضرتش',
 };
 export const candidateInterviewStatusLabel = (c: string): string => CANDIDATE_INTERVIEW_STATUS[c] ?? c;
 
 const ABSENCE_RESPONSE: Record<string, string> = {
   attended: 'أنا حضرت المقابلة',
-  company_changed: 'الشركة غيّرت الميعاد أو المكان',
+  company_changed: 'الشركة غيرت الميعاد أو المكان',
   emergency: 'حصلت لي ظرف طارئ',
   other: 'سبب تاني',
 };
 export const absenceResponseLabel = (c: string): string => ABSENCE_RESPONSE[c] ?? c;
 const INTERVIEW: Record<string, string> = {
   proposed: 'مواعيد مقترحة، مستنيين رد المرشح',
-  confirmed: 'المرشح أكّد',
+  confirmed: 'المرشح أكد',
   reschedule_requested: 'المرشح طلب ميعاد تاني',
   cancelled_by_candidate: 'المرشح لغى',
   cancelled_by_company: 'الشركة لغت',
@@ -205,15 +205,15 @@ export function cairoLocalToIso(local: string): string | null {
   return Number.isNaN(t) ? null : new Date(t).toISOString();
 }
 
-const SUB: Record<string, string> = { trial: 'تجريبي', active: 'شغّال', grace: 'فترة سماح', lapsed: 'منتهي', deleted: 'محذوف' };
+const SUB: Record<string, string> = { trial: 'تجريبي', active: 'شغال', grace: 'فترة سماح', lapsed: 'منتهي', deleted: 'محذوف' };
 const VERIF: Record<string, string> = {
-  not_submitted: 'لسه ماتقدّمش للتوثيق',
+  not_submitted: 'لسه ماتقدمش للتوثيق',
   pending: 'في انتظار المراجعة',
-  verified: 'موثّقة',
+  verified: 'موثقة',
   needs_correction: 'محتاج تصحيح',
   rejected: 'مرفوض',
 };
-const APPEAL: Record<string, string> = { submitted: 'اتقدّم', in_review: 'قيد المراجعة', accepted: 'اتقبل', rejected: 'اترفض' };
+const APPEAL: Record<string, string> = { submitted: 'اتقدم', in_review: 'قيد المراجعة', accepted: 'اتقبل', rejected: 'اترفض' };
 const HIDE: Record<string, string> = { restored: 'اتعاد نشرها', kept_hidden: 'فضلت مخفية' };
 export const subscriptionStatusLabel = (c: string): string => SUB[c] ?? c;
 export const verificationLabel = (c: string): string => VERIF[c] ?? c;
@@ -222,14 +222,14 @@ export const hideDecisionLabel = (c: string | null): string => (c ? (HIDE[c] ?? 
 
 const TEAM_ROLES: Record<string, string> = { company_owner: 'صاحب الشركة', recruiter: 'مسؤول توظيف', dept_manager: 'مدير قسم' };
 export const teamRoleLabel = (r: string): string => TEAM_ROLES[r] ?? r;
-const TEAM_STATUS: Record<string, string> = { invited: 'الدعوة اتبعتت', active: 'شغّال', disabled: 'موقوف' };
+const TEAM_STATUS: Record<string, string> = { invited: 'الدعوة اتبعتت', active: 'شغال', disabled: 'موقوف' };
 export const teamStatusLabel = (s: string): string => TEAM_STATUS[s] ?? s;
 // Only the API's own result: the page never decides "success" itself.
 const HIRE_RESULTS: Record<string, string> = {
   pending: 'لسه مستني تقييم الـ 90 يوم',
-  not_retained: 'مكمّلش',
-  retained_successful: 'كمّل وناجح',
-  retained_not_successful: 'كمّل وغير ناجح',
+  not_retained: 'مكملش',
+  retained_successful: 'كمل وناجح',
+  retained_not_successful: 'كمل وغير ناجح',
   not_measurable: 'مش قابل للقياس',
 };
 export const hireResultLabel = (r: string): string => HIRE_RESULTS[r] ?? r;
@@ -240,7 +240,7 @@ export const JOB_RETURN_REASONS: Record<string, string> = {
   missing_info: 'بيانات ناقصة',
   misleading: 'مرتب أو شغل غير الحقيقي',
   discrimination: 'شروط فيها تمييز أو مخالفة للقانون',
-  asks_for_money: 'بيطلب فلوس أو بيانات حساسة من المتقدّم',
+  asks_for_money: 'بيطلب فلوس أو بيانات حساسة من المتقدم',
   duplicate: 'وظيفة مكررة',
   other: 'سبب تاني',
 };
@@ -250,7 +250,7 @@ const REVIEW_FLAGS: Record<string, string> = {
   no_working_hours_times: 'مفيش مواعيد شغل',
   no_must_requirements: 'مفيش شرط أساسي',
   salary_hidden_from_ad: 'المرتب مخفي من الإعلان',
-  company_not_verified: 'الشركة مش موثّقة',
+  company_not_verified: 'الشركة مش موثقة',
 };
 export const reviewFlagLabel = (c: string): string => REVIEW_FLAGS[c] ?? c;
 
@@ -274,9 +274,9 @@ const OTHER_APPEAL_KINDS: Record<string, string> = { data_correction: 'تصحي�
 export const appealKindLabel = (c: string): string => CANDIDATE_APPEAL_KINDS[c] ?? OTHER_APPEAL_KINDS[c] ?? c;
 
 export const JOB_SEARCH: Record<string, string> = {
-  immediate: 'متاح فورًا',
+  immediate: 'متاح فورا',
   open_to_offers: 'مفتوح للعروض',
-  not_looking: 'مش بدوّر دلوقتي',
+  not_looking: 'مش بدور دلوقتي',
 };
 export const FACT_TYPES: Record<string, string> = {
   experience: 'خبرة',
@@ -318,12 +318,12 @@ export const SETTING_LABELS: Record<string, string> = {
 export const VERIFICATION_LABELS: Record<string, string> = {
   not_submitted: 'لسه ما طلبتش التوثيق',
   pending: 'مستنية مراجعة التوثيق',
-  verified: 'موثّقة',
+  verified: 'موثقة',
   needs_correction: 'محتاجة تصحيح',
   rejected: 'التوثيق اترفض',
 };
 export const SUSPEND_REASONS: Record<string, string> = {
-  fraud: 'احتيال أو بيانات مزوّرة',
+  fraud: 'احتيال أو بيانات مزورة',
   fake_company: 'شركة وهمية',
   abuse: 'إساءة للمرشحين',
   payment: 'مشكلة في الدفع',
@@ -331,7 +331,7 @@ export const SUSPEND_REASONS: Record<string, string> = {
 };
 export const SUBSCRIPTION_LABELS: Record<string, string> = {
   trial: 'فترة تجريبية',
-  active: 'شغّال',
+  active: 'شغال',
   grace: 'في فترة السماح',
   lapsed: 'انتهى',
   deleted: 'اتلغى',

@@ -29,7 +29,7 @@ export async function reportAction(_prev: ReportState, form: FormData): Promise<
     if (r.problem.status === 401) redirect(`/session/refresh?next=${encodeURIComponent(here)}`);
     return { error: r.problem.message_ar };
   } catch (e) {
-    if (e instanceof ApiError) return { error: t('مقدرناش نوصّل للخدمة دلوقتي. جرّب تاني.') };
+    if (e instanceof ApiError) return { error: t('مقدرناش نوصل للخدمة دلوقتي. جرب تاني.') };
     throw e;
   }
 }

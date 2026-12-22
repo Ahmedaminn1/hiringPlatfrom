@@ -23,7 +23,7 @@ export default async function Settings({ searchParams }: { searchParams: Promise
       <Outcome sp={sp} done={t('الإعداد اتحفظ.')} />
       {!all ? (
         <p className="error" role="alert">
-          {t('مقدرناش نحمّل الإعدادات دلوقتي. جرّب تاني.')}
+          {t('مقدرناش نحمل الإعدادات دلوقتي. جرب تاني.')}
         </p>
       ) : (
         <ul className="grid grid-cols-1 gap-gutter-md">

@@ -27,8 +27,8 @@ export function LiveSearchForm(props: ComponentProps<'form'>) {
         for (const [k, v] of new FormData(form.current)) if (typeof v === 'string' && v.trim()) next.set(k, v.trim());
         router.replace(next.size ? `/jobs?${next}` : '/jobs', { scroll: false });
       },
-      // A short pause after the last key, so a word is not searched letter by letter on a slow phone.
-      typing ? 300 : 0,
+      // Each letter searches; the tiny wait only joins keys typed faster than a request can answer.
+      typing ? 100 : 0,
     );
   }
 

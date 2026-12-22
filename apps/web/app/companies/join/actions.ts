@@ -44,7 +44,7 @@ export async function joinAction(_prev: JoinState, form: FormData): Promise<Join
     });
     return r.ok ? { sent: true } : { error: r.problem.message_ar };
   } catch (e) {
-    if (e instanceof ApiError) return { error: t('مقدرناش نوصّل للخدمة دلوقتي. جرّب تاني.') };
+    if (e instanceof ApiError) return { error: t('مقدرناش نوصل للخدمة دلوقتي. جرب تاني.') };
     throw e;
   }
 }

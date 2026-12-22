@@ -51,7 +51,7 @@ export async function saveAccount(_prev: AccountState, form: FormData): Promise<
       return { error: r.problem.message_ar, typed };
     }
   } catch (e) {
-    if (e instanceof ApiError) return { error: t('مقدرناش نحفظ الحساب دلوقتي. جرّب تاني.'), typed };
+    if (e instanceof ApiError) return { error: t('مقدرناش نحفظ الحساب دلوقتي. جرب تاني.'), typed };
     throw e;
   }
   // The account is saved by now: a failure here only sends the person to the alerts box to try again.

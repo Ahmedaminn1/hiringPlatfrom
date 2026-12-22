@@ -174,7 +174,7 @@ test('B8 B9 B10 moves: reason needed to reject, only listed reasons, disallowed 
     'invalid_reason',
   );
   assert.equal((await call('POST', at(apps.cand2), 'recruiterA', { to_status: 'hired' })).statusCode, 400); // not a stage move at all
-  const rej = await call('POST', at(apps.cand2), 'recruiterA', { to_status: 'rejected', reason_code: 'stronger_candidates', note: 'شكرًا' });
+  const rej = await call('POST', at(apps.cand2), 'recruiterA', { to_status: 'rejected', reason_code: 'stronger_candidates', note: 'شكرا' });
   assert.equal(rej.statusCode, 200);
   assert.deepEqual(rej.json(), { application_id: apps.cand2, status: 'rejected' });
   const back = await call('POST', at(apps.cand2), 'ownerA', { to_status: 'shortlisted' });
@@ -185,7 +185,7 @@ test('B8 B9 B10 moves: reason needed to reject, only listed reasons, disallowed 
   // the candidate sees the outcome, never the reason or the note
   const mine = (await call('GET', '/me/applications', 'cand2')).json()[0];
   assert.equal(mine.status, 'rejected');
-  assert.doesNotMatch(JSON.stringify(mine), /stronger_candidates|شكرًا/);
+  assert.doesNotMatch(JSON.stringify(mine), /stronger_candidates|شكرا/);
 });
 
 test('B11 B12 the shortlist shows full names and checks; the contact details are never shown', async () => {

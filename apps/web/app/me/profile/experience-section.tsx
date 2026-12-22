@@ -24,7 +24,7 @@ import {
 const RESULT: Record<string, string> = {
   saved: 'حفظنا الخبرة.',
   invalid: 'راجع البيانات: المسمى والشركة وبداية الشغل لازم يتكتبوا، ونهاية الشغل متكونش قبل البداية.',
-  problem: 'معرفناش نحفظ الخبرة. جرّب تاني.',
+  problem: 'معرفناش نحفظ الخبرة. جرب تاني.',
 };
 
 export interface Exp {
@@ -138,7 +138,7 @@ export async function ExperienceSection({ facts, result }: { facts: Fact[]; resu
           <h2 id="experience-h" className={H2}>
             {t('الخبرات العملية')}
           </h2>
-          <p className={SUB}>{t('الشركات اللي بتقدّم عليها بس هي اللي بتشوف خبراتك.')}</p>
+          <p className={SUB}>{t('الشركات اللي بتقدم عليها بس هي اللي بتشوف خبراتك.')}</p>
         </div>
         <label
           htmlFor="exp-toggle"

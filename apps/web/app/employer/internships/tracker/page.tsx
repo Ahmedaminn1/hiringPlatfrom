@@ -78,7 +78,7 @@ export default async function Tracker({ searchParams }: { searchParams: Promise<
           {t('+ تدريب جديد')}
         </Link>
       </div>
-      <EmployeeFlash sp={sp} done={t('اتسجّل.')} />
+      <EmployeeFlash sp={sp} done={t('اتسجل.')} />
       {!p || !progress ? (
         <section className="state">
           <p>{t('لسه مفيش متدربين. لما تقبل متقدم هيظهر هنا.')}</p>
@@ -212,7 +212,7 @@ export default async function Tracker({ searchParams }: { searchParams: Promise<
                         <label htmlFor={`n-${r.id}`}>{t('ملاحظة (10 حروف على الأقل)')}</label>
                         <textarea id={`n-${r.id}`} name="note" rows={2} maxLength={1000} />
                         <button className="button secondary" type="submit">
-                          {t('سجّل التقييم')}
+                          {t('سجل التقييم')}
                         </button>
                       </form>
                     )}
@@ -270,7 +270,7 @@ export default async function Tracker({ searchParams }: { searchParams: Promise<
                   <label htmlFor="recommendation">{t('التوصية (30 حرف على الأقل، لو اخترت توصية)')}</label>
                   <textarea id="recommendation" name="recommendation" rows={3} maxLength={2000} />
                   <button className="button secondary" type="submit">
-                    {t('أنهِ التدريب')}
+                    {t('أنه التدريب')}
                   </button>
                 </form>
               )}

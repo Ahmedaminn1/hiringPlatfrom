@@ -125,7 +125,7 @@ test.describe('job page', () => {
     await page.goto('/jobs');
     await page.getByRole('link', { name: 'مندوب مبيعات تجريبي' }).click();
     await expect(page).toHaveURL(/\/jobs\/synthetic-1$/);
-    await page.getByRole('link', { name: 'قدّم على الوظيفة' }).click();
+    await page.getByRole('link', { name: 'قدم على الوظيفة' }).click();
     await expect(page).toHaveURL(/\/login\?next=%2Fjobs%2Fsynthetic-1%2Fapply$/);
   });
 });
@@ -134,7 +134,7 @@ test.describe('apply', () => {
   test('consent is never pre-ticked and the application is not sent without it', async ({ page }) => {
     await signIn(page, phone(), '/jobs/synthetic-1/apply');
     await expect(page.getByLabel('أنا موافق على معالجة بياناتي لتقديم الطلب ده')).not.toBeChecked();
-    await expect(page.getByLabel(/أوافق صراحةً إن سيرتي الذاتية/)).not.toBeChecked();
+    await expect(page.getByLabel(/أوافق صراحة إن سيرتي الذاتية/)).not.toBeChecked();
     await page.getByRole('button', { name: 'ابعت الطلب' }).click();
     await expect(page.locator('.toast')).toContainText('لازم توافق');
     await expect(page).toHaveURL(/\/apply$/);
@@ -165,7 +165,7 @@ test.describe('apply', () => {
   test('missing answers are named and the questions are marked', async ({ page }) => {
     await signIn(page, phone(), '/jobs/synthetic-1/apply');
     await page.getByLabel('أنا موافق على معالجة بياناتي لتقديم الطلب ده').check();
-    await page.getByLabel(/أوافق صراحةً إن سيرتي الذاتية/).check();
+    await page.getByLabel(/أوافق صراحة إن سيرتي الذاتية/).check();
     await page.getByRole('button', { name: 'ابعت الطلب' }).click();
     await expect(page.locator('.toast')).toContainText('لسه ما جاوبتش');
     await expect(page.locator('[aria-invalid="true"]')).toHaveCount(2); // the yes/no question and the requirement
@@ -176,7 +176,7 @@ test.describe('apply', () => {
     await page.getByRole('group', { name: 'خبرة سنتين في المبيعات' }).getByLabel('لأ').check();
     await page.getByRole('group', { name: 'عندك رخصة قيادة؟' }).getByLabel('أيوه').check();
     await page.getByLabel('أنا موافق على معالجة بياناتي لتقديم الطلب ده').check();
-    await page.getByLabel(/أوافق صراحةً إن سيرتي الذاتية/).check();
+    await page.getByLabel(/أوافق صراحة إن سيرتي الذاتية/).check();
     await page.getByRole('button', { name: 'ابعت الطلب' }).click();
     await expect(page).toHaveURL(/\/me\/applications\?applied=1$/);
     await expect(page.getByRole('status')).toContainText('الطلب اتبعت');
@@ -186,15 +186,15 @@ test.describe('apply', () => {
 
   test('a profile that is not complete is named before the form, with a button to finish it and a way back', async ({ page }) => {
     await signIn(page, phone('6666'), '/jobs/synthetic-1/apply');
-    await expect(page.getByRole('heading', { name: 'قبل ما تقدّم: كمّل ملفك' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'قبل ما تقدم: كمل ملفك' })).toBeVisible();
     const toast = page.locator('.toast');
     await expect(toast).toContainText('ملفك لسه ناقص');
     await expect(toast).toContainText('المدينة');
     await expect(toast).toContainText('مهارة واحدة أو خبرة على الأقل');
     await expect(page.getByRole('button', { name: 'ابعت الطلب' })).toHaveCount(0);
-    await toast.getByRole('link', { name: 'كمّل ملفك' }).click();
+    await toast.getByRole('link', { name: 'كمل ملفك' }).click();
     await expect(page).toHaveURL(/\/me\/profile\/edit\?tab=general&back=%2Fjobs%2Fsynthetic-1%2Fapply$/);
-    await page.getByRole('link', { name: '← كمّل التقديم' }).click();
+    await page.getByRole('link', { name: '← كمل التقديم' }).click();
     await expect(page).toHaveURL(/\/jobs\/synthetic-1\/apply$/);
   });
 
@@ -211,11 +211,11 @@ test.describe('apply', () => {
 
   test('already applied and quota used up are explained, with no form', async ({ page }) => {
     await signIn(page, phone('8888'), '/jobs/synthetic-1/apply');
-    await expect(page.getByText('إنت قدّمت على الوظيفة دي قبل كده')).toBeVisible();
+    await expect(page.getByText('إنت قدمت على الوظيفة دي قبل كده')).toBeVisible();
     await expect(page.getByRole('button', { name: 'ابعت الطلب' })).toHaveCount(0);
     await page.context().clearCookies();
     await signIn(page, phone('9999'), '/jobs/synthetic-2/apply');
-    await expect(page.getByText(/خلّصت حصتك الأسبوعية/)).toBeVisible();
+    await expect(page.getByText(/خلصت حصتك الأسبوعية/)).toBeVisible();
     await expect(page.getByRole('button', { name: 'ابعت الطلب' })).toHaveCount(0);
   });
 });
@@ -223,7 +223,7 @@ test.describe('apply', () => {
 test.describe('my applications', () => {
   test('an empty list says what to do next', async ({ page }) => {
     await signIn(page, phone());
-    await expect(page.getByText('لسه ما قدّمتش على أي وظيفة')).toBeVisible();
+    await expect(page.getByText('لسه ما قدمتش على أي وظيفة')).toBeVisible();
     await expect(page.getByRole('link', { name: 'شوف الوظايف' })).toBeVisible();
   });
 
@@ -328,11 +328,11 @@ test('an interview proposal shows in the profile: the candidate picks a time the
   await signIn(page, `01096000${digits(3)}`, '/me/interviews');
   await expect(page.getByRole('heading', { name: 'مقابلة: مندوب مبيعات تجريبي' })).toBeVisible();
   await expect(page.getByText('شارع التحرير')).toBeVisible();
-  await page.getByRole('button', { name: 'أكّد الميعاد' }).click();
+  await page.getByRole('button', { name: 'أكد الميعاد' }).click();
   await expect(page.locator('p.error')).toContainText('اختار ميعاد');
   await page.getByRole('radio').first().check();
-  await page.getByRole('button', { name: 'أكّد الميعاد' }).click();
-  await expect(page.getByRole('button', { name: 'أكّد الميعاد' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'أكد الميعاد' }).click();
+  await expect(page.getByRole('button', { name: 'أكد الميعاد' })).toHaveCount(0);
   await expect(page.getByRole('status').first()).toContainText('الميعاد اتأكد');
   await expect(page.getByText('الميعاد المتأكد')).toBeVisible();
   await expect(page.getByText('مش هقدر أحضر')).toBeVisible();
@@ -341,17 +341,17 @@ test('an interview proposal shows in the profile: the candidate picks a time the
 test('a missed interview is answered from the profile', async ({ page }) => {
   await signIn(page, `01096001${digits(3)}`, '/me/interviews');
   await expect(page.getByRole('heading', { name: 'الشركة سجلت إنك ماحضرتش المقابلة' })).toBeVisible();
-  await page.getByRole('button', { name: 'ابعت ردّي' }).click();
+  await page.getByRole('button', { name: 'ابعت ردي' }).click();
   await expect(page.locator('p.error')).toContainText('اختار إيه اللي حصل');
   await page.getByLabel('حصلت لي ظرف طارئ').check();
-  await page.getByRole('button', { name: 'ابعت ردّي' }).click();
-  await expect(page.getByRole('status').first()).toContainText('ردّك اتسجّل');
+  await page.getByRole('button', { name: 'ابعت ردي' }).click();
+  await expect(page.getByRole('status').first()).toContainText('ردك اتسجل');
   await expect(page.getByRole('heading', { name: 'الشركة سجلت إنك ماحضرتش المقابلة' })).toHaveCount(0);
 });
 
 test('offers and interviews have their own page, with a banner on the profile and a count in the menu', async ({ page }) => {
   await signIn(page, `01097000${digits(3)}`, '/me/profile');
-  await expect(page.getByText('مستنيّك ردّك')).toBeVisible();
+  await expect(page.getByText('مستنيك ردك')).toBeVisible();
   await page.locator('summary', { hasText: 'ملفي' }).click();
   await expect(page.getByRole('link', { name: /^عروض الشغل/ })).toContainText('1');
   await expect(page.getByRole('link', { name: /^المقابلات/ })).toBeVisible();
@@ -359,14 +359,14 @@ test('offers and interviews have their own page, with a banner on the profile an
   await expect(page.getByRole('heading', { name: /^عروض الشغل/ })).toBeVisible();
   await page.goto('/me/interviews');
   await expect(page.getByRole('heading', { name: /^المقابلات/ })).toBeVisible();
-  await expect(page.getByText('لسه مفيش مقابلات مستنية ردّك')).toBeVisible();
+  await expect(page.getByText('لسه مفيش مقابلات مستنية ردك')).toBeVisible();
 });
 
 test('a candidate with nothing waiting sees the two sections empty, not missing', async ({ page }) => {
   await signIn(page, phone(), '/me/offers');
-  await expect(page.getByText('لسه مفيش عروض مستنية ردّك')).toBeVisible();
+  await expect(page.getByText('لسه مفيش عروض مستنية ردك')).toBeVisible();
   await page.goto('/me/interviews');
-  await expect(page.getByText('لسه مفيش مقابلات مستنية ردّك')).toBeVisible();
+  await expect(page.getByText('لسه مفيش مقابلات مستنية ردك')).toBeVisible();
 });
 
 test.describe('front page tracker', () => {

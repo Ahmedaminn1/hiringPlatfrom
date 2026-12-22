@@ -39,7 +39,7 @@ export async function call<T>(path: string, req: ApiRequest = {}): Promise<Resul
     problem: {
       status: res.status,
       code: p.code,
-      message_ar: typeof p.message_ar === 'string' ? p.message_ar : 'حصل خطأ. جرّب تاني.',
+      message_ar: typeof p.message_ar === 'string' ? p.message_ar : 'حصل خطأ. جرب تاني.',
       problem_ids: Array.isArray(p.problem_ids) ? p.problem_ids.filter((x): x is string => typeof x === 'string') : [],
       missing: Array.isArray(p.missing) ? p.missing.filter((x): x is string => typeof x === 'string') : [],
     },

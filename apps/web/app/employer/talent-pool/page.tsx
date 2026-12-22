@@ -27,14 +27,14 @@ export default async function TalentPool({ searchParams }: { searchParams: Promi
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
       <h1 className="font-headline text-headline-lg text-light-on-surface">{t('بنك المواهب')}</h1>
-      <p>{t('مرشحين وافقوا يتحفظوا في بنك شركتك، ومش متشاركين مع أي شركة تانية. اللي بياناته أقدم من 6 شهور بيتعلّم «محتاج تحديث».')}</p>
-      <EmployeeFlash sp={sp} done={t('اتسجّل.')} />
+      <p>{t('مرشحين وافقوا يتحفظوا في بنك شركتك، ومش متشاركين مع أي شركة تانية. اللي بياناته أقدم من 6 شهور بيتعلم «محتاج تحديث».')}</p>
+      <EmployeeFlash sp={sp} done={t('اتسجل.')} />
       {!data ? (
         <Unavailable here={HERE} forbidden={forbidden} what={t('بنك المواهب')} />
       ) : (
         <>
           <form action={HERE} method="get" className="search panel" role="search">
-            <label htmlFor="q">{t('دوّر بالاسم أو الوظيفة أو المدينة')}</label>
+            <label htmlFor="q">{t('دور بالاسم أو الوظيفة أو المدينة')}</label>
             <div className="search-row">
               <input id="q" name="q" type="search" defaultValue={q} maxLength={100} autoComplete="off" />
               {folder ? <input type="hidden" name="folder" value={folder} /> : null}
@@ -80,7 +80,7 @@ export default async function TalentPool({ searchParams }: { searchParams: Promi
                     {e.needs_update ? <span className="pill off">{t('محتاج تحديث')}</span> : null}
                   </div>
                   <p>
-                    {e.last_job ? t('آخر وظيفة قدّم عليها: {job}', { job: e.last_job }) : '—'}
+                    {e.last_job ? t('آخر وظيفة قدم عليها: {job}', { job: e.last_job }) : '—'}
                     {e.last_status ? ` · ${t(appStatusLabel(e.last_status))}` : ''}
                     {e.last_applied_at ? ` · ${dateLabel(e.last_applied_at, loc)}` : ''}
                   </p>

@@ -65,7 +65,7 @@ export default async function Onboarding({
           <progress value={finished} max={items.length} aria-label={t('تقدم الاستلام')} />
         </>
       ) : null}
-      <EmployeeFlash sp={sp} done={t('اتسجّل.')} />
+      <EmployeeFlash sp={sp} done={t('اتسجل.')} />
 
       <div className="pair">
         <section className="panel" aria-labelledby="docs">
@@ -87,8 +87,8 @@ export default async function Onboarding({
                 <span className={`pill ${done(i) ? 'on' : 'off'}`}>{t(ITEM_STATUS[i.status])}</span>
                 {i.status === 'uploaded' || i.status === 'accepted' ? (
                   <form action={`/employer/employees/documents/${i.id}?employee=${id}`} method="post">
-                    <button className="button secondary" type="submit" aria-label={`نزّل: ${i.title}`}>
-                      {t('نزّل')}
+                    <button className="button secondary" type="submit" aria-label={`نزل: ${i.title}`}>
+                      {t('نزل')}
                     </button>
                   </form>
                 ) : null}
@@ -145,7 +145,7 @@ export default async function Onboarding({
                   <p className="font-body text-body-md text-light-on-surface-variant">{t(WHO[i.assignee])}</p>
                 </div>
                 <span className={`pill ${done(i) ? 'on' : 'off'}`}>{t(ITEM_STATUS[i.status])}</span>
-                {done(i) ? button(i, 'pending', t('رجّعها')) : button(i, 'done', t('خلصت'))}
+                {done(i) ? button(i, 'pending', t('رجعها')) : button(i, 'done', t('خلصت'))}
               </li>
             ))}
           </ul>
@@ -169,7 +169,7 @@ export default async function Onboarding({
         <Link href={`/employer/employees/${id}/probation`}>{t('شوف فترة التجربة')}</Link>
       </p>
       <p>
-        <Link href="/employer/employees/template">{t('عدّل قالب الاستلام')}</Link>
+        <Link href="/employer/employees/template">{t('عدل قالب الاستلام')}</Link>
       </p>
     </main>
   );

@@ -73,7 +73,7 @@ export async function ProfileSections({ facts }: { facts: Fact[] }) {
     .filter((f) => f.fact_type === 'experience' && ['candidate_confirmed', 'candidate_corrected', 'verified'].includes(f.status))
     .map(read)
     .sort((a, b) => (b.from > a.from ? 1 : b.from < a.from ? -1 : 0));
-  const edit = t('عدّل');
+  const edit = t('عدل');
   return (
     <div className="pf-sheet">
       <Part

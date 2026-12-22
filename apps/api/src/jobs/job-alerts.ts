@@ -47,7 +47,7 @@ export function digestEmail(rows: PendingRow['jobs'], webBaseUrl: string, unsubs
         `<li style="margin:0 0 12px"><a href="${esc(link(j.slug))}" style="font-weight:700;color:#0a7c5a">${esc(j.title)}</a><br><span style="color:#475569">${esc(j.company ?? '')}${j.company ? ' · ' : ''}${esc(j.city)}</span></li>`,
     )
     .join('');
-  const html = `<div dir="rtl" style="font-family:Arial,sans-serif;line-height:1.7;color:#0f172a"><h2 style="margin:0 0 12px">وظايف جديدة على وظفني</h2><ul style="padding-inline-start:20px">${items}</ul><p style="color:#475569;font-size:13px">وصلك الإيميل ده لأنك فعّلت تنبيهات الوظايف. <a href="${esc(unsubscribeUrl)}">إلغاء التنبيهات</a> · You get this because you turned on job alerts. <a href="${esc(unsubscribeUrl)}">Unsubscribe</a></p></div>`;
+  const html = `<div dir="rtl" style="font-family:Arial,sans-serif;line-height:1.7;color:#0f172a"><h2 style="margin:0 0 12px">وظايف جديدة على وظفني</h2><ul style="padding-inline-start:20px">${items}</ul><p style="color:#475569;font-size:13px">وصلك الإيميل ده لأنك فعلت تنبيهات الوظايف. <a href="${esc(unsubscribeUrl)}">إلغاء التنبيهات</a> · You get this because you turned on job alerts. <a href="${esc(unsubscribeUrl)}">Unsubscribe</a></p></div>`;
   return { subject, text, html };
 }
 

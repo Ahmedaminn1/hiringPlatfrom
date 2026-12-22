@@ -8,7 +8,7 @@ import { absenceAnswer } from './actions';
 export const dynamic = 'force-dynamic';
 // The address holds the credential: keep it out of search engines and out of any Referer header (rule K2).
 export const metadata = {
-  title: 'ردّك على الغياب — وظفني',
+  title: 'ردك على الغياب — وظفني',
   robots: { index: false, follow: false },
   referrer: 'no-referrer' as const,
 };
@@ -19,7 +19,7 @@ const PROBLEMS: Record<string, string> = {
   already_answered: 'إنت رديت قبل كده.',
   response_window_closed: 'مهلة الرد خلصت.',
   note_too_long: 'الملاحظة طويلة أوي (500 حرف بالكتير).',
-  failed: 'حصل خطأ ومقدرناش نكمّل. جرّب تاني.',
+  failed: 'حصل خطأ ومقدرناش نكمل. جرب تاني.',
 };
 
 export default async function AbsencePage({ params, searchParams }: { params: Promise<{ token: string }>; searchParams: Promise<Params> }) {
@@ -41,9 +41,9 @@ export default async function AbsencePage({ params, searchParams }: { params: Pr
   if (!view) {
     return (
       <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
-        <h1 className="font-headline text-headline-lg text-light-on-surface">ردّك على الغياب</h1>
+        <h1 className="font-headline text-headline-lg text-light-on-surface">ردك على الغياب</h1>
         <section className="state" role="alert">
-          <p>مقدرناش نحمّل الصفحة دلوقتي. جرّب تاني.</p>
+          <p>مقدرناش نحمل الصفحة دلوقتي. جرب تاني.</p>
           <Link className="button" href={here}>
             حاول تاني
           </Link>
@@ -55,7 +55,7 @@ export default async function AbsencePage({ params, searchParams }: { params: Pr
   const problem = typeof sp.problem === 'string' ? (PROBLEMS[sp.problem] ?? PROBLEMS.failed) : undefined;
   return (
     <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
-      <h1 className="font-headline text-headline-lg text-light-on-surface">ردّك على الغياب عن المقابلة</h1>
+      <h1 className="font-headline text-headline-lg text-light-on-surface">ردك على الغياب عن المقابلة</h1>
       <p className="company">
         {view.job_title} — {view.company_name}
       </p>
@@ -81,7 +81,7 @@ export default async function AbsencePage({ params, searchParams }: { params: Pr
 
       {view.answered ? (
         <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
-          ردّك اتسجّل. شكرًا.
+          ردك اتسجل. شكرا.
         </p>
       ) : !view.open ? (
         <p className="font-body text-body-md text-light-on-surface-variant">الوقت المتاح للرد خلص.</p>
@@ -89,7 +89,7 @@ export default async function AbsencePage({ params, searchParams }: { params: Pr
         <form action={absenceAnswer} className="form" noValidate>
           <input type="hidden" name="token" value={token} />
           <p className="font-body text-body-md text-light-on-surface-variant">
-            الشركة سجلت إنك ماحضرتش المقابلة. ردّك مش هيأثر على حصة التقديم.
+            الشركة سجلت إنك ماحضرتش المقابلة. ردك مش هيأثر على حصة التقديم.
           </p>
           <fieldset>
             <legend>إيه اللي حصل؟</legend>
@@ -104,7 +104,7 @@ export default async function AbsencePage({ params, searchParams }: { params: Pr
           <label htmlFor="note">ملاحظة (اختياري)</label>
           <textarea id="note" name="note" rows={3} maxLength={500} />
           <button className="button" type="submit">
-            ابعت ردّي
+            ابعت ردي
           </button>
         </form>
       )}

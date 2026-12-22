@@ -13,7 +13,7 @@ export interface SetupState {
   field?: 'password' | 'confirm';
 }
 
-const NETWORK = msg('مقدرناش نوصّل للخدمة دلوقتي. جرّب تاني.');
+const NETWORK = msg('مقدرناش نوصل للخدمة دلوقتي. جرب تاني.');
 
 export async function setPassword(_prev: SetupState, form: FormData): Promise<SetupState> {
   const t = await getT();

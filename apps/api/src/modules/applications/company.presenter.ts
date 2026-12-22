@@ -117,7 +117,7 @@ export function presentChecks(rows: CheckColumns[]) {
       requirement: r.text,
       kind: r.kind,
       result: 'unverified',
-      evidence_text: r.is_uncertain && r.confirmed !== null ? (r.confirmed ? 'المرشح أكّد: أيوه' : 'المرشح قال: لأ') : null,
+      evidence_text: r.is_uncertain && r.confirmed !== null ? (r.confirmed ? 'المرشح أكد: أيوه' : 'المرشح قال: لأ') : null,
       evidence_source: r.is_uncertain && r.confirmed !== null ? 'manual' : null,
       confidence: null,
       confidence_factors: null,

@@ -7,7 +7,7 @@ export function PrintButton() {
   const t = useT();
   return (
     <button type="button" className="button" onClick={() => window.print()}>
-      {t('نزّل CV بصيغة PDF')}
+      {t('نزل CV بصيغة PDF')}
     </button>
   );
 }

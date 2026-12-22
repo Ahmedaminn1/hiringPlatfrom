@@ -15,8 +15,8 @@ export interface StaffLoginState {
 }
 
 // One message for a wrong email and a wrong password (and a locked account): the screen never says which part was wrong.
-const BAD = msg('الإيميل أو الباسورد غلط، أو الحساب مقفول مؤقتًا. حاول تاني بعد شوية.');
-const NETWORK = msg('مقدرناش نوصّل للخدمة دلوقتي. جرّب تاني.');
+const BAD = msg('الإيميل أو الباسورد غلط، أو الحساب مقفول مؤقتا. حاول تاني بعد شوية.');
+const NETWORK = msg('مقدرناش نوصل للخدمة دلوقتي. جرب تاني.');
 
 export async function login(_prev: StaffLoginState, form: FormData): Promise<StaffLoginState> {
   const t = await getT();

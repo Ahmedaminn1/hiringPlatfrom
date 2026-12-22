@@ -16,7 +16,7 @@ export interface PrivacyState {
 }
 
 const HERE = '/me/privacy';
-const NETWORK = msg('مقدرناش نوصّل للخدمة دلوقتي. جرّب تاني.');
+const NETWORK = msg('مقدرناش نوصل للخدمة دلوقتي. جرب تاني.');
 const RENEW = `/session/refresh?next=${encodeURIComponent(HERE)}`;
 
 export async function appealAction(_prev: PrivacyState, form: FormData): Promise<PrivacyState> {
@@ -39,20 +39,20 @@ export async function appealAction(_prev: PrivacyState, form: FormData): Promise
     throw e;
   }
   revalidatePath(HERE);
-  return { done: t('الاعتراض اتسجّل. هيترد عليه خلال 5 أيام عمل.') };
+  return { done: t('الاعتراض اتسجل. هيترد عليه خلال 5 أيام عمل.') };
 }
 
 export async function deletionAction(_prev: PrivacyState, form: FormData): Promise<PrivacyState> {
   const { lang, t } = await getLangAndT();
   const token = await requireAccessToken(HERE);
-  if (form.get('confirm') !== 'on') return { error: t('علّم على التأكيد الأول.') };
+  if (form.get('confirm') !== 'on') return { error: t('علم على التأكيد الأول.') };
   try {
     const r = await requestDeletion(token);
     if (!r.ok) {
       if (r.problem.status === 401) redirect(RENEW);
       return { error: r.problem.message_ar };
     }
-    return { done: t('طلب المسح اتسجّل. هيتنفّذ قبل {date}.', { date: dateLabel(r.data.due_at, { lang, t }) ?? '' }) };
+    return { done: t('طلب المسح اتسجل. هيتنفذ قبل {date}.', { date: dateLabel(r.data.due_at, { lang, t }) ?? '' }) };
   } catch (e) {
     if (e instanceof ApiError) return { error: t(NETWORK) };
     throw e;

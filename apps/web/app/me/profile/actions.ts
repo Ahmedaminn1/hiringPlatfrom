@@ -49,7 +49,7 @@ export async function saveProfileAction(_prev: ProfileState, form: FormData): Pr
     if (r.problem.status === 401) redirect(`/session/refresh?next=${encodeURIComponent(HERE)}`);
     return { error: r.problem.message_ar };
   } catch (e) {
-    if (e instanceof ApiError) return { error: t('مقدرناش نوصّل للخدمة دلوقتي. جرّب تاني.') };
+    if (e instanceof ApiError) return { error: t('مقدرناش نوصل للخدمة دلوقتي. جرب تاني.') };
     throw e;
   }
 }

@@ -32,7 +32,7 @@ export default async function AdminJobApplicants({ params }: { params: Promise<{
       </p>
       {!data ? (
         <p className="error" role="alert">
-          {t('مقدرناش نحمّل المتقدمين دلوقتي. جرّب تاني.')}
+          {t('مقدرناش نحمل المتقدمين دلوقتي. جرب تاني.')}
         </p>
       ) : (
         <>
@@ -46,7 +46,7 @@ export default async function AdminJobApplicants({ params }: { params: Promise<{
             <Figures items={[{ label: t('المتقدمين'), value: numberLabel(data.applicants.length, loc) }]} />
           </header>
           {data.applicants.length === 0 ? (
-            <p className="font-body text-body-md text-light-on-surface-variant">{t('محدش قدّم على الوظيفة دي لسه.')}</p>
+            <p className="font-body text-body-md text-light-on-surface-variant">{t('محدش قدم على الوظيفة دي لسه.')}</p>
           ) : (
             <div>
               <div className={`${HEAD} ${COLS}`} aria-hidden="true">

@@ -32,8 +32,8 @@ export function ApplyFormView({ slug, form, idempotencyKey }: { slug: string; fo
 
       {form.confirm_requirements.length > 0 ? (
         <fieldset>
-          <legend>{t('أكّد الشروط دي')}</legend>
-          <p className="hint">{t('لو إجابتك «لأ» تقدر تقدّم برضه. الشركة هي اللي هتقرر.')}</p>
+          <legend>{t('أكد الشروط دي')}</legend>
+          <p className="hint">{t('لو إجابتك «لأ» تقدر تقدم برضه. الشركة هي اللي هتقرر.')}</p>
           {form.confirm_requirements.map((r) => (
             <div key={r.id} className="field" role="group" aria-labelledby={`r-${r.id}`} aria-invalid={invalid(r.id)}>
               <p id={`r-${r.id}`} className="q">
@@ -117,7 +117,7 @@ export function ApplyFormView({ slug, form, idempotencyKey }: { slug: string; fo
         </label>
         <label className="check" htmlFor="cv_consent">
           <input id="cv_consent" name="cv_consent" type="checkbox" aria-invalid={invalid('cv_consent')} />{' '}
-          {t('أوافق صراحةً إن سيرتي الذاتية (CV) وبيانات ملفي من خبرة ومهارات وتعليم تتشاف للشركة دي')}
+          {t('أوافق صراحة إن سيرتي الذاتية (CV) وبيانات ملفي من خبرة ومهارات وتعليم تتشاف للشركة دي')}
         </label>
       </fieldset>
 

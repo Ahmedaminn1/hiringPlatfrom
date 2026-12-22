@@ -41,7 +41,7 @@ export default async function Shortlist({ params }: { params: Promise<{ id: stri
           className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md items-start"
           role="alert"
         >
-          <p>{t('مقدرناش نحمّل القايمة دلوقتي. جرّب تاني.')}</p>
+          <p>{t('مقدرناش نحمل القايمة دلوقتي. جرب تاني.')}</p>
           <Link className="button" href={here}>
             {t('حاول تاني')}
           </Link>
@@ -51,7 +51,7 @@ export default async function Shortlist({ params }: { params: Promise<{ id: stri
           className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
           aria-live="polite"
         >
-          <p className="text-light-on-surface-variant">{t('لسه مفيش حد في القايمة المختصرة. ضمّ مرشحين من صفحة الوظيفة.')}</p>
+          <p className="text-light-on-surface-variant">{t('لسه مفيش حد في القايمة المختصرة. ضم مرشحين من صفحة الوظيفة.')}</p>
         </section>
       ) : (
         <>

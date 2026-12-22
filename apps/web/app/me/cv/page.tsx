@@ -44,7 +44,7 @@ export default async function MyCv({ searchParams }: { searchParams: Promise<Rec
     return (
       <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
         <p className="error" role="alert">
-          {t('مقدرناش نحمّل ملفك دلوقتي. جرّب تاني.')}
+          {t('مقدرناش نحمل ملفك دلوقتي. جرب تاني.')}
         </p>
       </main>
     );
@@ -83,7 +83,7 @@ export default async function MyCv({ searchParams }: { searchParams: Promise<Rec
       <div className="cv-actions">
         <h1 className="font-headline text-headline-lg text-light-on-surface">{t('الـ CV بتاعي')}</h1>
         <p className="font-body text-body-md text-light-on-surface-variant">
-          {t('بنعمله من بيانات ملفك وصورتك. غيّر في الملف وهو يتحدّث لوحده.')}
+          {t('بنعمله من بيانات ملفك وصورتك. غير في الملف وهو يتحدث لوحده.')}
         </p>
         {imported > 0 ? (
           <p className="notice" role="status">

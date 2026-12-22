@@ -28,7 +28,7 @@ export async function addEmployeeAction(_prev: AddState, form: FormData): Promis
       return { error: r.problem.message_ar };
     }
   } catch (e) {
-    if (e instanceof ApiError) return { error: t('مقدرناش نوصّل للخدمة دلوقتي. جرّب تاني.') };
+    if (e instanceof ApiError) return { error: t('مقدرناش نوصل للخدمة دلوقتي. جرب تاني.') };
     throw e;
   }
   redirect(`${HERE}?added=1`);

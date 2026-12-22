@@ -32,7 +32,7 @@ export async function uploadLogoAction(_prev: LogoState, form: FormData): Promis
       return { error: r.problem.message_ar };
     }
   } catch (e) {
-    if (e instanceof ApiError) return { error: t('مقدرناش نرفع الصورة دلوقتي. جرّب تاني بعد شوية.') };
+    if (e instanceof ApiError) return { error: t('مقدرناش نرفع الصورة دلوقتي. جرب تاني بعد شوية.') };
     throw e;
   }
   revalidatePath(HERE);
@@ -63,7 +63,7 @@ export async function uploadCoverAction(_prev: LogoState, form: FormData): Promi
       return { error: r.problem.message_ar };
     }
   } catch (e) {
-    if (e instanceof ApiError) return { error: t('مقدرناش نرفع الصورة دلوقتي. جرّب تاني بعد شوية.') };
+    if (e instanceof ApiError) return { error: t('مقدرناش نرفع الصورة دلوقتي. جرب تاني بعد شوية.') };
     throw e;
   }
   revalidatePath(HERE);

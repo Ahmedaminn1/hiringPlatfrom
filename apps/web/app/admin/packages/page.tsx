@@ -63,10 +63,10 @@ export default async function Packages({ searchParams }: { searchParams: Promise
       <p className="font-body text-body-md text-light-on-surface-variant">
         {t('سيب خانة الإعلانات أو الـ CVs فاضية لو مفيش حد. التعديل بيسري على الشركات اللي على الباقة.')}
       </p>
-      <Outcome sp={sp} done={t('اتسجّل.')} />
+      <Outcome sp={sp} done={t('اتسجل.')} />
       {!plans ? (
         <p className="error" role="alert">
-          {t('مقدرناش نحمّل الباقات دلوقتي. جرّب تاني.')}
+          {t('مقدرناش نحمل الباقات دلوقتي. جرب تاني.')}
         </p>
       ) : (
         <ul className="plan-list" aria-label={t('الباقات')}>
