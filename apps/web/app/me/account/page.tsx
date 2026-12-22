@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation';
 import { ApiError } from '../../../lib/api';
 import { getMyAccount } from '../../../lib/candidate';
+import { getJobAlerts } from '../../../lib/job-alerts';
 import { safeNext } from '../../../lib/safe-path';
 import { requireAccessToken } from '../../../lib/session';
 import { AccountForm } from './account-form';
@@ -29,6 +30,9 @@ export default async function Account({ searchParams }: { searchParams: Promise<
   // Someone who already has an account only gets here to set a new password (after a code).
   const reset = account.has_account;
   if (reset && sp.reset !== '1') redirect(next);
+  // The wording of the email consent comes from the API, so what is agreed to is what is shown.
+  const alerts = reset ? null : await getJobAlerts(token).catch(() => null);
+  const alertsText = alerts?.ok ? alerts.data.text_ar : null;
   return (
     <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
       <h1 className="font-headline text-headline-lg text-light-on-surface">{reset ? t('باسورد جديد') : t('اعمل حسابك')}</h1>
@@ -37,7 +41,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
           ? t('اكتب باسورد جديد. بعد كده تدخل بيه مع الإيميل أو الموبايل.')
           : t('تأكدنا من رقمك. كمّل بياناتك مرة واحدة، وبعد كده تدخل بالإيميل أو الموبايل والباسورد.')}
       </p>
-      <AccountForm next={next} name={account.full_name ?? ''} email={account.email ?? ''} reset={reset} />
+      <AccountForm next={next} name={account.full_name ?? ''} email={account.email ?? ''} reset={reset} alertsText={alertsText} />
     </main>
   );
 }

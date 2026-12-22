@@ -253,6 +253,7 @@ test.describe('candidate account', () => {
     await page.getByLabel('الإيميل').fill(mail);
     await page.getByLabel(/^الباسورد \(/).fill('correct-horse-9');
     await page.getByLabel('اكتب الباسورد تاني').fill('correct-horse-9');
+    await page.getByLabel('مجال شغلك').selectOption('sales');
     await page.getByRole('button').last().click();
     await expect(page).toHaveURL(/\/jobs\/synthetic-1\/apply$/);
 
@@ -271,6 +272,7 @@ test.describe('candidate account', () => {
     await page.getByLabel('الإيميل').fill(email());
     await page.getByLabel(/^الباسورد \(/).fill('correct-horse-9');
     await page.getByLabel('اكتب الباسورد تاني').fill('correct-horse-9');
+    await page.getByLabel('مجال شغلك').selectOption('sales');
     await page.getByRole('button').last().click();
     await expect(page).toHaveURL(/\/me\/applications$/);
     await context.clearCookies();

@@ -2,7 +2,8 @@
 
 import { redirect } from 'next/navigation';
 import { ApiError } from '../../../lib/api';
-import { getJobAlerts, grantJobAlertsConsent, withdrawConsent } from '../../../lib/job-alerts';
+import { getJobAlerts, grantJobAlertsConsent, setJobAlerts, withdrawConsent } from '../../../lib/job-alerts';
+import { CATEGORIES } from '../../../lib/job-form';
 import { requireAccessToken } from '../../../lib/session';
 
 const HERE = '/me/saved';
@@ -38,5 +39,14 @@ export async function disableJobAlerts(): Promise<void> {
     if (!cur.data.consent_id) return 'off';
     const w = await withdrawConsent(cur.data.consent_id, token);
     return w.ok ? 'off' : 'problem';
+  });
+}
+
+export async function saveAlertField(form: FormData): Promise<void> {
+  await run(async (token) => {
+    const field = String(form.get('field') ?? '');
+    if (field && !CATEGORIES.includes(field)) return 'problem';
+    const r = await setJobAlerts(field ? [field] : [], token);
+    return r.ok ? 'saved' : 'problem';
   });
 }

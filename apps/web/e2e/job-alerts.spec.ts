@@ -49,3 +49,24 @@ test('JA3 the unsubscribe link needs a click, works with a good signature, and s
   await page.getByRole('button', { name: 'أيوه، وقّفها' }).click();
   await expect(page.getByText('اللينك مش صالح')).toBeVisible();
 });
+
+test('JA4 the field is chosen while making the account, and the emails are turned on there', async ({ page }) => {
+  // 98000: the stand-in API has no account for this number yet.
+  await signIn(page, `01098000${digits(3)}`);
+  await page.goto('/me/account?next=%2Fme%2Fsaved');
+  await page.getByLabel('الاسم').fill('سارة تجريبي');
+  await page.getByLabel('الإيميل').fill(`ja${digits(8)}@example.com`);
+  await page.getByLabel(/^الباسورد \(/).fill('correct-horse-9');
+  await page.getByLabel('اكتب الباسورد تاني').fill('correct-horse-9');
+  await page.getByLabel('مجال شغلك').selectOption('design');
+  await page.getByLabel('ابعتلي وظايف مجالي أول ما تنزل').check();
+  await page.getByRole('button', { name: 'اعمل الحساب' }).click();
+  await expect(page).toHaveURL(/\/me\/saved$/);
+  const box = page.getByRole('region', { name: 'تنبيهات الوظايف على الإيميل' });
+  await expect(box.getByLabel('مجال شغلك')).toHaveValue('design');
+  await expect(box.getByRole('button', { name: 'وقّف التنبيهات' })).toBeVisible();
+  await box.getByLabel('مجال شغلك').selectOption('sales');
+  await box.getByRole('button', { name: 'احفظ المجال' }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'حفظنا مجالك' })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'تنبيهات الوظايف على الإيميل' }).getByLabel('مجال شغلك')).toHaveValue('sales');
+});
