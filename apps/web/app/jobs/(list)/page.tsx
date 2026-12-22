@@ -324,11 +324,11 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
                           );
                         })()}
                         <Link href={`/jobs/${encodeURIComponent(job.slug)}`} className="group flex flex-col gap-0.5">
-                          <h2 dir="auto" className="font-title text-title-lg text-light-on-surface group-hover:text-light-primary">
-                            {job.title}
+                          <h2 className="font-title text-title-lg text-light-on-surface group-hover:text-light-primary">
+                            <bdi>{job.title}</bdi>
                           </h2>
                           <p className="card-company">
-                            {company}
+                            <bdi>{company}</bdi>
                             {posted ? <span className="card-posted"> • {posted}</span> : null}
                           </p>
                         </Link>

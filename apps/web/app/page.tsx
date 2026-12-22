@@ -182,11 +182,11 @@ export default async function Home() {
                     <div className="flex items-center gap-gutter-sm min-w-0">
                       <CompanyLogo jobId={last.job.id} name={last.job.company_name ?? 'W'} hasLogo={last.job.has_logo === true} />
                       <div className="min-w-0">
-                        <h2 className="font-title text-title-md text-light-on-surface" dir="auto">
-                          {last.job.title}
+                        <h2 className="font-title text-title-md text-light-on-surface">
+                          <bdi>{last.job.title}</bdi>
                         </h2>
-                        <p className="font-body text-body-md text-light-on-surface-variant" dir="auto">
-                          {last.job.company_name ?? t('شركة غير معلنة')}
+                        <p className="font-body text-body-md text-light-on-surface-variant">
+                          <bdi>{last.job.company_name ?? t('شركة غير معلنة')}</bdi>
                         </p>
                       </div>
                     </div>
@@ -357,13 +357,13 @@ export default async function Home() {
                         );
                       })()}
                       <div className="flex flex-col gap-0.5">
-                        <h3 dir="auto" className="font-title text-title-lg text-light-on-surface group-hover:text-light-primary">
+                        <h3 className="font-title text-title-lg text-light-on-surface group-hover:text-light-primary">
                           <Link href={`/jobs/${encodeURIComponent(job.slug)}`} className="card-stretch">
-                            {job.title}
+                            <bdi>{job.title}</bdi>
                           </Link>
                         </h3>
-                        <p dir="auto" className="card-company">
-                          {job.company_name ?? t('شركة غير معلنة')}
+                        <p className="card-company">
+                          <bdi>{job.company_name ?? t('شركة غير معلنة')}</bdi>
                         </p>
                       </div>
                     </div>
