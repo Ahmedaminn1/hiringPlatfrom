@@ -4594,12 +4594,11 @@ html body main li a.cp-job:hover {
   background: transparent;
 }
 .stitch .card-company {
-  color: var(--muted);
+  color: color-mix(in srgb, var(--muted) 82%, var(--surface));
   font-size: 0.95rem;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.5;
 }
 .stitch .card-posted {
-  color: var(--muted);
-  font-weight: 400;
+  color: inherit;
 }
