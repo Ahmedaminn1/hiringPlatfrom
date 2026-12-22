@@ -284,7 +284,9 @@ test('C12 applying matches the spec: apply form, consent, one job, a batch, my a
   await raw.exec(
     `INSERT INTO app.candidate_files(candidate_id,kind,storage_key,mime_type,size_bytes) VALUES ('${CAND}','cv','cv/contract.pdf','application/pdf',10)`,
   );
-  await raw.exec(`UPDATE app.candidates SET full_name = coalesce(nullif(full_name,''),'Contract Candidate'), city = coalesce(nullif(city,''),'Cairo') WHERE id = '${CAND}'`);
+  await raw.exec(
+    `UPDATE app.candidates SET full_name = coalesce(nullif(full_name,''),'Contract Candidate'), city = coalesce(nullif(city,''),'Cairo') WHERE id = '${CAND}'`,
+  );
   await raw.exec(
     `INSERT INTO app.profile_facts(candidate_id,fact_type,value,source,status) VALUES ('${CAND}','skill','{"name":"sales"}'::jsonb,'manual','candidate_confirmed')`,
   );
@@ -367,9 +369,6 @@ test('C13 the company side of applications matches the spec: list, shortlist, de
   const detail = await call(op('getApplicationForCompany'), { url: at(op('getApplicationForCompany'), appId), headers: owner });
   assert.equal(detail.status, 200);
   conforms(op('getApplicationForCompany'), detail);
-  const locked = await call(op('unlockContact'), { url: at(op('unlockContact'), appId), headers: owner });
-  assert.equal(locked.status, 409);
-  conforms(op('unlockContact'), locked);
   const body = { to_status: 'shortlisted' };
   assert.ok(checkRequestBody(op('changeApplicationStage'), 'application/json', body).ok);
   const moved = await call(op('changeApplicationStage'), { url: at(op('changeApplicationStage'), appId), headers: owner, payload: body });
@@ -385,9 +384,6 @@ test('C13 the company side of applications matches the spec: list, shortlist, de
   const shortlist = await call(op('getShortlist'), { url: at(op('getShortlist'), job), headers: owner });
   assert.equal((shortlist.body as unknown[]).length, 1);
   conforms(op('getShortlist'), shortlist);
-  const contact = await call(op('unlockContact'), { url: at(op('unlockContact'), appId), headers: owner });
-  assert.equal(contact.status, 200);
-  conforms(op('unlockContact'), contact);
   const missing = await call(op('getApplicationForCompany'), {
     url: at(op('getApplicationForCompany'), 'a4000000-0000-0000-0000-0000000000ff'),
     headers: owner,

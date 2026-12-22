@@ -8,6 +8,8 @@ import type {
   CardFactColumns,
 } from './company-application.repository.js';
 
+import { redactContacts } from '../../shared/redact-contacts.js';
+
 const CONTACT_OPEN = ['shortlisted', 'interview_scheduled', 'offer', 'hired'];
 
 /** First name and the first letter of the next name until the shortlist; the full name from the shortlist on (spec ApplicantRow). */
@@ -50,7 +52,7 @@ const str = (v: unknown): string => (typeof v === 'string' ? v : '');
 export function presentCard(status: string, facts: CardFactColumns[], hasPhoto: boolean): ApplicantCard {
   const exp = facts.filter((f) => f.fact_type === 'experience').sort((a, b) => str(b.value.from).localeCompare(str(a.value.from)))[0];
   const edu = facts.filter((f) => f.fact_type === 'education').sort((a, b) => str(b.value.year).localeCompare(str(a.value.year)))[0];
-  return {
+  return redactContacts({
     headline: exp ? { title: str(exp.value.title), company: str(exp.value.company) } : null,
     skills: facts
       .filter((f) => f.fact_type === 'skill')
@@ -63,7 +65,7 @@ export function presentCard(status: string, facts: CardFactColumns[], hasPhoto: 
       .map((f) => ({ site: str(f.value.site), url: str(f.value.url) }))
       .slice(0, 4),
     has_photo: hasPhoto && CONTACT_OPEN.includes(status),
-  };
+  });
 }
 
 const NO_CARD: ApplicantCard = { headline: null, skills: [], education: null, links: [], has_photo: false };
@@ -124,17 +126,26 @@ export function presentChecks(rows: CheckColumns[]) {
 }
 
 export function presentShortlistEntry(r: ApplicantRowColumns, checks: CheckColumns[], card?: ApplicantCard) {
-  return { ...presentApplicant(r, card), checks: presentChecks(checks), highlights: [], plus: null, minus: null };
+  return { ...presentApplicant(r, card), checks: redactContacts(presentChecks(checks)), highlights: [], plus: null, minus: null };
 }
 
 export function presentDetail(
   r: DetailColumns,
-  x: { checks: CheckColumns[]; answers: AnswerColumns[]; history: HistoryColumns[]; facts: FactColumns[]; card?: ApplicantCard },
+  x: {
+    checks: CheckColumns[];
+    answers: AnswerColumns[];
+    history: HistoryColumns[];
+    facts: FactColumns[];
+    card?: ApplicantCard;
+    locked?: boolean;
+  },
 ) {
   return {
     ...presentShortlistEntry(r, x.checks, x.card),
-    facts: x.facts,
-    answers: x.answers,
+    // A phone or email the candidate typed inside their own text is hidden too.
+    facts: redactContacts(x.facts),
+    answers: redactContacts(x.answers),
+    cv_locked: x.locked === true,
     history: x.history,
     contact_unlocked: r.contact_unlocked_at !== null,
     first_viewed_at: r.first_viewed_at,

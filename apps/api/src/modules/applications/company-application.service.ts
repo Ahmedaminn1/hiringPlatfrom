@@ -30,16 +30,18 @@ export class CompanyApplicationService {
   private async cards(rows: Array<{ application_id: string; status: string }>): Promise<Map<string, ApplicantCard>> {
     const ids = rows.map((r) => r.application_id);
     if (ids.length === 0) return new Map();
-    const [facts, photos] = await Promise.all([this.repo.cardFacts(ids), this.repo.withPhoto(ids)]);
+    const [facts, photos, readable] = await Promise.all([this.repo.cardFacts(ids), this.repo.withPhoto(ids), this.repo.readable(ids)]);
     return new Map(
-      rows.map((r) => [
-        r.application_id,
-        presentCard(
-          r.status,
-          facts.filter((f) => f.application_id === r.application_id),
-          photos.has(r.application_id),
-        ),
-      ]),
+      rows
+        .filter((r) => readable.has(r.application_id))
+        .map((r) => [
+          r.application_id,
+          presentCard(
+            r.status,
+            facts.filter((f) => f.application_id === r.application_id),
+            photos.has(r.application_id),
+          ),
+        ]),
     );
   }
 
@@ -48,6 +50,7 @@ export class CompanyApplicationService {
     await this.staff.require('company_owner', 'recruiter', 'dept_manager');
     const row = await this.repo.detail(applicationId);
     if (!row || !['shortlisted', 'interview_scheduled', 'offer', 'hired'].includes(row.status)) throw fail('not_found');
+    if (!(await this.repo.readable([applicationId])).has(applicationId)) throw fail('not_found');
     const photo = await this.repo.photoKey(applicationId);
     if (!photo) throw fail('not_found');
     return photo.storage_key;
@@ -79,7 +82,8 @@ export class CompanyApplicationService {
     await this.staff.require('company_owner', 'recruiter', 'dept_manager');
     if (!(await this.repo.jobVisible(jobId))) throw fail('not_found');
     const rows = await this.repo.shortlist(jobId);
-    const checks = await this.repo.checks(rows.map((r) => r.application_id));
+    const readable = await this.repo.readable(rows.map((r) => r.application_id));
+    const checks = await this.repo.checks([...readable]);
     const cards = await this.cards(rows);
     return rows.map((r) =>
       presentShortlistEntry(
@@ -92,15 +96,15 @@ export class CompanyApplicationService {
 
   async detail(id: string) {
     await this.staff.require('company_owner', 'recruiter', 'dept_manager');
-    await this.repo.recordView(id); // also the visibility check: another company's or an unassigned job's application is not found
+    // Row-level security: another company's or an unassigned job's application is not found, and costs nothing.
+    if (!(await this.repo.detail(id))) throw fail('not_found');
+    const open = await this.repo.openCv(id);
+    if (open) await this.repo.recordView(id);
     const row = await this.repo.detail(id);
     if (!row) throw fail('not_found');
-    const [checks, answers, history, facts] = [
-      await this.repo.checks([id]),
-      await this.repo.answers(id),
-      await this.repo.history(id),
-      await this.repo.facts(id),
-    ];
+    const history = await this.repo.history(id);
+    if (!open) return presentDetail(row, { checks: [], answers: [], history, facts: [], locked: true });
+    const [checks, answers, facts] = [await this.repo.checks([id]), await this.repo.answers(id), await this.repo.facts(id)];
     const card = (await this.cards([row])).get(id);
     return presentDetail(row, { checks, answers, history, facts, card });
   }
@@ -146,11 +150,6 @@ export class CompanyApplicationService {
     await this.staff.require('company_owner', 'recruiter');
     const r = await this.repo.undoBulkStage(operationId);
     return { undo_token: r.operation_id, restored: r.restored, results: r.results };
-  }
-
-  async unlockContact(id: string) {
-    await this.staff.require('company_owner', 'recruiter');
-    return this.repo.unlockContact(id);
   }
 
   async rejectionReasons() {

@@ -114,6 +114,61 @@ paths:
         required: true
         content: { application/json: { schema: { type: object } } }
       responses: { '200': { description: OK }, '401': { $ref: './openapi.yaml#/components/responses/Unauthorized' } }
+  /admin/plans:
+    get:
+      tags: [admin]
+      operationId: listAdminPlans
+      summary: كل الباقات، والموقوفة كمان
+      x-roles: [admin, senior_admin]
+      responses:
+        '200':
+          { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/AdminPlan' } } } } }
+    post:
+      tags: [admin]
+      operationId: createPlan
+      summary: باقة جديدة
+      x-roles: [admin, senior_admin]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/PlanInput' } } } }
+      responses:
+        '201':
+          {
+            description: اتعملت,
+            content: { application/json: { schema: { type: object, required: [code], properties: { code: { type: string } } } } },
+          }
+  /admin/plans/{code}:
+    put:
+      tags: [admin]
+      operationId: updatePlan
+      summary: تعديل باقة أو إيقافها. التعديل بيسري على الشركات اللي عليها
+      x-roles: [admin, senior_admin]
+      parameters: [{ name: code, in: path, required: true, schema: { type: string } }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/PlanInput' } } } }
+      responses: { '204': { description: تم } }
+  /admin/companies/{id}/plan:
+    get:
+      tags: [admin]
+      operationId: getCompanyPlan
+      summary: باقة الشركة واللي استهلكته في المدة الحالية
+      x-roles: [admin, senior_admin]
+      parameters: [{ $ref: './openapi.yaml#/components/parameters/Id' }]
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/CompanyPlanUsage' } } } }
+    put:
+      tags: [admin]
+      operationId: assignCompanyPlan
+      summary: حط باقة للشركة. مدة جديدة تبدأ دلوقتي والعدّ من الأول
+      x-roles: [admin, senior_admin]
+      parameters: [{ $ref: './openapi.yaml#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          { application/json: { schema: { type: object, required: [plan], additionalProperties: false, properties: { plan: { type: string } } } } }
+      responses:
+        '200':
+          {
+            description: OK,
+            content: { application/json: { schema: { type: object, properties: { current_period_end: { type: string, format: date-time } } } } },
+          }
   /admin/companies/{id}/subscription/trial:
     post:
       tags: [admin]
@@ -911,6 +966,45 @@ components:
         post_hire_enabled: { type: boolean }
         export_enabled: { type: boolean }
         support_level: { type: string }
+        duration_days: { type: integer }
+        job_posts_limit: { type: [integer, 'null'], description: إعلانات خلال المدة، وفاضي يعني من غير حد }
+        cv_limit: { type: [integer, 'null'], description: CVs تتفتح خلال المدة، وفاضي يعني من غير حد }
+    PlanInput:
+      type: object
+      required: [name, price_egp, duration_days, job_posts_limit, cv_limit]
+      additionalProperties: false
+      properties:
+        name: { type: string, minLength: 2, maxLength: 60 }
+        price_egp: { type: number, minimum: 0, maximum: 1000000 }
+        duration_days: { type: integer, minimum: 1, maximum: 3650 }
+        job_posts_limit: { type: [integer, 'null'], minimum: 1, maximum: 100000 }
+        cv_limit: { type: [integer, 'null'], minimum: 1, maximum: 100000 }
+        active: { type: boolean, default: true }
+    AdminPlan:
+      type: object
+      required: [code, name_ar, price_egp, duration_days, job_posts_limit, cv_limit, active, companies]
+      properties:
+        code: { type: string }
+        name_ar: { type: string }
+        price_egp: { type: number }
+        duration_days: { type: integer }
+        job_posts_limit: { type: [integer, 'null'] }
+        cv_limit: { type: [integer, 'null'] }
+        active: { type: boolean }
+        companies: { type: integer, description: عدد الشركات على الباقة }
+    CompanyPlanUsage:
+      type: object
+      required: [code, name_ar, status, current_period_start, current_period_end, job_posts_limit, cv_limit, job_posts_used, cvs_used]
+      properties:
+        code: { type: string }
+        name_ar: { type: string }
+        status: { type: string, enum: [trial, active, grace, lapsed, deleted] }
+        current_period_start: { type: string, format: date-time }
+        current_period_end: { type: string, format: date-time }
+        job_posts_limit: { type: [integer, 'null'] }
+        cv_limit: { type: [integer, 'null'] }
+        job_posts_used: { type: integer }
+        cvs_used: { type: integer }
     Subscription:
       type: object
       properties:
@@ -920,6 +1014,10 @@ components:
         current_period_end: { type: string, format: date-time }
         cancelled_at: { type: [string, 'null'], format: date-time }
         payment_method: { type: [string, 'null'], enum: [card_auto, manual, null] }
+        usage:
+          type: object
+          required: [job_posts, cvs]
+          properties: { job_posts: { type: integer }, cvs: { type: integer } }
     CatalogItem:
       type: object
       properties:

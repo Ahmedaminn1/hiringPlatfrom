@@ -458,6 +458,19 @@ const readBody = (req) =>
     });
   });
 
+const adminPlans = [
+  {
+    code: 'growth',
+    name_ar: 'نمو',
+    price_egp: 1499,
+    duration_days: 30,
+    job_posts_limit: null,
+    cv_limit: null,
+    active: true,
+    companies: 1,
+  },
+];
+
 createServer(async (req, res) => {
   const url = new URL(req.url ?? '/', 'http://localhost');
   const path = url.pathname;
@@ -1065,10 +1078,6 @@ createServer(async (req, res) => {
           { ...st.applicant, candidate_name: ['accepted', 'shortlisted'].includes(st.applicant.status) ? 'منى سعيد' : 'منى س.' },
         ]),
       );
-    if (path.endsWith('/contact')) {
-      if (st.applicant.status !== 'accepted') return problem(res, 409, 'contact_locked', 'بيانات التواصل بتتفتح بعد القبول.');
-      return res.end(JSON.stringify({ phone_e164: '+201011112222', email: 'mona@example.test' }));
-    }
     if (path.endsWith('/decision')) st.applicant.status = (await readBody(req)).decision === 'accept' ? 'accepted' : 'rejected';
     if (path.endsWith('/mark-paid')) st.placement.stipends[0].status = 'marked_paid';
     if (path.endsWith('/review')) Object.assign(st.placement.deliverables[0], { accepted: (await readBody(req)).accepted });
@@ -1303,6 +1312,30 @@ createServer(async (req, res) => {
       },
     ]);
     if (path === '/v1/admin/companies' && req.method === 'GET') return res.end(JSON.stringify(companies));
+    if (path === '/v1/admin/plans' && req.method === 'GET') return res.end(JSON.stringify(adminPlans));
+    if (path === '/v1/admin/plans' && req.method === 'POST') {
+      const b = await readBody(req);
+      if (adminPlans.some((p) => p.name_ar === b.name)) return problem(res, 409, 'plan_name_taken', 'فيه باقة بنفس الاسم.');
+      adminPlans.push({ ...b, code: `p_${adminPlans.length}`, name_ar: b.name, companies: 0 });
+      res.statusCode = 201;
+      return res.end(JSON.stringify({ code: `p_${adminPlans.length - 1}` }));
+    }
+    if (/^\/v1\/admin\/companies\/[^/]+\/plan$/.test(path)) {
+      if (req.method === 'PUT') return res.end(JSON.stringify({ current_period_end: '2027-01-21T10:00:00.000Z' }));
+      return res.end(
+        JSON.stringify({
+          code: 'growth',
+          name_ar: 'نمو',
+          status: 'active',
+          current_period_start: '2026-12-01T10:00:00.000Z',
+          current_period_end: '2026-12-31T10:00:00.000Z',
+          job_posts_limit: 5,
+          cv_limit: 20,
+          job_posts_used: 2,
+          cvs_used: 7,
+        }),
+      );
+    }
     if (/^\/v1\/admin\/companies\/[^/]+\/jobs$/.test(path))
       return res.end(
         JSON.stringify([

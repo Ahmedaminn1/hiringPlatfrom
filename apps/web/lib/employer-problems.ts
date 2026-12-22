@@ -27,6 +27,7 @@ export const EMPLOYER_PROBLEMS: Record<string, string> = {
   email_bad: 'اكتب إيميل صحيح.',
   role_bad: 'اختار الدور: مسؤول توظيف أو مدير قسم.',
   email_taken: 'الإيميل ده مستخدم قبل كده.',
+  plan_job_posts_limit: 'خلصت إعلانات الوظايف اللي في باقتك.',
   plan_team_limit: 'وصلت للحد الأقصى لعدد الفريق في باقتك.',
   team_limit: 'وصلت للحد الأقصى لعدد الفريق في باقتك.',
   employed_missing: 'قولنا لسه شغّال ولا لأ.',

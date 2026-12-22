@@ -7,7 +7,6 @@ import { requireStaffToken } from '../../../../lib/staff-session';
 import { EmployeeFlash } from '../../employees/flash';
 import { UUID } from '../../employees/staff-act';
 import { internDecisionAction } from './actions';
-import { InternContactBox } from './contact-box';
 import { getLangAndT } from '../../../../lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
@@ -123,7 +122,6 @@ export default async function InternApplicants({
                   <p className="prose">{a.entry_task_answer}</p>
                 </>
               ) : null}
-              {a.status === 'accepted' ? <InternContactBox internship={id} application={a.id} /> : null}
               {a.status === 'submitted' || a.status === 'shortlisted' ? (
                 <form action={internDecisionAction} className="inline-form">
                   <input type="hidden" name="internship" value={id} />

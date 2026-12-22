@@ -42,6 +42,9 @@ export const ERRORS = {
   // Subscriptions and companies
   subscription_inactive: { status: 402, message_ar: 'اشتراك الشركة منتهي.' },
   plan_open_jobs_limit: { status: 409, message_ar: 'وصلت للحد الأقصى للوظايف المفتوحة في باقتك.' },
+  plan_job_posts_limit: { status: 409, message_ar: 'خلصت إعلانات الوظايف اللي في باقتك.' },
+  plan_name_taken: { status: 409, message_ar: 'فيه باقة بنفس الاسم.' },
+  invalid_plan: { status: 400, message_ar: 'بيانات الباقة مش صح.' },
   plan_team_limit: { status: 409, message_ar: 'وصلت للحد الأقصى لأعضاء الفريق في باقتك.' },
   company_not_verified: { status: 403, message_ar: 'الشركة لسه مش موثّقة.' },
   company_not_found: { status: 404, message_ar: NOT_FOUND },

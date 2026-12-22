@@ -20,6 +20,7 @@ function employeeView({ items_total, items_done, review_day, review_due, ...e }:
   const docsMissing = e.status === 'onboarding' && items_done < items_total;
   return {
     ...e,
+    phone_e164: e.source === 'platform' ? null : e.phone_e164,
     onboarding_progress: { done: items_done, total: items_total },
     next_action: review_day ? `review_due_${review_day}` : docsMissing ? 'docs_missing' : null,
     next_action_due: review_due,

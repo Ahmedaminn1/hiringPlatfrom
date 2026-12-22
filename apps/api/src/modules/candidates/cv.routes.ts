@@ -1,7 +1,7 @@
 import { BaseRepository } from '../../db/base-repository.js';
 import { withSession } from '../../db/session.js';
 import { fail } from '../../http/errors/index.js';
-import { idParam, requireActor, type ModuleDeps } from '../../http/route-kit.js';
+import { requireActor, type ModuleDeps } from '../../http/route-kit.js';
 import { MAX_DOCUMENT_BYTES, MAX_PHOTO_BYTES, sniffDocument, sniffLogo, type FileStore } from '../../shared/file-store.js';
 import type { Router } from '../../types.js';
 
@@ -67,10 +67,6 @@ class CvRepository extends BaseRepository {
 
   async removePhoto(): Promise<void> {
     await this.exec(`DELETE FROM app.candidate_files WHERE candidate_id = app.current_candidate() AND kind = 'profile_photo'`);
-  }
-
-  open(applicationId: string): Promise<string> {
-    return this.scalar<string>('SELECT app.open_candidate_cv($1) AS v', [applicationId]);
   }
 }
 
@@ -173,20 +169,5 @@ export function registerCvRoutes(app: Router, { db, files }: ModuleDeps): void {
     const claims = requireActor(c, 'candidate');
     await withSession(db, claims, (tx) => new CvRepository(tx).removePhoto());
     return c.body(null, 204);
-  });
-
-  app.post('/company/applications/:id/cv', async (c) => {
-    const claims = requireActor(c, 'staff');
-    const id = idParam(c);
-    const bucket = store();
-    const key = await withSession(db, claims, (tx) => new CvRepository(tx).open(id));
-    const file = await bucket.get(key);
-    if (!file) throw fail('document_not_available');
-    return c.body(file.bytes, 200, {
-      'content-type': file.contentType,
-      'content-disposition': `attachment; filename="cv.${key.split('.').pop() ?? 'bin'}"`,
-      'cache-control': 'no-store',
-      'x-content-type-options': 'nosniff',
-    });
   });
 }

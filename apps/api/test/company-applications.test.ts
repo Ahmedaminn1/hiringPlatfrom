@@ -87,7 +87,6 @@ test('B1 only company staff: candidates and admins get 403, no token 401; a depa
     ['GET', `/company/jobs/${JOB}/shortlist`],
     ['GET', `/company/applications/${apps.cand}`],
     ['POST', `/company/applications/${apps.cand}/stage`, { to_status: 'under_review' }],
-    ['POST', `/company/applications/${apps.cand}/contact`],
     ['GET', '/company/rejection-reasons'],
   ];
   for (const [m, u, p] of routes) {
@@ -95,7 +94,6 @@ test('B1 only company staff: candidates and admins get 403, no token 401; a depa
     assert.equal((await call(m, u, null, p)).statusCode, 401, `anonymous ${m} ${u}`);
   }
   assert.equal((await call('POST', `/company/applications/${apps.cand}/stage`, 'managerA', { to_status: 'under_review' })).statusCode, 403);
-  assert.equal((await call('POST', `/company/applications/${apps.cand}/contact`, 'managerA')).statusCode, 403);
 });
 
 test("B2 isolation: company B gets 404 for A's job and applications; a department manager only sees assigned jobs", async () => {
@@ -104,7 +102,6 @@ test("B2 isolation: company B gets 404 for A's job and applications; a departmen
     assert.equal((await call('GET', u, 'managerA')).statusCode, 404, `manager ${u}`);
   }
   assert.equal((await call('POST', `/company/applications/${apps.cand}/stage`, 'ownerB', { to_status: 'under_review' })).statusCode, 404);
-  assert.equal((await call('POST', `/company/applications/${apps.cand}/contact`, 'ownerB')).statusCode, 404);
   const own = await call('GET', `/company/jobs/${JOB2}/applications`, 'managerA');
   assert.equal(own.statusCode, 200);
   assert.deepEqual(own.json().items, []);
@@ -191,21 +188,17 @@ test('B8 B9 B10 moves: reason needed to reject, only listed reasons, disallowed 
   assert.doesNotMatch(JSON.stringify(mine), /stronger_candidates|شكرًا/);
 });
 
-test('B11 B12 the shortlist shows full names and checks; contact opens only from the shortlist on, and is audited', async () => {
+test('B11 B12 the shortlist shows full names and checks; the contact details are never shown', async () => {
   const s = await call('GET', `/company/jobs/${JOB}/shortlist`, 'managerA');
   assert.equal(s.statusCode, 404); // not the manager's job
   const list = (await call('GET', `/company/jobs/${JOB}/shortlist`, 'ownerA')).json();
   assert.equal(list.length, 1);
   assert.equal(list[0].candidate_display_name, 'Mona Ali Hassan');
   assert.equal(list[0].checks.length, 2);
-  const locked = await call('POST', `/company/applications/${apps.cand2}/contact`, 'recruiterA');
-  assert.equal(locked.statusCode, 409);
-  assert.equal(locked.json().code, 'contact_locked');
-  const open = await call('POST', `/company/applications/${apps.cand}/contact`, 'recruiterA');
-  assert.equal(open.statusCode, 200);
-  assert.equal(open.json().phone_e164, '+201100000010');
-  assert.equal((await raw.query(`SELECT 1 FROM app.audit_log WHERE action = 'contact.unlock'`)).rows.length, 1);
-  assert.equal((await call('GET', `/company/applications/${apps.cand}`, 'ownerA')).json().contact_unlocked, true);
+  // The phone and email never reach the company, at any stage.
+  assert.equal((await call('POST', `/company/applications/${apps.cand}/contact`, 'recruiterA')).statusCode, 404);
+  const seen = (await call('GET', `/company/applications/${apps.cand}`, 'ownerA')).body;
+  assert.ok(!seen.includes('+201100000010'));
 });
 
 test('B13 no stage ever changes by itself: only the moves above wrote history by staff', async () => {

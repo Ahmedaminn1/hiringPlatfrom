@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-const PlanCode = z.string().regex(/^[a-z_]{2,40}$/);
+const PlanCode = z.string().regex(/^[a-z0-9_]{2,40}$/);
 
 export const TrialInput = z
   .object({
@@ -20,3 +20,19 @@ export const ManualPaymentInput = z
   })
   .strict();
 export type ManualPaymentInput = z.infer<typeof ManualPaymentInput>;
+
+const Limit = z.number().int().min(1).max(100_000).nullable();
+
+export const PlanInput = z
+  .object({
+    name: z.string().trim().min(2).max(60),
+    price_egp: z.number().min(0).max(1_000_000),
+    duration_days: z.number().int().min(1).max(3650),
+    job_posts_limit: Limit,
+    cv_limit: Limit,
+    active: z.boolean().default(true),
+  })
+  .strict();
+export type PlanInput = z.infer<typeof PlanInput>;
+
+export const AssignPlanInput = z.object({ plan: PlanCode }).strict();

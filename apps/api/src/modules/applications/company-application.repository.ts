@@ -105,7 +105,8 @@ export interface ApplicantFilter {
 /**
  * The company's side of applications. Row-level security keeps every read inside the company of the session and a department
  * manager inside the jobs assigned to them (migrations 001, 006). Moves and views go through app.change_application_stage and
- * app.record_application_view (migration 020); contact details only through app.unlock_contact (006).
+ * app.record_application_view (migration 020); a company never gets the phone or email.
+ * A plan with a CV limit opens each applicant through app.open_cv (migration 072).
  */
 export class CompanyApplicationRepository extends BaseRepository {
   async jobVisible(jobId: string): Promise<boolean> {
@@ -266,6 +267,23 @@ export class CompanyApplicationRepository extends BaseRepository {
     );
   }
 
+  /** Spends one CV of the plan when this applicant was not opened before. False: none left. */
+  openCv(applicationId: string): Promise<boolean> {
+    return this.scalar<boolean>('SELECT app.open_cv($1) AS v', [applicationId]);
+  }
+
+  /** The applications whose CV the company may read in a list: all of them when the plan has no CV limit, else the opened ones. */
+  async readable(applicationIds: string[]): Promise<Set<string>> {
+    const rows = await this.many<{ application_id: string }>(
+      `SELECT a.id AS application_id FROM app.applications a
+        WHERE a.id = ANY($1::uuid[])
+          AND (NOT EXISTS (SELECT 1 FROM app.company_subscriptions s JOIN app.plans p ON p.code = s.plan_code WHERE p.cv_limit IS NOT NULL)
+               OR EXISTS (SELECT 1 FROM app.cv_opens o WHERE o.candidate_id = a.candidate_id AND o.company_id = a.company_id))`,
+      [applicationIds],
+    );
+    return new Set(rows.map((x) => x.application_id));
+  }
+
   recordView(id: string): Promise<void> {
     return this.exec('SELECT app.record_application_view($1)', [id]);
   }
@@ -288,10 +306,6 @@ export class CompanyApplicationRepository extends BaseRepository {
       startDate,
       targets,
     ]);
-  }
-
-  unlockContact(id: string): Promise<{ phone_e164: string; email: string | null }> {
-    return this.one('SELECT phone_e164, email::text AS email FROM app.unlock_contact($1)', [id], 'application_not_found');
   }
 
   /** jsonb {operation_id, to_status, moved, undo_expires_at, results[]} from app.bulk_change_stage (migration 022). */

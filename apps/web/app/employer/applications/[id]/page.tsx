@@ -22,7 +22,6 @@ import {
   moveLabel,
 } from '../../../../lib/labels';
 import { requireStaffToken } from '../../../../lib/staff-session';
-import { ContactBox } from '../../contact-box';
 import { addToPoolAction } from '../../talent-pool/actions';
 import { decisionAction, interviewAction, moveAction, proposeInterviewAction } from '../../actions';
 import { getLangAndT } from '../../../../lib/i18n/server';
@@ -80,7 +79,6 @@ export default async function EmployerApplication({
             </div>
             <p className="font-body text-body-md text-light-on-surface-variant">
               {a.city ?? t('مدينة غير محددة')} · قدّم {dateLabel(a.applied_at, loc)}
-              {a.contact_unlocked ? ` · ${t('بيانات التواصل مفتوحة')}` : ''}
             </p>
           </div>
         </div>
@@ -179,26 +177,6 @@ export default async function EmployerApplication({
                 </details>
               ) : null}
             </section>
-          ) : null}
-
-          {['shortlisted', 'interview_scheduled', 'offer', 'hired'].includes(a.status) ? (
-            <>
-              <ContactBox id={a.application_id} unlocked={a.contact_unlocked} />
-              <section aria-label={t('السيرة الذاتية')}>
-                <h2 className="font-title text-title-lg text-light-on-surface">{t('السيرة الذاتية')}</h2>
-                {sp.cv ? (
-                  <p className="error" role="alert">
-                    {sp.cv === 'none' ? t('المرشح ما رفعش سيرة ذاتية.') : t('مقدرناش نفتح الملف دلوقتي. جرّب تاني.')}
-                  </p>
-                ) : null}
-                <form action={`/employer/applications/${a.application_id}/cv`} method="post">
-                  <p className="font-body text-body-md text-light-on-surface-variant">{t('فتحها بيتسجل، والمرشح بيشوف إنكم فتحتوها.')}</p>
-                  <button className="button secondary" type="submit">
-                    {t('نزّل السيرة الذاتية')}
-                  </button>
-                </form>
-              </section>
-            </>
           ) : null}
 
           {['shortlisted', 'interview_scheduled'].includes(a.status) || (interviews ?? []).length > 0 ? (
@@ -362,51 +340,64 @@ export default async function EmployerApplication({
           ) : null}
         </div>
         <div className="split-main">
-          <section aria-label={t('ملف المتقدم')} className="flex flex-col gap-gutter-md">
-            <h2 className="font-title text-title-lg text-light-on-surface">{t('ملف المتقدم')}</h2>
-            <p className="font-body text-body-md text-light-on-surface-variant">{t('ده اللي المتقدم كاتبه في ملفه. هو اللي بيعدّله.')}</p>
-            <ProfileFacts facts={a.facts} />
-          </section>
-          <section aria-label={t('الشروط')}>
-            <h2 className="font-title text-title-lg text-light-on-surface">{t('الشروط')}</h2>
-            <p className="font-body text-body-md text-light-on-surface-variant">
-              {t('الدرجات لسه مش محسوبة. ده اللي المتقدم قاله عن نفسه.')}
-            </p>
-            {a.checks?.length ? (
-              <ul className="grid grid-cols-1 gap-gutter-md">
-                {a.checks.map((c) => (
-                  <li
-                    key={c.requirement}
-                    className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
-                  >
-                    <p>
-                      {c.requirement} ({c.kind === 'must' ? t('أساسي') : t('مفضّل')})
-                    </p>
-                    <p className="status">{t(checkLabel(c.result))}</p>
-                    {c.evidence_text ? <p className="facts">{c.evidence_text}</p> : null}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p>{t('مفيش شروط.')}</p>
-            )}
-          </section>
+          {a.cv_locked ? (
+            <section aria-label={t('ملف المتقدم')} className="flex flex-col gap-gutter-sm">
+              <h2 className="font-title text-title-lg text-light-on-surface">{t('الـ CV مقفول')}</h2>
+              <p className="font-body text-body-md text-light-on-surface-variant">
+                {t('رصيد الـ CVs في باقتكم خلص أو الاشتراك انتهى. كلّموا إدارة وظفني تجدد الباقة.')}
+              </p>
+            </section>
+          ) : (
+            <>
+              <section aria-label={t('ملف المتقدم')} className="flex flex-col gap-gutter-md">
+                <h2 className="font-title text-title-lg text-light-on-surface">{t('ملف المتقدم')}</h2>
+                <p className="font-body text-body-md text-light-on-surface-variant">
+                  {t('ده اللي المتقدم كاتبه في ملفه. هو اللي بيعدّله.')}
+                </p>
+                <ProfileFacts facts={a.facts} />
+              </section>
+              <section aria-label={t('الشروط')}>
+                <h2 className="font-title text-title-lg text-light-on-surface">{t('الشروط')}</h2>
+                <p className="font-body text-body-md text-light-on-surface-variant">
+                  {t('الدرجات لسه مش محسوبة. ده اللي المتقدم قاله عن نفسه.')}
+                </p>
+                {a.checks?.length ? (
+                  <ul className="grid grid-cols-1 gap-gutter-md">
+                    {a.checks.map((c) => (
+                      <li
+                        key={c.requirement}
+                        className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
+                      >
+                        <p>
+                          {c.requirement} ({c.kind === 'must' ? t('أساسي') : t('مفضّل')})
+                        </p>
+                        <p className="status">{t(checkLabel(c.result))}</p>
+                        {c.evidence_text ? <p className="facts">{c.evidence_text}</p> : null}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p>{t('مفيش شروط.')}</p>
+                )}
+              </section>
 
-          <section aria-label={t('الإجابات')}>
-            <h2 className="font-title text-title-lg text-light-on-surface">{t('الإجابات')}</h2>
-            {a.answers?.length ? (
-              <dl>
-                {a.answers.map((x) => (
-                  <div key={x.question_id}>
-                    <dt>{x.prompt}</dt>
-                    <dd>{typeof x.answer === 'boolean' ? (x.answer ? t('أيوه') : t('لأ')) : String(x.answer ?? '')}</dd>
-                  </div>
-                ))}
-              </dl>
-            ) : (
-              <p>{t('مفيش إجابات.')}</p>
-            )}
-          </section>
+              <section aria-label={t('الإجابات')}>
+                <h2 className="font-title text-title-lg text-light-on-surface">{t('الإجابات')}</h2>
+                {a.answers?.length ? (
+                  <dl>
+                    {a.answers.map((x) => (
+                      <div key={x.question_id}>
+                        <dt>{x.prompt}</dt>
+                        <dd>{typeof x.answer === 'boolean' ? (x.answer ? t('أيوه') : t('لأ')) : String(x.answer ?? '')}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : (
+                  <p>{t('مفيش إجابات.')}</p>
+                )}
+              </section>
+            </>
+          )}
 
           <section aria-label={t('السجل')}>
             <h2 className="font-title text-title-lg text-light-on-surface">{t('السجل')}</h2>

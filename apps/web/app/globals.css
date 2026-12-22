@@ -4965,3 +4965,29 @@ html[data-theme='dark'] body .leaflet-bar a:hover {
 html[data-theme='dark'] body .leaflet-tile-pane {
   filter: brightness(0.72) saturate(0.85);
 }
+
+/* Admin: the plans list and the plan on a company's page */
+.stitch .plan-list > li {
+  padding-block: 1.25rem;
+  border-block-start: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.stitch .plan-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+.stitch .plan-line > p {
+  margin-inline-start: auto;
+}
+.stitch .plan-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.75rem 1rem;
+}
+.stitch .plan-fields input {
+  width: 100%;
+}
