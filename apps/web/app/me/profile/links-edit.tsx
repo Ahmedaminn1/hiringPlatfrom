@@ -23,7 +23,7 @@ export async function LinksEdit({ facts, result }: { facts: Fact[]; result?: str
         </p>
       ) : result ? (
         <p className={ERROR} role="alert">
-          {t('اللينك مش مظبوط. لازم يبدأ بـ https، ولو اخترت لينكدإن أو GitHub يكون على موقعه. (8 لينكات بالكتير)')}
+          {t('اللينك مش مظبوط. لازم يبدأ بـ https، ولو اخترت موقع معين يكون اللينك عليه. (8 لينكات بالكتير)')}
         </p>
       ) : null}
       {links.length === 0 ? (
@@ -61,7 +61,7 @@ export async function LinksEdit({ facts, result }: { facts: Fact[]; result?: str
           ))}
         </ul>
       )}
-      <form action={saveLinkAction} className="flex flex-col gap-gutter-md pt-2 border-t border-light-outline-variant/60">
+      <form action={saveLinkAction} data-enter-submit className="flex flex-col gap-gutter-md pt-2 border-t border-light-outline-variant/60">
         <div className={GRID2}>
           <div className={FIELD}>
             <label className={LABEL} htmlFor="link-site">

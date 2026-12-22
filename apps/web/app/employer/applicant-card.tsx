@@ -1,5 +1,5 @@
 import { SiteLogo } from '../site-logo';
-import { LINK_SITES } from '../../lib/profile-links';
+import { LINK_SITES, siteOf } from '../../lib/profile-links';
 import { getLangAndT } from '../../lib/i18n/server';
 import type { ApplicantRow } from '../../lib/company';
 
@@ -75,7 +75,7 @@ export async function ApplicantCardInfo({ card }: { card: ApplicantRow['card'] }
                 rel="noopener noreferrer nofollow"
               >
                 <SiteLogo url={l.url} size={16} />
-                {t(LINK_SITES[l.site] ?? LINK_SITES.other ?? '')}
+                {t(LINK_SITES[siteOf(l.site, l.url)] ?? '')}
               </a>
             </li>
           ))}

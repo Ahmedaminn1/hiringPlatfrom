@@ -11,6 +11,9 @@ export const EN: Record<string, string> = {
   'ضيف مشروع': 'Add a project',
   'ضيف لينك': 'Add a link',
   اتنسخ: 'Copied',
+  يوتيوب: 'YouTube',
+  'X (تويتر)': 'X (Twitter)',
+  Dribbble: 'Dribbble',
   // Header, footer, menu
   تابعنا: 'Follow us',
   فيسبوك: 'Facebook',
@@ -2205,8 +2208,8 @@ export const EN: Record<string, string> = {
   'حط لينك حسابك على لينكدإن أو GitHub أو موقعك. بتظهر في ملفك وفي الـ CV، والشركة بتشوفها لما تتقدم.':
     'Add the link to your LinkedIn, GitHub or website. They show on your profile and CV, and a company sees them when you apply.',
   'حفظنا اللينك.': 'Link saved.',
-  'اللينك مش مظبوط. لازم يبدأ بـ https، ولو اخترت لينكدإن أو GitHub يكون على موقعه. (8 لينكات بالكتير)':
-    'That link is not valid. It must start with https, and a LinkedIn or GitHub link must be on that site. (8 links at most)',
+  'اللينك مش مظبوط. لازم يبدأ بـ https، ولو اخترت موقع معين يكون اللينك عليه. (8 لينكات بالكتير)':
+    'That link is not right. It has to start with https, and if you chose a site the link has to be on it. (8 links at most)',
   'لسه مضفتش لينكات.': 'You have not added any links yet.',
   اللينك: 'Link',
   'ضيف اللينك': 'Add the link',

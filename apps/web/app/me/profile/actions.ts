@@ -14,7 +14,7 @@ import {
   updateProfile,
   type ExperienceInput,
 } from '../../../lib/profile';
-import { LINK_SITES, normalizeLink } from '../../../lib/profile-links';
+import { LINK_SITES, apiSite, normalizeLink } from '../../../lib/profile-links';
 import { requireAccessToken } from '../../../lib/session';
 import { getT } from '../../../lib/i18n/server';
 
@@ -146,10 +146,11 @@ export async function saveLinkAction(form: FormData): Promise<void> {
   const token = await requireAccessToken(`${EDIT}?tab=links`);
   const site = String(form.get('site') ?? '');
   const url = normalizeLink(String(form.get('url') ?? ''));
-  if (!(site in LINK_SITES) || !url) redirect(`${EDIT}?tab=links&link=invalid`);
+  const kind = site in LINK_SITES && url ? apiSite(site, url) : null;
+  if (!kind) redirect(`${EDIT}?tab=links&link=invalid`);
   let r: Result<unknown>;
   try {
-    r = await addLink({ site, url }, token);
+    r = await addLink({ site: kind, url }, token);
   } catch (e) {
     if (!(e instanceof ApiError)) throw e;
     redirect(`${EDIT}?tab=links&link=problem`);
