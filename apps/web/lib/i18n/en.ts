@@ -2,6 +2,9 @@
 // scripts/check-i18n.mjs fails the build when a `t('…')` text in the code has no entry in this file.
 export const EN: Record<string, string> = {
   // Header, footer, menu
+  تابعنا: 'Follow us',
+  فيسبوك: 'Facebook',
+  إنستجرام: 'Instagram',
   وظفني: 'Wuzzafny',
   الرئيسية: 'Home',
   التنقل: 'Main navigation',

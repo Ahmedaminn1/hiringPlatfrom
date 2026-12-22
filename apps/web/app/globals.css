@@ -4991,3 +4991,32 @@ html[data-theme='dark'] body .leaflet-tile-pane {
 .stitch .plan-fields input {
   width: 100%;
 }
+
+/* Footer: the company's Facebook and Instagram pages. */
+html body .foot .foot-social {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-block: 0.75rem;
+}
+html body .foot .foot-social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding-inline: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+}
+html body .foot .foot-social a:hover {
+  color: var(--brand);
+  border-color: var(--brand);
+  background: transparent;
+}

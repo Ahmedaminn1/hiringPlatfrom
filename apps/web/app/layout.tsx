@@ -27,6 +27,7 @@ import { SelectHoverClose } from './select-hover-close';
 import { EnterGuard } from './enter-guard';
 import { MetaPixel } from './meta-pixel';
 import { LogoMark, Wordmark } from './logo';
+import { SocialLinks } from './social-links';
 import { NavLink } from './nav-link';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -142,6 +143,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
               <Link href="/privacy">{t('سياسة الخصوصية')}</Link>
               <Link href="/terms">{t('الشروط')}</Link>
             </nav>
+            <SocialLinks t={t} />
             <p className="foot-brand">
               <LogoMark size={22} />
               <span>{t('وظفني — وظايف متراجعة قبل النشر')}</span>
