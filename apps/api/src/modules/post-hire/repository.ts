@@ -140,12 +140,13 @@ export class PostHireRepository extends BaseRepository {
     );
   }
 
-  /** How many things wait for the signed-in candidate's answer: open offers, interview proposals, missed-interview replies. */
-  async inbox(): Promise<{ offers: number; interviews: number; absences: number }> {
-    return this.one<{ offers: number; interviews: number; absences: number }>(
+  /** How many things wait for the signed-in candidate: open offers, interview proposals, missed-interview replies, and applications a company moved. */
+  async inbox(): Promise<{ offers: number; interviews: number; absences: number; updates: number }> {
+    return this.one<{ offers: number; interviews: number; absences: number; updates: number }>(
       `SELECT (SELECT count(*)::int FROM app.my_offers() o WHERE o.status = 'sent') AS offers,
               (SELECT count(*)::int FROM app.my_interviews() i WHERE (i->>'open')::boolean AND i->>'status' IN ('proposed','reschedule_requested')) AS interviews,
-              (SELECT count(*)::int FROM app.my_absences() a WHERE (a->>'open')::boolean) AS absences`,
+              (SELECT count(*)::int FROM app.my_absences() a WHERE (a->>'open')::boolean) AS absences,
+              app.my_status_news() AS updates`,
       [],
       'internal_error',
     );
@@ -161,6 +162,11 @@ export class PostHireRepository extends BaseRepository {
               probation_months, benefits_text, expires_at, sent_at, status::text AS status, city, workplace::text AS workplace
          FROM app.my_offers()`,
     );
+  }
+
+  /** The candidate has looked at their applications: the counter of moved applications starts again from now. */
+  markStatusNewsSeen(): Promise<void> {
+    return this.exec('SELECT app.mark_status_news_seen()');
   }
 
   /** A question or change request from the candidate on an offer that is still open. */

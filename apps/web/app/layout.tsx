@@ -41,7 +41,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const savedTheme = (await cookies()).get('theme')?.value;
   const theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : undefined;
   const signedIn = await hasSession();
-  const inbox = signedIn ? await myInbox() : { offers: 0, interviews: 0, absences: 0, total: 0 };
+  const inbox = signedIn ? await myInbox() : { offers: 0, interviews: 0, absences: 0, updates: 0, total: 0 };
   const photoToken = signedIn ? await accessTokenOrNull() : undefined;
   const photo = photoToken ? await getMyPhoto(photoToken).catch(() => null) : null;
   const hasPhoto = photo?.ok ? photo.data.has_photo : false;

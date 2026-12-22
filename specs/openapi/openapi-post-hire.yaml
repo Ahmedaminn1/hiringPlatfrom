@@ -140,12 +140,21 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [offers, interviews, absences, total]
+                required: [offers, interviews, absences, updates, total]
                 properties:
                   offers: { type: integer }
                   interviews: { type: integer }
                   absences: { type: integer }
+                  updates: { type: integer, description: 'طلبات الشركة حرّكتها لمراجعة أو قايمة قصيرة أو توظيف أو رفض أو قفل بعد آخر مرة المرشح شافها' }
                   total: { type: integer }
+  /me/inbox/seen:
+    post:
+      tags: [candidate-h90]
+      operationId: markMyInboxSeen
+      x-roles: [candidate]
+      description: المرشح فتح طلباته، فالتغييرات اللي فاتت مبقتش جديدة.
+      responses:
+        '204': { description: تمام }
   /me/offers:
     get:
       tags: [candidate-h90]

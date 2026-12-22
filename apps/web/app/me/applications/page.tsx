@@ -5,7 +5,7 @@ import { dateLabel, numberLabel } from '../../../lib/labels';
 import { requireAccessToken } from '../../../lib/session';
 import { logout, withdraw } from './actions';
 import { CompanyLogo } from './company-logo';
-import { BASIS, listMyOffers, type MyOffer } from '../../../lib/post-hire';
+import { BASIS, listMyOffers, markInboxSeen, type MyOffer } from '../../../lib/post-hire';
 import { myOfferAction } from '../profile/offer-actions';
 import { Progress } from './progress';
 import { msg } from '../../../lib/i18n/lang';
@@ -41,6 +41,9 @@ export default async function MyApplications({ searchParams }: { searchParams: P
     if (!(e instanceof ApiError)) throw e;
     console.error(JSON.stringify({ event: 'applications_load_failed', reason: e.message, status: e.status }));
   }
+
+  // Opening the list is what clears the bell's "status changed" count.
+  await markInboxSeen(token).catch(() => null);
 
   const offersResult = items?.some((a) => a.status === 'offer') ? await listMyOffers(token).catch(() => null) : null;
   const sentOffers: MyOffer[] = offersResult?.ok ? offersResult.data.filter((o) => o.status === 'sent') : [];

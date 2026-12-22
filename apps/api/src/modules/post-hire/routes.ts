@@ -123,7 +123,14 @@ export function registerPostHireRoutes(app: Router, { db }: ModuleDeps): void {
   app.get('/me/inbox', async (c) => {
     const claims = requireActor(c, 'candidate');
     const n = await withSession(db, claims, (tx) => new PostHireRepository(tx).inbox());
-    return c.json({ ...n, total: n.offers + n.interviews + n.absences });
+    return c.json({ ...n, total: n.offers + n.interviews + n.absences + n.updates });
+  });
+
+  /** The candidate opened their applications: what moved so far is no longer news. */
+  app.post('/me/inbox/seen', async (c) => {
+    const claims = requireActor(c, 'candidate');
+    await withSession(db, claims, (tx) => new PostHireRepository(tx).markStatusNewsSeen());
+    return c.body(null, 204);
   });
 
   /** The candidate's own offers, in their profile. */

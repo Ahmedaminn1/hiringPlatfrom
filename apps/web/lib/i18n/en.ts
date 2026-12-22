@@ -1902,6 +1902,7 @@ export const EN: Record<string, string> = {
   'عروض شغل مستنياك': 'Job offers waiting for you',
   'مقابلات مستنية ردك': 'Interviews waiting for your answer',
   'مقابلات فاتتك محتاجة رد': 'Missed interviews that need a reply',
+  'طلبات حالتها اتغيّرت': 'Applications with a new status',
   '{n} إشعارات جديدة': '{n} new notifications',
   الإشعارات: 'Notifications',
   'مفيش إشعارات جديدة.': 'No new notifications.',
