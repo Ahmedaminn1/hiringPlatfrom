@@ -12,7 +12,7 @@ function notCreated(c: Context, r: ItemResult): Response {
   if (r.outcome === 'job_closed') return problemFor(c, 'job_not_open');
   if (r.outcome === 'quota_exceeded') return problemFor(c, 'weekly_application_limit_reached');
   const code = r.reason ?? 'rejected';
-  const extra = { problem_ids: r.problem_ids ?? [] };
+  const extra = r.missing ? { problem_ids: [], missing: r.missing } : { problem_ids: r.problem_ids ?? [] };
   // Always 422 here, whatever status the same code has elsewhere: the application was refused, not the request.
   return problem(c, 422, code, ERRORS[isErrorCode(code) ? code : 'rejected'].message_ar, extra);
 }

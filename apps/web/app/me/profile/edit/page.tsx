@@ -47,6 +47,8 @@ export default async function EditProfile({ searchParams }: { searchParams: Prom
   })();
   const cv = tab === 'cv' ? await getMyCv(token).catch(() => null) : null;
   const photo = tab === 'general' ? await getMyPhoto(token).catch(() => null) : null;
+  // Sent here from an application that needs a fuller profile: a way back to it, for that job's own address only.
+  const back = typeof sp.back === 'string' && /^\/jobs\/[A-Za-z0-9._%-]+\/apply$/.test(sp.back) ? sp.back : null;
   const one = (k: string) => (typeof sp[k] === 'string' ? (sp[k] as string) : undefined);
   return (
     <main className="stitch edit-main flex-1 max-w-6xl w-full mx-auto px-4 sm:px-page-margin py-8 sm:py-10 flex flex-col gap-gutter-lg">
@@ -59,6 +61,11 @@ export default async function EditProfile({ searchParams }: { searchParams: Prom
             <MIcon name="arrow_forward" size={20} />
             {t('رجوع لملفي')}
           </Link>
+          {back ? (
+            <Link href={back} className="inline-flex items-center min-h-[44px] font-label text-label-md text-light-primary self-start">
+              {t('← كمّل التقديم')}
+            </Link>
+          ) : null}
           <h1 className="font-headline text-headline-lg text-light-on-surface text-balance">{t('عدّل ملفك')}</h1>
         </div>
         {profile ? (

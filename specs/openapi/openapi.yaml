@@ -2748,8 +2748,9 @@ components:
         replayed: { type: boolean }
         reason:
           type: [string, 'null']
-          description: 'لـ rejected: consent_required, consent_version_required, consent_text_not_current, policy_version_not_current, answers_missing, answers_invalid, idempotency_key_reused'
+          description: 'لـ rejected: consent_required, consent_version_required, consent_text_not_current, policy_version_not_current, answers_missing, answers_invalid, idempotency_key_reused, cv_required, profile_incomplete'
         problem_ids: { type: array, items: { type: string, format: uuid }, description: الأسئلة أو الشروط الناقصة أو الغلط }
+        missing: { type: array, items: { type: string, enum: [name, city, skills_or_experience] }, description: 'مع profile_incomplete: اللي ناقص في الملف' }
     ApplyQuota:
       type: object
       required: [used, weekly_limit, resets_at]
@@ -2763,11 +2764,13 @@ components:
         - type: object
           properties:
             problem_ids: { type: array, items: { type: string, format: uuid } }
+            missing: { type: array, items: { type: string, enum: [name, city, skills_or_experience] } }
     ApplyForm:
       type: object
       required: [job_id, questions, confirm_requirements, consent, already_applied, quota]
       properties:
         job_id: { type: string, format: uuid }
+        missing_profile: { type: array, items: { type: string, enum: [name, city, skills_or_experience] }, description: اللي لسه ناقص في ملف المرشح قبل أول تقديم }
         questions:
           type: array
           items:

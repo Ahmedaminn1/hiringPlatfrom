@@ -8,6 +8,8 @@ export interface ApplyOutcome {
   replayed: boolean;
   reason: string | null;
   problem_ids: string[] | null;
+  /** For profile_incomplete: which parts of the profile are still empty. */
+  missing?: string[];
 }
 
 export interface MyApplicationRow extends PublicJobColumns {
@@ -40,9 +42,24 @@ export class ApplicationRepository extends BaseRepository {
     );
   }
 
+  /** What the profile still lacks before a first application: the name, the city, and one skill or confirmed experience. */
+  async missingProfile(): Promise<string[]> {
+    const r = await this.one<{ name: boolean; city: boolean; work: boolean }>(
+      `SELECT coalesce(trim(c.full_name), '') <> '' AS name, coalesce(trim(c.city), '') <> '' AS city,
+              EXISTS (SELECT 1 FROM app.profile_facts f WHERE f.candidate_id = c.id
+                        AND f.fact_type IN ('skill', 'experience')
+                        AND f.status IN ('candidate_confirmed', 'candidate_corrected', 'verified')) AS work
+         FROM app.candidates c WHERE c.id = app.current_candidate()`,
+    );
+    return [!r.name ? 'name' : '', !r.city ? 'city' : '', !r.work ? 'skills_or_experience' : ''].filter(Boolean);
+  }
+
   async apply(item: ApplyItem): Promise<ApplyOutcome> {
     if (!(await this.hasCv()))
       return { outcome: 'rejected', application_id: null, replayed: false, reason: 'cv_required', problem_ids: null };
+    const missing = await this.missingProfile();
+    if (missing.length)
+      return { outcome: 'rejected', application_id: null, replayed: false, reason: 'profile_incomplete', problem_ids: null, missing };
     return this.applyChecked(item);
   }
 

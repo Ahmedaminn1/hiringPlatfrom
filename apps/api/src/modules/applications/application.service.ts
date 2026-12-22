@@ -14,6 +14,7 @@ export interface ItemResult {
   replayed: boolean;
   reason: string | null;
   problem_ids?: string[];
+  missing?: string[];
 }
 
 function toItemResult(item: ApplyItem, r: ApplyOutcome): ItemResult {
@@ -26,6 +27,7 @@ function toItemResult(item: ApplyItem, r: ApplyOutcome): ItemResult {
     reason: r.reason,
   };
   if (r.problem_ids) out.problem_ids = r.problem_ids;
+  if (r.missing) out.missing = r.missing;
   return out;
 }
 
@@ -44,8 +46,12 @@ export class ApplicationService {
     return withSession(this.db, this.claims, (tx) => fn(new ApplicationRepository(tx)));
   }
 
+  /** The form of one job, plus what the profile still lacks, so the page can say so before the person fills it in. */
   applyForm(jobId: string): Promise<unknown> {
-    return this.run((r) => r.applyForm(jobId));
+    return this.run(async (r) => {
+      const form = await r.applyForm(jobId);
+      return form !== null && typeof form === 'object' ? { ...form, missing_profile: await r.missingProfile() } : form;
+    });
   }
 
   list(): Promise<MyApplication[]> {

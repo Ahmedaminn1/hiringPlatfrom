@@ -5,6 +5,7 @@ import { isLinkToken } from '../lib/link-token';
 import { parseJobForm, toAsciiDigits } from '../lib/job-form';
 import { maskPhone, toE164, toOtpCode } from '../lib/phone';
 import { safeNext } from '../lib/safe-path';
+import { refusalToast } from '../app/jobs/[slug]/apply/reasons';
 
 test.describe('phone numbers', () => {
   test('Egyptian mobile numbers in the ways people type them', () => {
@@ -139,5 +140,26 @@ test.describe('Cairo time and the job form rules', () => {
     expect(bad({ shortlist_size: '51' })).toContain('shortlist_size');
     expect(bad({ q_1_prompt: 'سؤال', q_1_type: 'choice', q_1_options: 'واحد' })).toContain('q_1');
     expect(bad({ title: 'ع'.repeat(121) })).toContain('title');
+  });
+});
+
+test.describe('why an application was refused', () => {
+  const t = (k: string) => k;
+  const problem = (code: string, missing: string[] = []) => ({ status: 422, code, message_ar: 'نص من الـ API', problem_ids: [], missing });
+  test('each reason says what is wrong and points at the page that fixes it', () => {
+    const profile = refusalToast(problem('profile_incomplete', ['city', 'skills_or_experience']), t, 'job-1');
+    expect(profile.items).toEqual(['المدينة', 'مهارة واحدة أو خبرة على الأقل']);
+    expect(profile.action?.href).toBe('/me/profile/edit?tab=general&back=%2Fjobs%2Fjob-1%2Fapply');
+    expect(refusalToast(problem('profile_incomplete', ['skills_or_experience']), t, 'job-1').action?.href).toContain('tab=skills');
+    expect(refusalToast(problem('cv_required'), t, 'job-1').action?.href).toContain('tab=cv');
+    expect(refusalToast(problem('weekly_application_limit_reached'), t, 'job-1').message).toContain('السبت');
+    expect(refusalToast(problem('already_applied'), t, 'job-1').action?.href).toBe('/me/applications');
+    expect(refusalToast(problem('job_not_open'), t, 'job-1').action?.href).toBe('/jobs');
+    expect(refusalToast(problem('policy_version_not_current'), t, 'job-1').action?.label).toBe('حدّث الصفحة');
+  });
+  test('a reason it does not know keeps the API wording and offers no button', () => {
+    const other = refusalToast(problem('something_new'), t, 'job-1');
+    expect(other.message).toBe('نص من الـ API');
+    expect(other.action).toBeUndefined();
   });
 });
