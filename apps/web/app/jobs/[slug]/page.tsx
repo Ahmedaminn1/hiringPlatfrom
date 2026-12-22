@@ -233,11 +233,8 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
             <SaveButton jobId={job.id} saved={saved} next={jobPath} variant="stitch-wide" />
             <ShareButtons title={job.title} path={jobPath} />
             <div className="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-center">
-              <Link
-                href={`/jobs/${encodeURIComponent(job.slug)}/report`}
-                className="inline-flex items-center gap-1.5 min-h-[44px] font-label text-label-md text-light-error hover:underline"
-              >
-                <MIcon name="flag" size={16} />
+              <Link href={`/jobs/${encodeURIComponent(job.slug)}/report`} className="job-action job-action-report">
+                <MIcon name="flag" size={18} />
                 {t('بلّغ عن الوظيفة')}
               </Link>
             </div>

@@ -10,6 +10,7 @@ import { listMyAbsences, listMyInterviews, type MyAbsence, type MyInterview } fr
 import { getProfile, type Fact } from '../../../lib/profile';
 import { requireAccessToken } from '../../../lib/session';
 import { ProfileSections } from './view-sections';
+import { LinkedInSoon } from '../cv/linkedin-soon';
 import { factAction } from './actions';
 import { getLangAndT } from '../../../lib/i18n/server';
 
@@ -237,9 +238,7 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
               <Link className="button" href="/me/cv">
                 {t('من بيانات ملفي وصورتي')}
               </Link>
-              <Link className="button secondary" href="/me/cv/linkedin">
-                {t('من لينكدإن')}
-              </Link>
+              <LinkedInSoon label={t('من لينكدإن')} />
             </section>
           </div>
         </div>

@@ -5020,3 +5020,331 @@ html body .foot .foot-social a:hover {
   border-color: var(--brand);
   background: transparent;
 }
+
+/* My profile: one sheet, its parts divided by rules. */
+html body .pf-sheet {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+html body .pf-part {
+  padding: 1.25rem clamp(1rem, 3vw, 1.75rem);
+}
+html body .pf-part + .pf-part {
+  border-block-start: 1px solid var(--line);
+}
+html body .pf-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+html body .pf-mark {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 8px;
+  background: var(--chip);
+  color: var(--brand);
+  flex: none;
+}
+html body .pf-head h2 {
+  margin: 0;
+  flex: 1;
+  font-size: 1.125rem;
+  color: var(--ink);
+}
+html body .pf-sheet a.pf-edit,
+html body .pf-sheet a.pf-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding-inline: 0.9rem;
+  border-radius: 8px;
+  color: var(--brand);
+  text-decoration: none;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+html body .pf-sheet a.pf-edit:hover {
+  background: var(--chip);
+}
+html body .pf-body {
+  padding-inline-start: 3rem;
+  margin-block-start: 0.5rem;
+}
+html body .pf-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+html body .pf-empty p {
+  display: grid;
+  margin: 0;
+}
+html body .pf-empty strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+html body .pf-empty span {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+html body .pf-sheet a.pf-add {
+  border: 1px dashed var(--brand);
+}
+html body .pf-sheet a.pf-add:hover {
+  border-style: solid;
+  background: var(--chip);
+}
+html body .pf-sheet ul.pf-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html body .pf-sheet ul.pf-skills li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 600;
+}
+html body .pf-sheet ul.pf-skills li .pf-level {
+  padding: 0;
+  border: 0;
+  background: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+html body .pf-sheet ul.pf-skills li .pf-bars {
+  padding: 0;
+  border: 0;
+  background: none;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+html body .pf-bars i {
+  width: 4px;
+  height: 7px;
+  border-radius: 1px;
+  background: var(--line);
+}
+html body .pf-bars i:nth-child(2) {
+  height: 10px;
+}
+html body .pf-bars i:nth-child(3) {
+  height: 13px;
+}
+html body .pf-bars i.on {
+  background: var(--brand);
+}
+html body .pf-sheet ol.pf-line {
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+html body .pf-sheet ol.pf-line > li {
+  position: relative;
+  margin: 0;
+  padding-block: 0 1.25rem;
+  padding-inline: 1.5rem 0;
+  border: 0;
+  background: transparent;
+}
+html body .pf-sheet ol.pf-line > li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.45rem;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--brand);
+  border-radius: 50%;
+  background: var(--surface);
+}
+html body .pf-sheet ol.pf-line > li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 4px;
+  top: 1.25rem;
+  bottom: 0;
+  width: 1px;
+  background: var(--line);
+}
+html body .pf-sheet ol.pf-line > li:last-child {
+  padding-block-end: 0;
+}
+html body .pf-line h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--ink);
+}
+html body .pf-line p {
+  margin: 0.15rem 0 0;
+}
+html body .pf-line .pf-when {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+html body .pf-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html body .pf-sheet .pf-links a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  text-decoration: none;
+}
+html body .pf-sheet .pf-links a:hover {
+  border-color: var(--brand);
+}
+html body .pf-link-text {
+  display: grid;
+  min-width: 0;
+}
+html body .pf-link-text > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+  text-align: end;
+}
+html body .site-logo {
+  flex: none;
+}
+@media (max-width: 640px) {
+  html body .pf-body {
+    padding-inline-start: 0;
+  }
+}
+
+/* A feature that is not open yet. */
+html body .soon-button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  cursor: not-allowed;
+}
+html body .soon-tag {
+  padding: 0.1rem 0.5rem;
+  border-radius: 4px;
+  background: var(--chip);
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Site logos in their own colours. */
+html body .site-logo-linkedin {
+  color: #0a66c2;
+}
+html body .site-logo-github,
+html body .site-logo-x {
+  color: #181717;
+}
+html[data-theme='dark'] body .site-logo-github,
+html[data-theme='dark'] body .site-logo-x {
+  color: #fff;
+}
+html body .site-logo-facebook {
+  color: #1877f2;
+}
+html body .site-logo-youtube {
+  color: #f00;
+}
+html body .site-logo-behance {
+  color: #1769ff;
+}
+html body .site-logo-dribbble {
+  color: #ea4c89;
+}
+html body .site-logo-web {
+  color: var(--brand);
+}
+
+/* Job page: share, copy and report as buttons, each in its own colour. */
+html body main .job-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.65rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+html body main a.job-action-whatsapp {
+  background: #128c4b;
+  color: #fff;
+}
+html body main a.job-action-whatsapp:hover {
+  background: #0f7a41;
+  color: #fff;
+}
+html body main button.job-action-copy {
+  background: #e8f1fc;
+  border-color: #b6d2f4;
+  color: #0a56a8;
+}
+html body main button.job-action-copy:hover {
+  background: #d8e8fa;
+}
+html body main a.job-action-report {
+  background: #fdecec;
+  border-color: #f5c2c2;
+  color: #b3261e;
+}
+html body main a.job-action-report:hover {
+  background: #fbdcdc;
+  color: #b3261e;
+}
+html[data-theme='dark'] body main button.job-action-copy {
+  background: #14304d;
+  border-color: #24517f;
+  color: #a9d0ff;
+}
+html[data-theme='dark'] body main a.job-action-report {
+  background: #3d1d1d;
+  border-color: #6e3030;
+  color: #ffb4ab;
+}

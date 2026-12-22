@@ -1,3 +1,4 @@
+import { LinkedInSoon } from './linkedin-soon';
 import { DescLines } from '../profile/desc-lines';
 import Link from 'next/link';
 import { ApiError } from '../../../lib/api';
@@ -91,9 +92,7 @@ export default async function MyCv({ searchParams }: { searchParams: Promise<Rec
         ) : null}
         <div className="cv-buttons">
           <PrintButton />
-          <Link className="button secondary" href="/me/cv/linkedin">
-            {t('استورد من لينكدإن')}
-          </Link>
+          <LinkedInSoon label={t('استورد من لينكدإن')} />
           <Link className="button secondary" href="/me/profile/edit?tab=experience">
             {t('ضيف خبرة')}
           </Link>

@@ -1,6 +1,16 @@
 // English for the site's Arabic texts. The Arabic text is the key. A text with no entry here is shown in Arabic.
 // scripts/check-i18n.mjs fails the build when a `t('…')` text in the code has no entry in this file.
 export const EN: Record<string, string> = {
+  'الشركة بتشوف مهاراتك مع طلبك.': 'The company sees your skills with your application.',
+  'اكتب آخر شغل اشتغلته، حتى لو كان تدريب.': 'Add your last job, even if it was an internship.',
+  'ضيف آخر مؤهل أخدته.': 'Add your latest qualification.',
+  'حاجة عملتها بإيدك بتفرق مع الشركة.': 'Something you built yourself makes a difference to a company.',
+  'لينكدإن أو معرض أعمالك لو عندك.': 'LinkedIn or your portfolio, if you have one.',
+  'ضيف مهارة': 'Add a skill',
+  'ضيف مؤهل': 'Add a qualification',
+  'ضيف مشروع': 'Add a project',
+  'ضيف لينك': 'Add a link',
+  اتنسخ: 'Copied',
   // Header, footer, menu
   تابعنا: 'Follow us',
   فيسبوك: 'Facebook',

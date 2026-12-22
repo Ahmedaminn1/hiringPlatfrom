@@ -1,3 +1,4 @@
+import { SiteLogo } from '../site-logo';
 import { LINK_SITES } from '../../lib/profile-links';
 import { getLangAndT } from '../../lib/i18n/server';
 import type { ApplicantRow } from '../../lib/company';
@@ -68,11 +69,12 @@ export async function ApplicantCardInfo({ card }: { card: ApplicantRow['card'] }
           {links.map((l) => (
             <li key={l.url}>
               <a
-                className="inline-flex items-center min-h-[44px] font-label text-label-sm text-light-primary hover:underline"
+                className="inline-flex items-center gap-1.5 min-h-[44px] font-label text-label-sm text-light-primary hover:underline"
                 href={l.url}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
               >
+                <SiteLogo url={l.url} size={16} />
                 {t(LINK_SITES[l.site] ?? LINK_SITES.other ?? '')}
               </a>
             </li>
