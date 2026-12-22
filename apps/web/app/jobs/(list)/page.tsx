@@ -327,9 +327,9 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
                           <h2 dir="auto" className="font-title text-title-lg text-light-on-surface group-hover:text-light-primary">
                             {job.title}
                           </h2>
-                          <p className="font-body text-body-md text-light-on-surface-variant">
+                          <p className="card-company">
                             {company}
-                            {posted ? ` • ${posted}` : ''}
+                            {posted ? <span className="card-posted"> • {posted}</span> : null}
                           </p>
                         </Link>
                       </div>

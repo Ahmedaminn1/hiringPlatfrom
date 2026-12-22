@@ -362,7 +362,7 @@ export default async function Home() {
                             {job.title}
                           </Link>
                         </h3>
-                        <p dir="auto" className="font-body text-body-md text-light-on-surface-variant">
+                        <p dir="auto" className="card-company">
                           {job.company_name ?? t('شركة غير معلنة')}
                         </p>
                       </div>
