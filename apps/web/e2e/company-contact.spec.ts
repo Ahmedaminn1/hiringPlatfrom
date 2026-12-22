@@ -65,5 +65,12 @@ test('CC4 the company page shows the profile like a profile page: industry, city
   await expect(page.getByRole('link', { name: 'example.test' })).toHaveAttribute('href', 'https://example.test');
   await expect(page.getByRole('navigation', { name: 'أقسام صفحة الشركة' }).getByRole('link')).toHaveCount(2);
   await expect(page.getByRole('button', { name: 'شارك صفحة الشركة' })).toBeVisible();
+  await expect(page.locator('#open')).toHaveCount(0);
+  await page
+    .getByRole('navigation', { name: 'أقسام صفحة الشركة' })
+    .getByRole('link', { name: /الوظايف/ })
+    .click();
+  await expect(page).toHaveURL(/tab=jobs/);
+  await expect(page.locator('#profile')).toHaveCount(0);
   await expect(page.locator('#open').getByRole('link', { name: /مندوب مبيعات تجريبي/ })).toBeVisible();
 });
