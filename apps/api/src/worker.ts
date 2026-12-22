@@ -4,6 +4,7 @@ import { EnvError, loadEnv, type Env } from './config/env.js';
 import { createClientDb } from './db/pg-client.js';
 import { runTasks, SCHEDULES } from './jobs/schedule.js';
 import { sendJobAlerts } from './jobs/job-alerts.js';
+import { sendStatusEmails } from './jobs/status-emails.js';
 import { drainStorageDeletions } from './jobs/storage.js';
 import { createMailer, type MailEnv } from './shared/mailer.js';
 import { createLogger } from './logging.js';
@@ -35,7 +36,7 @@ export function buildWorkerApp(bindings: WorkerBindings): Hono<AppEnv> {
 
 let cached: Hono<AppEnv> | undefined;
 
-/** Every 15 minutes the job alerts that are due are emailed (at most one an hour per candidate). Nothing is sent while EMAIL_PROVIDER is disabled. */
+/** Every 15 minutes the job alerts that are due are emailed (at most one an hour per candidate), then the emails about applications a company moved. Nothing is sent while EMAIL_PROVIDER is disabled. */
 async function alertDigests(db: ReturnType<typeof createClientDb>, cron: string, bindings: WorkerBindings): Promise<void> {
   if (cron !== '*/15 * * * *') return;
   const str = (k: string) => (typeof bindings[k] === 'string' ? (bindings[k] as string) : undefined);
@@ -50,6 +51,8 @@ async function alertDigests(db: ReturnType<typeof createClientDb>, cron: string,
     });
     const r = await sendJobAlerts(db, mailer, logger, { webBaseUrl: str('WEB_BASE_URL') ?? '', secret });
     logger.info('job_alerts_run', r);
+    const s = await sendStatusEmails(db, mailer, logger, { webBaseUrl: str('WEB_BASE_URL') ?? '' });
+    logger.info('status_emails_run', s);
   } catch (e) {
     logger.error('job_alerts_failed', { error: e instanceof Error ? e.message.slice(0, 120) : 'unknown' });
   }
