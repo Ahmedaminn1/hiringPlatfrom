@@ -180,6 +180,8 @@ export interface MyApplication {
   submitted_at: string | null;
   next_step: unknown;
   can_withdraw: boolean;
+  /** A company moved it since the candidate last opened the list. */
+  has_news?: boolean;
 }
 export const listMyApplications = (token: string) => call<MyApplication[]>('/v1/me/applications', { token });
 export const withdrawApplication = (id: string, token: string) =>

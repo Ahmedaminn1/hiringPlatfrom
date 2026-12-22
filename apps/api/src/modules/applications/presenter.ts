@@ -35,6 +35,7 @@ export function presentMyApplication(r: MyApplicationRow) {
     submitted_at: r.submitted_at,
     next_step: null,
     can_withdraw: WITHDRAWABLE.includes(r.status),
+    has_news: false,
   };
 }
 export type MyApplication = ReturnType<typeof presentMyApplication>;

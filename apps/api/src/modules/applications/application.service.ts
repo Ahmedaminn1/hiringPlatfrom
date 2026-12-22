@@ -52,9 +52,10 @@ export class ApplicationService {
     return this.run(async (r) => {
       const rows = await r.mine();
       const logos = await r.logoJobs(rows.map((x) => x.job_id));
+      const news = await r.newsIds();
       return rows.map((x) => {
         const a = presentMyApplication(x);
-        return { ...a, job: { ...a.job, has_logo: logos.has(x.job_id) } };
+        return { ...a, has_news: news.has(x.application_id), job: { ...a.job, has_logo: logos.has(x.job_id) } };
       });
     });
   }

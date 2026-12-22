@@ -4455,3 +4455,21 @@ html[data-theme='dark'] body .stitch .adm-toolbar .filters a:not([aria-current])
   border-color: var(--line);
   color: var(--ink);
 }
+.stitch .new-mark {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: #6cf8bb;
+  color: #002114;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+html[data-theme='dark'] body .stitch .filters a:not([aria-current]) {
+  background: var(--surface-2);
+  border-color: var(--line);
+  color: var(--ink);
+}
+html[data-theme='dark'] body .stitch form.form .button.secondary {
+  background: transparent;
+  border-color: var(--brand);
+  color: var(--brand);
+}

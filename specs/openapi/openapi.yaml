@@ -2790,6 +2790,7 @@ components:
         submitted_at: { type: [string, 'null'], format: date-time }
         next_step: { type: [object, 'null'], description: 'مقابلة صوتية مطلوبة / ميعاد مقابلة / مهمة' }
         can_withdraw: { type: boolean }
+        has_news: { type: boolean, description: 'الشركة حرّكت الطلب بعد آخر مرة المتقدم فتح طلباته' }
 
     Consent:
       type: object

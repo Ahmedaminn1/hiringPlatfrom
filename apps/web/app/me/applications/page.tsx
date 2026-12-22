@@ -178,8 +178,11 @@ export default async function MyApplications({ searchParams }: { searchParams: P
                         </p>
                       </div>
                     </div>
-                    <span className="px-3.5 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md self-start sm:self-auto">
-                      {t(a.status_label_ar)}
+                    <span className="flex items-center gap-2 self-start sm:self-auto">
+                      {a.has_news ? <span className="new-mark">{t('جديد')}</span> : null}
+                      <span className="px-3.5 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
+                        {t(a.status_label_ar)}
+                      </span>
                     </span>
                   </div>
                   <Progress status={a.status} />

@@ -86,6 +86,12 @@ export class ApplicationRepository extends BaseRepository {
     );
   }
 
+  /** The candidate's applications a company moved since the candidate last opened the list. */
+  async newsIds(): Promise<Set<string>> {
+    const rows = await this.many<{ id: string }>('SELECT app.my_status_news_ids() AS id');
+    return new Set(rows.map((r) => r.id));
+  }
+
   withdraw(id: string): Promise<void> {
     return this.exec('SELECT app.withdraw_my_application($1)', [id]);
   }
