@@ -5348,3 +5348,13 @@ html[data-theme='dark'] body main a.job-action-report {
   border-color: #6e3030;
   color: #ffb4ab;
 }
+
+/* The searched words inside a result. */
+html body mark.found {
+  background: #c8f3df;
+  color: inherit;
+  border-radius: 3px;
+}
+html[data-theme='dark'] body mark.found {
+  background: #1f5c49;
+}

@@ -158,6 +158,11 @@ test.describe('jobs list', () => {
     await expect(page.locator('#q')).toHaveValue('');
   });
 
+  test('the searched words are marked in the results', async ({ page }) => {
+    await open(page, '/jobs?q=' + encodeURIComponent('مبيعات مند'));
+    await expect(page.locator('h2 mark.found')).toHaveText(['مند', 'مبيعات']);
+  });
+
   test('the search form keeps its text and fits 360 px', async ({ page }) => {
     await open(page, '/jobs');
     await page.fill('#q', 'مبيعات');

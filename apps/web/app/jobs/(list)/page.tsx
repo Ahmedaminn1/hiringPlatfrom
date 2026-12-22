@@ -10,6 +10,7 @@ import { SaveButton } from '../../save-button';
 import { savedAmong } from '../../../lib/saved-jobs';
 import { accessTokenOrNull } from '../../../lib/session';
 import { LiveSearchForm } from './live-search';
+import { highlight } from '../../../lib/highlight';
 
 const TYPES = ['full_time', 'part_time', 'freelance'];
 const PLACES = ['onsite', 'remote', 'hybrid'];
@@ -328,10 +329,10 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
                         })()}
                         <Link href={`/jobs/${encodeURIComponent(job.slug)}`} className="card-stretch flex flex-col gap-0.5">
                           <h2 className="font-title text-title-lg text-light-on-surface group-hover:text-light-primary">
-                            <bdi>{job.title}</bdi>
+                            <bdi>{highlight(job.title, q)}</bdi>
                           </h2>
                           <p className="card-company">
-                            <bdi>{company}</bdi>
+                            <bdi>{job.company_name ? highlight(company, q) : company}</bdi>
                             {posted ? <span className="card-posted"> • {posted}</span> : null}
                           </p>
                         </Link>

@@ -19,15 +19,20 @@ export type PublicJobFilters = [
   string | null,
 ];
 
+// translate() drops the characters of "from" that have no partner in "to": the diacritics and the stretching stroke.
+const SPELLING = { from: 'أإآىة\u0640\u064B\u064C\u064D\u064E\u064F\u0650\u0651\u0652', to: 'ااايه' };
+const SEPARATORS = '[[:space:]!"&\'()*,./:;<=>?@\\[\\]^`{|}~\\\\$-]+|[،؛؟«»“”…–—]+';
+const PREFIXES = ['', 'ال', 'وال', 'بال', 'لل', 'و'];
+
 /**
  * Reads only through app.public_job_list(), which already hides unpublished, expired and inactive-company jobs, the salary when
  * the company hid it and the company name of a confidential job. Runs with no caller context. The filter conditions are
  * written out in each query on purpose: SQL is never assembled from pieces (lint rule).
- * The text search matches word by word over title, description and company, with common Arabic spellings read alike.
  */
 export class PublicJobRepository extends BaseRepository {
-  /** Newest first; (published_at, id) never repeats, so it is the cursor. */
-  page(filters: PublicJobFilters, after: Cursor | null, limit: number): Promise<PublicJobRow[]> {
+  /** Newest first, or best match first when searching; the last job of a page is where the next one starts. */
+  async page(filters: PublicJobFilters, after: Cursor | null, limit: number): Promise<PublicJobRow[]> {
+    const [q, ...rest] = filters;
     return this.many<PublicJobRow>(
       `SELECT id, slug, title, description, category::text AS category, city, area, employment_type::text AS employment_type,
               workplace::text AS workplace, work_days::int[] AS work_days, to_char(start_time, 'HH24:MI') AS start_time,
@@ -36,9 +41,7 @@ export class PublicJobRepository extends BaseRepository {
               company_name, industry, published_at, expires_at, avg_response_days::float8 AS avg_response_days,
               published_at::text AS cursor_ts
          FROM app.public_job_list()
-        WHERE ($1::text IS NULL OR NOT EXISTS (
-               SELECT 1 FROM unnest(regexp_split_to_array(translate(lower($1), 'أإآىة', 'ااايه'), '[[:space:]]+')) AS word
-                WHERE strpos(translate(lower(concat_ws(' ', title, description, company_name)), 'أإآىة', 'ااايه'), word) = 0))
+        WHERE ($1::uuid[] IS NULL OR id = ANY($1::uuid[]))
           AND ($2::text IS NULL OR category::text = $2)
           AND ($3::text IS NULL OR city = $3)
           AND ($4::text IS NULL OR employment_type::text = $4)
@@ -47,21 +50,21 @@ export class PublicJobRepository extends BaseRepository {
           AND ($7::numeric IS NULL OR coalesce(salary_max, salary_min) >= $7::numeric)
           AND ($8::text IS NULL OR id IN (SELECT g.job_id FROM app.public_job_genders(ARRAY(SELECT l.id FROM app.public_job_list() l)) g
                                            WHERE g.gender_pref IN ('any', $8::text)))
-          AND ($9::text IS NULL OR (published_at, id) < ($9::timestamptz, $10::uuid))
-        ORDER BY published_at DESC, id DESC
+          AND ($9::text IS NULL OR CASE WHEN $1::uuid[] IS NULL THEN (published_at, id) < ($9::timestamptz, $10::uuid)
+                                       ELSE array_position($1::uuid[], id) > array_position($1::uuid[], $10::uuid) END)
+        ORDER BY array_position($1::uuid[], id), published_at DESC, id DESC
         LIMIT $11`,
-      [...filters, after?.ts ?? null, after?.id ?? null, limit],
+      [await this.textMatches(q), ...rest, after?.ts ?? null, after?.id ?? null, limit],
     );
   }
 
   /** Counts next to each filter, over everything the current filters match (not just one page). */
   async facets(filters: PublicJobFilters): Promise<Record<string, Record<string, number>>> {
+    const [q, ...rest] = filters;
     const rows = await this.many<{ facet: string; value: string; n: number }>(
       `WITH base AS (SELECT id, category::text AS category, city, employment_type::text AS employment_type, workplace::text AS workplace
                        FROM app.public_job_list()
-                      WHERE ($1::text IS NULL OR NOT EXISTS (
-               SELECT 1 FROM unnest(regexp_split_to_array(translate(lower($1), 'أإآىة', 'ااايه'), '[[:space:]]+')) AS word
-                WHERE strpos(translate(lower(concat_ws(' ', title, description, company_name)), 'أإآىة', 'ااايه'), word) = 0))
+                      WHERE ($1::uuid[] IS NULL OR id = ANY($1::uuid[]))
                         AND ($2::text IS NULL OR category::text = $2)
                         AND ($3::text IS NULL OR city = $3)
                         AND ($4::text IS NULL OR employment_type::text = $4)
@@ -74,11 +77,39 @@ export class PublicJobRepository extends BaseRepository {
        UNION ALL SELECT 'city', city, count(*)::int FROM base GROUP BY city
        UNION ALL SELECT 'employment_type', employment_type, count(*)::int FROM base GROUP BY employment_type
        UNION ALL SELECT 'workplace', workplace, count(*)::int FROM base GROUP BY workplace`,
-      filters,
+      [await this.textMatches(q), ...rest],
     );
     const facets: Record<string, Record<string, number>> = { category: {}, city: {}, employment_type: {}, workplace: {} };
     for (const f of rows) facets[f.facet]![f.value] = f.n;
     return facets;
+  }
+
+  /**
+   * The open jobs that hold every searched word at the start of a word (an Arabic article or "و" may come before it), in title,
+   * description or company name. Jobs with more of the words in the title come first, then newest. null when nothing is searched.
+   * أ إ آ read as ا, ى as ي, ة as ه; diacritics and the stretching stroke are ignored. % and _ are ordinary characters.
+   */
+  private async textMatches(q: string | null): Promise<string[] | null> {
+    if (q === null) return null;
+    const rows = await this.many<{ id: string }>(
+      `WITH norm AS (
+         SELECT l.id, l.published_at,
+                ' ' || regexp_replace(translate(lower(l.title), $2, $3), $4, ' ', 'g') AS head,
+                ' ' || regexp_replace(translate(lower(concat_ws(' ', l.title, l.description, l.company_name)), $2, $3), $4, ' ', 'g') AS body
+           FROM app.public_job_list() l),
+       words AS (
+         SELECT w FROM unnest(regexp_split_to_array(regexp_replace(translate(lower($1), $2, $3), $4, ' ', 'g'), ' ')) AS w WHERE w <> '')
+       SELECT n.id
+         FROM norm n CROSS JOIN words
+        CROSS JOIN LATERAL (
+          SELECT bool_or(strpos(n.head, ' ' || p || words.w) > 0) AS in_head, bool_or(strpos(n.body, ' ' || p || words.w) > 0) AS in_body
+            FROM unnest($5::text[]) AS p) hit
+        GROUP BY n.id, n.published_at
+       HAVING bool_and(hit.in_body)
+        ORDER BY count(*) FILTER (WHERE hit.in_head) DESC, n.published_at DESC, n.id DESC`,
+      [q, SPELLING.from, SPELLING.to, SEPARATORS, PREFIXES],
+    );
+    return rows.map((r) => r.id);
   }
 
   /** One listed job by its slug; null when it is not listed (never published, or no longer open). */
