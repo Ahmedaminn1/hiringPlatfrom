@@ -9,7 +9,7 @@ export default function Loading() {
   return (
     <main aria-busy="true">
       <h1>{t('الوظايف')}</h1>
-      <p role="status">{t('بنحمّل الوظايف…')}</p>
+      <p role="status">{t('بنحمل الوظايف…')}</p>
     </main>
   );
 }

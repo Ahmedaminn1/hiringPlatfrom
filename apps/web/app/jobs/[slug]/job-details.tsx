@@ -75,7 +75,7 @@ export function JobDetails({ job, loc }: { job: JobDetail; loc: Loc }) {
           </span>
           <div className="jd-text">
             <dt>{t('الرد')}</dt>
-            <dd>{t('الشركة بترد غالبًا خلال {n} يوم', { n: numberLabel(Math.max(1, Math.round(job.typical_response_days)), loc) })}</dd>
+            <dd>{t('الشركة بترد غالبا خلال {n} يوم', { n: numberLabel(Math.max(1, Math.round(job.typical_response_days)), loc) })}</dd>
           </div>
         </div>
       ) : null}

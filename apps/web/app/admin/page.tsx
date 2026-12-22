@@ -151,7 +151,7 @@ export default async function AdminHome() {
             <Card href="/admin/companies/all" label={t('الشركات')} count={count(companies)} />
             <Card
               href="/admin/companies/all?show=verified"
-              label={t('شركات موثّقة')}
+              label={t('شركات موثقة')}
               count={count(companies, (c) => c.verification === 'verified')}
             />
             <Card href="/admin/runs" label={t('مهام فشلت (آخر 50)')} count={count(runs, (r) => r.ok === false)} urgent />

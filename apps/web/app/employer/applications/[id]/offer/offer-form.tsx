@@ -72,7 +72,7 @@ export function OfferForm({ applicationId, name, draft }: { applicationId: strin
               <option value="">{t('اختار')}</option>
               <option value="onsite">{t('من مقر الشركة')}</option>
               <option value="hybrid">{t('هجين')}</option>
-              <option value="remote">{t('عن بُعد')}</option>
+              <option value="remote">{t('عن بعد')}</option>
             </select>
           </div>
           <div>
@@ -125,7 +125,7 @@ export function OfferForm({ applicationId, name, draft }: { applicationId: strin
           aria-label={t('معاينة العرض')}
         >
           <p className="font-label text-label-sm text-light-on-surface-variant">{t('معاينة')}</p>
-          <p className="font-title text-title-md text-light-on-surface">{t('أهلًا {name}،', { name })}</p>
+          <p className="font-title text-title-md text-light-on-surface">{t('أهلا {name}،', { name })}</p>
           <p>
             {t('يسعدنا نعرض عليك وظيفة')} <strong>{v.title || '…'}</strong> {t('بالشروط دي:')}
           </p>
@@ -142,7 +142,7 @@ export function OfferForm({ applicationId, name, draft }: { applicationId: strin
             <li>فترة التجربة: {v.probation_months === '0' ? t('مفيش') : `${v.probation_months} شهور`}</li>
           </ul>
           <p className="font-label text-label-sm text-light-on-surface-variant">
-            {t('العرض سارٍ {n} أيام من وقت الإرسال. تقدر تقبله أو تعتذر من اللينك.', { n: v.expiry_days })}
+            {t('العرض سار {n} أيام من وقت الإرسال. تقدر تقبله أو تعتذر من اللينك.', { n: v.expiry_days })}
           </p>
         </section>
         <section className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">

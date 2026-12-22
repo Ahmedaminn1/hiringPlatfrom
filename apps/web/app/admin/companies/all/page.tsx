@@ -68,7 +68,7 @@ async function DocumentButton({ d }: { d: CompanyDocument }) {
   return (
     <form action={`/admin/companies/documents/${d.id}`} method="post" className="form">
       <button className="button secondary" type="submit">
-        {t('نزّل {type} — {status} — {date}', {
+        {t('نزل {type} — {status} — {date}', {
           type: t(DOCUMENT_TYPES[d.doc_type] ?? d.doc_type),
           status: t(DOCUMENT_STATUS[d.status] ?? d.status),
           date: dateLabel(d.created_at, loc) ?? '',
@@ -107,12 +107,12 @@ async function Verification({ c, documents }: { c: AdminCompany; documents: Comp
           <option value="no_answer">{t('محدش رد')}</option>
         </select>
         <button className="button secondary" type="submit">
-          {t('سجّل المكالمة')}
+          {t('سجل المكالمة')}
         </button>
       </form>
       <form action={verificationAction} className="form">
         <input type="hidden" name="id" value={c.id} />
-        <label htmlFor={`why-${c.id}`}>{t('السبب (لو مش هتوثّقها)')}</label>
+        <label htmlFor={`why-${c.id}`}>{t('السبب (لو مش هتوثقها)')}</label>
         <select id={`why-${c.id}`} name="reason_code" defaultValue="">
           <option value="">{t('اختار السبب')}</option>
           {Object.entries(VERIFICATION_REASONS).map(([code, label]) => (
@@ -122,7 +122,7 @@ async function Verification({ c, documents }: { c: AdminCompany; documents: Comp
           ))}
         </select>
         <button className="button" type="submit" name="decision" value="verified">
-          {t('وثّق الشركة')}
+          {t('وثق الشركة')}
         </button>
         <button className="button secondary" type="submit" name="decision" value="needs_correction">
           {t('اطلب تصحيح')}
@@ -162,7 +162,7 @@ async function Subscription({ c, plans }: { c: AdminCompany; plans: Plan[] }) {
         <label htmlFor={`dy-${c.id}`}>{t('عدد الأيام')}</label>
         <input id={`dy-${c.id}`} name="days" type="text" inputMode="numeric" dir="ltr" defaultValue="30" required />
         <button className="button secondary" type="submit">
-          {t('سجّل الدفعة')}
+          {t('سجل الدفعة')}
         </button>
       </form>
     </details>
@@ -243,7 +243,7 @@ export default async function AllCompanies({ searchParams }: { searchParams: Pro
           </nav>
           <form action="/admin/companies/all" method="get" className="flex items-center gap-gutter-sm" role="search">
             <label htmlFor="q" className="sr-only">
-              {t('دوّر باسم الشركة أو صاحبها')}
+              {t('دور باسم الشركة أو صاحبها')}
             </label>
             <input
               id="q"
@@ -252,7 +252,7 @@ export default async function AllCompanies({ searchParams }: { searchParams: Pro
               defaultValue={q}
               maxLength={100}
               autoComplete="off"
-              placeholder={t('دوّر باسم الشركة أو صاحبها')}
+              placeholder={t('دور باسم الشركة أو صاحبها')}
               className="min-w-[14rem] rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2"
             />
             {show ? <input type="hidden" name="show" value={show} /> : null}
@@ -262,10 +262,10 @@ export default async function AllCompanies({ searchParams }: { searchParams: Pro
           </form>
         </div>
       </header>
-      <Outcome sp={sp} done={t('اتسجّل.')} />
+      <Outcome sp={sp} done={t('اتسجل.')} />
       {!companies ? (
         <p className="error" role="alert">
-          {t('مقدرناش نحمّل الشركات دلوقتي. جرّب تاني.')}
+          {t('مقدرناش نحمل الشركات دلوقتي. جرب تاني.')}
         </p>
       ) : companies.length === 0 ? (
         <p className="font-body text-body-md text-light-on-surface-variant">

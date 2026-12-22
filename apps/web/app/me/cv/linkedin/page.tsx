@@ -15,9 +15,9 @@ export default async function CvFromLinkedin() {
   const steps = [
     t('افتح لينكدإن، وادخل على Settings & Privacy ثم Data privacy.'),
     t('اختار Get a copy of your data.'),
-    t('علّم على Positions وEducation وSkills (أو خد الأرشيف الكامل).'),
+    t('علم على Positions وEducation وSkills (أو خد الأرشيف الكامل).'),
     t('اطلب الملف. لينكدإن بيبعتلك لينك على الإيميل، ساعات في دقايق وساعات بعد شوية.'),
-    t('نزّل الـ ZIP وارفعه هنا زي ما هو.'),
+    t('نزل الـ ZIP وارفعه هنا زي ما هو.'),
   ];
   return (
     <main className="stitch flex-1 max-w-3xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-lg">
@@ -28,7 +28,7 @@ export default async function CvFromLinkedin() {
         <h1 className="font-headline text-headline-lg text-light-on-surface">{t('اعمل الـ CV من لينكدإن')}</h1>
         <p className="font-body text-body-lg text-light-on-surface-variant">
           {t(
-            'لينكدإن مش بيسمح لأي موقع يقرا حسابك. اللي بنعمله إنك تنزّل بياناتك منه بنفسك وترفعها هنا، وإحنا نحوّلها لخبرات وتعليم ومهارات في ملفك.',
+            'لينكدإن مش بيسمح لأي موقع يقرا حسابك. اللي بنعمله إنك تنزل بياناتك منه بنفسك وترفعها هنا، وإحنا نحولها لخبرات وتعليم ومهارات في ملفك.',
           )}
         </p>
       </div>

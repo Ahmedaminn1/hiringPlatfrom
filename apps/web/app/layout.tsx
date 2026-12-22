@@ -27,11 +27,12 @@ import { SelectHoverClose } from './select-hover-close';
 import { EnterGuard } from './enter-guard';
 import { MetaPixel } from './meta-pixel';
 import { LogoMark, Wordmark } from './logo';
+import { SocialLinks } from './social-links';
 import { NavLink } from './nav-link';
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getLangAndT();
-  return { title: t('وظفني'), description: t('دوّر على وظيفة وقدّم من موبايلك.') };
+  return { title: t('وظفني'), description: t('دور على وظيفة وقدم من موبايلك.') };
 }
 
 const THEME_SCRIPT = `(function(){var d=document.documentElement;if(!d.dataset.theme&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)d.dataset.theme='dark';})();`;
@@ -106,7 +107,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                       href="/companies/join"
                       className="visitor-cta hidden sm:inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 min-h-[44px] rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change"
                     >
-                      {t('سجّل شركتك')}
+                      {t('سجل شركتك')}
                     </Link>
                   )}
                   {signedIn ? (
@@ -137,11 +138,12 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
               <Link href="/salaries">{t('رواتب السوق')}</Link>
               <Link href="/me/applications">{t('طلباتي')}</Link>
               <Link href="/me/privacy">{t('خصوصيتي')}</Link>
-              <Link href="/companies/join">{t('سجّل شركتك')}</Link>
+              <Link href="/companies/join">{t('سجل شركتك')}</Link>
               <Link href="/employer/login">{t('دخول الشركات')}</Link>
               <Link href="/privacy">{t('سياسة الخصوصية')}</Link>
               <Link href="/terms">{t('الشروط')}</Link>
             </nav>
+            <SocialLinks t={t} />
             <p className="foot-brand">
               <LogoMark size={22} />
               <span>{t('وظفني — وظايف متراجعة قبل النشر')}</span>

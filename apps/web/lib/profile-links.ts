@@ -7,8 +7,44 @@ export const LINK_SITES: Record<string, string> = {
   github: 'GitHub',
   portfolio: 'موقع شخصي أو معرض أعمال',
   behance: 'Behance',
+  facebook: 'فيسبوك',
+  instagram: 'إنستجرام',
+  youtube: 'يوتيوب',
+  x: 'X (تويتر)',
+  dribbble: 'Dribbble',
   other: 'لينك تاني',
 };
+
+/** Choices the API has no kind of its own for: saved as "other" and named again from the address. */
+const BY_ADDRESS: Record<string, string[]> = {
+  facebook: ['facebook.com', 'fb.com'],
+  instagram: ['instagram.com'],
+  youtube: ['youtube.com', 'youtu.be'],
+  x: ['x.com', 'twitter.com'],
+  dribbble: ['dribbble.com'],
+};
+
+const isOn = (url: string, hosts: string[]) => {
+  try {
+    const host = new URL(url).hostname.toLowerCase();
+    return hosts.some((h) => host === h || host.endsWith(`.${h}`));
+  } catch {
+    return false;
+  }
+};
+
+/** The name to show a stored link under. */
+export function siteOf(site: string, url: string): string {
+  if (site !== 'other') return site in LINK_SITES ? site : 'other';
+  return Object.keys(BY_ADDRESS).find((k) => isOn(url, BY_ADDRESS[k]!)) ?? 'other';
+}
+
+/** The kind to send the API for a choice, or null when the address is not on the site chosen. */
+export function apiSite(site: string, url: string): string | null {
+  const hosts = BY_ADDRESS[site];
+  if (!hosts) return site;
+  return isOn(url, hosts) ? 'other' : null;
+}
 
 export interface ProfileLink {
   id: string;
@@ -35,7 +71,7 @@ export function linksOf(facts: { id: string; fact_type: string; value: Record<st
     .filter((f) => f.fact_type === 'other' && f.value.kind === 'link' && (f.status === undefined || usable(f as Fact)))
     .flatMap((f) => {
       const url = typeof f.value.url === 'string' ? f.value.url : '';
-      const site = typeof f.value.site === 'string' && f.value.site in LINK_SITES ? f.value.site : 'other';
+      const site = siteOf(typeof f.value.site === 'string' ? f.value.site : 'other', url);
       return url.startsWith('https://') ? [{ id: f.id, site, url, text: shortUrl(url) }] : [];
     });
 }

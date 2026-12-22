@@ -13,7 +13,7 @@ export default function Page() {
       <h2 className="font-title text-title-lg text-light-on-surface">للمرشح</h2>
       <ul>
         <li>التقديم من غير أي فلوس.</li>
-        <li>البيانات اللي بتكتبها تكون صحيحة وتخصّك.</li>
+        <li>البيانات اللي بتكتبها تكون صحيحة وتخصك.</li>
         <li>فيه حد لعدد الطلبات في الأسبوع.</li>
       </ul>
       <h2 className="font-title text-title-lg text-light-on-surface">للشركة</h2>
@@ -25,7 +25,7 @@ export default function Page() {
       </ul>
       <h2 className="font-title text-title-lg text-light-on-surface">البلاغات</h2>
       <ul>
-        <li>أي وظيفة ممكن يتبلّغ عنها، وممكن تتخفي لحد ما تتراجع.</li>
+        <li>أي وظيفة ممكن يتبلغ عنها، وممكن تتخفي لحد ما تتراجع.</li>
         <li>المنصة تقدر توقف أي حساب بيخالف الشروط.</li>
       </ul>
       <p>

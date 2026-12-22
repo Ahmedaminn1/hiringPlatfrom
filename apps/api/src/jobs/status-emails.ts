@@ -26,13 +26,13 @@ function wording(status: string, job: string, company: string | null) {
   if (status === 'shortlisted') {
     return {
       subject: `طلبك لوظيفة ${job} في القايمة المختصرة`,
-      ar: `${who} حطّت طلبك لوظيفة «${job}» في القايمة المختصرة.`,
+      ar: `${who} حطت طلبك لوظيفة «${job}» في القايمة المختصرة.`,
       en: `${whoEn} put your application for "${job}" on the shortlist.`,
     };
   }
   return {
     subject: `بخصوص طلبك لوظيفة ${job}`,
-    ar: `${who} قررت تكمّل مع مرشحين تانيين لوظيفة «${job}» المرة دي. شكرًا لوقتك، وفيه وظايف تانية على وظفني.`,
+    ar: `${who} قررت تكمل مع مرشحين تانيين لوظيفة «${job}» المرة دي. شكرا لوقتك، وفيه وظايف تانية على وظفني.`,
     en: `${whoEn} decided to go on with other candidates for "${job}" this time. Thank you for your time; there are other jobs on Wuzzafny.`,
   };
 }

@@ -13,7 +13,7 @@ export default function Forgot() {
   return (
     <AuthShell
       title={msg('نسيت الباسورد')}
-      lead={msg('بنرجّعلك حسابك بلينك جديد تعمل منه باسورد. اللينك بيشتغل مرة واحدة لمدة 72 ساعة.')}
+      lead={msg('بنرجعلك حسابك بلينك جديد تعمل منه باسورد. اللينك بيشتغل مرة واحدة لمدة 72 ساعة.')}
       below={
         <Link className={authLink} href="/employer/login">
           {msg('← رجوع للدخول')}

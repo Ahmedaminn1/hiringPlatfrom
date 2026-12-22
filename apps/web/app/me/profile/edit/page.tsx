@@ -18,7 +18,7 @@ import { EducationEdit, SkillsEdit } from '../skills-education';
 export const dynamic = 'force-dynamic';
 export async function generateMetadata() {
   const { t } = await getLangAndT();
-  return { title: t('عدّل ملفك — وظفني') };
+  return { title: t('عدل ملفك — وظفني') };
 }
 
 const TABS: readonly { id: string; label: string; icon: string }[] = [
@@ -63,10 +63,10 @@ export default async function EditProfile({ searchParams }: { searchParams: Prom
           </Link>
           {back ? (
             <Link href={back} className="inline-flex items-center min-h-[44px] font-label text-label-md text-light-primary self-start">
-              {t('← كمّل التقديم')}
+              {t('← كمل التقديم')}
             </Link>
           ) : null}
-          <h1 className="font-headline text-headline-lg text-light-on-surface text-balance">{t('عدّل ملفك')}</h1>
+          <h1 className="font-headline text-headline-lg text-light-on-surface text-balance">{t('عدل ملفك')}</h1>
         </div>
         {profile ? (
           <span className="px-3.5 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm self-start sm:self-auto">
@@ -76,7 +76,7 @@ export default async function EditProfile({ searchParams }: { searchParams: Prom
       </header>
       {!profile ? (
         <p className="error" role="alert">
-          {t('مقدرناش نحمّل ملفك دلوقتي. جرّب تاني.')}
+          {t('مقدرناش نحمل ملفك دلوقتي. جرب تاني.')}
         </p>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-gutter-lg items-start">

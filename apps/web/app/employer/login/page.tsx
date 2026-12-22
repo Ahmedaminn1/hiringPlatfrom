@@ -40,7 +40,7 @@ export default async function EmployerLogin({ searchParams }: { searchParams: Pr
           <p>
             {t('لسه مالكش حساب؟')}{' '}
             <Link className={authLink} href="/companies/join">
-              {t('سجّل شركتك')}
+              {t('سجل شركتك')}
             </Link>
           </p>
         </>

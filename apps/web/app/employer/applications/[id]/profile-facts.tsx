@@ -1,3 +1,4 @@
+import { SiteLogo } from '../../../site-logo';
 import { DescLines } from '../../../me/profile/desc-lines';
 import { getLangAndT } from '../../../../lib/i18n/server';
 import { FACT_TYPES } from '../../../../lib/labels';
@@ -114,7 +115,8 @@ export async function ProfileFacts({ facts }: { facts: FactRow[] }) {
           <h3 className={h}>{t('اللينكات')}</h3>
           <ul className="flex flex-col gap-gutter-xs">
             {links.map((l) => (
-              <li key={l.id} className="font-body text-body-md text-light-on-surface">
+              <li key={l.id} className="flex items-center gap-2 font-body text-body-md text-light-on-surface">
+                <SiteLogo url={l.url} size={18} />
                 <span className="text-light-on-surface-variant">{t(LINK_SITES[l.site] as string)}: </span>
                 <a href={l.url} target="_blank" rel="noopener noreferrer nofollow" dir="ltr" className="text-light-primary hover:underline">
                   {l.text}

@@ -19,7 +19,7 @@ const EMPLOYMENT = [
 ];
 const WORKPLACE = [
   ['onsite', msg('من مقر الشركة')],
-  ['remote', msg('عن بُعد')],
+  ['remote', msg('عن بعد')],
   ['hybrid', msg('هجين')],
 ];
 const GENDER = [
@@ -369,7 +369,7 @@ export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
         <fieldset>
           <legend>{t('الشروط الأساسية (لحد {n})', { n: MUST_ROWS })}</legend>
           <p className="hint">
-            {t('لو مش هتقدر تتأكد من الشرط من السيرة، علّم عليه «مش متأكد منه»، وهيتحول لسؤال أيوه/لأ إجباري وقت التقديم.')}
+            {t('لو مش هتقدر تتأكد من الشرط من السيرة، علم عليه «مش متأكد منه»، وهيتحول لسؤال أيوه/لأ إجباري وقت التقديم.')}
           </p>
           {range(MUST_ROWS).map((i) => (
             <div key={i}>
@@ -387,7 +387,7 @@ export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
           <legend>{t('مميزات إضافية (لحد {n})', { n: NICE_ROWS })}</legend>
           {range(NICE_ROWS).map((i) => (
             <div key={i}>
-              <label htmlFor={`nice_${i}`}>{t('شرط مفضّل {n}', { n: i })}</label>
+              <label htmlFor={`nice_${i}`}>{t('شرط مفضل {n}', { n: i })}</label>
               <input id={`nice_${i}`} name={`nice_${i}`} type="text" defaultValue={str(`nice_${i}`)} {...invalid(`nice_${i}`)} />
               <Err k={`nice_${i}`} />
             </div>

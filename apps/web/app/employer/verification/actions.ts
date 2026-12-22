@@ -33,7 +33,7 @@ export async function uploadDocumentAction(_prev: UploadState, form: FormData): 
     }
   } catch (e) {
     // The API answers files_unavailable with a 503, which reaches here as an ApiError.
-    if (e instanceof ApiError) return { error: t('مقدرناش نرفع الملف دلوقتي. جرّب تاني بعد شوية.') };
+    if (e instanceof ApiError) return { error: t('مقدرناش نرفع الملف دلوقتي. جرب تاني بعد شوية.') };
     throw e;
   }
   revalidatePath(HERE);

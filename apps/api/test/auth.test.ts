@@ -25,7 +25,7 @@ const login = async (p = phone()) => {
 };
 const wrong = (p: string) => (sent[p] === '000000' ? '111111' : '000000');
 
-test('B1 الدخول كامل: كود ← توكن شغّال على مسار محمي، والمرشح الجديد اتسجّل بموبايل موثّق', async () => {
+test('B1 الدخول كامل: كود ← توكن شغال على مسار محمي، والمرشح الجديد اتسجل بموبايل موثق', async () => {
   const t = await login();
   assert.equal(t.expires_in, 900);
   const q = await inject(app, { method: 'GET', url: '/v1/me/application-quota', headers: { authorization: `Bearer ${t.access_token}` } });
@@ -33,7 +33,7 @@ test('B1 الدخول كامل: كود ← توكن شغّال على مسار �
   const c = await raw.query<{ phone_verified_at: string | null }>('SELECT phone_verified_at FROM app.candidates WHERE phone_e164 = $1', [t.p]);
   assert.ok(c.rows[0]?.phone_verified_at);
 });
-test('B2 رد الطلب واحد لرقم جديد ولرقم مسجّل (مفيش كشف أرقام)', async () => {
+test('B2 رد الطلب واحد لرقم جديد ولرقم مسجل (مفيش كشف أرقام)', async () => {
   const known = (await login()).p;
   const a = await post('/v1/auth/otp/request', { phone_e164: known }), b = await post('/v1/auth/otp/request', { phone_e164: phone() });
   assert.equal(a.statusCode, 202); assert.equal(b.statusCode, 202); assert.equal(a.body, b.body);
@@ -64,7 +64,7 @@ test('B5 كود منتهي = 401 otp_expired', async () => {
   const r = await post('/v1/auth/otp/verify', { phone_e164: p, code: sent[p] });
   assert.equal(r.statusCode, 401); assert.equal(r.json().code, 'otp_expired');
 });
-test('B6 الكود بيتستخدم مرة واحدة، وطلب كود جديد بيبطّل القديم', async () => {
+test('B6 الكود بيتستخدم مرة واحدة، وطلب كود جديد بيبطل القديم', async () => {
   const p = phone(); await post('/v1/auth/otp/request', { phone_e164: p });
   const first = sent[p];
   await post('/v1/auth/otp/request', { phone_e164: p });
@@ -91,14 +91,14 @@ test('B9 حد الـ IP: 10 في الساعة', async () => {
   assert.equal((await post('/v1/auth/otp/request', { phone_e164: phone() }, ip)).statusCode, 429);
   assert.equal((await post('/v1/auth/otp/request', { phone_e164: phone() }, '10.77.0.2')).statusCode, 202);
 });
-test('B10 التجديد بيغيّر التوكن، واستخدام قديم بيلغي الجلسة كلها', async () => {
+test('B10 التجديد بيغير التوكن، واستخدام قديم بيلغي الجلسة كلها', async () => {
   const t = await login();
   const r1 = await post('/v1/auth/refresh', { refresh_token: t.refresh_token });
   assert.equal(r1.statusCode, 200); const n1 = r1.json().refresh_token as string; assert.notEqual(n1, t.refresh_token);
   assert.equal((await post('/v1/auth/refresh', { refresh_token: t.refresh_token })).statusCode, 401);     // قديم = سرقة محتملة
   assert.equal((await post('/v1/auth/refresh', { refresh_token: n1 })).statusCode, 401);                   // الجديد اتلغى كمان
 });
-test('B11 الخروج بيبطّل الجلسة', async () => {
+test('B11 الخروج بيبطل الجلسة', async () => {
   const t = await login();
   assert.equal((await post('/v1/auth/logout', { refresh_token: t.refresh_token })).statusCode, 204);
   assert.equal((await post('/v1/auth/refresh', { refresh_token: t.refresh_token })).statusCode, 401);
@@ -126,7 +126,7 @@ test('B14 حساب اتمسح (anonymized) مايدخلش تاني', async () =>
   assert.equal((await post('/v1/auth/otp/verify', { phone_e164: t.p, code: sent[t.p] })).statusCode, 401);
   assert.equal((await post('/v1/auth/refresh', { refresh_token: t.refresh_token })).statusCode, 401);
 });
-test('B15 توكن الدخول مابيحملش غير النوع والمعرّف (مفيش دور ولا company_id)', async () => {
+test('B15 توكن الدخول مابيحملش غير النوع والمعرف (مفيش دور ولا company_id)', async () => {
   const t = await login();
   const payload = JSON.parse(Buffer.from(t.access_token.split('.')[1]!, 'base64url').toString());
   assert.deepEqual(Object.keys(payload).sort(), ['actor_kind', 'aud', 'candidate_id', 'exp', 'iat', 'iss', 'sub']);

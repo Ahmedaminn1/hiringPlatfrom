@@ -31,7 +31,7 @@ export default async function ApplicantProfilePage({ params }: { params: Promise
       </p>
       {!data ? (
         <p className="error" role="alert">
-          {t('مقدرناش نحمّل البروفايل دلوقتي. جرّب تاني.')}
+          {t('مقدرناش نحمل البروفايل دلوقتي. جرب تاني.')}
         </p>
       ) : (
         <>
@@ -46,7 +46,7 @@ export default async function ApplicantProfilePage({ params }: { params: Promise
             </div>
             <Figures
               items={[
-                { label: t('وظيفة قدّم عليها'), value: numberLabel(data.applications.length, loc) },
+                { label: t('وظيفة قدم عليها'), value: numberLabel(data.applications.length, loc) },
                 {
                   label: t('في القايمة المختصرة أو أبعد'),
                   value: numberLabel(data.applications.filter((a) => applicationTone(a.status) === 'good').length, loc),
@@ -57,7 +57,7 @@ export default async function ApplicantProfilePage({ params }: { params: Promise
 
           <section aria-labelledby="apps-h" className="adm-section">
             <h2 id="apps-h" className="font-title text-title-lg text-light-on-surface">
-              {t('الوظايف اللي قدّم عليها')}
+              {t('الوظايف اللي قدم عليها')}
             </h2>
             <div>
               <div className={`${HEAD} ${COLS}`} aria-hidden="true">

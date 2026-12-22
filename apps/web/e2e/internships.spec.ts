@@ -24,7 +24,7 @@ test('E80 an internship needs its plan and the commitment, then it is published'
   await expect(page.locator('p.error')).toContainText('3 مخرجات');
   for (const n of [1, 2, 3]) {
     await page.getByLabel(`هيتعلم إيه ${n}`).fill(`الجزء ${n}`);
-    await page.getByLabel(`هيسلّم إيه ${n}`).fill('خطة مكتوبة ومعاها نماذج');
+    await page.getByLabel(`هيسلم إيه ${n}`).fill('خطة مكتوبة ومعاها نماذج');
   }
   await page.getByRole('button', { name: 'انشر التدريب' }).click();
   await expect(page.locator('p.error')).toContainText('التزام');
@@ -42,8 +42,8 @@ test('E81 the public page lists the places with their pay', async ({ page }) => 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
   await page.getByRole('link', { name: 'تفاصيل التدريب' }).first().click();
   await expect(page).toHaveURL(/\/internships\/n1$/);
-  await expect(page.getByRole('heading', { name: 'هتتعلم إيه وهتسلّم إيه' })).toBeVisible();
-  await expect(page.getByText('التعرّف على البراند')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'هتتعلم إيه وهتسلم إيه' })).toBeVisible();
+  await expect(page.getByText('التعرف على البراند')).toBeVisible();
 });
 
 const INTERNSHIP = '95000000-0000-4000-8000-000000000001';
@@ -77,7 +77,7 @@ test('E83-E84 the company accepts an applicant, reviews work and marks the pay',
   await signIn(page, `/employer/internships/${INTERNSHIP}`);
   await expect(page.getByRole('heading', { name: 'منى س.' })).toBeVisible();
   await page.getByRole('button', { name: 'اقبله' }).click();
-  await expect(page.getByRole('status')).toContainText('اتسجّل');
+  await expect(page.getByRole('status')).toContainText('اتسجل');
   await expect(page.getByRole('heading', { name: 'منى سعيد' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'اعرض بيانات التواصل' })).toHaveCount(0);
   await page.goto('/employer/internships/tracker');
@@ -85,7 +85,7 @@ test('E83-E84 the company accepts an applicant, reviews work and marks the pay',
   await expect(page.locator('p.error')).toContainText('ملاحظتك');
   await page.getByLabel('ملاحظتك على التسليم').fill('شغل ممتاز');
   await page.getByRole('button', { name: 'اقبل', exact: true }).click();
-  await expect(page.getByRole('status')).toContainText('اتسجّل');
+  await expect(page.getByRole('status')).toContainText('اتسجل');
   await page.getByRole('navigation', { name: 'أقسام المتابعة' }).getByRole('link', { name: 'المكافآت' }).click();
   await page.getByRole('button', { name: 'دفعتها' }).click();
   await expect(page.getByText('الشركة دفعتها')).toBeVisible();
@@ -104,13 +104,13 @@ test('E82 a company opens its internship, sees the details, and changes a draft'
   await page.getByLabel('المهمة', { exact: true }).fill('اكتب 3 أفكار بوست لمنتج');
   for (const n of [1, 2, 3]) {
     await page.getByLabel(`هيتعلم إيه ${n}`).fill(`الجزء ${n}`);
-    await page.getByLabel(`هيسلّم إيه ${n}`).fill('خطة مكتوبة ومعاها نماذج');
+    await page.getByLabel(`هيسلم إيه ${n}`).fill('خطة مكتوبة ومعاها نماذج');
   }
   await page.getByRole('button', { name: 'احفظ مسودة' }).click();
   await page.getByRole('link', { name: 'تدريب للتعديل', exact: true }).first().click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('تدريب للتعديل');
   await expect(page.getByText('وصف التدريب الأول هنا')).toBeVisible();
-  await page.getByRole('link', { name: 'عدّل التدريب وانشره' }).click();
+  await page.getByRole('link', { name: 'عدل التدريب وانشره' }).click();
   await expect(page.getByLabel('المسمى')).toHaveValue('تدريب للتعديل');
   await page.getByLabel('المسمى').fill('تدريب بعد التعديل');
   await page.getByRole('button', { name: 'احفظ التعديل' }).click();

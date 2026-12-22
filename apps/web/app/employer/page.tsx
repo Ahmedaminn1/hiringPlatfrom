@@ -117,7 +117,7 @@ export default async function EmployerJobs({ searchParams }: { searchParams: Pro
           className="rounded-lg border border-light-outline-variant p-gutter-lg flex flex-col items-start gap-gutter-md"
           role="alert"
         >
-          <p>{t('مقدرناش نحمّل الوظايف دلوقتي. جرّب تاني.')}</p>
+          <p>{t('مقدرناش نحمل الوظايف دلوقتي. جرب تاني.')}</p>
           <Link className="button" href={here}>
             {t('حاول تاني')}
           </Link>

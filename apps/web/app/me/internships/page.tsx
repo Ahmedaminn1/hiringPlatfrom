@@ -17,8 +17,8 @@ export async function generateMetadata() {
 const HERE = '/me/internships';
 const DONE: Record<string, string> = {
   terms: msg('تمام، التدريب بدأ.'),
-  received: msg('سجّلنا إن المكافأة وصلت.'),
-  reported: msg('سجّلنا البلاغ وهنراجعه.'),
+  received: msg('سجلنا إن المكافأة وصلت.'),
+  reported: msg('سجلنا البلاغ وهنراجعه.'),
   work: msg('بعتنا تسليمك للمدرب.'),
 };
 
@@ -88,12 +88,12 @@ export default async function MyInternships({ searchParams }: { searchParams: Pr
       ) : null}
       {sp.problem ? (
         <p className="error" role="alert">
-          {sp.problem === 'work' ? t('اكتب اسم التسليم ولينك يبدأ بـ https.') : t('مقدرناش نكمّل. جرّب تاني.')}
+          {sp.problem === 'work' ? t('اكتب اسم التسليم ولينك يبدأ بـ https.') : t('مقدرناش نكمل. جرب تاني.')}
         </p>
       ) : null}
       {!data ? (
         <p className="error" role="alert">
-          {t('مقدرناش نحمّل تدريباتك دلوقتي. جرّب تاني.')}
+          {t('مقدرناش نحمل تدريباتك دلوقتي. جرب تاني.')}
         </p>
       ) : (
         <>
@@ -169,7 +169,7 @@ export default async function MyInternships({ searchParams }: { searchParams: Pr
                 <section className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg">
                   <form action={workAction} className="form job-form">
                     <input type="hidden" name="id" value={p.id} />
-                    <h3 className="font-title text-title-lg text-light-on-surface">{t('سلّم شغلك')}</h3>
+                    <h3 className="font-title text-title-lg text-light-on-surface">{t('سلم شغلك')}</h3>
                     <div className="jf-grid">
                       <div className="jf-field">
                         <label htmlFor={`t-${p.id}`}>{t('اسم التسليم')}</label>

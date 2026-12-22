@@ -5,6 +5,7 @@ import { isLinkToken } from '../lib/link-token';
 import { parseJobForm, toAsciiDigits } from '../lib/job-form';
 import { maskPhone, toE164, toOtpCode } from '../lib/phone';
 import { safeNext } from '../lib/safe-path';
+import { postedAgo } from '../lib/posted-ago';
 import { refusalToast } from '../app/jobs/[slug]/apply/reasons';
 
 test.describe('phone numbers', () => {
@@ -155,11 +156,29 @@ test.describe('why an application was refused', () => {
     expect(refusalToast(problem('weekly_application_limit_reached'), t, 'job-1').message).toContain('السبت');
     expect(refusalToast(problem('already_applied'), t, 'job-1').action?.href).toBe('/me/applications');
     expect(refusalToast(problem('job_not_open'), t, 'job-1').action?.href).toBe('/jobs');
-    expect(refusalToast(problem('policy_version_not_current'), t, 'job-1').action?.label).toBe('حدّث الصفحة');
+    expect(refusalToast(problem('policy_version_not_current'), t, 'job-1').action?.label).toBe('حدث الصفحة');
   });
   test('a reason it does not know keeps the API wording and offers no button', () => {
     const other = refusalToast(problem('something_new'), t, 'job-1');
     expect(other.message).toBe('نص من الـ API');
     expect(other.action).toBeUndefined();
+  });
+});
+
+test.describe('how long a job has been up', () => {
+  test('hours on the first day, then days and months, with the Arabic forms for one, two and many', () => {
+    const now = Date.parse('2026-12-22T12:00:00Z');
+    const said = (hours: number) =>
+      postedAgo(new Date(now - hours * 3_600_000).toISOString(), { t: (ar, v) => ar.replace('{n}', String(v?.n)), lang: 'ar' }, now);
+    expect(said(0.5)).toBe('اتنشرت من شوية');
+    expect(said(2)).toBe('اتنشرت من ساعتين');
+    expect(said(5)).toBe('اتنشرت من ٥ ساعات');
+    expect(said(23)).toBe('اتنشرت من ٢٣ ساعة');
+    expect(said(30)).toBe('اتنشرت من يوم');
+    expect(said(48)).toBe('اتنشرت من يومين');
+    expect(said(24 * 4)).toBe('اتنشرت من ٤ أيام');
+    expect(said(24 * 15)).toBe('اتنشرت من ١٥ يوم');
+    expect(said(24 * 65)).toBe('اتنشرت من شهرين');
+    expect(postedAgo(null, { t: (ar) => ar, lang: 'ar' })).toBeNull();
   });
 });

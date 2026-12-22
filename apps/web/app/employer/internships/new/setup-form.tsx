@@ -58,7 +58,7 @@ export function SetupForm({
             <input id="seats" name="seats" type="text" inputMode="numeric" dir="ltr" defaultValue={String(initial?.seats ?? 2)} />
           </div>
           <div>
-            <label htmlFor="hours_per_week">{t('الساعات أسبوعيًا')}</label>
+            <label htmlFor="hours_per_week">{t('الساعات أسبوعيا')}</label>
             <input
               id="hours_per_week"
               name="hours_per_week"
@@ -72,7 +72,7 @@ export function SetupForm({
             <label htmlFor="workplace">{t('مكان التدريب')}</label>
             <select id="workplace" name="workplace" defaultValue={initial?.workplace ?? 'hybrid'}>
               <option value="onsite">{t('من مقر الشركة')}</option>
-              <option value="remote">{t('عن بُعد')}</option>
+              <option value="remote">{t('عن بعد')}</option>
               <option value="hybrid">{t('هجين')}</option>
             </select>
           </div>
@@ -123,7 +123,7 @@ export function SetupForm({
             </select>
           </div>
           <div>
-            <label htmlFor="mentor_hours_per_week">{t('ساعات إشراف أسبوعيًا')}</label>
+            <label htmlFor="mentor_hours_per_week">{t('ساعات إشراف أسبوعيا')}</label>
             <input
               id="mentor_hours_per_week"
               name="mentor_hours_per_week"
@@ -139,7 +139,7 @@ export function SetupForm({
       </section>
 
       <section className="panel form" aria-labelledby="s4">
-        <h2 id="s4">{t('٤. خطة التعلّم (3 مخرجات على الأقل)')}</h2>
+        <h2 id="s4">{t('٤. خطة التعلم (3 مخرجات على الأقل)')}</h2>
         {[1, 2, 3, 4].map((n) => (
           <fieldset key={n}>
             <legend>
@@ -176,7 +176,7 @@ export function SetupForm({
                 <input id={`goal_${n}`} name={`goal_${n}`} type="text" maxLength={120} defaultValue={plan[n - 1]?.title} />
               </div>
               <div className="flex flex-col gap-gutter-xs">
-                <label htmlFor={`deliverable_${n}`}>{t('هيسلّم إيه {n}', { n })}</label>
+                <label htmlFor={`deliverable_${n}`}>{t('هيسلم إيه {n}', { n })}</label>
                 <input
                   id={`deliverable_${n}`}
                   name={`deliverable_${n}`}

@@ -28,7 +28,7 @@ export async function uploadPhotoAction(_prev: PhotoState, form: FormData): Prom
       return { error: r.problem.message_ar };
     }
   } catch (e) {
-    if (e instanceof ApiError) return { error: t('مقدرناش نرفع الصورة دلوقتي. جرّب تاني بعد شوية.') };
+    if (e instanceof ApiError) return { error: t('مقدرناش نرفع الصورة دلوقتي. جرب تاني بعد شوية.') };
     throw e;
   }
   revalidatePath('/me/profile', 'layout');

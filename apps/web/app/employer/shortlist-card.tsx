@@ -24,7 +24,7 @@ export async function ShortlistCard({ a }: { a: ShortlistEntry }) {
               </Link>
             </h2>
             <p className="font-body text-body-md text-light-on-surface-variant">
-              {a.city ?? t('مدينة غير محددة')} · قدّم {dateLabel(a.applied_at, loc)}
+              {a.city ?? t('مدينة غير محددة')} · قدم {dateLabel(a.applied_at, loc)}
             </p>
           </div>
         </div>

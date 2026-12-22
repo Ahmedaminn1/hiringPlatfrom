@@ -64,7 +64,7 @@ export default async function Internships({ searchParams }: { searchParams: Prom
               <span className={`pill ${i.status === 'published' ? 'on' : 'off'}`}>{t(INTERNSHIP_STATUS[i.status])}</span>
               {i.status === 'draft' ? (
                 <Link className="button secondary" href={`${HERE}/${i.id}/edit`}>
-                  {t('عدّل')}
+                  {t('عدل')}
                 </Link>
               ) : null}
             </li>

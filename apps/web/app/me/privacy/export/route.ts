@@ -15,7 +15,7 @@ export async function POST() {
     data = r.data;
   } catch (e) {
     if (!(e instanceof ApiError)) throw e;
-    return new Response('مقدرناش نجهّز الملف دلوقتي. جرّب تاني.', {
+    return new Response('مقدرناش نجهز الملف دلوقتي. جرب تاني.', {
       status: 503,
       headers: { 'content-type': 'text/plain; charset=utf-8' },
     });

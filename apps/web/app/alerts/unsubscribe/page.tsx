@@ -37,19 +37,19 @@ export default async function Unsubscribe({ searchParams }: { searchParams: Prom
       <h1 className="font-headline text-headline-lg text-light-on-surface">{t('تنبيهات الوظايف')}</h1>
       {done === 'yes' ? (
         <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
-          {t('وقّفنا التنبيهات. مش هيوصلك إيميلات وظايف تاني.')}
+          {t('وقفنا التنبيهات. مش هيوصلك إيميلات وظايف تاني.')}
         </p>
       ) : done === 'no' ? (
         <p className="error" role="alert">
-          {t('اللينك مش صالح. افتح ملفك على وظفني ووقّف التنبيهات من هناك.')}
+          {t('اللينك مش صالح. افتح ملفك على وظفني ووقف التنبيهات من هناك.')}
         </p>
       ) : (
         <form action={confirm} className="form">
-          <p>{t('عايز توقّف تنبيهات الوظايف على الإيميل؟')}</p>
+          <p>{t('عايز توقف تنبيهات الوظايف على الإيميل؟')}</p>
           <input type="hidden" name="c" value={UUID.test(c) ? c : ''} />
           <input type="hidden" name="s" value={SIG.test(s) ? s : ''} />
           <button type="submit" className="button">
-            {t('أيوه، وقّفها')}
+            {t('أيوه، وقفها')}
           </button>
         </form>
       )}

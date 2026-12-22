@@ -23,7 +23,7 @@ export default async function Audit({ searchParams }: { searchParams: Promise<Re
       <h1 className="font-headline text-headline-lg text-light-on-surface">{t('سجل العمليات')}</h1>
       {!rows ? (
         <p className="error" role="alert">
-          {t('مقدرناش نحمّل السجل دلوقتي. جرّب تاني.')}
+          {t('مقدرناش نحمل السجل دلوقتي. جرب تاني.')}
         </p>
       ) : rows.length === 0 ? (
         <p className="font-body text-body-md text-light-on-surface-variant">{t('مفيش عمليات.')}</p>

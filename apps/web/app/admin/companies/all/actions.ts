@@ -55,7 +55,7 @@ export async function setupLinkAction(_prev: LinkState, form: FormData): Promise
     if (r.problem.status === 401) redirect(`/admin/session/refresh?next=${encodeURIComponent(HERE)}`);
     return { error: r.problem.message_ar };
   } catch (e) {
-    if (e instanceof ApiError) return { error: t('مقدرناش نعمل اللينك دلوقتي. جرّب تاني.') };
+    if (e instanceof ApiError) return { error: t('مقدرناش نعمل اللينك دلوقتي. جرب تاني.') };
     throw e;
   }
 }

@@ -13,7 +13,7 @@ test('SC2 the company name opens its public page with its open jobs; a confident
   await page.getByRole('link', { name: 'شركة تجريبية' }).first().click();
   await expect(page).toHaveURL(/\/jobs\/synthetic-1\/company$/);
   await expect(page.getByRole('heading', { level: 1, name: 'شركة تجريبية' })).toBeVisible();
-  await expect(page.getByText('شركة موثّقة')).toBeVisible();
+  await expect(page.getByText('شركة موثقة')).toBeVisible();
   await page
     .getByRole('navigation', { name: 'أقسام صفحة الشركة' })
     .getByRole('link', { name: /الوظايف/ })

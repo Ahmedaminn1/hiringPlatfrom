@@ -38,7 +38,7 @@ export default async function JoinPool({
       <h1 className="font-headline text-headline-lg text-light-on-surface">{t('بنك مواهب الشركة')}</h1>
       {sp.problem ? (
         <p className="error" role="alert">
-          {sp.problem === 'agree' ? t('علّم على الموافقة الأول.') : t('مقدرناش نسجّل موافقتك. جرّب تاني.')}
+          {sp.problem === 'agree' ? t('علم على الموافقة الأول.') : t('مقدرناش نسجل موافقتك. جرب تاني.')}
         </p>
       ) : null}
       {!offer || (!offer.granted && !offer.text_version) ? (
@@ -65,7 +65,7 @@ export default async function JoinPool({
           </label>
           <p className="font-body text-body-md text-light-on-surface-variant">{t('دي موافقة اختيارية، ورفضها ما بيأثرش على طلبك.')}</p>
           <button className="button" type="submit">
-            {t('سجّل موافقتي')}
+            {t('سجل موافقتي')}
           </button>
         </form>
       )}

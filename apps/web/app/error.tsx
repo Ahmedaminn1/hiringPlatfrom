@@ -9,9 +9,9 @@ export default function ErrorPage({ retry }: { error: unknown; retry: () => void
   return (
     <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
       <h1 className="font-headline text-headline-lg text-light-on-surface">{t('حصلت مشكلة عندنا')}</h1>
-      <p role="alert">{t('مقدرناش نعرض الصفحة. جرّب تاني بعد شوية.')}</p>
+      <p role="alert">{t('مقدرناش نعرض الصفحة. جرب تاني بعد شوية.')}</p>
       <button className="button" type="button" onClick={() => retry()}>
-        {t('جرّب تاني')}
+        {t('جرب تاني')}
       </button>
       <p>
         <Link href="/">{t('الرئيسية')}</Link>

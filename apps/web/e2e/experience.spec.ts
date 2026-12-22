@@ -62,7 +62,7 @@ test('skills and degrees are added on the edit page and read on the profile', as
   await expect(page.getByText('حفظنا المؤهل.')).toBeVisible();
 
   await page.goto('/me/profile');
-  await expect(page.locator('ul.chips')).toContainText('Excel');
+  await expect(page.locator('ul.pf-skills')).toContainText('Excel');
   await expect(page.getByRole('heading', { name: 'بكالوريوس تجارة' })).toBeVisible();
   await expect(page.getByText('جامعة القاهرة')).toBeVisible();
 });

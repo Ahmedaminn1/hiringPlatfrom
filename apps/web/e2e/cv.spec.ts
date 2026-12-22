@@ -16,7 +16,7 @@ test('the CV page is built from the profile and offers a PDF download', async ({
   await page.getByRole('link', { name: 'من بيانات ملفي وصورتي' }).first().click();
   await expect(page).toHaveURL(/\/me\/cv$/);
   await expect(page.getByRole('heading', { name: 'مرشح تجريبي' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'نزّل CV بصيغة PDF' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'نزل CV بصيغة PDF' })).toBeVisible();
 });
 
 test('a LinkedIn export is read, shown for review, and added to the profile', async ({ page }) => {

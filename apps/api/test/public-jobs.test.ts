@@ -73,6 +73,20 @@ test('P5b each word is looked for on its own, in the title, description and comp
   assert.deepEqual(await slugs('وظيفه j-open-3'), ['j-open-3']); // ه typed for ة
   assert.deepEqual(await slugs('وظ j-open-3'), ['j-open-3']); // half a word, while still typing
   assert.deepEqual(await slugs('j-open-1 مفيش'), []);
+  assert.deepEqual(await slugs('بيعات'), []); // the middle of a word is not a match
+  assert.deepEqual(await slugs('open-1'), ['j-open-1']);
+});
+
+test('P5c a job with the words in its title comes before newer ones that only mention them, also across pages', async () => {
+  const q = 'q=' + encodeURIComponent('j open 1 مبيعات');
+  assert.deepEqual((await get('?' + q)).body.items.map((j) => j.slug), ['j-open-1']);
+  const both = 'q=' + encodeURIComponent('وصف open');
+  const all = (await get('?' + both)).body.items.map((j) => j.slug);
+  assert.deepEqual(all, ['j-open-3', 'j-open-2', 'j-open-1']); // "open" is in every title, so newest first
+  const ranked = (await get('?q=' + encodeURIComponent('j'))).body.items.map((j) => j.slug);
+  const first = (await get('?limit=1&q=j')).body;
+  const second = (await get(`?limit=1&q=j&cursor=${first.next_cursor}`)).body;
+  assert.deepEqual([first.items[0]!.slug, second.items[0]!.slug], ranked.slice(0, 2));
 });
 
 test('P6 paging walks every job once with a cursor', async () => {

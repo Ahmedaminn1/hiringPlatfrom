@@ -77,7 +77,7 @@ export function PasswordForm({ next }: { next: string }) {
         disabled={pending}
         className="w-full inline-flex items-center justify-center px-gutter-lg py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container disabled:opacity-60"
       >
-        {pending ? t('بندخّلك…') : t('ادخل بحسابك')}
+        {pending ? t('بندخلك…') : t('ادخل بحسابك')}
       </button>
     </form>
   );

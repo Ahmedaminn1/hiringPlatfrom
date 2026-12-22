@@ -46,7 +46,7 @@ export default async function Employees({ searchParams }: { searchParams: Promis
     <main className="stitch flex flex-col gap-gutter-lg py-8">
       <p className="kicker">{t('من التعيين لأول 90 يوم')}</p>
       <h1 className="font-headline text-headline-lg text-light-on-surface">{t('الموظفين الجداد')}</h1>
-      <p>{t('كل اللي اتعيّنوا من المنصة، من خطاب العرض لحد قرار التثبيت.')}</p>
+      <p>{t('كل اللي اتعينوا من المنصة، من خطاب العرض لحد قرار التثبيت.')}</p>
       <p>
         <Link href="/employer/employees/template">{t('قالب الاستلام')}</Link>
       </p>

@@ -5,10 +5,10 @@ import { CATEGORIES, CATEGORY_LABELS } from '../../../lib/job-form';
 import { disableJobAlerts, enableJobAlerts, saveAlertField } from './alert-actions';
 
 const RESULT: Record<string, string> = {
-  on: 'فعّلنا التنبيهات. هيوصلك إيميل لما تنزل وظايف جديدة تناسب ملفك وطلباتك، بحد أقصى إيميل في الساعة.',
-  off: 'وقّفنا التنبيهات.',
+  on: 'فعلنا التنبيهات. هيوصلك إيميل لما تنزل وظايف جديدة تناسب ملفك وطلباتك، بحد أقصى إيميل في الساعة.',
+  off: 'وقفنا التنبيهات.',
   saved: 'حفظنا مجالك.',
-  problem: 'معرفناش نكمّل. جرّب تاني.',
+  problem: 'معرفناش نكمل. جرب تاني.',
 };
 
 /** Job alerts by email: agree (with the text), then one switch. The chosen field decides; without one, the fields of applied or saved jobs. Nothing is on until the candidate agrees. */
@@ -46,12 +46,12 @@ export async function JobAlertsBox({ alerts, result }: { alerts: JobAlerts | nul
         <>
           <p className="hint">
             {t(
-              'شغّالة. هنبعتلك إيميل لما تنزل وظيفة جديدة تناسب مدينتك ومجالك، بحد أقصى إيميل في الساعة. لو المجال مش محدد بنمشي على الوظايف اللي قدّمت عليها أو حفظتها.',
+              'شغالة. هنبعتلك إيميل لما تنزل وظيفة جديدة تناسب مدينتك ومجالك، بحد أقصى إيميل في الساعة. لو المجال مش محدد بنمشي على الوظايف اللي قدمت عليها أو حفظتها.',
             )}
           </p>
           <form action={disableJobAlerts}>
             <button type="submit" className="button secondary">
-              {t('وقّف التنبيهات')}
+              {t('وقف التنبيهات')}
             </button>
           </form>
         </>
@@ -63,7 +63,7 @@ export async function JobAlertsBox({ alerts, result }: { alerts: JobAlerts | nul
             {t('موافق')}
           </label>
           <button type="submit" className="button">
-            {t('فعّل التنبيهات')}
+            {t('فعل التنبيهات')}
           </button>
         </form>
       )}

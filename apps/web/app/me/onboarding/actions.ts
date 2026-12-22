@@ -30,7 +30,7 @@ export async function uploadAction(_prev: UploadState, form: FormData): Promise<
       return { error: r.problem.message_ar };
     }
   } catch (e) {
-    if (e instanceof ApiError) return { error: t('مقدرناش نرفع الملف دلوقتي. جرّب تاني بعد شوية.') };
+    if (e instanceof ApiError) return { error: t('مقدرناش نرفع الملف دلوقتي. جرب تاني بعد شوية.') };
     throw e;
   }
   revalidatePath(HERE);

@@ -28,7 +28,7 @@ export async function generateMetadata() {
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const RETURN_REASON = msg('الأدمن رجّع الوظيفة للشركة');
+const RETURN_REASON = msg('الأدمن رجع الوظيفة للشركة');
 
 export default async function EmployerJob({
   params,
@@ -106,7 +106,7 @@ export default async function EmployerJob({
                 {t('قفل الوظيفة')}
               </summary>
               <div className="absolute z-10 mt-2 w-72 end-0 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm shadow-sm">
-                <p>{t('كل الطلبات المفتوحة هتتردّ عليها إن الوظيفة اتقفلت. متأكد؟')}</p>
+                <p>{t('كل الطلبات المفتوحة هتترد عليها إن الوظيفة اتقفلت. متأكد؟')}</p>
                 <form action={jobAction}>
                   <input type="hidden" name="id" value={job.id} />
                   <input type="hidden" name="op" value="close" />
@@ -148,7 +148,7 @@ export default async function EmployerJob({
       ) : null}
       {sp.undone !== undefined ? (
         <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
-          {t('رجّعنا {n} طلب لحالته.', { n: String(sp.undone) })}
+          {t('رجعنا {n} طلب لحالته.', { n: String(sp.undone) })}
         </p>
       ) : null}
       {sp.submitted ? (
@@ -158,7 +158,7 @@ export default async function EmployerJob({
       ) : null}
       {sp.closed ? (
         <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
-          {t('قفلنا الوظيفة والطلبات المفتوحة اتردّ عليها.')}
+          {t('قفلنا الوظيفة والطلبات المفتوحة اترد عليها.')}
         </p>
       ) : null}
       {problem ? (
@@ -187,14 +187,14 @@ export default async function EmployerJob({
       ) : null}
       {!rows ? (
         <section className="state" role="alert">
-          <p>{t('مقدرناش نحمّل المتقدمين دلوقتي. جرّب تاني.')}</p>
+          <p>{t('مقدرناش نحمل المتقدمين دلوقتي. جرب تاني.')}</p>
           <Link className="button" href={here}>
             {t('حاول تاني')}
           </Link>
         </section>
       ) : rows.items.length === 0 && !cursor ? (
         <section className="state" aria-live="polite">
-          <p>{t('لسه محدش قدّم على الوظيفة دي.')}</p>
+          <p>{t('لسه محدش قدم على الوظيفة دي.')}</p>
         </section>
       ) : (
         <form action={bulkMoveAction} className="form split-form grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-start">
@@ -229,7 +229,7 @@ export default async function EmployerJob({
                       </span>
                     </div>
                     <p className="facts font-body text-body-md text-light-on-surface-variant">
-                      {a.city ?? t('مدينة غير محددة')} · إجابات الأسئلة: {a.answered} · قدّم {dateLabel(a.applied_at, loc)}
+                      {a.city ?? t('مدينة غير محددة')} · إجابات الأسئلة: {a.answered} · قدم {dateLabel(a.applied_at, loc)}
                     </p>
                     <ApplicantCardInfo card={a.card} />
                   </div>
@@ -241,7 +241,7 @@ export default async function EmployerJob({
                   </Link>
                   <label className="check inline-flex items-center justify-center min-w-[44px] min-h-[44px]">
                     <input type="checkbox" name="ids" value={a.application_id} className="w-5 h-5" />
-                    <span className="sr-only">{t('علّم {name}', { name: a.candidate_display_name })}</span>
+                    <span className="sr-only">{t('علم {name}', { name: a.candidate_display_name })}</span>
                   </label>
                 </li>
               ))}
@@ -253,7 +253,7 @@ export default async function EmployerJob({
             ) : null}
           </section>
           <fieldset className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
-            <legend className="px-2 font-title text-title-md text-light-on-surface">{t('نقل المعلَّمين')}</legend>
+            <legend className="px-2 font-title text-title-md text-light-on-surface">{t('نقل المعلمين')}</legend>
             <label htmlFor="bulk_to">{t('انقلهم لـ')}</label>
             <select id="bulk_to" name="to" defaultValue="under_review">
               <option value="under_review">{t('المراجعة')}</option>
@@ -272,7 +272,7 @@ export default async function EmployerJob({
             <label htmlFor="bulk_note">{t('ملاحظة (اختياري)')}</label>
             <textarea id="bulk_note" name="note" maxLength={1000} rows={3} />
             <button className="button" type="submit">
-              {t('انقل المعلَّمين')}
+              {t('انقل المعلمين')}
             </button>
           </fieldset>
         </form>

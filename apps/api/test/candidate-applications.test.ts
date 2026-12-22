@@ -83,7 +83,7 @@ const a1Answers = {
   answers: [
     { question_id: Q_YES, answer: true },
     { question_id: Q_CHOICE, answer: 'evening' },
-    { question_id: Q_TEXT, answer: 'شكرًا' },
+    { question_id: Q_TEXT, answer: 'شكرا' },
   ],
   requirement_answers: [{ requirement_id: R_UNSURE, answer: false }],
 };

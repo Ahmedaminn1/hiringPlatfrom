@@ -17,20 +17,20 @@ test('JA1 nothing is on until the candidate agrees; then there is no field list,
   await signIn(page, phone());
   await page.goto('/me/saved');
   const box = page.getByRole('region', { name: 'تنبيهات الوظايف على الإيميل' });
-  await expect(box.getByRole('button', { name: 'فعّل التنبيهات' })).toBeVisible();
+  await expect(box.getByRole('button', { name: 'فعل التنبيهات' })).toBeVisible();
   await expect(box.getByText('بحد أقصى إيميل في الساعة')).toBeVisible();
   // not agreeing sends nothing: the browser refuses the form
-  await box.getByRole('button', { name: 'فعّل التنبيهات' }).click();
-  await expect(box.getByRole('button', { name: 'فعّل التنبيهات' })).toBeVisible();
+  await box.getByRole('button', { name: 'فعل التنبيهات' }).click();
+  await expect(box.getByRole('button', { name: 'فعل التنبيهات' })).toBeVisible();
   await box.getByLabel('موافق').check();
-  await box.getByRole('button', { name: 'فعّل التنبيهات' }).click();
-  await expect(page.getByRole('status').filter({ hasText: 'فعّلنا التنبيهات' })).toBeVisible();
+  await box.getByRole('button', { name: 'فعل التنبيهات' }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'فعلنا التنبيهات' })).toBeVisible();
   const on = page.getByRole('region', { name: 'تنبيهات الوظايف على الإيميل' });
   await expect(on.getByText('هنبعتلك إيميل لما تنزل وظيفة جديدة تناسب مدينتك')).toBeVisible();
   await expect(on.getByRole('checkbox')).toHaveCount(0);
-  await page.getByRole('button', { name: 'وقّف التنبيهات' }).click();
-  await expect(page.getByRole('status').filter({ hasText: 'وقّفنا التنبيهات' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'فعّل التنبيهات' })).toBeVisible();
+  await page.getByRole('button', { name: 'وقف التنبيهات' }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'وقفنا التنبيهات' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'فعل التنبيهات' })).toBeVisible();
 });
 
 test('JA2 an account with no email is told to add one first', async ({ page }) => {
@@ -42,11 +42,11 @@ test('JA2 an account with no email is told to add one first', async ({ page }) =
 test('JA3 the unsubscribe link needs a click, works with a good signature, and says so for a bad one', async ({ page }) => {
   const c = '11111111-1111-4111-8111-111111111111';
   await page.goto(`/alerts/unsubscribe?c=${c}&s=${'a'.repeat(64)}`);
-  await expect(page.getByText('عايز توقّف تنبيهات الوظايف')).toBeVisible();
-  await page.getByRole('button', { name: 'أيوه، وقّفها' }).click();
-  await expect(page.getByRole('status')).toContainText('وقّفنا التنبيهات');
+  await expect(page.getByText('عايز توقف تنبيهات الوظايف')).toBeVisible();
+  await page.getByRole('button', { name: 'أيوه، وقفها' }).click();
+  await expect(page.getByRole('status')).toContainText('وقفنا التنبيهات');
   await page.goto(`/alerts/unsubscribe?c=${c}&s=${'b'.repeat(64)}`);
-  await page.getByRole('button', { name: 'أيوه، وقّفها' }).click();
+  await page.getByRole('button', { name: 'أيوه، وقفها' }).click();
   await expect(page.getByText('اللينك مش صالح')).toBeVisible();
 });
 
@@ -64,7 +64,7 @@ test('JA4 the field is chosen while making the account, and the emails are turne
   await expect(page).toHaveURL(/\/me\/saved$/);
   const box = page.getByRole('region', { name: 'تنبيهات الوظايف على الإيميل' });
   await expect(box.getByLabel('مجال شغلك')).toHaveValue('design');
-  await expect(box.getByRole('button', { name: 'وقّف التنبيهات' })).toBeVisible();
+  await expect(box.getByRole('button', { name: 'وقف التنبيهات' })).toBeVisible();
   await box.getByLabel('مجال شغلك').selectOption('sales');
   await box.getByRole('button', { name: 'احفظ المجال' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'حفظنا مجالك' })).toBeVisible();

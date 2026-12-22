@@ -92,7 +92,7 @@ async function main() {
   const back = await call('POST', `/v1/admin/jobs/${id}/review`, admin, {
     decision: 'return_to_company',
     reason_code: 'unclear_tasks',
-    note: 'وضّح المهام',
+    note: 'وضح المهام',
   });
   const seen = await call('GET', `/v1/company/jobs/${id}`, owner);
   check(
@@ -103,7 +103,7 @@ async function main() {
 
   const fixed = await call('PATCH', `/v1/company/jobs/${id}`, owner, {
     ...job(`مندوب مبيعات ${stamp}`),
-    description: 'بيع المنتجات ومتابعة العملاء يوميًا',
+    description: 'بيع المنتجات ومتابعة العملاء يوميا',
   });
   await call('POST', `/v1/company/jobs/${id}/submit-for-review`, owner);
   const published = await call('POST', `/v1/admin/jobs/${id}/review`, admin, { decision: 'publish' });

@@ -24,7 +24,7 @@ export function ProfileForm({ profile }: { profile: Profile }) {
             <input className={INPUT} name="full_name" type="text" maxLength={120} defaultValue={profile.full_name} autoComplete="name" />
           </label>
           <label className={FIELD}>
-            <span className={LABEL}>{t('بتدوّر على شغل؟')}</span>
+            <span className={LABEL}>{t('بتدور على شغل؟')}</span>
             <select className={INPUT} name="job_search_status" defaultValue={profile.job_search_status ?? ''}>
               <option value="">{t('اختار')}</option>
               {Object.entries(JOB_SEARCH).map(([code, label]) => (
@@ -56,7 +56,7 @@ export function ProfileForm({ profile }: { profile: Profile }) {
           <h2 id="contact-h" className={H2}>
             {t('بيانات التواصل')}
           </h2>
-          <p className={SUB}>{t('الشركات اللي بتقدّم عليها هتتواصل معاك على الرقم ده.')}</p>
+          <p className={SUB}>{t('الشركات اللي بتقدم عليها هتتواصل معاك على الرقم ده.')}</p>
         </div>
         <div className={GRID2}>
           <label className={FIELD}>

@@ -18,7 +18,7 @@ export default async function ApplyInternship({ params }: { params: Promise<{ id
       <p>
         <Link href="/internships">{t('← التدريب المدفوع')}</Link>
       </p>
-      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('قدّم على التدريب')}</h1>
+      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('قدم على التدريب')}</h1>
       <p>{t('مش محتاج خبرة سابقة. الفرز بمهمة الدخول.')}</p>
       <ApplyForm id={id} />
     </main>

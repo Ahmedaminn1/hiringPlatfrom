@@ -18,7 +18,7 @@ test('PK the admin makes a plan from the side menu', async ({ page }, info) => {
   await fresh.getByLabel('السعر بالجنيه').fill('2500');
   await fresh.getByLabel('عدد إعلانات الوظايف').fill('5');
   await fresh.getByRole('button', { name: 'اعمل الباقة' }).click();
-  await expect(page.getByRole('status')).toContainText('اتسجّل');
+  await expect(page.getByRole('status')).toContainText('اتسجل');
   await expect(page.getByRole('list', { name: 'الباقات' }).getByRole('heading', { name })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
 });

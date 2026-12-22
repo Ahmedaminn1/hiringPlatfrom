@@ -51,9 +51,9 @@ export async function setupAction(_prev: SetupState, form: FormData): Promise<Se
       deliverable: text(`deliverable_${n}`),
     }))
     .filter((o) => o.title || o.deliverable);
-  if (plan.length < 3) return { error: t('خطة التعلّم محتاجة 3 مخرجات على الأقل.') };
+  if (plan.length < 3) return { error: t('خطة التعلم محتاجة 3 مخرجات على الأقل.') };
   if (plan.some((o) => !o.title || o.deliverable.length < 10 || !(o.week_from >= 1 && o.week_to >= o.week_from))) {
-    return { error: t('كل مخرج محتاج أسابيعه واسمه وهيتسلّم إيه (10 حروف على الأقل).') };
+    return { error: t('كل مخرج محتاج أسابيعه واسمه وهيتسلم إيه (10 حروف على الأقل).') };
   }
   if (publish && form.get('commitment') !== 'on') return { error: t('لازم توافقوا على التزام المكافأة والإشراف.') };
 
@@ -95,7 +95,7 @@ export async function setupAction(_prev: SetupState, form: FormData): Promise<Se
       outcome = 'published=1';
     }
   } catch (e) {
-    if (e instanceof ApiError) return { error: t('مقدرناش نوصّل للخدمة دلوقتي. جرّب تاني.') };
+    if (e instanceof ApiError) return { error: t('مقدرناش نوصل للخدمة دلوقتي. جرب تاني.') };
     throw e;
   }
   redirect(editing ? `/employer/internships/${editing}?${outcome}` : `/employer/internships?${outcome}`);

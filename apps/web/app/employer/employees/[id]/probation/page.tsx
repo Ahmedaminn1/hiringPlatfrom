@@ -58,7 +58,7 @@ export default async function ProbationPage({
       <p>
         <Link href={`/employer/employees/${id}/onboarding`}>{t('قايمة الاستلام')}</Link>
       </p>
-      <EmployeeFlash sp={sp} done={t('اتسجّل.')} />
+      <EmployeeFlash sp={sp} done={t('اتسجل.')} />
       {p.probation_months === 0 ? (
         <section className="state">
           <p>{t('الموظف ده مالوش فترة تجربة.')}</p>
@@ -91,7 +91,7 @@ export default async function ProbationPage({
                     <label htmlFor={`note-${r.id}`}>{t('ملاحظة (اختياري)')}</label>
                     <textarea id={`note-${r.id}`} name="note" rows={2} maxLength={1000} />
                     <button className="button secondary" type="submit">
-                      {t('سجّل التقييم')}
+                      {t('سجل التقييم')}
                     </button>
                   </form>
                 )}
@@ -112,7 +112,7 @@ export default async function ProbationPage({
             </h2>
             {p.decision ? (
               <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md">
-                {p.decision.outcome === 'confirm' ? t('اتثبّت') : t('التجربة انتهت')} يوم {dateLabel(p.decision.decided_at, loc)}. الأهداف:{' '}
+                {p.decision.outcome === 'confirm' ? t('اتثبت') : t('التجربة انتهت')} يوم {dateLabel(p.decision.decided_at, loc)}. الأهداف:{' '}
                 {t(TARGETS_MET[p.decision.targets_met] ?? '')}.
               </p>
             ) : (
@@ -146,7 +146,7 @@ export default async function ProbationPage({
                   <label htmlFor="note">{t('ملاحظة (اختياري)')}</label>
                   <textarea id="note" name="note" rows={3} maxLength={1000} />
                   <button className="button" type="submit">
-                    {t('سجّل القرار')}
+                    {t('سجل القرار')}
                   </button>
                 </form>
               </>

@@ -32,7 +32,7 @@ export function Unavailable({ here, forbidden, what }: { here: string; forbidden
     </section>
   ) : (
     <section className="state" role="alert">
-      <p>مقدرناش نحمّل {what} دلوقتي. جرّب تاني.</p>
+      <p>مقدرناش نحمل {what} دلوقتي. جرب تاني.</p>
       <Link className="button" href={here}>
         حاول تاني
       </Link>
@@ -44,7 +44,7 @@ export function Unavailable({ here, forbidden, what }: { here: string; forbidden
 export function NotReady({ what }: { what: string }): ReactNode {
   return (
     <section className="state" role="status">
-      <p>{what} لسه مش متاحة. هتشتغل أول ما الخدمة تتفعّل.</p>
+      <p>{what} لسه مش متاحة. هتشتغل أول ما الخدمة تتفعل.</p>
     </section>
   );
 }

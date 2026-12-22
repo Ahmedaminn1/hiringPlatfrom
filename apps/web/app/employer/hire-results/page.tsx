@@ -24,9 +24,9 @@ export default async function HireResults({ searchParams }: { searchParams: Prom
     <main className="stitch flex flex-col gap-gutter-lg py-8">
       <h1 className="font-headline text-headline-lg text-light-on-surface">{t('نتايج التعيين')}</h1>
       <p className="font-body text-body-md text-light-on-surface-variant">
-        {t('النتيجة بتتحسب في المنصة بتعريف واحد. اللي كمّل مش بالضرورة ناجح، وإحنا مش بنخمّن النجاح.')}
+        {t('النتيجة بتتحسب في المنصة بتعريف واحد. اللي كمل مش بالضرورة ناجح، وإحنا مش بنخمن النجاح.')}
       </p>
-      <Flash sp={sp} done={{ saved: t('سجّلنا تقييم الـ 90 يوم.') }} />
+      <Flash sp={sp} done={{ saved: t('سجلنا تقييم الـ 90 يوم.') }} />
       {notReady ? (
         <NotReady what={t('نتايج التعيين')} />
       ) : !data ? (
@@ -60,11 +60,11 @@ export default async function HireResults({ searchParams }: { searchParams: Prom
                 <p className="facts">{t('ميعاد تقييم الـ 90 يوم: {date}', { date: dateLabel(h.due_at, loc) ?? '' })}</p>
                 {h.result === 'pending' ? (
                   <details>
-                    <summary>{t('سجّل تقييم الـ 90 يوم')}</summary>
+                    <summary>{t('سجل تقييم الـ 90 يوم')}</summary>
                     <form action={hireOutcomeAction} className="form">
                       <input type="hidden" name="id" value={h.decision_id} />
                       <fieldset>
-                        <legend>{t('الموظف لسه شغّال؟')}</legend>
+                        <legend>{t('الموظف لسه شغال؟')}</legend>
                         <label className="check">
                           <input type="radio" name="still_employed" value="yes" /> {t('أيوه')}
                         </label>
@@ -72,8 +72,8 @@ export default async function HireResults({ searchParams }: { searchParams: Prom
                           <input type="radio" name="still_employed" value="no" /> {t('لأ')}
                         </label>
                       </fieldset>
-                      <p className="font-body text-body-md text-light-on-surface-variant">{t('لو لسه شغّال:')}</p>
-                      <label htmlFor={`pp-${h.decision_id}`}>{t('عدّى فترة التجربة؟')}</label>
+                      <p className="font-body text-body-md text-light-on-surface-variant">{t('لو لسه شغال:')}</p>
+                      <label htmlFor={`pp-${h.decision_id}`}>{t('عدى فترة التجربة؟')}</label>
                       <select id={`pp-${h.decision_id}`} name="passed_probation" defaultValue="">
                         <option value="">—</option>
                         <option value="yes">{t('أيوه')}</option>
@@ -84,7 +84,7 @@ export default async function HireResults({ searchParams }: { searchParams: Prom
                       <select id={`mt-${h.decision_id}`} name="met_targets" defaultValue="">
                         <option value="">—</option>
                         <option value="yes">{t('أيوه')}</option>
-                        <option value="partially">{t('جزئيًا')}</option>
+                        <option value="partially">{t('جزئيا')}</option>
                         <option value="no">{t('لأ')}</option>
                         <option value="no_targets">{t('مفيش أهداف متفق عليها')}</option>
                       </select>
@@ -108,7 +108,7 @@ export default async function HireResults({ searchParams }: { searchParams: Prom
                       <label htmlFor={`nt-${h.decision_id}`}>{t('ملاحظة (اختياري)')}</label>
                       <textarea id={`nt-${h.decision_id}`} name="note" rows={3} maxLength={1000} />
                       <button className="button" type="submit">
-                        {t('سجّل التقييم')}
+                        {t('سجل التقييم')}
                       </button>
                     </form>
                   </details>

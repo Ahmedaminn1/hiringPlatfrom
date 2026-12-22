@@ -32,9 +32,9 @@ export async function submitApplication(_prev: ApplyState, form: FormData): Prom
   if (!token) redirect(`/session/refresh?next=${encodeURIComponent(back)}`);
   const stale = refusalToast({ status: 0, code: 'consent_text_not_current', message_ar: '', problem_ids: [], missing: [] }, t, slug);
   if (!KEY.test(key) || !jobId) return { toast: stale };
-  if (form.get('consent') !== 'on') return { toast: say(t('لازم توافق على معالجة بياناتك عشان تقدّم.')), fieldIds: ['consent'] };
+  if (form.get('consent') !== 'on') return { toast: say(t('لازم توافق على معالجة بياناتك عشان تقدم.')), fieldIds: ['consent'] };
   if (form.get('cv_consent') !== 'on')
-    return { toast: say(t('لازم توافق صراحةً إن الشركة تشوف سيرتك الذاتية وبيانات ملفك عشان تقدّم.')), fieldIds: ['cv_consent'] };
+    return { toast: say(t('لازم توافق صراحة إن الشركة تشوف سيرتك الذاتية وبيانات ملفك عشان تقدم.')), fieldIds: ['cv_consent'] };
   if (!textVersion || !policyVersion) return { toast: stale };
 
   let outcome: 'created' | { toast: ToastData; fieldIds?: string[] };
@@ -82,7 +82,7 @@ export async function submitApplication(_prev: ApplyState, form: FormData): Prom
     else if (r.problem.status === 401) redirect(`/session/refresh?next=${encodeURIComponent(back)}`);
     else outcome = { toast: refusalToast(r.problem, t, slug), fieldIds: r.problem.problem_ids.length ? r.problem.problem_ids : undefined };
   } catch (e) {
-    if (e instanceof ApiError) return { toast: say(t('مقدرناش نوصّل للخدمة دلوقتي. اضغط «ابعت» تاني وهيتبعت مرة واحدة بس.')) };
+    if (e instanceof ApiError) return { toast: say(t('مقدرناش نوصل للخدمة دلوقتي. اضغط «ابعت» تاني وهيتبعت مرة واحدة بس.')) };
     throw e;
   }
   if (outcome === 'created') redirect('/me/applications?applied=1');

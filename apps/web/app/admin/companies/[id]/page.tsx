@@ -49,7 +49,7 @@ export default async function AdminCompany({
       </p>
       {!company ? (
         <p className="error" role="alert">
-          {t('مقدرناش نحمّل الشركة دلوقتي. جرّب تاني.')}
+          {t('مقدرناش نحمل الشركة دلوقتي. جرب تاني.')}
         </p>
       ) : (
         <>
@@ -85,7 +85,7 @@ export default async function AdminCompany({
             />
           </header>
 
-          <Outcome sp={sp} done={t('اتسجّل.')} />
+          <Outcome sp={sp} done={t('اتسجل.')} />
 
           <section aria-labelledby="plan-h" className="adm-section">
             <h2 id="plan-h" className="font-title text-title-lg text-light-on-surface">
@@ -119,7 +119,7 @@ export default async function AdminCompany({
               </select>
               <label className="check">
                 <input type="checkbox" name="confirm" required />
-                <span>{t('مدة جديدة هتبدأ من النهارده، والعدّ من الأول')}</span>
+                <span>{t('مدة جديدة هتبدأ من النهارده، والعد من الأول')}</span>
               </label>
               <button className="button" type="submit">
                 {t('حط الباقة')}
@@ -133,7 +133,7 @@ export default async function AdminCompany({
             </h2>
             {!jobs ? (
               <p className="error" role="alert">
-                {t('مقدرناش نحمّل الوظايف دلوقتي. جرّب تاني.')}
+                {t('مقدرناش نحمل الوظايف دلوقتي. جرب تاني.')}
               </p>
             ) : jobs.length === 0 ? (
               <p className="font-body text-body-md text-light-on-surface-variant">{t('الشركة لسه منزلتش وظايف.')}</p>
@@ -175,13 +175,13 @@ export default async function AdminCompany({
             {suspended ? (
               <form action={unsuspendAction} className="form">
                 <p className="font-body text-body-md text-light-on-surface-variant">
-                  {t('وظايفها مش ظاهرة في الموقع، ومحدش يقدر يقدّم عليها، ومتقدرش تنشر ولا تحدد مقابلات ولا تبعت عروض جديدة.')}
+                  {t('وظايفها مش ظاهرة في الموقع، ومحدش يقدر يقدم عليها، ومتقدرش تنشر ولا تحدد مقابلات ولا تبعت عروض جديدة.')}
                 </p>
                 <input type="hidden" name="id" value={company.id} />
                 <label htmlFor="un-note">{t('ملاحظة (اختياري)')}</label>
                 <input id="un-note" name="note" type="text" maxLength={500} />
                 <button className="button" type="submit">
-                  {t('رجّع الشركة')}
+                  {t('رجع الشركة')}
                 </button>
               </form>
             ) : (
@@ -190,7 +190,7 @@ export default async function AdminCompany({
                 <form action={suspendAction} className="form">
                   <p className="font-body text-body-md text-light-on-surface-variant">
                     {t(
-                      'وظايف الشركة هتختفي من الموقع، ومحدش هيقدر يقدّم عليها، والشركة مش هتقدر تنشر ولا تحدد مقابلات ولا تبعت عروض جديدة. المتقدمين الحاليين بيفضلوا ظاهرين ليها. تقدر ترجّعها في أي وقت.',
+                      'وظايف الشركة هتختفي من الموقع، ومحدش هيقدر يقدم عليها، والشركة مش هتقدر تنشر ولا تحدد مقابلات ولا تبعت عروض جديدة. المتقدمين الحاليين بيفضلوا ظاهرين ليها. تقدر ترجعها في أي وقت.',
                     )}
                   </p>
                   <input type="hidden" name="id" value={company.id} />
@@ -206,7 +206,7 @@ export default async function AdminCompany({
                   <label htmlFor="st-note">{t('ملاحظة (اختياري)')}</label>
                   <input id="st-note" name="note" type="text" maxLength={500} />
                   <label className="choice">
-                    <input type="checkbox" name="confirm" required /> {t('أكّد إيقاف الشركة دلوقتي')}
+                    <input type="checkbox" name="confirm" required /> {t('أكد إيقاف الشركة دلوقتي')}
                   </label>
                   <button className="button" type="submit">
                     {t('أوقف الشركة')}

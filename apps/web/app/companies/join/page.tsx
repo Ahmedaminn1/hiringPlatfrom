@@ -5,13 +5,13 @@ import { JoinForm } from './join-form';
 
 export async function generateMetadata() {
   const { t } = await getLangAndT();
-  return { title: t('سجّل شركتك — وظفني') };
+  return { title: t('سجل شركتك — وظفني') };
 }
 
 const TILES: ['bolt' | 'groups' | 'verified', string, string][] = [
   ['bolt', 'انشر وظايفك', 'إعلانات وظايف وتدريب تظهر لآلاف الباحثين عن شغل.'],
   ['groups', 'استقبل المتقدمين', 'كل المتقدمين في مكان واحد، وانقلهم بين المراحل بسهولة.'],
-  ['verified', 'شركة موثّقة', 'علامة التوثيق بتزوّد ثقة المرشحين في شركتك.'],
+  ['verified', 'شركة موثقة', 'علامة التوثيق بتزود ثقة المرشحين في شركتك.'],
 ];
 
 export default async function Join() {
@@ -29,7 +29,7 @@ export default async function Join() {
           <circle cx="260" cy="40" r="60" fill="#92D5DA" />
         </svg>
         <div className="relative max-w-4xl mx-auto px-4 sm:px-page-margin text-center flex flex-col items-center gap-gutter-md">
-          <h1 className="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-primary">{t('سجّل شركتك على وظفني')}</h1>
+          <h1 className="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-primary">{t('سجل شركتك على وظفني')}</h1>
           <p className="font-body text-body-lg text-light-on-primary max-w-prose">{t('سيب بياناتك وهنكلمك نعمل حساب للشركة.')}</p>
           <p className="font-body text-body-md text-light-on-primary-container">
             {t('عندك حساب؟')}{' '}
@@ -60,7 +60,7 @@ export default async function Join() {
           <h2 id="join-form-title" className="font-headline text-headline-md text-light-on-surface">
             {t('بيانات الشركة')}
           </h2>
-          <p className="font-body text-body-md text-light-on-surface-variant">{t('هنتواصل معاك قريبًا على الرقم اللي هتكتبه.')}</p>
+          <p className="font-body text-body-md text-light-on-surface-variant">{t('هنتواصل معاك قريبا على الرقم اللي هتكتبه.')}</p>
           <JoinForm />
         </section>
       </section>

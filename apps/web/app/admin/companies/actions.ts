@@ -48,7 +48,7 @@ export async function createCompanyAction(_prev: CreateCompanyState, form: FormD
     return { error: r.problem.message_ar, field: r.problem.code === 'email_taken' ? 'owner_email' : undefined };
   } catch (e) {
     // The company may have been created before the answer was lost, so a second try can say the email is taken.
-    if (e instanceof ApiError) return { error: t('مقدرناش نتأكد إن الشركة اتعملت. لو جرّبت تاني وقال الإيميل مستخدم يبقى اتعملت.') };
+    if (e instanceof ApiError) return { error: t('مقدرناش نتأكد إن الشركة اتعملت. لو جربت تاني وقال الإيميل مستخدم يبقى اتعملت.') };
     throw e;
   }
 }

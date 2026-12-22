@@ -8,6 +8,7 @@ import { accessTokenOrNull } from '../lib/session';
 import { ApiError, listPublicJobs, type PublicJob } from '../lib/api';
 import { CATEGORY_LABELS } from '../lib/job-form';
 import { getLangAndT } from '../lib/i18n/server';
+import { PostedBadge } from './posted-badge';
 import { MARKET_SALARIES } from '../lib/market-salaries';
 import { daysSince, employmentLabel, numberLabel, salaryLabel, workplaceLabel } from '../lib/labels';
 
@@ -85,7 +86,7 @@ export default async function Home() {
             </div>
             <div className="flex flex-col gap-gutter-md">
               <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">
-                {t('قدّم على شغلك الجاي في دقايق، وتابع طلبك خطوة بخطوة')}
+                {t('قدم على شغلك الجاي في دقايق، وتابع طلبك خطوة بخطوة')}
               </h1>
               <p className="hidden sm:block font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
                 {t(
@@ -139,7 +140,7 @@ export default async function Home() {
               </button>
             </form>
             <div className="flex flex-wrap items-center gap-gutter-sm">
-              <span className="font-label text-label-md text-light-on-surface-variant">{t('الأكثر بحثاً:')}</span>
+              <span className="font-label text-label-md text-light-on-surface-variant">{t('الأكثر بحثا:')}</span>
               {POPULAR.map((c) => (
                 <Link
                   key={c}
@@ -162,7 +163,7 @@ export default async function Home() {
                 </span>
                 <span className="inline-flex items-center gap-1.5 font-label text-label-md">
                   <MIcon name="shield" size={16} className="text-light-secondary" />
-                  {t('شركات موثّقة')}
+                  {t('شركات موثقة')}
                 </span>
               </div>
               <Link
@@ -208,7 +209,7 @@ export default async function Home() {
                     <div className="min-w-0">
                       <h2 className="font-title text-title-md text-light-on-surface">{t('تابع طلباتك هنا')}</h2>
                       <p className="font-body text-body-md text-light-on-surface-variant">
-                        {t('أول ما تقدّم على وظيفة، هتشوف وصلت لحد فين.')}
+                        {t('أول ما تقدم على وظيفة، هتشوف وصلت لحد فين.')}
                       </p>
                     </div>
                   </header>
@@ -224,7 +225,7 @@ export default async function Home() {
                 <MIcon name="verified_user" size={22} className="relative text-light-secondary-container" />
                 <div className="relative">
                   <div className="font-headline text-headline-md tabular-nums text-light-on-primary">{numberLabel(total, loc)}</div>
-                  <div className="font-label text-label-md text-light-on-primary">{t('وظيفة متراجعة يدويًا')}</div>
+                  <div className="font-label text-label-md text-light-on-primary">{t('وظيفة متراجعة يدويا')}</div>
                 </div>
               </div>
               <div className="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
@@ -307,7 +308,7 @@ export default async function Home() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
             <div className="flex flex-col gap-gutter-xs">
               <h2 className="font-headline text-headline-lg text-light-on-surface">{t('أحدث الوظايف')}</h2>
-              <p className="font-body text-body-md text-light-on-surface-variant">{t('فرص متراجعة ومحدّثة من شركات موثوقة في مصر')}</p>
+              <p className="font-body text-body-md text-light-on-surface-variant">{t('فرص متراجعة ومحدثة من شركات موثوقة في مصر')}</p>
             </div>
             <Link
               href="/jobs"
@@ -325,7 +326,7 @@ export default async function Home() {
               return (
                 <article
                   key={job.id}
-                  className="group relative h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md hover:border-light-primary hover:shadow-md transition-colors duration-state-change ease-state-change"
+                  className="home-job group relative h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md hover:border-light-primary hover:shadow-md transition-colors duration-state-change ease-state-change"
                 >
                   <header className="flex items-start justify-between gap-gutter-md">
                     <div className="flex items-center gap-gutter-md">
@@ -357,7 +358,10 @@ export default async function Home() {
                         );
                       })()}
                       <div className="flex flex-col gap-0.5">
-                        <h3 className="font-title text-title-lg text-light-on-surface group-hover:text-light-primary">
+                        <h3
+                          dir="auto"
+                          className="home-job-title font-title text-title-lg text-light-on-surface group-hover:text-light-primary"
+                        >
                           <Link href={`/jobs/${encodeURIComponent(job.slug)}`} className="card-stretch">
                             <bdi>{job.title}</bdi>
                           </Link>
@@ -385,6 +389,7 @@ export default async function Home() {
                         {x}
                       </span>
                     ))}
+                    <PostedBadge at={job.published_at} loc={loc} />
                   </div>
                   <footer className="mt-auto pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
                     <span className="font-label text-label-lg text-light-on-surface tabular-nums">{salary ?? t('المرتب غير معلن')}</span>
@@ -392,7 +397,7 @@ export default async function Home() {
                       className={`font-label text-label-sm ${(job.applicants ?? 0) > 0 ? 'text-light-on-surface-variant' : 'text-light-secondary'}`}
                     >
                       {(job.applicants ?? 0) > 0
-                        ? t('{n} قدّموا على الوظيفة دي', { n: numberLabel(job.applicants ?? 0, loc) })
+                        ? t('{n} قدموا على الوظيفة دي', { n: numberLabel(job.applicants ?? 0, loc) })
                         : t('كن أول المتقدمين')}
                     </span>
                   </footer>
@@ -497,7 +502,7 @@ export default async function Home() {
               href="/companies/join"
               className="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change"
             >
-              <span>{t('سجّل شركتك دلوقتي')}</span>
+              <span>{t('سجل شركتك دلوقتي')}</span>
               <MIcon name="arrow_back" size={16} />
             </Link>
           </div>

@@ -30,7 +30,7 @@ export async function login(_prev: LoginState, form: FormData): Promise<LoginSta
       const r = await requestOtp(phone);
       if (!r.ok) return { step: 'phone', error: r.problem.message_ar, typed };
     } catch (e) {
-      if (e instanceof ApiError) return { step: 'phone', error: t('مقدرناش نوصّل للخدمة دلوقتي. جرّب تاني.'), typed };
+      if (e instanceof ApiError) return { step: 'phone', error: t('مقدرناش نوصل للخدمة دلوقتي. جرب تاني.'), typed };
       throw e;
     }
     return { step: 'code', phone };
@@ -48,7 +48,7 @@ export async function login(_prev: LoginState, form: FormData): Promise<LoginSta
       return { step: 'code', phone, error: r.problem.status === 401 ? t('الكود مش صح أو انتهى. اطلب كود جديد.') : r.problem.message_ar };
     tokens = r.data;
   } catch (e) {
-    if (e instanceof ApiError) return { step: 'code', phone, error: t('مقدرناش نوصّل للخدمة دلوقتي. جرّب تاني.') };
+    if (e instanceof ApiError) return { step: 'code', phone, error: t('مقدرناش نوصل للخدمة دلوقتي. جرب تاني.') };
     throw e;
   }
   await setSession(tokens);
@@ -85,7 +85,7 @@ export async function loginWithPassword(_prev: PasswordLoginState, form: FormDat
     if (!r.ok) return { error: r.problem.message_ar, typed };
     tokens = r.data;
   } catch (e) {
-    if (e instanceof ApiError) return { error: t('مقدرناش نوصّل للخدمة دلوقتي. جرّب تاني.'), typed };
+    if (e instanceof ApiError) return { error: t('مقدرناش نوصل للخدمة دلوقتي. جرب تاني.'), typed };
     throw e;
   }
   await setSession(tokens);

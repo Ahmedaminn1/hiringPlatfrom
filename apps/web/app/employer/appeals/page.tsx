@@ -21,7 +21,7 @@ export default async function Appeals({ searchParams }: { searchParams: Promise<
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
       <h1 className="font-headline text-headline-lg text-light-on-surface">{t('اعتراضات المرشحين')}</h1>
-      <Flash sp={sp} done={{ resolved: t('سجّلنا ردك على الاعتراض.') }} />
+      <Flash sp={sp} done={{ resolved: t('سجلنا ردك على الاعتراض.') }} />
       {!list ? (
         <Unavailable here={here} forbidden={forbidden} what={t('الاعتراضات')} />
       ) : list.length === 0 ? (
@@ -37,7 +37,7 @@ export default async function Appeals({ searchParams }: { searchParams: Promise<
             >
               <p className="status">
                 {t(appealStatusLabel(a.status))}
-                {a.overdue ? ` — ${t('عدّى ميعاد الرد')}` : ''}
+                {a.overdue ? ` — ${t('عدى ميعاد الرد')}` : ''}
               </p>
               <p>{a.body}</p>
               <p className="facts">{t('الرد المطلوب قبل {date}', { date: dateLabel(a.due_at, loc) ?? '' })}</p>
@@ -53,7 +53,7 @@ export default async function Appeals({ searchParams }: { searchParams: Promise<
                   <label htmlFor={`n-${a.id}`}>{t('ملاحظة القرار')}</label>
                   <textarea id={`n-${a.id}`} name="resolution_note" rows={3} />
                   <button className="button" type="submit">
-                    {t('سجّل القرار')}
+                    {t('سجل القرار')}
                   </button>
                 </form>
               ) : null}

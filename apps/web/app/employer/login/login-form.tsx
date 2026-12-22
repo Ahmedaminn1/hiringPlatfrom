@@ -39,7 +39,7 @@ export function StaffLoginForm({ next }: { next: string }) {
         </p>
       ) : null}
       <button className="button w-full" type="submit" disabled={pending}>
-        {pending ? t('بندخّلك…') : t('دخول')}
+        {pending ? t('بندخلك…') : t('دخول')}
       </button>
     </form>
   );

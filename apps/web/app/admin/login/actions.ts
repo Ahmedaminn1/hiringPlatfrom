@@ -17,8 +17,8 @@ export interface AdminLoginState {
   needTotp?: boolean;
 }
 
-const BAD = msg('الإيميل أو الباسورد أو الكود غلط، أو الحساب مقفول مؤقتًا. حاول تاني بعد شوية.');
-const NETWORK = msg('مقدرناش نوصّل للخدمة دلوقتي. جرّب تاني.');
+const BAD = msg('الإيميل أو الباسورد أو الكود غلط، أو الحساب مقفول مؤقتا. حاول تاني بعد شوية.');
+const NETWORK = msg('مقدرناش نوصل للخدمة دلوقتي. جرب تاني.');
 
 export async function signInAdmin(_prev: AdminLoginState, form: FormData): Promise<AdminLoginState> {
   const t = await getT();

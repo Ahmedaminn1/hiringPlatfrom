@@ -10,6 +10,7 @@ import { listMyAbsences, listMyInterviews, type MyAbsence, type MyInterview } fr
 import { getProfile, type Fact } from '../../../lib/profile';
 import { requireAccessToken } from '../../../lib/session';
 import { ProfileSections } from './view-sections';
+import { LinkedInSoon } from '../cv/linkedin-soon';
 import { factAction } from './actions';
 import { getLangAndT } from '../../../lib/i18n/server';
 
@@ -83,12 +84,12 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
       <h1 className="font-headline text-headline-lg text-light-on-surface">{t('ملفي')}</h1>
       {sp.problem ? (
         <p className="error" role="alert">
-          {t('مقدرناش ننفّذ الخطوة. جرّب تاني.')}
+          {t('مقدرناش ننفذ الخطوة. جرب تاني.')}
         </p>
       ) : null}
       {!profile ? (
         <p className="error" role="alert">
-          {t('مقدرناش نحمّل ملفك دلوقتي. جرّب تاني.')}
+          {t('مقدرناش نحمل ملفك دلوقتي. جرب تاني.')}
         </p>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-start">
@@ -120,17 +121,17 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
                 </div>
                 <Link
                   href="/me/profile/edit?tab=general"
-                  aria-label={t('عدّل بياناتك')}
+                  aria-label={t('عدل بياناتك')}
                   className="inline-flex items-center gap-1 min-h-[44px] px-2 font-label text-label-md text-light-primary hover:underline"
                 >
                   <MIcon name="edit" size={16} />
-                  {t('عدّل')}
+                  {t('عدل')}
                 </Link>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg pt-gutter-md border-t border-light-outline-variant">
                 <div className="flex flex-col gap-2">
                   <h3 className="font-title text-title-md text-light-on-surface">{t('بيانات التواصل')}</h3>
-                  <p className="text-label-sm text-light-on-surface-variant">{t('الشركات اللي بتقدّم عليها بس بتشوفها')}</p>
+                  <p className="text-label-sm text-light-on-surface-variant">{t('الشركات اللي بتقدم عليها بس بتشوفها')}</p>
                   <div className={row}>
                     <span className="text-light-on-surface-variant">{t('الموبايل')}</span>
                     <span className="text-light-on-surface tabular-nums" dir="ltr">
@@ -175,7 +176,7 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
             </section>
             {openOffers.length + openInterviews.length + openAbsences.length > 0 ? (
               <div className="flex items-center justify-between gap-3 rounded-xl bg-light-secondary-container text-light-on-secondary-container p-gutter-md">
-                <span>{t('مستنيّك ردّك:')}</span>
+                <span>{t('مستنيك ردك:')}</span>
                 <Link className="font-label text-label-md underline" href="/me/offers">
                   {t('افتح عروضي ومقابلاتي ←')}
                 </Link>
@@ -224,7 +225,7 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
                     {needsConfirmedFact ? <li>{t('خبرة عملية واحدة على الأقل')}</li> : null}
                   </ul>
                   <Link className="button" href={missing.length > 0 ? '/me/profile/edit?tab=general' : '/me/profile/edit?tab=experience'}>
-                    {t('كمّل بياناتك')}
+                    {t('كمل بياناتك')}
                   </Link>
                 </>
               ) : (
@@ -233,13 +234,11 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
             </section>
             <section className={card}>
               <h2 className="font-title text-title-md text-light-on-surface">{t('الـ CV بتاعك')}</h2>
-              <p className="text-body-md text-light-on-surface-variant">{t('اعمل CV جاهز ونزّله PDF. اختار تبدأ منين:')}</p>
+              <p className="text-body-md text-light-on-surface-variant">{t('اعمل CV جاهز ونزله PDF. اختار تبدأ منين:')}</p>
               <Link className="button" href="/me/cv">
                 {t('من بيانات ملفي وصورتي')}
               </Link>
-              <Link className="button secondary" href="/me/cv/linkedin">
-                {t('من لينكدإن')}
-              </Link>
+              <LinkedInSoon label={t('من لينكدإن')} />
             </section>
           </div>
         </div>

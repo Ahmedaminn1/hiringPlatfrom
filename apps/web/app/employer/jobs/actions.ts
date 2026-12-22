@@ -15,7 +15,7 @@ export interface JobFormState {
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const NETWORK = msg('مقدرناش نوصّل للخدمة دلوقتي. جرّب تاني.');
+const NETWORK = msg('مقدرناش نوصل للخدمة دلوقتي. جرب تاني.');
 
 /** Create (no id) or update (id) a job. A wrong field is shown next to the field; the API's own refusal in plain Arabic. */
 export async function saveJob(_prev: JobFormState, form: FormData): Promise<JobFormState> {
@@ -32,7 +32,7 @@ export async function saveJob(_prev: JobFormState, form: FormData): Promise<JobF
     return {
       errors: Object.fromEntries(Object.entries(parsed.errors).map(([k, v]) => [k, t(v)])),
       values,
-      formError: t('راجع الحقول اللي متعلّم عليها.'),
+      formError: t('راجع الحقول اللي متعلم عليها.'),
     };
 
   let saved: string;

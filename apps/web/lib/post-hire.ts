@@ -92,7 +92,7 @@ export const addEmployee = (body: { full_name: string; job_title: string; start_
 export const EMPLOYEE_STATUS: Record<Employee['status'], string> = {
   onboarding: 'استلام',
   probation: 'فترة تجربة',
-  confirmed: 'اتثبّت',
+  confirmed: 'اتثبت',
   ended: 'انتهى',
   left: 'مشي',
 };
@@ -147,7 +147,7 @@ export const decideProbation = (
   token: string,
 ) => call<unknown>(`/v1/employer/employees/${enc(id)}/probation-decision`, { method: 'POST', token, body });
 
-export const RATINGS: Record<string, string> = { on_track: 'ماشي كويس', partial: 'جزئيًا', off_track: 'مش ماشي' };
+export const RATINGS: Record<string, string> = { on_track: 'ماشي كويس', partial: 'جزئيا', off_track: 'مش ماشي' };
 export const END_REASONS: Record<string, string> = {
   performance: 'الأداء',
   attendance: 'الحضور',
@@ -155,7 +155,7 @@ export const END_REASONS: Record<string, string> = {
   employee_left: 'الموظف مشي',
   other: 'سبب تاني',
 };
-export const TARGETS_MET: Record<string, string> = { yes: 'أيوه', partially: 'جزئيًا', no: 'لأ', no_targets: 'مفيش أهداف متحددة' };
+export const TARGETS_MET: Record<string, string> = { yes: 'أيوه', partially: 'جزئيا', no: 'لأ', no_targets: 'مفيش أهداف متحددة' };
 export const ITEM_STATUS: Record<OnboardingItem['status'], string> = {
   pending: 'مطلوب',
   uploaded: 'محتاج مراجعة',

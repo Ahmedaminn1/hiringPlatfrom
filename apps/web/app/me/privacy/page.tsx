@@ -13,8 +13,8 @@ import { getLangAndT } from '../../../lib/i18n/server';
 
 const CONSENT_OUTCOME: Record<string, string> = {
   withdrawn: msg('سحبنا الموافقة.'),
-  confirm: msg('علّم على التأكيد الأول.'),
-  failed: msg('مقدرناش نسحب الموافقة. جرّب تاني.'),
+  confirm: msg('علم على التأكيد الأول.'),
+  failed: msg('مقدرناش نسحب الموافقة. جرب تاني.'),
 };
 
 export const dynamic = 'force-dynamic';
@@ -56,7 +56,7 @@ export default async function Privacy({ searchParams }: { searchParams: Promise<
       <div className="flex flex-col gap-gutter-xs">
         <h1 className="font-headline text-headline-lg text-light-on-surface">{t('موافقاتي وبياناتي')}</h1>
         <p className="font-body text-body-md text-light-on-surface-variant">
-          {t('كل موافقة لغرض واحد. تقدر تسحبها في أي وقت، والسحب بيتنفذ فورًا.')}
+          {t('كل موافقة لغرض واحد. تقدر تسحبها في أي وقت، والسحب بيتنفذ فورا.')}
         </p>
       </div>
       <nav className="flex flex-wrap gap-gutter-xs" aria-label={t('حسابي')}>
@@ -75,7 +75,7 @@ export default async function Privacy({ searchParams }: { searchParams: Promise<
       </nav>
       {!data ? (
         <p className="error" role="alert">
-          {t('مقدرناش نحمّل الصفحة دلوقتي. جرّب تاني.')}
+          {t('مقدرناش نحمل الصفحة دلوقتي. جرب تاني.')}
         </p>
       ) : (
         <>
@@ -108,7 +108,7 @@ export default async function Privacy({ searchParams }: { searchParams: Promise<
                     <span
                       className={`px-3 py-1 rounded-full font-label text-label-sm ${c.withdrawn_at ? 'bg-light-surface-container-high text-light-on-surface-variant' : 'bg-light-secondary-container text-light-on-secondary-container'}`}
                     >
-                      {c.withdrawn_at ? t('مسحوبة') : t('مفعّلة')}
+                      {c.withdrawn_at ? t('مسحوبة') : t('مفعلة')}
                     </span>
                   </div>
                   {c.withdrawn_at ? null : (
@@ -159,12 +159,12 @@ export default async function Privacy({ searchParams }: { searchParams: Promise<
               aria-labelledby="copy"
             >
               <h2 id="copy" className="font-title text-title-lg text-light-on-surface">
-                {t('نزّل نسخة من بياناتي')}
+                {t('نزل نسخة من بياناتي')}
               </h2>
               <p className="text-body-md text-light-on-surface-variant">{t('ملف فيه بروفايلك وطلباتك وموافقاتك.')}</p>
               <form action="/me/privacy/export" method="post" className="form">
                 <button className="button secondary" type="submit">
-                  {t('نزّل كل بياناتي')}
+                  {t('نزل كل بياناتي')}
                 </button>
               </form>
             </section>
@@ -200,7 +200,7 @@ export default async function Privacy({ searchParams }: { searchParams: Promise<
             {data.applications.length > 0 ? (
               <AppealForm applications={data.applications.map((a) => ({ id: a.id, title: a.job.title }))} />
             ) : (
-              <p className="text-light-on-surface-variant">{t('الاعتراض بيكون على طلب قدّمته.')}</p>
+              <p className="text-light-on-surface-variant">{t('الاعتراض بيكون على طلب قدمته.')}</p>
             )}
           </section>
         </>

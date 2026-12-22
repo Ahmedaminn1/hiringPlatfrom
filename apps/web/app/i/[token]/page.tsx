@@ -16,20 +16,20 @@ export const metadata = {
 
 type Params = Record<string, string | string[] | undefined>;
 const DONE: Record<string, string> = {
-  confirm: 'الميعاد اتأكد. الشركة اتبلّغت.',
-  reschedule: 'بلّغنا الشركة إن الميعاد مش مناسب. هيبعتولك ميعاد جديد لو اتفق.',
-  decline: 'سجّلنا اعتذارك عن المقابلة. الشركة اتبلّغت.',
-  apologize: 'سجّلنا اعتذارك عن المقابلة. الشركة اتبلّغت.',
+  confirm: 'الميعاد اتأكد. الشركة اتبلغت.',
+  reschedule: 'بلغنا الشركة إن الميعاد مش مناسب. هيبعتولك ميعاد جديد لو اتفق.',
+  decline: 'سجلنا اعتذارك عن المقابلة. الشركة اتبلغت.',
+  apologize: 'سجلنا اعتذارك عن المقابلة. الشركة اتبلغت.',
 };
 const PROBLEMS: Record<string, string> = {
   choose_slot: 'اختار ميعاد الأول.',
-  confirm_deadline_passed: 'آخر ميعاد للتأكيد عدّى.',
-  slot_passed: 'الميعاد ده عدّى. اختار ميعاد تاني.',
+  confirm_deadline_passed: 'آخر ميعاد للتأكيد عدى.',
+  slot_passed: 'الميعاد ده عدى. اختار ميعاد تاني.',
   interview_not_open: 'المقابلة دي مابقتش مفتوحة للتعديل.',
   invalid_slot: 'اختار ميعاد من المواعيد المعروضة.',
-  apology_window_closed: 'الاعتذار من اللينك متاح لحد ساعتين قبل المقابلة. كلّم الشركة مباشرة.',
+  apology_window_closed: 'الاعتذار من اللينك متاح لحد ساعتين قبل المقابلة. كلم الشركة مباشرة.',
   note_too_long: 'الملاحظة طويلة أوي (500 حرف بالكتير).',
-  failed: 'حصل خطأ ومقدرناش نكمّل. جرّب تاني.',
+  failed: 'حصل خطأ ومقدرناش نكمل. جرب تاني.',
 };
 
 export default async function InterviewPage({
@@ -59,7 +59,7 @@ export default async function InterviewPage({
       <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
         <h1 className="font-headline text-headline-lg text-light-on-surface">مقابلتك</h1>
         <section className="state" role="alert">
-          <p>مقدرناش نحمّل بيانات المقابلة دلوقتي. جرّب تاني.</p>
+          <p>مقدرناش نحمل بيانات المقابلة دلوقتي. جرب تاني.</p>
           <Link className="button" href={here}>
             حاول تاني
           </Link>
@@ -107,7 +107,7 @@ export default async function InterviewPage({
         <>
           {view.status === 'reschedule_requested' ? (
             <p className="font-body text-body-md text-light-on-surface-variant">
-              طلبت ميعاد تاني والشركة اتبلّغت. لسه تقدر تختار واحد من المواعيد دي.
+              طلبت ميعاد تاني والشركة اتبلغت. لسه تقدر تختار واحد من المواعيد دي.
             </p>
           ) : null}
           <form action={interviewAction} className="form" noValidate>
@@ -124,7 +124,7 @@ export default async function InterviewPage({
               </div>
             </fieldset>
             <button className="button" type="submit">
-              أكّد الميعاد
+              أكد الميعاد
             </button>
           </form>
 
@@ -148,7 +148,7 @@ export default async function InterviewPage({
             <form action={interviewAction} className="form" noValidate>
               <input type="hidden" name="token" value={token} />
               <input type="hidden" name="kind" value="decline" />
-              <p>لو اعتذرت، الشركة هتتبلّغ والمقابلة هتتلغي. متأكد؟</p>
+              <p>لو اعتذرت، الشركة هتتبلغ والمقابلة هتتلغي. متأكد؟</p>
               <label htmlFor="decline-reason">السبب (اختياري)</label>
               <textarea id="decline-reason" name="text" rows={3} maxLength={500} />
               <button className="button secondary" type="submit">
@@ -166,7 +166,7 @@ export default async function InterviewPage({
             <form action={interviewAction} className="form" noValidate>
               <input type="hidden" name="token" value={token} />
               <input type="hidden" name="kind" value="apologize" />
-              <p>الاعتذار مجاني ومش بيأثر على حصة التقديم. الشركة هتتبلّغ. متأكد؟</p>
+              <p>الاعتذار مجاني ومش بيأثر على حصة التقديم. الشركة هتتبلغ. متأكد؟</p>
               <label htmlFor="apology-reason">السبب (اختياري)</label>
               <textarea id="apology-reason" name="text" rows={3} maxLength={500} />
               <button className="button secondary" type="submit">
@@ -176,7 +176,7 @@ export default async function InterviewPage({
           </details>
         ) : (
           <p className="font-body text-body-md text-light-on-surface-variant">
-            الاعتذار من اللينك اتقفل لقرب الميعاد. لو مش هتقدر تحضر كلّم الشركة مباشرة.
+            الاعتذار من اللينك اتقفل لقرب الميعاد. لو مش هتقدر تحضر كلم الشركة مباشرة.
           </p>
         )
       ) : null}

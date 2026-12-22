@@ -84,7 +84,7 @@ export default async function Reports({ searchParams }: { searchParams: Promise<
                     href={`#r-${r.id}`}
                     className="inline-flex items-center min-h-[44px] font-label text-label-md text-light-primary hover:underline"
                   >
-                    {t('قرّر')}
+                    {t('قرر')}
                   </a>
                 </td>
               </tr>
@@ -109,10 +109,10 @@ export default async function Reports({ searchParams }: { searchParams: Promise<
           </tbody>
         </table>
       </section>
-      <Outcome sp={sp} done={t('القرار اتسجّل.')} />
+      <Outcome sp={sp} done={t('القرار اتسجل.')} />
       {!all ? (
         <p className="error" role="alert">
-          {t('مقدرناش نحمّل البلاغات دلوقتي. جرّب تاني.')}
+          {t('مقدرناش نحمل البلاغات دلوقتي. جرب تاني.')}
         </p>
       ) : open.length === 0 ? (
         <p className="rounded-lg border border-light-outline-variant p-gutter-lg text-light-on-surface-variant">

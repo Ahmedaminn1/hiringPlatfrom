@@ -14,7 +14,7 @@ const SEND_TIMEOUT_MS = 8000;
 /** Arabic first, English below. Names are escaped; the only link is the site's own. */
 export function setupEmail({ name, company, link }: SetupInvite) {
   const subject = company ? `حساب «${company}» على وظفني جاهز — اعمل الباسورد` : 'حسابك على وظفني جاهز — اعمل الباسورد';
-  const hello = name ? `أهلاً ${name}،` : 'أهلاً،';
+  const hello = name ? `أهلا ${name}،` : 'أهلا،';
   const intro = company ? `اتعمل لك حساب على وظفني لشركة «${company}».` : 'اتعمل لك حساب شركة على وظفني.';
   const note = 'اللينك ليك إنت بس: بيشتغل مرة واحدة ولمدة 72 ساعة. لو مكنتش مستني الإيميل ده، تجاهله.';
   const english = 'Your Wuzzafny company account is ready. Use the button to choose your password (one use, valid for 72 hours).';

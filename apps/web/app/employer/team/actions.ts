@@ -38,7 +38,7 @@ export async function inviteTeamAction(_prev: InviteState, form: FormData): Prom
     revalidatePath(HERE);
     return { invited: { email, link: r.data.setup_link, emailed: r.data.emailed === true } };
   } catch (e) {
-    if (e instanceof ApiError) return { error: t('مقدرناش نوصّل للخدمة دلوقتي. جرّب تاني.') };
+    if (e instanceof ApiError) return { error: t('مقدرناش نوصل للخدمة دلوقتي. جرب تاني.') };
     throw e;
   }
 }
@@ -63,7 +63,7 @@ export async function memberLinkAction(_prev: MemberLinkState, form: FormData): 
     }
     return { link: r.data.setup_link, emailed: r.data.emailed === true };
   } catch (e) {
-    if (e instanceof ApiError) return { error: t('مقدرناش نعمل اللينك دلوقتي. جرّب تاني.') };
+    if (e instanceof ApiError) return { error: t('مقدرناش نعمل اللينك دلوقتي. جرب تاني.') };
     throw e;
   }
 }

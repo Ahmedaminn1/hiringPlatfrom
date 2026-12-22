@@ -112,7 +112,7 @@ const cjob = (id, title, status, extra = {}) => ({
     { kind: 'must', text: 'خبرة سنتين', weight: 1, is_uncertain: true },
     { kind: 'nice', text: 'إنجليزي', weight: 1, is_uncertain: false },
   ],
-  screening_questions: [{ qtype: 'choice', prompt: 'تفضّل أنهي فرع؟', options: ['القاهرة', 'الجيزة'], required: true }],
+  screening_questions: [{ qtype: 'choice', prompt: 'تفضل أنهي فرع؟', options: ['القاهرة', 'الجيزة'], required: true }],
   ...extra,
 });
 let jobSeq = 0;
@@ -120,12 +120,12 @@ const CJOBS = {
   [CJ_PUB]: cjob(CJ_PUB, 'مندوب مبيعات (شركة)', 'published'),
   [CJ_DRAFT]: cjob(CJ_DRAFT, 'مسودة وظيفة', 'draft', {
     counts: {},
-    review: { decision: 'return_to_company', reason_code: 'unclear', note: 'وضّح المرتب', decided_at: '2026-12-08T10:00:00.000Z' },
+    review: { decision: 'return_to_company', reason_code: 'unclear', note: 'وضح المرتب', decided_at: '2026-12-08T10:00:00.000Z' },
   }),
   [CJ_EMPTY]: cjob(CJ_EMPTY, 'وظيفة من غير متقدمين', 'published', { counts: { applications: 0 } }),
   [CJ_DRAFT2]: cjob(CJ_DRAFT2, 'مسودة وظيفة ٢', 'draft', {
     counts: {},
-    review: { decision: 'return_to_company', reason_code: 'unclear', note: 'وضّح المرتب', decided_at: '2026-12-08T10:00:00.000Z' },
+    review: { decision: 'return_to_company', reason_code: 'unclear', note: 'وضح المرتب', decided_at: '2026-12-08T10:00:00.000Z' },
   }),
   [CJ_EMPTY2]: cjob(CJ_EMPTY2, 'وظيفة من غير متقدمين ٢', 'published', { counts: { applications: 0 } }),
 };
@@ -535,7 +535,7 @@ createServer(async (req, res) => {
   }
   if (/^\/v1\/me\/(data-access|data-export|deletion-request|appeals)$/.test(path)) {
     const phone = /^Bearer at-(\+\d+)$/.exec(req.headers.authorization ?? '')?.[1];
-    if (!phone) return problem(res, 401, 'unauthorized', 'سجّل دخول الأول.');
+    if (!phone) return problem(res, 401, 'unauthorized', 'سجل دخول الأول.');
     if (path === '/v1/me/data-access')
       return res.end(JSON.stringify([{ at: '2026-12-08T10:00:00.000Z', company_name: 'شركة تجريبية', action: 'candidate.view' }]));
     if (path === '/v1/me/data-export') return res.end(JSON.stringify({ phone, synthetic: true }));
@@ -572,7 +572,7 @@ createServer(async (req, res) => {
     !(path === '/v1/me/consents' && req.method === 'POST')
   ) {
     const phone = /^Bearer at-(\+\d+)$/.exec(req.headers.authorization ?? '')?.[1];
-    if (!phone) return problem(res, 401, 'unauthorized', 'سجّل دخول الأول.');
+    if (!phone) return problem(res, 401, 'unauthorized', 'سجل دخول الأول.');
     const p = (profiles[phone] ??= {
       full_name: 'مرشح تجريبي',
       phone_e164: phone,
@@ -646,7 +646,7 @@ createServer(async (req, res) => {
   }
   if (/^\/v1\/employer\/(employees\/.+|onboarding-items\/.+|onboarding-template|probation-reviews\/.+)$/.test(path)) {
     const who = /^Bearer sat-(owner[23]?|viewer)$/.exec(req.headers.authorization ?? '')?.[1];
-    if (!who) return problem(res, 401, 'unauthorized', 'سجّل دخول الأول.');
+    if (!who) return problem(res, 401, 'unauthorized', 'سجل دخول الأول.');
     const st = (hireOf[who] ??= {
       template: [],
       items: [
@@ -705,7 +705,7 @@ createServer(async (req, res) => {
   }
   if (/^\/v1\/employer\/(applications\/[^/]+\/offers|offers\/.+|employees)$/.test(path)) {
     const who = /^Bearer sat-(owner[23]?|viewer)$/.exec(req.headers.authorization ?? '')?.[1];
-    if (!who) return problem(res, 401, 'unauthorized', 'سجّل دخول الأول.');
+    if (!who) return problem(res, 401, 'unauthorized', 'سجل دخول الأول.');
     if (path === '/v1/employer/employees') {
       const people = (employeesOf[who] ??= []);
       if (req.method === 'POST') {
@@ -767,12 +767,12 @@ createServer(async (req, res) => {
     const b = await readBody(req);
     const phone = Object.keys(accounts).find((p) => p === b.identifier || accounts[p].email === b.identifier);
     if (!phone || accounts[phone].password !== b.password)
-      return problem(res, 401, 'invalid_credentials', 'الإيميل أو الباسورد غلط، أو الحساب مقفول مؤقتًا. حاول تاني بعد شوية.');
+      return problem(res, 401, 'invalid_credentials', 'الإيميل أو الباسورد غلط، أو الحساب مقفول مؤقتا. حاول تاني بعد شوية.');
     return res.end(JSON.stringify({ access_token: `at-${phone}`, refresh_token: `rt-${phone}-0000000000000000`, expires_in: 900 }));
   }
   if (path === '/v1/me/account') {
     const phone = /^Bearer at-(\+\d+)$/.exec(req.headers.authorization ?? '')?.[1];
-    if (!phone) return problem(res, 401, 'unauthorized', 'سجّل دخول الأول.');
+    if (!phone) return problem(res, 401, 'unauthorized', 'سجل دخول الأول.');
     if (req.method === 'PUT') {
       const b = await readBody(req);
       if (Object.keys(accounts).some((p) => p !== phone && accounts[p].email === b.email))
@@ -786,7 +786,7 @@ createServer(async (req, res) => {
   }
   if (path.startsWith('/v1/me/saved-jobs')) {
     const phone = /^Bearer at-(\+\d+)$/.exec(req.headers.authorization ?? '')?.[1];
-    if (!phone) return problem(res, 401, 'unauthorized', 'سجّل دخول الأول.');
+    if (!phone) return problem(res, 401, 'unauthorized', 'سجل دخول الأول.');
     const mine = (savedJobs[phone] ??= []);
     if (path === '/v1/me/saved-jobs/ids') {
       const wanted = (url.searchParams.get('ids') ?? '').split(',');
@@ -823,7 +823,7 @@ createServer(async (req, res) => {
   }
   if (path === '/v1/me/job-alerts') {
     const phone = /^Bearer at-(\+\d+)$/.exec(req.headers.authorization ?? '')?.[1];
-    if (!phone) return problem(res, 401, 'unauthorized', 'سجّل دخول الأول.');
+    if (!phone) return problem(res, 401, 'unauthorized', 'سجل دخول الأول.');
     const a = (jobAlerts[phone] ??= { enabled: false, categories: [] });
     if (req.method === 'PUT') {
       const b = await readBody(req);
@@ -847,7 +847,7 @@ createServer(async (req, res) => {
   }
   if (path === '/v1/me/inbox') {
     const phone = /^Bearer at-(\+\d+)$/.exec(req.headers.authorization ?? '')?.[1];
-    if (!phone) return problem(res, 401, 'unauthorized', 'سجّل دخول الأول.');
+    if (!phone) return problem(res, 401, 'unauthorized', 'سجل دخول الأول.');
     const offers = offersOfPhone(phone).filter((o) => o.status === 'sent').length;
     const interviews = interviewsOfPhone(phone).filter((i) => i.open && ['proposed', 'reschedule_requested'].includes(i.status)).length;
     const absences = absencesOfPhone(phone).filter((a) => a.open).length;
@@ -860,7 +860,7 @@ createServer(async (req, res) => {
   const myIvRoute = /^\/v1\/me\/(interviews|absences)(?:\/([^/]+)\/(actions|response))?$/.exec(path);
   if (myIvRoute) {
     const phone = /^Bearer at-(\+\d+)$/.exec(req.headers.authorization ?? '')?.[1];
-    if (!phone) return problem(res, 401, 'unauthorized', 'سجّل دخول الأول.');
+    if (!phone) return problem(res, 401, 'unauthorized', 'سجل دخول الأول.');
     const isIv = myIvRoute[1] === 'interviews';
     const list = isIv ? interviewsOfPhone(phone) : absencesOfPhone(phone);
     if (!myIvRoute[2]) return res.end(JSON.stringify(list));
@@ -878,7 +878,7 @@ createServer(async (req, res) => {
   const myOffer = /^\/v1\/me\/offers(?:\/([^/]+)\/(respond|question))?$/.exec(path);
   if (myOffer) {
     const phone = /^Bearer at-(\+\d+)$/.exec(req.headers.authorization ?? '')?.[1];
-    if (!phone) return problem(res, 401, 'unauthorized', 'سجّل دخول الأول.');
+    if (!phone) return problem(res, 401, 'unauthorized', 'سجل دخول الأول.');
     const list = offersOfPhone(phone);
     if (!myOffer[1]) return res.end(JSON.stringify(list));
     const o = list.find((x) => x.id === myOffer[1]);
@@ -899,7 +899,7 @@ createServer(async (req, res) => {
   }
   if (path === '/v1/me/cv') {
     const phone = /^Bearer at-(\+\d+)$/.exec(req.headers.authorization ?? '')?.[1];
-    if (!phone) return problem(res, 401, 'unauthorized', 'سجّل دخول الأول.');
+    if (!phone) return problem(res, 401, 'unauthorized', 'سجل دخول الأول.');
     if (req.method === 'POST') {
       let raw = '';
       for await (const chunk of req) raw += chunk.toString('latin1');
@@ -925,7 +925,7 @@ createServer(async (req, res) => {
   }
   if (path === '/v1/me/photo' || path === '/v1/me/photo/file') {
     const phone = /^Bearer at-(\+\d+)$/.exec(req.headers.authorization ?? '')?.[1];
-    if (!phone) return problem(res, 401, 'unauthorized', 'سجّل دخول الأول.');
+    if (!phone) return problem(res, 401, 'unauthorized', 'سجل دخول الأول.');
     if (path.endsWith('/file')) {
       if (!photoOf[phone]) return problem(res, 404, 'not_found', 'مش موجود.');
       res.setHeader('content-type', 'image/png');
@@ -948,7 +948,7 @@ createServer(async (req, res) => {
   }
   if (/^\/v1\/me\/onboarding(\/[^/]+\/upload)?$/.test(path)) {
     const phone = /^Bearer at-(\+\d+)$/.exec(req.headers.authorization ?? '')?.[1];
-    if (!phone) return problem(res, 401, 'unauthorized', 'سجّل دخول الأول.');
+    if (!phone) return problem(res, 401, 'unauthorized', 'سجل دخول الأول.');
     const item = (myDocuments[phone] ??= {
       id: '96000000-0000-4000-8000-000000000001',
       company_name: 'شركة تجريبية',
@@ -972,7 +972,7 @@ createServer(async (req, res) => {
         program_title: PROGRAM.title,
         category: 'marketing',
         title: 'متدرب محتوى',
-        description: 'هتتعلم تخطيط وكتابة المحتوى مع فريق شغّال.',
+        description: 'هتتعلم تخطيط وكتابة المحتوى مع فريق شغال.',
         company_name: 'شركة تجريبية',
         workplace: 'hybrid',
         city: null,
@@ -984,7 +984,7 @@ createServer(async (req, res) => {
         stipend_total: 7466,
         seats_left: 2,
         entry_task_minutes: 30,
-        learning_plan: [{ week_from: 1, week_to: 2, title: 'التعرّف على البراند', deliverable: 'ملف فيه تحليل لصوت البراند وجمهوره' }],
+        learning_plan: [{ week_from: 1, week_to: 2, title: 'التعرف على البراند', deliverable: 'ملف فيه تحليل لصوت البراند وجمهوره' }],
       }),
     );
   if (path === '/v1/public/internship-programs') return res.end(JSON.stringify([PROGRAM]));
@@ -1010,7 +1010,7 @@ createServer(async (req, res) => {
     );
   if (/^\/v1\/me\/(internship-applications|placements|stipends\/.+|placements\/.+)(\/.*)?$/.test(path)) {
     const phone = /^Bearer at-(\+\d+)$/.exec(req.headers.authorization ?? '')?.[1];
-    if (!phone) return problem(res, 401, 'unauthorized', 'سجّل دخول الأول.');
+    if (!phone) return problem(res, 401, 'unauthorized', 'سجل دخول الأول.');
     const st = (internOf[phone] ??= {
       applications: [],
       placement: {
@@ -1048,7 +1048,7 @@ createServer(async (req, res) => {
     )
   ) {
     const who = /^Bearer sat-(owner[23]?|viewer)$/.exec(req.headers.authorization ?? '')?.[1];
-    if (!who) return problem(res, 401, 'unauthorized', 'سجّل دخول الأول.');
+    if (!who) return problem(res, 401, 'unauthorized', 'سجل دخول الأول.');
     const st = (trackOf[who] ??= {
       applicant: {
         id: '96000000-0000-4000-8000-000000000001',
@@ -1085,7 +1085,7 @@ createServer(async (req, res) => {
   }
   if (/^\/v1\/employer\/(internships(\/.+)?|mentors|internship-programs)$/.test(path)) {
     const who = /^Bearer sat-(owner[23]?|viewer)$/.exec(req.headers.authorization ?? '')?.[1];
-    if (!who) return problem(res, 401, 'unauthorized', 'سجّل دخول الأول.');
+    if (!who) return problem(res, 401, 'unauthorized', 'سجل دخول الأول.');
     const mine = (internshipsOf[who] ??= [
       {
         id: '95000000-0000-4000-8000-000000000001',
@@ -1113,7 +1113,7 @@ createServer(async (req, res) => {
     }
     const one = mine.find((i) => path.startsWith(`/v1/employer/internships/${i.id}`));
     if (one && req.method === 'PATCH' && path === `/v1/employer/internships/${one.id}`) {
-      if (one.status !== 'draft') return problem(res, 409, 'internship_not_editable', 'التدريب ده مش بيتعدّل.');
+      if (one.status !== 'draft') return problem(res, 409, 'internship_not_editable', 'التدريب ده مش بيتعدل.');
       Object.assign(one, await readBody(req));
       return res.end(JSON.stringify(one));
     }
@@ -1124,7 +1124,7 @@ createServer(async (req, res) => {
   const mineOffer = /^\/v1\/me\/applications\/([^/]+)\/talent-pool$/.exec(path);
   if (mineOffer) {
     const phone = /^Bearer at-(\+\d+)$/.exec(req.headers.authorization ?? '')?.[1];
-    if (!phone) return problem(res, 401, 'unauthorized', 'سجّل دخول الأول.');
+    if (!phone) return problem(res, 401, 'unauthorized', 'سجل دخول الأول.');
     const key = `${phone}:${mineOffer[1]}`;
     if (req.method === 'POST') {
       poolConsent.add(key);
@@ -1135,7 +1135,7 @@ createServer(async (req, res) => {
   }
   if (/^\/v1\/company\/(talent-pool(\/[^/]+)?|applications\/[^/]+\/talent-pool)$/.test(path)) {
     const who = /^Bearer sat-(owner[23]?|viewer)$/.exec(req.headers.authorization ?? '')?.[1];
-    if (!who) return problem(res, 401, 'unauthorized', 'سجّل دخول الأول.');
+    if (!who) return problem(res, 401, 'unauthorized', 'سجل دخول الأول.');
     const pool = (poolOf[who] ??= [
       {
         id: 'tp1',
@@ -1168,7 +1168,7 @@ createServer(async (req, res) => {
     const who = /^srt-(owner[23]?|viewer)-/.exec(b.refresh_token ?? '')?.[1];
     if (who) return res.end(JSON.stringify({ access_token: `sat-${who}`, refresh_token: `srt-${who}-${Date.now()}000`, expires_in: 900 }));
     const phone = /^rt-(\+\d+)-/.exec(b.refresh_token ?? '')?.[1];
-    if (!phone) return problem(res, 401, 'invalid_refresh_token', 'سجّل دخول تاني.');
+    if (!phone) return problem(res, 401, 'invalid_refresh_token', 'سجل دخول تاني.');
     return res.end(JSON.stringify({ access_token: `at-${phone}`, refresh_token: `rt-${phone}-${Date.now()}000`, expires_in: 900 }));
   }
   if (path.startsWith('/v1/admin/')) {
@@ -1189,7 +1189,7 @@ createServer(async (req, res) => {
       if (!j) return problem(res, 409, 'job_not_pending_review', 'مش في المراجعة.');
       if (b.decision === 'return_to_company' && !b.reason_code) return problem(res, 400, 'reason_required', 'السبب مطلوب.');
       if (b.decision === 'publish' && j.company_verification !== 'verified')
-        return problem(res, 403, 'company_not_verified', 'الشركة لسه مش موثّقة.');
+        return problem(res, 403, 'company_not_verified', 'الشركة لسه مش موثقة.');
       queue.splice(queue.indexOf(j), 1);
       return res.end(JSON.stringify({ id: j.id, status: b.decision === 'publish' ? 'published' : 'draft' }));
     }
@@ -1481,7 +1481,7 @@ createServer(async (req, res) => {
 
   if (path.startsWith('/v1/me/')) {
     const phone = /^Bearer at-(\+\d+)$/.exec(req.headers.authorization ?? '')?.[1];
-    if (!phone) return problem(res, 401, 'unauthorized', 'سجّل دخول الأول.');
+    if (!phone) return problem(res, 401, 'unauthorized', 'سجل دخول الأول.');
     if (path === '/v1/me/application-quota') return res.end(JSON.stringify(quota(phone)));
     if (path === '/v1/me/applications' && req.method === 'GET') return res.end(JSON.stringify(mine(phone)));
     const form = /^\/v1\/me\/jobs\/([^/]+)\/apply-form$/.exec(path);
@@ -1523,7 +1523,7 @@ createServer(async (req, res) => {
       if (!j) return problem(res, 404, 'not_found', 'مش موجود.');
       if (!b.consent?.text_version) return problem(res, 422, 'consent_required', 'لازم توافق.');
       if (missingProfile(phone).length)
-        return problem(res, 422, 'profile_incomplete', 'كمّل ملفك الأول.', { problem_ids: [], missing: missingProfile(phone) });
+        return problem(res, 422, 'profile_incomplete', 'كمل ملفك الأول.', { problem_ids: [], missing: missingProfile(phone) });
       const need = [Q_YESNO].filter((id) => !(b.answers ?? []).some((a) => a.question_id === id));
       if (!(b.requirement_answers ?? []).some((a) => a.requirement_id === REQ)) need.push(REQ);
       if (need.length) return problem(res, 422, 'answers_missing', 'في أسئلة ناقصة.', { problem_ids: need });
@@ -1532,8 +1532,8 @@ createServer(async (req, res) => {
         res.statusCode = 200;
         return res.end(JSON.stringify(keys.get(k)));
       }
-      if (quota(phone).used >= 5) return problem(res, 429, 'weekly_application_limit_reached', 'خلّصت حصة التقديم لهذا الأسبوع.');
-      if (mine(phone).some((a) => a.job.id === j.id)) return problem(res, 409, 'already_applied', 'إنت قدّمت قبل كده.');
+      if (quota(phone).used >= 5) return problem(res, 429, 'weekly_application_limit_reached', 'خلصت حصة التقديم لهذا الأسبوع.');
+      if (mine(phone).some((a) => a.job.id === j.id)) return problem(res, 409, 'already_applied', 'إنت قدمت قبل كده.');
       const a = mkApp(j);
       mine(phone).push(a);
       keys.set(k, a);
@@ -1570,8 +1570,8 @@ createServer(async (req, res) => {
         if (b.action === 'choose_slot') {
           if (!['proposed', 'reschedule_requested'].includes(iv.status))
             return problem(res, 409, 'interview_not_open', 'المقابلة دي مابقتش مفتوحة للتعديل.');
-          if (scn === 'dlpass') return problem(res, 409, 'confirm_deadline_passed', 'آخر ميعاد للتأكيد عدّى.');
-          if (scn === 'spass') return problem(res, 409, 'slot_passed', 'الميعاد ده عدّى. اختار ميعاد تاني.');
+          if (scn === 'dlpass') return problem(res, 409, 'confirm_deadline_passed', 'آخر ميعاد للتأكيد عدى.');
+          if (scn === 'spass') return problem(res, 409, 'slot_passed', 'الميعاد ده عدى. اختار ميعاد تاني.');
           if (!Number.isInteger(b.slot_index) || b.slot_index < 0 || b.slot_index >= iv.slots.length)
             return problem(res, 400, 'invalid_slot', 'اختار ميعاد من المواعيد المعروضة.');
           iv.status = 'confirmed';
@@ -1584,7 +1584,7 @@ createServer(async (req, res) => {
           iv.log.push({ action: 'request_reschedule', suggested_time: b.suggested_time ?? null });
         } else if (b.action === 'cancel') {
           if (iv.status === 'confirmed' && !iv.can_apologize)
-            return problem(res, 409, 'apology_window_closed', 'الاعتذار من اللينك متاح لحد ساعتين قبل المقابلة. كلّم الشركة مباشرة.');
+            return problem(res, 409, 'apology_window_closed', 'الاعتذار من اللينك متاح لحد ساعتين قبل المقابلة. كلم الشركة مباشرة.');
           if (!['proposed', 'reschedule_requested', 'confirmed'].includes(iv.status))
             return problem(res, 409, 'interview_not_open', 'المقابلة دي مابقتش مفتوحة للتعديل.');
           iv.status = 'cancelled_by_candidate';
@@ -1637,7 +1637,7 @@ createServer(async (req, res) => {
   }
   if (path.startsWith('/v1/employer/')) {
     const who = /^Bearer sat-(owner[23]?|viewer)$/.exec(req.headers.authorization ?? '')?.[1];
-    if (!who) return problem(res, 401, 'unauthorized', 'سجّل دخول الأول.');
+    if (!who) return problem(res, 401, 'unauthorized', 'سجل دخول الأول.');
     const st = acct(who);
     if (path === '/v1/employer/job-hide-events') return res.end(JSON.stringify(st.hides));
     const hr = /^\/v1\/employer\/job-hide-events\/([^/]+)\/response$/.exec(path);
@@ -1756,7 +1756,7 @@ createServer(async (req, res) => {
   }
   if (path.startsWith('/v1/company/')) {
     const who = /^Bearer sat-(owner[23]?|viewer)$/.exec(req.headers.authorization ?? '')?.[1];
-    if (!who) return problem(res, 401, 'unauthorized', 'سجّل دخول الأول.');
+    if (!who) return problem(res, 401, 'unauthorized', 'سجل دخول الأول.');
     const write = who !== 'viewer';
     if (path === '/v1/company/dashboard') {
       if (!write) return problem(res, 403, 'forbidden', 'مش من صلاحياتك.');

@@ -26,7 +26,7 @@ export default async function Deletions({ searchParams }: { searchParams: Promis
       <Outcome sp={sp} done={t('البيانات اتمسحت.')} />
       {!all ? (
         <p className="error" role="alert">
-          {t('مقدرناش نحمّل الطلبات دلوقتي. جرّب تاني.')}
+          {t('مقدرناش نحمل الطلبات دلوقتي. جرب تاني.')}
         </p>
       ) : open.length === 0 ? (
         <p className="rounded-lg border border-light-outline-variant p-gutter-lg text-light-on-surface-variant">
@@ -56,7 +56,7 @@ export default async function Deletions({ searchParams }: { searchParams: Promis
               >
                 <input type="hidden" name="id" value={d.id} />
                 <label className="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface">
-                  <input type="checkbox" name="confirm" required /> {t('متأكد إني عايز أمسح البيانات نهائيًا')}
+                  <input type="checkbox" name="confirm" required /> {t('متأكد إني عايز أمسح البيانات نهائيا')}
                 </label>
                 <button className="button secondary danger" type="submit">
                   {t('امسح البيانات')}

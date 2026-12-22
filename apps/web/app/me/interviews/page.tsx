@@ -31,22 +31,22 @@ const badgeParts = (iso: string, lang: string) => {
 };
 
 const IV_ANSWER: Record<string, string> = {
-  confirm: msg('الميعاد اتأكد. الشركة اتبلّغت.'),
-  reschedule: msg('بلّغنا الشركة إن الميعاد مش مناسب. هيبعتولك ميعاد جديد لو اتفق.'),
-  decline: msg('سجّلنا اعتذارك عن المقابلة. الشركة اتبلّغت.'),
-  apologize: msg('سجّلنا اعتذارك عن المقابلة. الشركة اتبلّغت.'),
-  absence_done: msg('ردّك اتسجّل. شكرًا.'),
+  confirm: msg('الميعاد اتأكد. الشركة اتبلغت.'),
+  reschedule: msg('بلغنا الشركة إن الميعاد مش مناسب. هيبعتولك ميعاد جديد لو اتفق.'),
+  decline: msg('سجلنا اعتذارك عن المقابلة. الشركة اتبلغت.'),
+  apologize: msg('سجلنا اعتذارك عن المقابلة. الشركة اتبلغت.'),
+  absence_done: msg('ردك اتسجل. شكرا.'),
   choose_slot: msg('اختار ميعاد الأول.'),
   choose_response: msg('اختار إيه اللي حصل.'),
-  confirm_deadline_passed: msg('آخر ميعاد للتأكيد عدّى.'),
-  slot_passed: msg('الميعاد ده عدّى. اختار ميعاد تاني.'),
+  confirm_deadline_passed: msg('آخر ميعاد للتأكيد عدى.'),
+  slot_passed: msg('الميعاد ده عدى. اختار ميعاد تاني.'),
   interview_not_open: msg('المقابلة دي مابقتش مفتوحة للتعديل.'),
   invalid_slot: msg('اختار ميعاد من المواعيد المعروضة.'),
-  apology_window_closed: msg('الاعتذار متاح لحد ساعتين قبل المقابلة. كلّم الشركة مباشرة.'),
+  apology_window_closed: msg('الاعتذار متاح لحد ساعتين قبل المقابلة. كلم الشركة مباشرة.'),
   note_too_long: msg('الملاحظة طويلة أوي (500 حرف بالكتير).'),
   already_answered: msg('رديت على ده قبل كده.'),
   response_window_closed: msg('الوقت المتاح للرد خلص.'),
-  problem: msg('حصل خطأ ومقدرناش نكمّل. جرّب تاني.'),
+  problem: msg('حصل خطأ ومقدرناش نكمل. جرب تاني.'),
 };
 const IV_OK = new Set(['confirm', 'reschedule', 'decline', 'apologize', 'absence_done']);
 async function load(token: string) {
@@ -79,7 +79,7 @@ export default async function MyInterviews({ searchParams }: { searchParams: Pro
       <header>
         <h1 className="font-headline text-headline-lg text-light-on-surface">{t('مقابلاتي')}</h1>
         <p className="font-body text-body-md text-light-on-surface-variant">
-          {t('مواعيد المقابلات اللي الشركات اقترحتها عليك وردّك عليها')}
+          {t('مواعيد المقابلات اللي الشركات اقترحتها عليك وردك عليها')}
         </p>
       </header>
       <p>
@@ -158,7 +158,7 @@ export default async function MyInterviews({ searchParams }: { searchParams: Pro
               <>
                 {iv.status === 'reschedule_requested' ? (
                   <p className="font-label text-label-sm text-light-on-surface-variant">
-                    {t('طلبت ميعاد تاني والشركة اتبلّغت. لسه تقدر تختار واحد من المواعيد دي.')}
+                    {t('طلبت ميعاد تاني والشركة اتبلغت. لسه تقدر تختار واحد من المواعيد دي.')}
                   </p>
                 ) : null}
                 <form action={myInterviewAction} className="form" noValidate>
@@ -175,7 +175,7 @@ export default async function MyInterviews({ searchParams }: { searchParams: Pro
                     </div>
                   </fieldset>
                   <button className="button" type="submit">
-                    {t('أكّد الميعاد')}
+                    {t('أكد الميعاد')}
                   </button>
                 </form>
                 {iv.status === 'proposed' ? (
@@ -204,7 +204,7 @@ export default async function MyInterviews({ searchParams }: { searchParams: Pro
                 <form action={myInterviewAction} className="form" noValidate>
                   <input type="hidden" name="interview" value={iv.id} />
                   <input type="hidden" name="kind" value="decline" />
-                  <p>{t('لو اعتذرت، الشركة هتتبلّغ والمقابلة هتتلغي. متأكد؟')}</p>
+                  <p>{t('لو اعتذرت، الشركة هتتبلغ والمقابلة هتتلغي. متأكد؟')}</p>
                   <label htmlFor={`dec-${iv.id}`}>{t('السبب (اختياري)')}</label>
                   <textarea id={`dec-${iv.id}`} name="text" rows={3} maxLength={500} />
                   <button className="button secondary" type="submit">
@@ -229,7 +229,7 @@ export default async function MyInterviews({ searchParams }: { searchParams: Pro
             {a.job_title} — {a.company_name}
           </p>
           <p className="font-label text-label-sm text-light-on-surface-variant">
-            {t('ردّك مش هيأثر على حصة التقديم.')}
+            {t('ردك مش هيأثر على حصة التقديم.')}
             {a.response_due_at ? ` ${t('آخر ميعاد للرد: {date}', { date: candidateDateTimeLabel(a.response_due_at, loc) ?? '' })}` : ''}
           </p>
           <form action={myAbsenceAction} className="form" noValidate>
@@ -247,7 +247,7 @@ export default async function MyInterviews({ searchParams }: { searchParams: Pro
             <label htmlFor={`note-${a.id}`}>{t('ملاحظة (اختياري)')}</label>
             <textarea id={`note-${a.id}`} name="note" rows={3} maxLength={500} />
             <button className="button" type="submit">
-              {t('ابعت ردّي')}
+              {t('ابعت ردي')}
             </button>
           </form>
         </section>
@@ -259,7 +259,7 @@ export default async function MyInterviews({ searchParams }: { searchParams: Pro
         >
           {openInterviews.length + openAbsences.length === 0 ? (
             <p className="text-light-on-surface-variant">
-              {t('لسه مفيش مقابلات مستنية ردّك. لما شركة تقترح مواعيد هتظهر هنا وتختار منها.')}
+              {t('لسه مفيش مقابلات مستنية ردك. لما شركة تقترح مواعيد هتظهر هنا وتختار منها.')}
             </p>
           ) : null}
           {pastInterviews.length > 0 ? (

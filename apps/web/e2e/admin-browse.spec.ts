@@ -18,9 +18,9 @@ test.describe('E70-E72 admin: companies and applicants', () => {
     const row = page.getByRole('listitem').filter({ hasText: 'شركة مستنية توثيق' });
     await expect(row).toContainText(/[2٢]/);
     await expect(row).toContainText(/[3٣]/);
-    await page.getByRole('link', { name: 'موثّقة', exact: true }).click();
+    await page.getByRole('link', { name: 'موثقة', exact: true }).click();
     await expect(page.getByText('مفيش شركات بالبحث ده.')).toBeVisible();
-    await page.getByRole('link', { name: 'غير موثّقة' }).click();
+    await page.getByRole('link', { name: 'غير موثقة' }).click();
     await expect(page.getByRole('link', { name: 'شركة مستنية توثيق' })).toBeVisible();
   });
   test('E71 a company page lists its jobs with applicant counts, and a job lists who applied', async ({ page }, info) => {
@@ -38,8 +38,8 @@ test.describe('E70-E72 admin: companies and applicants', () => {
     await page.goto('/admin/browse/applicants');
     await expect(page.getByText(/^[2٢] وظيفة$/)).toBeVisible();
     await page.getByRole('link', { name: 'منى سامي' }).click();
-    await expect(page.getByRole('heading', { name: 'الوظايف اللي قدّم عليها' })).toBeVisible();
-    await expect(page.getByText('وظيفة قدّم عليها')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'الوظايف اللي قدم عليها' })).toBeVisible();
+    await expect(page.getByText('وظيفة قدم عليها')).toBeVisible();
     await expect(page.getByText('إكسل')).toBeVisible();
     await expect(page.getByRole('link', { name: 'شركة مستنية توثيق' }).first()).toBeVisible();
   });

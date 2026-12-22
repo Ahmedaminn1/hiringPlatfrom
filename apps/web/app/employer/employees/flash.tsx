@@ -16,7 +16,7 @@ const PROBLEMS: Record<string, string> = {
   talent_pool_consent_missing: msg('المرشح لسه ما وافقش إنكم تحتفظوا ببياناته. هو اللي يوافق من «طلباتي».'),
   talent_pool_not_in_plan: msg('بنك المواهب مش في باقتكم.'),
   forbidden: msg('مالكش صلاحية للخطوة دي.'),
-  failed: msg('حصل خطأ ومقدرناش نكمّل. جرّب تاني.'),
+  failed: msg('حصل خطأ ومقدرناش نكمل. جرب تاني.'),
 };
 
 export async function EmployeeFlash({ sp, done }: { sp: Record<string, string | string[] | undefined>; done: string }) {
