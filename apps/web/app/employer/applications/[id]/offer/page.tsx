@@ -94,7 +94,9 @@ export default async function OfferPage({
       ) : (
         <section className="panel">
           <div className="row-head">
-            <h2 className="font-title text-title-lg text-light-on-surface">{open.title}</h2>
+            <h2 dir="auto" className="font-title text-title-lg text-light-on-surface">
+              {open.title}
+            </h2>
             <span className="pill on">{t(STATUS[open.status])}</span>
           </div>
           <ul className="terms">

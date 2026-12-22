@@ -4449,3 +4449,9 @@ html[data-theme='dark'] .stitch .gender-badge {
 html[data-theme='dark'] .stitch .cp-band {
   background: var(--brand-soft);
 }
+html[data-theme='dark'] html body .stitch .adm-toolbar .filters a:not([aria-current]),
+html[data-theme='dark'] body .stitch .adm-toolbar .filters a:not([aria-current]) {
+  background: var(--surface-2);
+  border-color: var(--line);
+  color: var(--ink);
+}

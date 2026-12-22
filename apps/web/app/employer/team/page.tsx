@@ -51,7 +51,9 @@ export default async function Team() {
                     {m.name.trim().charAt(0)}
                   </span>
                   <div className="flex flex-col gap-1 flex-1 min-w-[12rem]">
-                    <h3 className="font-title text-title-md text-light-on-surface">{m.name}</h3>
+                    <h3 dir="auto" className="font-title text-title-md text-light-on-surface">
+                      {m.name}
+                    </h3>
                     <p className="font-body text-body-md text-light-on-surface-variant">
                       <span dir="ltr">{m.email}</span>
                     </p>

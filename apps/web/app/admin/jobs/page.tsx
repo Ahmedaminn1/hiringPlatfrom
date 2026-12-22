@@ -109,10 +109,12 @@ async function Job({ job: j }: { job: ReviewItem }) {
     >
       <div className="flex flex-wrap items-start justify-between gap-gutter-md">
         <div className="flex flex-col gap-gutter-xs">
-          <h2 id={`t-${j.id}`} className="font-headline text-headline-md text-light-on-surface">
+          <h2 dir="auto" id={`t-${j.id}`} className="font-headline text-headline-md text-light-on-surface">
             {j.title}
           </h2>
-          <p className="font-body text-body-md text-light-on-surface-variant">{j.company_name}</p>
+          <p dir="auto" className="font-body text-body-md text-light-on-surface-variant">
+            {j.company_name}
+          </p>
         </div>
         <div className="flex flex-wrap items-center gap-gutter-xs">
           <span className="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">

@@ -39,7 +39,9 @@ export default async function InternApplicants({
         <Link href="/employer/internships">{t('← التدريب المدفوع')}</Link>
       </p>
       <div className="row-head">
-        <h1 className="font-headline text-headline-lg text-light-on-surface">{item.title}</h1>
+        <h1 dir="auto" className="font-headline text-headline-lg text-light-on-surface">
+          {item.title}
+        </h1>
         <span className={`pill ${item.status === 'published' ? 'on' : 'off'}`}>{t(INTERNSHIP_STATUS[item.status])}</span>
       </div>
       <EmployeeFlash sp={sp} done={t('اتسجّل.')} />

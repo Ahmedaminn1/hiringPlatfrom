@@ -69,8 +69,14 @@ export default async function ApplicantProfilePage({ params }: { params: Promise
                 {data.applications.map((a) => (
                   <li key={a.id} className={`${ROW} ${COLS}`}>
                     <span className="adm-stack">
-                      <strong className="font-label text-label-lg text-light-on-surface">{a.job_title}</strong>
-                      <Link href={`/admin/companies/${a.company_id}/jobs/${a.job_id}`} className="font-body text-body-sm adm-link">
+                      <strong dir="auto" className="font-label text-label-lg text-light-on-surface">
+                        {a.job_title}
+                      </strong>
+                      <Link
+                        dir="auto"
+                        href={`/admin/companies/${a.company_id}/jobs/${a.job_id}`}
+                        className="font-body text-body-sm adm-link"
+                      >
                         {a.company_name}
                       </Link>
                     </span>

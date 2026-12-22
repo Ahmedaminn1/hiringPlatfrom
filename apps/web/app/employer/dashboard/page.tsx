@@ -132,7 +132,7 @@ export default async function DashboardPage() {
                       {d.jobs.map((j) => (
                         <tr key={j.id} className="hover:bg-light-surface-container-low">
                           <td className="px-gutter-lg py-4 font-title text-title-md text-light-on-surface">
-                            <Link href={`/employer/jobs/${j.id}`} className="hover:text-light-primary">
+                            <Link dir="auto" href={`/employer/jobs/${j.id}`} className="hover:text-light-primary">
                               {j.title}
                             </Link>
                           </td>

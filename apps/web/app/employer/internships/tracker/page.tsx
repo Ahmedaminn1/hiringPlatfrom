@@ -134,7 +134,7 @@ export default async function Tracker({ searchParams }: { searchParams: Promise<
                       <span className="plan-weeks">
                         {t('أسبوع {a}–{b}', { a: numberLabel(o.week_from, loc), b: numberLabel(o.week_to, loc) })}
                       </span>
-                      <strong>{o.title}</strong>
+                      <strong dir="auto">{o.title}</strong>
                       <span className="hint">{o.deliverable}</span>
                       <span className="pill off">
                         {progress.now < o.week_from ? t('لسه') : progress.now > o.week_to ? t('خلصت مدته') : t('شغال عليه')}
@@ -151,7 +151,7 @@ export default async function Tracker({ searchParams }: { searchParams: Promise<
                 {p.deliverables.map((d) => (
                   <li key={d.id}>
                     <div className="row-head">
-                      <a href={d.link} rel="noreferrer noopener" target="_blank" className="tap">
+                      <a dir="auto" href={d.link} rel="noreferrer noopener" target="_blank" className="tap">
                         {d.title}
                       </a>
                       <span className={`pill ${d.accepted ? 'on' : 'off'}`}>

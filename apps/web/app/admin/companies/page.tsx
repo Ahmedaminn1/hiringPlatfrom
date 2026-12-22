@@ -53,7 +53,9 @@ export default async function AdminCompanies({ searchParams }: { searchParams: P
               key={l.id}
               className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
             >
-              <h3 className="font-title text-title-md text-light-on-surface">{l.company_name}</h3>
+              <h3 dir="auto" className="font-title text-title-md text-light-on-surface">
+                {l.company_name}
+              </h3>
               <p>
                 {l.contact_name} — <span dir="ltr">{l.phone}</span>
               </p>

@@ -85,10 +85,14 @@ export default async function BrowseCompanies({ searchParams }: { searchParams: 
             {companies.map((c) => (
               <li key={c.id} className={`${ROW} ${COLS}`}>
                 <div className="adm-stack">
-                  <Link href={`/admin/companies/${c.id}`} className="font-title text-title-md adm-link">
+                  <Link dir="auto" href={`/admin/companies/${c.id}`} className="font-title text-title-md adm-link">
                     {c.name}
                   </Link>
-                  {c.owner_name ? <span className="font-body text-body-sm text-light-on-surface-variant">{c.owner_name}</span> : null}
+                  {c.owner_name ? (
+                    <span dir="auto" className="font-body text-body-sm text-light-on-surface-variant">
+                      {c.owner_name}
+                    </span>
+                  ) : null}
                 </div>
                 <div className="adm-chips">
                   <Chip tone={verificationTone(c.verification)}>{t(VERIFICATION_LABELS[c.verification] ?? c.verification)}</Chip>

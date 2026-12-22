@@ -22,6 +22,7 @@ import { AccountMenu } from './account-menu';
 import { LangSwitch } from './lang-switch';
 import { NotificationBell } from './notification-bell';
 import { ThemeToggle } from './theme-toggle';
+import { AutoDir } from './auto-dir';
 import { SelectHoverClose } from './select-hover-close';
 import { EnterGuard } from './enter-guard';
 import { LogoMark, Wordmark } from './logo';
@@ -58,6 +59,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body suppressHydrationWarning>
+        <AutoDir />
         <SelectHoverClose />
         <EnterGuard />
         <LangProvider lang={lang}>
