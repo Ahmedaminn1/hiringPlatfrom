@@ -28,6 +28,7 @@ const DONE: Record<string, string> = { publish: msg('الوظيفة اتنشرت
 const PROBLEMS: Record<string, string> = {
   reason_required: msg('اختار سبب الإرجاع.'),
   company_not_verified: msg('مينفعش تتنشر: الشركة لسه مش موثّقة.'),
+  plan_job_posts_limit: msg('مينفعش تتنشر: الشركة خلصت إعلانات الوظايف اللي في باقتها.'),
   plan_open_jobs_limit: msg('مينفعش تتنشر: الشركة وصلت للحد الأقصى للوظايف المفتوحة في باقتها.'),
   job_not_pending_review: msg('الوظيفة دي مبقتش في المراجعة.'),
   job_title_required: msg('مينفعش تتنشر: لازم الشركة تختار المسمى الوظيفي من القايمة. رجّعها لها.'),

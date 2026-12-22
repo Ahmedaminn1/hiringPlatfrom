@@ -15,6 +15,9 @@ const PROBLEMS: Record<string, string> = {
   second_admin_required: msg('إيقاف الشركة محتاج مشرف أول، أو موافقة مشرف أول تاني.'),
   action_not_applicable: msg('حالة الشركة اتغيّرت قبل كده. حدّث الصفحة.'),
   forbidden: msg('مالكش صلاحية للخطوة دي (محتاجة مشرف أول).'),
+  invalid_plan: msg('راجع بيانات الباقة: الاسم والسعر والمدة لازم، والأعداد أرقام صحيحة.'),
+  plan_name_taken: msg('فيه باقة بنفس الاسم.'),
+  plan_not_found: msg('الباقة دي مش متاحة. اختار غيرها.'),
   failed: msg('حصل خطأ ومقدرناش نكمّل. جرّب تاني.'),
 };
 

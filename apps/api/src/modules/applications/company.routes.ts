@@ -67,12 +67,6 @@ export function registerCompanyApplicationRoutes(app: Router, { db, files }: Mod
     return c.json(await withSession(db, claims, (tx) => CompanyApplicationService.for(tx).undoBulkStage(id)));
   });
 
-  app.post('/company/applications/:id/contact', async (c) => {
-    const claims = requireActor(c, 'staff');
-    const id = idParam(c);
-    return c.json(await withSession(db, claims, (tx) => CompanyApplicationService.for(tx).unlockContact(id)));
-  });
-
   app.get('/company/rejection-reasons', async (c) => {
     const claims = requireActor(c, 'staff');
     return c.json(await withSession(db, claims, (tx) => CompanyApplicationService.for(tx).rejectionReasons()));

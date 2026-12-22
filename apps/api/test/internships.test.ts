@@ -148,9 +148,6 @@ test('IN5 a candidate applies once; the company accepts, and the payment schedul
   assert.equal(listed.statusCode, 200, listed.body);
   const row = listed.json().find((a: { id: string }) => a.id === applicationId);
   assert.match(row.candidate_name, /\.$|^\S+$/, 'before the shortlist the name is cut down');
-  const contact = `/employer/internship-applications/${applicationId}/contact`;
-  assert.equal((await call('POST', contact, 'ownerA', undefined, 'unlockInternApplicantContact')).statusCode, 409);
-  assert.equal((await call('POST', contact, 'ownerB')).statusCode, 404);
   const decide = `/employer/internship-applications/${applicationId}/decision`;
   assert.equal((await call('POST', decide, 'ownerA', { decision: 'reject' })).statusCode, 400);
   const accepted = await call('POST', decide, 'ownerA', { decision: 'accept' });
@@ -159,9 +156,7 @@ test('IN5 a candidate applies once; the company accepts, and the payment schedul
   const after = await call('GET', `/employer/internships/${id}/applications`, 'ownerA');
   const named = after.json().find((a: { id: string }) => a.id === applicationId);
   assert.ok(named.candidate_name.length > 0 && !named.candidate_name.endsWith('.'), 'the full name once accepted');
-  const opened = await call('POST', contact, 'ownerA');
-  assert.equal(opened.statusCode, 200, opened.body);
-  assert.match(opened.json().phone_e164, /^\+/);
+  assert.equal((await call('POST', `/employer/internship-applications/${applicationId}/contact`, 'ownerA')).statusCode, 404);
 });
 
 test('IN6 the intern accepts the terms, delivers, and the mentor answers', async () => {

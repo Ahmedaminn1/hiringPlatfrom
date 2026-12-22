@@ -79,8 +79,7 @@ test('E83-E84 the company accepts an applicant, reviews work and marks the pay',
   await page.getByRole('button', { name: 'اقبله' }).click();
   await expect(page.getByRole('status')).toContainText('اتسجّل');
   await expect(page.getByRole('heading', { name: 'منى سعيد' })).toBeVisible();
-  await page.getByRole('button', { name: 'اعرض بيانات التواصل' }).click();
-  await expect(page.getByText('+201011112222')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'اعرض بيانات التواصل' })).toHaveCount(0);
   await page.goto('/employer/internships/tracker');
   await page.getByRole('button', { name: 'اقبل', exact: true }).click();
   await expect(page.locator('p.error')).toContainText('ملاحظتك');

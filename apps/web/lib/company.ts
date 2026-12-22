@@ -133,6 +133,7 @@ export interface ApplicationDetail extends ApplicantRow {
     changed_at: string;
   }[];
   contact_unlocked: boolean;
+  cv_locked?: boolean;
   first_viewed_at: string | null;
 }
 export const getApplicationForCompany = (id: string, token: string) =>
@@ -162,12 +163,6 @@ export interface ShortlistEntry extends ApplicantRow {
 }
 export const getShortlist = (id: string, token: string) =>
   call<ShortlistEntry[]>(`/v1/company/jobs/${encodeURIComponent(id)}/shortlist`, { token });
-export const unlockContact = (id: string, token: string) =>
-  call<{ phone_e164: string; email: string | null }>(`/v1/company/applications/${encodeURIComponent(id)}/contact`, {
-    method: 'POST',
-    token,
-  });
-
 export interface BulkResult {
   undo_token: string;
   to_status: string;
@@ -252,7 +247,10 @@ export interface Dashboard {
 export const getDashboard = (token: string) => call<Dashboard>('/v1/company/dashboard', { token });
 
 export interface Subscription {
+  usage?: { job_posts: number; cvs: number };
   plan: {
+    job_posts_limit?: number | null;
+    cv_limit?: number | null;
     code: string;
     name_ar: string;
     max_open_jobs?: number;

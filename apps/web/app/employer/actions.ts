@@ -1,6 +1,5 @@
 'use server';
 
-import { msg } from '../../lib/i18n/lang';
 import { redirect } from 'next/navigation';
 import { ApiError } from '../../lib/api';
 import {
@@ -14,11 +13,9 @@ import {
   staffLogout,
   submitJobForReview,
   undoBulkStage,
-  unlockContact,
 } from '../../lib/company';
 import { cairoLocalToIso } from '../../lib/labels';
 import { clearStaffSession, readStaffRefreshToken, staffAccessTokenOrNull } from '../../lib/staff-session';
-import { getT } from '../../lib/i18n/server';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const MOVES = new Set(['under_review', 'shortlisted', 'rejected']);
@@ -84,37 +81,6 @@ export async function staffLogoutAction(): Promise<void> {
   redirect('/employer/login');
 }
 
-export interface ContactState {
-  phone?: string;
-  email?: string | null;
-  error?: string;
-}
-
-/** Opens the contact details (T6). The answer is shown on the same page; the API writes the audit row. */
-export async function unlockContactAction(_prev: ContactState, form: FormData): Promise<ContactState> {
-  const t = await getT();
-  const id = String(form.get('id') ?? '');
-  const back = `/employer/applications/${id}`;
-  if (!UUID.test(id)) return { error: t(PROBLEMS_TEXT.failed) };
-  const tok = await token(back);
-  try {
-    const r = await unlockContact(id, tok);
-    if (r.ok) return { phone: r.data.phone_e164, email: r.data.email };
-    if (r.problem.status === 401) redirect(`/employer/session/refresh?next=${encodeURIComponent(back)}`);
-    if (r.problem.status === 403) return { error: t(PROBLEMS_TEXT.forbidden) };
-    if (r.problem.status === 409) return { error: t('بيانات التواصل بتتفتح بعد القايمة المختصرة بس.') };
-    return { error: t(PROBLEMS_TEXT.failed) };
-  } catch (e) {
-    if (!(e instanceof ApiError)) throw e;
-    return { error: t(PROBLEMS_TEXT.failed) };
-  }
-}
-const PROBLEMS_TEXT = {
-  failed: msg('مقدرناش ننفّذ العملية. جرّب تاني.'),
-  forbidden: msg('ينفع تشوف بس، النقل والتعديل مش من صلاحياتك.'),
-};
-
-/** Moves the ticked applicants together. Each one is judged on its own; the page shows how many moved and offers an undo for 30 seconds. */
 export async function bulkMoveAction(form: FormData): Promise<void> {
   const jobId = String(form.get('job_id') ?? '');
   const back = `/employer/jobs/${jobId}`;

@@ -20,9 +20,20 @@ export default async function SubscriptionPage({ searchParams }: { searchParams:
   const sp = await searchParams;
   const lapsed = s && (s.status === 'lapsed' || s.status === 'deleted');
   const limits = [
-    s?.plan.max_open_jobs !== undefined ? t('وظايف مفتوحة: {n}', { n: numberLabel(s.plan.max_open_jobs, loc) }) : null,
+    s?.plan.job_posts_limit
+      ? t('إعلانات الوظايف: استخدمتوا {used} من {limit}', {
+          used: numberLabel(s.usage?.job_posts ?? 0, loc),
+          limit: numberLabel(s.plan.job_posts_limit, loc),
+        })
+      : null,
+    s?.plan.cv_limit
+      ? t('CVs: فتحتوا {used} من {limit}', { used: numberLabel(s.usage?.cvs ?? 0, loc), limit: numberLabel(s.plan.cv_limit, loc) })
+      : null,
+    s?.plan.max_open_jobs !== undefined && s.plan.max_open_jobs < 100000
+      ? t('وظايف مفتوحة: {n}', { n: numberLabel(s.plan.max_open_jobs, loc) })
+      : null,
     s?.plan.max_team_members !== undefined ? t('أعضاء الفريق: {n}', { n: numberLabel(s.plan.max_team_members, loc) }) : null,
-    s?.plan.monthly_applicants_limit !== undefined
+    s?.plan.monthly_applicants_limit !== undefined && s.plan.monthly_applicants_limit < 100000
       ? t('متقدمين في الشهر: {n}', { n: numberLabel(s.plan.monthly_applicants_limit, loc) })
       : null,
     s?.plan.monthly_sms_limit !== undefined ? t('رسائل SMS في الشهر: {n}', { n: numberLabel(s.plan.monthly_sms_limit, loc) }) : null,

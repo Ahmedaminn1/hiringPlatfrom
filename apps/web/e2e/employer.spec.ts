@@ -310,26 +310,18 @@ test.describe('E11-E15 create and edit a job', () => {
 });
 
 // ---- shortlist, contact, bulk moves (E16-E20)
-test.describe('E16-E20 shortlist, contact and bulk moves', () => {
+test.describe('E16-E20 shortlist and bulk moves', () => {
   test('E16 the shortlist shows full names and the requirement checks', async ({ page }) => {
     await signIn(page);
     await page.goto(`/employer/jobs/${PUB}/shortlist`);
     await expect(page.getByRole('link', { name: 'متقدم 9' })).toBeVisible();
     await expect(page.getByText('خبرة سنتين في المبيعات: مش متأكد منه').first()).toBeVisible();
   });
-  test('E17 contact opens only from the shortlist, and shows the number once opened', async ({ page }, info) => {
+  test('E17 a company never gets the phone, the email or the CV file, at any stage', async ({ page }) => {
     await signIn(page);
-    await page.goto(`/employer/applications/${app(1)}`); // submitted: no contact box
-    await expect(page.getByRole('button', { name: 'افتح بيانات التواصل' })).toHaveCount(0);
-    await page.goto(`/employer/applications/${app(info.project.name === 'desktop' ? 10 : 9)}`);
-    await page.getByRole('button', { name: 'افتح بيانات التواصل' }).click();
-    await expect(page.getByRole('status')).toContainText('+201012345678');
-  });
-  test('E17 a viewer cannot open contact details', async ({ page }) => {
-    await signIn(page, 'viewer@example.test');
     await page.goto(`/employer/applications/${app(9)}`);
-    await page.getByRole('button', { name: /بيانات التواصل/ }).click();
-    await expect(page.locator('p.error')).toContainText('ينفع تشوف بس');
+    await expect(page.getByRole('heading', { name: 'ملف المتقدم' })).toBeVisible();
+    await expect(page.getByRole('button', { name: /بيانات التواصل|السيرة الذاتية/ })).toHaveCount(0);
   });
   test('E18 ticked applicants move together, the refused ones are counted, and undo restores them', async ({ page }, info) => {
     await signIn(page);

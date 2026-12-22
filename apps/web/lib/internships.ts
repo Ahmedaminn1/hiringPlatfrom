@@ -128,8 +128,6 @@ export const submitWork = (id: string, body: { title: string; link: string }, to
 
 export const internApplications = (id: string, token: string) =>
   call<InternApplication[]>(`/v1/employer/internships/${enc(id)}/applications`, { token });
-export const unlockInternContact = (id: string, token: string) =>
-  call<{ phone_e164: string; email: string | null }>(`/v1/employer/internship-applications/${enc(id)}/contact`, { method: 'POST', token });
 export const decideIntern = (id: string, body: { decision: string; reason_code?: string }, token: string) =>
   call<unknown>(`/v1/employer/internship-applications/${enc(id)}/decision`, { method: 'POST', token, body });
 export const companyPlacements = (token: string) => call<Placement[]>('/v1/employer/placements', { token });

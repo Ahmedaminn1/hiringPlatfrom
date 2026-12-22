@@ -1,12 +1,12 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getAdminCompanies, getCompanyJobs } from '../../../../lib/admin';
+import { getAdminCompanies, getAdminPlans, getCompanyJobs, getCompanyPlan } from '../../../../lib/admin';
 import { loadForAdmin } from '../../../../lib/admin-page';
 import { dateLabel, jobStatusLabel, numberLabel, SUBSCRIPTION_LABELS, SUSPEND_REASONS, VERIFICATION_LABELS } from '../../../../lib/labels';
 import { getLangAndT } from '../../../../lib/i18n/server';
 import { Outcome } from '../../outcome';
 import { Chip, Figure, Figures, HEAD, ROW, jobTone, verificationTone } from '../../browse/ui';
-import { suspendAction, unsuspendAction } from './actions';
+import { assignPlanAction, suspendAction, unsuspendAction } from './actions';
 
 export const dynamic = 'force-dynamic';
 export async function generateMetadata() {
@@ -34,6 +34,10 @@ export default async function AdminCompany({
   const company = all?.find((c) => c.id === id);
   if (all && !company) notFound();
   const jobs = company ? await loadForAdmin(here, (tk) => getCompanyJobs(id, tk)) : null;
+  const usage = company ? await loadForAdmin(here, (tk) => getCompanyPlan(id, tk)) : null;
+  const plans = company ? await loadForAdmin(here, getAdminPlans) : null;
+  const usedOf = (used: number, limit: number | null) =>
+    limit === null ? numberLabel(used, loc) : t('{used} من {limit}', { used: numberLabel(used, loc), limit: numberLabel(limit, loc) });
   const suspended = company?.status === 'suspended';
 
   return (
@@ -82,6 +86,46 @@ export default async function AdminCompany({
           </header>
 
           <Outcome sp={sp} done={t('اتسجّل.')} />
+
+          <section aria-labelledby="plan-h" className="adm-section">
+            <h2 id="plan-h" className="font-title text-title-lg text-light-on-surface">
+              {t('الباقة')}
+            </h2>
+            {usage ? (
+              <>
+                <p className="font-body text-body-md text-light-on-surface">
+                  <bdi>{t(usage.name_ar)}</bdi> — {t('لحد {date}', { date: dateLabel(usage.current_period_end, loc) ?? '' })}
+                </p>
+                <Figures
+                  items={[
+                    { label: t('إعلانات في المدة دي'), value: usedOf(usage.job_posts_used, usage.job_posts_limit) },
+                    { label: t('CVs اتفتحت'), value: usedOf(usage.cvs_used, usage.cv_limit) },
+                  ]}
+                />
+              </>
+            ) : null}
+            <form action={assignPlanAction} className="form">
+              <input type="hidden" name="id" value={company.id} />
+              <label htmlFor="plan">{t('حط باقة للشركة')}</label>
+              <select id="plan" name="plan" required defaultValue="">
+                <option value="">{t('اختار الباقة')}</option>
+                {(plans ?? [])
+                  .filter((p) => p.active)
+                  .map((p) => (
+                    <option key={p.code} value={p.code}>
+                      {`${t(p.name_ar)} — ${t('{n} جنيه', { n: numberLabel(p.price_egp, loc) })}`}
+                    </option>
+                  ))}
+              </select>
+              <label className="check">
+                <input type="checkbox" name="confirm" required />
+                <span>{t('مدة جديدة هتبدأ من النهارده، والعدّ من الأول')}</span>
+              </label>
+              <button className="button" type="submit">
+                {t('حط الباقة')}
+              </button>
+            </form>
+          </section>
 
           <section aria-labelledby="jobs-h" className="adm-section">
             <h2 id="jobs-h" className="font-title text-title-lg text-light-on-surface">

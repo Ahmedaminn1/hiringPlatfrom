@@ -168,16 +168,6 @@ export function registerPlacementRoutes(app: Router, { db }: ModuleDeps): void {
     );
   });
 
-  app.post('/employer/internship-applications/:id/contact', async (c) => {
-    const id = idParam(c);
-    return c.json(
-      await asStaff(c, HIRING, async (repo) => {
-        await repo.application(id); // 404 before anything else
-        return repo.unlockContact(id);
-      }),
-    );
-  });
-
   app.post('/employer/internship-applications/:id/decision', async (c) => {
     const id = idParam(c);
     const body = await readBody(c, Decision);

@@ -143,7 +143,7 @@ test('ED4 after the retention purge the file itself is deleted; a storage failur
   assert.equal(await code(await call('POST', `/employer/onboarding-items/${ITEM}/open`, 'ownerA')), 'document_not_available');
 });
 
-test('CV1 the candidate keeps one CV; the company reads it only from the shortlist on, and it is logged', async () => {
+test('CV1 the candidate keeps one CV; no company can download it', async () => {
   const JOB = 'a2000000-0000-0000-0000-0000000000d9';
   const APP = 'a4000000-0000-0000-0000-0000000000d9';
   await raw.exec(`
@@ -163,19 +163,11 @@ test('CV1 the candidate keeps one CV; the company reads it only from the shortli
   assert.equal(mine.has_cv, true);
   assert.equal(mine.file_name, 'a.pdf');
 
-  assert.equal(await code(await call('POST', `/company/applications/${APP}/cv`, 'ownerA')), 'contact_locked');
+  // The file itself carries the phone and email, so a company has no way to download it.
   await raw.exec(`UPDATE app.applications SET status = 'shortlisted' WHERE id = '${APP}'`);
-  assert.equal((await call('POST', `/company/applications/${APP}/cv`, 'ownerB')).status, 404);
-  const r = await call('POST', `/company/applications/${APP}/cv`, 'ownerA');
-  assert.equal(r.status, 200);
-  assert.deepEqual(new Uint8Array(await r.arrayBuffer()), PDF);
-  const seen = await raw.query<{ n: number }>(
-    `SELECT count(*)::int AS n FROM app.audit_log WHERE action = 'candidate.view' AND entity_id = '${CAND}'`,
-  );
-  assert.equal(seen.rows[0]!.n, 1);
+  assert.equal((await call('POST', `/company/applications/${APP}/cv`, 'ownerA')).status, 404);
 
   assert.equal((await call('DELETE', '/me/cv', 'employee')).status, 204);
-  assert.equal(await code(await call('POST', `/company/applications/${APP}/cv`, 'ownerA')), 'document_not_available');
 });
 
 test('PH1 the candidate keeps one photo, sees only their own, and no company route serves it', async () => {

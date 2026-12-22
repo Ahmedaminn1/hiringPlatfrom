@@ -125,11 +125,6 @@ export class PostHireRepository extends BaseRepository {
     await this.exec('SELECT app.withdraw_offer($1)', [id]);
   }
 
-  /** The only way to the applicant's phone: it is written to the audit log, and the candidate sees it was opened. */
-  contact(applicationId: string): Promise<{ phone_e164: string }> {
-    return this.one<{ phone_e164: string }>('SELECT phone_e164 FROM app.unlock_contact($1)', [applicationId], 'application_not_found');
-  }
-
   byToken(token: string) {
     return this.maybeOne<Record<string, unknown> & { start_date: Date | string; expires_at: Date | string; status: string }>(
       `SELECT company_name, title, to_char(start_date, 'YYYY-MM-DD') AS start_date, salary_amount::float8 AS salary_amount,

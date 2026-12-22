@@ -311,16 +311,6 @@ paths:
             description: OK,
             content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/InternApplication' } } } },
           }
-  /employer/internship-applications/{id}/contact:
-    post:
-      tags: [employer-internships]
-      operationId: unlockInternApplicantContact
-      description: موبايل وإيميل متقدم اتقبل (app.unlock_intern_contact). قبل القبول contact_locked. كل فتح بيتسجل.
-      x-roles: [company_owner, recruiter]
-      parameters: [$ref: '#/components/parameters/Id']
-      responses:
-        '200': { description: OK, content: { application/json: { schema: { type: object } } } }
-        '409': { description: contact_locked }
   /employer/internship-applications/{id}/decision:
     post:
       tags: [employer-internships]

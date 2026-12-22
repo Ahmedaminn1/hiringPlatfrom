@@ -16,7 +16,6 @@ export async function generateMetadata() {
 // What each role may do, as the API enforces it.
 const PERMISSIONS: [string, boolean, boolean, boolean][] = [
   [msg('إنشاء وظايف وإرسالها للمراجعة'), true, true, false],
-  [msg('فتح بيانات التواصل مع المرشحين'), true, true, false],
   [msg('نقل المرشحين بين المراحل'), true, true, false],
   [msg('مشاهدة المتقدمين على وظايفه'), true, true, true],
   [msg('دعوة أعضاء وإدارة الاشتراك'), true, false, false],

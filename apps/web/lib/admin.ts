@@ -229,3 +229,40 @@ export const getApplicants = (q: string, token: string) =>
   call<Applicant[]>(`/v1/admin/applicants${q ? `?q=${encodeURIComponent(q)}` : ''}`, { token });
 export const getApplicantProfile = (id: string, token: string) =>
   call<ApplicantProfile>(`/v1/admin/applicants/${encodeURIComponent(id)}`, { token });
+
+export interface AdminPlan {
+  code: string;
+  name_ar: string;
+  price_egp: number;
+  duration_days: number;
+  job_posts_limit: number | null;
+  cv_limit: number | null;
+  active: boolean;
+  companies: number;
+}
+export interface PlanInput {
+  name: string;
+  price_egp: number;
+  duration_days: number;
+  job_posts_limit: number | null;
+  cv_limit: number | null;
+  active: boolean;
+}
+export interface CompanyPlanUsage {
+  code: string;
+  name_ar: string;
+  status: string;
+  current_period_start: string;
+  current_period_end: string;
+  job_posts_limit: number | null;
+  cv_limit: number | null;
+  job_posts_used: number;
+  cvs_used: number;
+}
+export const getAdminPlans = (token: string) => call<AdminPlan[]>('/v1/admin/plans', { token });
+export const createPlan = (body: PlanInput, token: string) => call<unknown>('/v1/admin/plans', { method: 'POST', token, body });
+export const updatePlan = (code: string, body: PlanInput, token: string) =>
+  call<unknown>(`/v1/admin/plans/${encodeURIComponent(code)}`, { method: 'PUT', token, body });
+export const getCompanyPlan = (id: string, token: string) => call<CompanyPlanUsage>(companyPath(id, 'plan'), { token });
+export const assignPlan = (id: string, plan: string, token: string) =>
+  call<unknown>(companyPath(id, 'plan'), { method: 'PUT', token, body: { plan } });

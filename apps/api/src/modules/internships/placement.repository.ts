@@ -109,11 +109,6 @@ export class PlacementRepository extends BaseRepository {
     );
   }
 
-  /** Phone and email of an accepted applicant; every opening is written to the audit log. */
-  unlockContact(id: string): Promise<{ phone_e164: string; email: string | null }> {
-    return this.one('SELECT phone_e164, email::text AS email FROM app.unlock_intern_contact($1)', [id], 'application_not_found');
-  }
-
   application(id: string): Promise<ApplicationRow> {
     return this.one<ApplicationRow>(`SELECT ${APPLICATION} FROM app.internship_applications WHERE id = $1`, [id], 'application_not_found');
   }
