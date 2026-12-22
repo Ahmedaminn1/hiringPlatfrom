@@ -10,6 +10,7 @@ import { SaveButton } from '../../save-button';
 import { savedAmong } from '../../../lib/saved-jobs';
 import { accessTokenOrNull } from '../../../lib/session';
 import { LiveSearchForm } from './live-search';
+import { PostedBadge } from '../../posted-badge';
 import { highlight } from '../../../lib/highlight';
 
 const TYPES = ['full_time', 'part_time', 'freelance'];
@@ -286,16 +287,6 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
               {page.items.map((job) => {
                 const salary = salaryLabel(job.salary, loc);
                 const days = daysSince(job.published_at);
-                const posted =
-                  days === null
-                    ? null
-                    : days === 0
-                      ? t('اتنشرت النهارده')
-                      : days === 1
-                        ? t('اتنشرت امبارح')
-                        : days < 30
-                          ? t('اتنشرت من {n} يوم', { n: numberLabel(days, loc) })
-                          : t('اتنشرت من أكتر من شهر');
                 const company = job.company_name ?? t('شركة غير معلنة');
                 return (
                   <article
@@ -333,7 +324,6 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
                           </h2>
                           <p className="card-company">
                             <bdi>{job.company_name ? highlight(company, q) : company}</bdi>
-                            {posted ? <span className="card-posted"> • {posted}</span> : null}
                           </p>
                         </Link>
                       </div>
@@ -356,6 +346,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
                           {x}
                         </span>
                       ))}
+                      <PostedBadge at={job.published_at} loc={loc} />
                     </div>
                     <div className="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
                       <span className="font-label text-label-lg text-light-on-surface tabular-nums">{salary ?? t('المرتب غير معلن')}</span>

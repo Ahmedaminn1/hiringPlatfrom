@@ -8,6 +8,7 @@ import { accessTokenOrNull } from '../lib/session';
 import { ApiError, listPublicJobs, type PublicJob } from '../lib/api';
 import { CATEGORY_LABELS } from '../lib/job-form';
 import { getLangAndT } from '../lib/i18n/server';
+import { PostedBadge } from './posted-badge';
 import { MARKET_SALARIES } from '../lib/market-salaries';
 import { daysSince, employmentLabel, numberLabel, salaryLabel, workplaceLabel } from '../lib/labels';
 
@@ -325,7 +326,7 @@ export default async function Home() {
               return (
                 <article
                   key={job.id}
-                  className="group relative h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md hover:border-light-primary hover:shadow-md transition-colors duration-state-change ease-state-change"
+                  className="home-job group relative h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md hover:border-light-primary hover:shadow-md transition-colors duration-state-change ease-state-change"
                 >
                   <header className="flex items-start justify-between gap-gutter-md">
                     <div className="flex items-center gap-gutter-md">
@@ -357,7 +358,10 @@ export default async function Home() {
                         );
                       })()}
                       <div className="flex flex-col gap-0.5">
-                        <h3 className="font-title text-title-lg text-light-on-surface group-hover:text-light-primary">
+                        <h3
+                          dir="auto"
+                          className="home-job-title font-title text-title-lg text-light-on-surface group-hover:text-light-primary"
+                        >
                           <Link href={`/jobs/${encodeURIComponent(job.slug)}`} className="card-stretch">
                             <bdi>{job.title}</bdi>
                           </Link>
@@ -385,6 +389,7 @@ export default async function Home() {
                         {x}
                       </span>
                     ))}
+                    <PostedBadge at={job.published_at} loc={loc} />
                   </div>
                   <footer className="mt-auto pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
                     <span className="font-label text-label-lg text-light-on-surface tabular-nums">{salary ?? t('المرتب غير معلن')}</span>

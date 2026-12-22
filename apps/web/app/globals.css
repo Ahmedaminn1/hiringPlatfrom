@@ -5358,3 +5358,84 @@ html body mark.found {
 html[data-theme='dark'] body mark.found {
   background: #1f5c49;
 }
+
+/* Job cards: how long the job has been up, at the far end of the tags row; the colour follows its age. */
+html body .posted-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-inline-start: auto;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+html body .posted-today {
+  border-color: #9fdcc0;
+  background: #e6f8ef;
+  color: #0b6b47;
+}
+html body .posted-recent {
+  border-color: #b6d2f4;
+  background: #e8f1fc;
+  color: #0a56a8;
+}
+html body .posted-weeks {
+  border-color: #f2d39b;
+  background: #fdf3e0;
+  color: #8a5300;
+}
+html body .posted-old {
+  border-color: #f0c3b4;
+  background: #fcece7;
+  color: #9a3b1d;
+}
+html[data-theme='dark'] body .posted-today {
+  border-color: #2b6b52;
+  background: #153c2f;
+  color: #8fe3bd;
+}
+html[data-theme='dark'] body .posted-recent {
+  border-color: #24517f;
+  background: #14304d;
+  color: #a9d0ff;
+}
+html[data-theme='dark'] body .posted-weeks {
+  border-color: #6d5220;
+  background: #3a2c11;
+  color: #f2cd85;
+}
+html[data-theme='dark'] body .posted-old {
+  border-color: #6e3a2b;
+  background: #3b2019;
+  color: #ffb59f;
+}
+
+/* Home job cards line up with each other: titles stop at two lines, and the salary line is always at the bottom. */
+html body main article.home-job {
+  display: flex;
+  flex-direction: column;
+}
+html body main article.home-job h3.home-job-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  line-height: 1.5;
+  max-height: 3em;
+  padding-block: 0;
+  margin: 0;
+}
+/* An English title is cut at its end, not its start, and still sits on the right of an Arabic page. */
+html[dir='rtl'] body main article.home-job h3.home-job-title {
+  text-align: right;
+}
+/* The room is kept on the header, so the company name stays right under a one-line title. */
+html body main article.home-job > header {
+  min-height: 5rem;
+}
+html body main article.home-job > footer {
+  margin-block-start: auto;
+}
