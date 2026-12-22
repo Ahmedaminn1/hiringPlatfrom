@@ -85,12 +85,12 @@ export default async function BrowseCompanies({ searchParams }: { searchParams: 
             {companies.map((c) => (
               <li key={c.id} className={`${ROW} ${COLS}`}>
                 <div className="adm-stack">
-                  <Link dir="auto" href={`/admin/companies/${c.id}`} className="font-title text-title-md adm-link">
-                    {c.name}
+                  <Link href={`/admin/companies/${c.id}`} className="font-title text-title-md adm-link">
+                    <bdi>{c.name}</bdi>
                   </Link>
                   {c.owner_name ? (
-                    <span dir="auto" className="font-body text-body-sm text-light-on-surface-variant">
-                      {c.owner_name}
+                    <span className="font-body text-body-sm text-light-on-surface-variant">
+                      <bdi>{c.owner_name}</bdi>
                     </span>
                   ) : null}
                 </div>
