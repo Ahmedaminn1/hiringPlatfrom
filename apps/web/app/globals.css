@@ -4473,3 +4473,21 @@ html[data-theme='dark'] body .stitch form.form .button.secondary {
   border-color: var(--brand);
   color: var(--brand);
 }
+.stitch .cp-band {
+  position: relative;
+}
+.stitch .cp-cover {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.stitch .cover-preview {
+  inline-size: 100%;
+  max-inline-size: 36rem;
+  aspect-ratio: 4 / 1;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}

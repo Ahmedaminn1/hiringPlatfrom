@@ -279,6 +279,11 @@ export const getMyLogo = (token: string) =>
 export const setMyLogo = (form: FormData, token: string) =>
   call<{ has_logo: boolean }>('/v1/employer/company/logo', { method: 'PUT', token, form });
 export const removeMyLogo = (token: string) => call<{ has_logo: boolean }>('/v1/employer/company/logo', { method: 'DELETE', token });
+export const getMyCover = (token: string) =>
+  call<{ has_cover: boolean; verified: boolean; can_edit: boolean }>('/v1/employer/company/cover', { token });
+export const setMyCover = (form: FormData, token: string) =>
+  call<{ has_cover: boolean }>('/v1/employer/company/cover', { method: 'PUT', token, form });
+export const removeMyCover = (token: string) => call<{ has_cover: boolean }>('/v1/employer/company/cover', { method: 'DELETE', token });
 export interface CompanyContact {
   phone: string | null;
   email: string | null;

@@ -566,6 +566,21 @@ test.describe('E26-E32 the rest of the company screens', () => {
     await page.goto('/employer');
     await expect(page.getByRole('link', { name: 'ارفع شعارك' })).toBeVisible();
   });
+  test('E31c the owner adds a company cover, sees it, and removes it; a wrong file is refused', async ({ page }, info) => {
+    await signIn(page, info.project.name === 'desktop' ? 'owner3@example.test' : 'owner@example.test');
+    await page.goto('/employer/logo');
+    await expect(page.getByText('لسه مفيش غلاف')).toBeVisible();
+    const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==', 'base64');
+    await page.getByLabel(/الغلاف \(PNG/).setInputFiles({ name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('hello') });
+    await page.getByRole('button', { name: 'ارفع الغلاف' }).click();
+    await expect(page.locator('p.error')).toContainText('PNG');
+    await page.getByLabel(/الغلاف \(PNG/).setInputFiles({ name: 'cover.png', mimeType: 'image/png', buffer: png });
+    await page.getByRole('button', { name: 'ارفع الغلاف' }).click();
+    await expect(page.getByRole('status')).toContainText('الغلاف اترفع');
+    await expect(page.getByRole('img', { name: 'غلاف الشركة' })).toBeVisible();
+    await page.getByRole('button', { name: 'شيل الغلاف' }).click();
+    await expect(page.getByText('لسه مفيش غلاف')).toBeVisible();
+  });
   test('E32 the company menu is there when signed in and absent on the sign-in page', async ({ page }) => {
     await page.goto('/employer/login');
     await expect(page.getByRole('navigation', { name: 'قايمة الشركة' })).toHaveCount(0);

@@ -623,6 +623,86 @@ paths:
               },
           }
         '404': { $ref: './openapi.yaml#/components/responses/NotFound' }
+  /employer/company/cover:
+    get:
+      tags: [verification]
+      operationId: getMyCompanyCover
+      summary: هل للشركة غلاف، وهل بيظهر للناس (الشركة موثّقة)
+      x-roles: [company_owner, recruiter, dept_manager]
+      responses:
+        {
+          '200':
+            {
+              description: OK,
+              content:
+                {
+                  application/json:
+                    {
+                      schema:
+                        {
+                          type: object,
+                          required: [has_cover, verified, can_edit],
+                          properties:
+                            {
+                              has_cover: { type: boolean },
+                              verified: { type: boolean },
+                              can_edit: { type: boolean, description: 'true لصاحب الشركة بس' },
+                            },
+                        },
+                    },
+                },
+            },
+        }
+    put:
+      tags: [verification]
+      operationId: setMyCompanyCover
+      summary: رفع غلاف الشركة (PNG أو JPEG أو WebP، لحد 2 ميجا). صاحب الشركة بس
+      x-roles: [company_owner]
+      requestBody:
+        required: true
+        content:
+          { multipart/form-data: { schema: { type: object, required: [file], properties: { file: { type: string, format: binary } } } } }
+      responses:
+        {
+          '200':
+            {
+              description: اتحفظ,
+              content:
+                { application/json: { schema: { type: object, required: [has_cover], properties: { has_cover: { type: boolean } } } } },
+            },
+        }
+    delete:
+      tags: [verification]
+      operationId: removeMyCompanyCover
+      summary: شيل الغلاف
+      x-roles: [company_owner]
+      responses:
+        {
+          '200':
+            {
+              description: اتشال,
+              content:
+                { application/json: { schema: { type: object, required: [has_cover], properties: { has_cover: { type: boolean } } } } },
+            },
+        }
+  /employer/company/cover/file:
+    get:
+      tags: [verification]
+      operationId: getMyCompanyCoverFile
+      summary: صورة غلاف الشركة لفريقها (حتى قبل التوثيق)
+      x-roles: [company_owner, recruiter, dept_manager]
+      responses:
+        '200':
+          {
+            description: الصورة,
+            content:
+              {
+                image/png: { schema: { type: string, format: binary } },
+                image/jpeg: { schema: { type: string, format: binary } },
+                image/webp: { schema: { type: string, format: binary } },
+              },
+          }
+        '404': { $ref: './openapi.yaml#/components/responses/NotFound' }
   /employer/company/contact:
     get:
       tags: [verification]

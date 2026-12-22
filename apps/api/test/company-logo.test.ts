@@ -146,3 +146,34 @@ test('L5 contact details: the owner saves them, anyone in the team reads them, l
   const cleared = (await (await getAs('/public/jobs/logo-open')).json()) as { company_contact: Record<string, unknown> | null };
   assert.equal(cleared.company_contact?.phone ?? null, null);
 });
+
+test('L-cover the owner uploads a cover (up to 2 MB); the public sees it only on a listed job of a verified company', async () => {
+  const putCover = (who: string, bytes: Uint8Array<ArrayBuffer>) => {
+    const f = new FormData();
+    f.set('file', new Blob([bytes], { type: 'image/png' }), 'cover.png');
+    return app.request('/v1/employer/company/cover', { method: 'PUT', body: f, headers: { authorization: `Bearer ${auth[who]}` } });
+  };
+  assert.equal((await getAs(`/public/jobs/${OPEN}/cover`)).status, 404);
+  assert.equal((await putCover('recruiterA', PNG)).status, 403);
+  const big = new Uint8Array(2 * 1024 * 1024 + 1);
+  big.set(PNG);
+  assert.equal((await putCover('ownerA', big)).status, 413);
+  const mid = new Uint8Array(1024 * 1024 + 1);
+  mid.set(PNG);
+  assert.equal((await putCover('ownerA', mid)).status, 200, 'a cover may be larger than a logo');
+  const mine = (await (await getAs('/employer/company/cover', 'ownerA')).json()) as {
+    has_cover: boolean;
+    verified: boolean;
+    can_edit: boolean;
+  };
+  assert.deepEqual(mine, { has_cover: true, verified: true, can_edit: true });
+  assert.equal((await getAs(`/public/jobs/${OPEN}/cover`)).status, 200);
+  assert.equal((await getAs(`/public/jobs/${CONF}/cover`)).status, 404, 'never on a confidential job');
+  const company = (await (await getAs(`/public/jobs/${OPEN}/company`)).json()) as { has_cover: boolean };
+  assert.equal(company.has_cover, true);
+  assert.equal(
+    (await app.request('/v1/employer/company/cover', { method: 'DELETE', headers: { authorization: `Bearer ${auth.ownerA}` } })).status,
+    200,
+  );
+  assert.equal((await getAs(`/public/jobs/${OPEN}/cover`)).status, 404);
+});

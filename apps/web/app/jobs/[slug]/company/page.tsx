@@ -71,7 +71,9 @@ export default async function CompanyPublicPage({ params }: { params: Promise<{ 
           {t('← رجوع للوظيفة')}
         </Link>
         <section className="cp-head" aria-labelledby="company-name">
-          <div className="cp-band" aria-hidden="true" />
+          <div className="cp-band" aria-hidden="true">
+            {page.has_cover ? <img src={`/cover/${jobId}`} alt="" className="cp-cover" /> : null}
+          </div>
           <div className="cp-id">
             {page.has_logo ? (
               <img src={`/logo/${jobId}`} alt="" width={88} height={88} className="cp-logo" />

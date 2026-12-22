@@ -1,8 +1,9 @@
-import { getMyLogo, loadForPage } from '../../../lib/company';
+import { getMyCover, getMyLogo, loadForPage } from '../../../lib/company';
 import { Flash, Unavailable } from '../../../lib/page-state';
 import { requireStaffToken } from '../../../lib/staff-session';
 import { getLangAndT } from '../../../lib/i18n/server';
-import { removeLogoAction } from './actions';
+import { removeCoverAction, removeLogoAction } from './actions';
+import { CoverForm } from './cover-form';
 import { LogoForm } from './logo-form';
 
 export const dynamic = 'force-dynamic';
@@ -16,13 +17,14 @@ export default async function LogoPage({ searchParams }: { searchParams: Promise
   const here = '/employer/logo';
   const token = await requireStaffToken(here);
   const { data: logo, forbidden } = await loadForPage(getMyLogo(token), here);
+  const cover = logo ? (await loadForPage(getMyCover(token), here)).data : null;
   const sp = await searchParams;
   // A new address on every render: the browser otherwise keeps showing the picture it already has after an upload.
   const shown = Date.now();
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
-      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('شعار الشركة')}</h1>
-      <Flash sp={sp} done={{ removed: t('شلنا الشعار.') }} />
+      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('الشعار والغلاف')}</h1>
+      <Flash sp={sp} done={{ removed: t('شلنا الشعار.'), cover_removed: t('شلنا الغلاف.') }} />
       {!logo ? (
         <Unavailable here={here} forbidden={forbidden} what={t('الشعار')} />
       ) : (
@@ -61,6 +63,31 @@ export default async function LogoPage({ searchParams }: { searchParams: Promise
           ) : (
             <p className="font-body text-body-md text-light-on-surface-variant">{t('صاحب الشركة بس هو اللي يقدر يرفع الشعار أو يغيّره.')}</p>
           )}
+          {cover ? (
+            <section className="panel" aria-labelledby="cover-now">
+              <h2 id="cover-now" className="font-title text-title-lg text-light-on-surface">
+                {t('غلاف صفحة الشركة')}
+              </h2>
+              <p className="font-body text-body-md text-light-on-surface-variant">
+                {t('صورة عريضة بتظهر فوق صفحة شركتك. بتظهر للناس لما الشركة تتوثّق.')}
+              </p>
+              {cover.has_cover ? (
+                <>
+                  <img className="cover-preview" src={`/employer/logo/cover?v=${shown}`} alt={t('غلاف الشركة')} />
+                  {cover.can_edit ? (
+                    <form action={removeCoverAction}>
+                      <button className="button secondary" type="submit">
+                        {t('شيل الغلاف')}
+                      </button>
+                    </form>
+                  ) : null}
+                </>
+              ) : (
+                <p>{t('لسه مفيش غلاف.')}</p>
+              )}
+              {cover.can_edit ? <CoverForm /> : null}
+            </section>
+          ) : null}
         </>
       )}
     </main>

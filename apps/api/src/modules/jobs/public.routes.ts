@@ -62,6 +62,7 @@ export function registerPublicJobRoutes(app: Router, { db, webBaseUrl }: ModuleD
           typical_response_days: company.avg_response_days,
           open_jobs: company.open_jobs,
           has_logo: logos.has(id),
+          has_cover: await repo.hasCover(id),
           contact: await repo.contactOfJob(id),
           jobs: rows.map((r) => ({
             ...presentPublicJob(r.id, r),

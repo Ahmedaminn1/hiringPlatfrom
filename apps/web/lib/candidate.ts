@@ -123,6 +123,7 @@ export interface CompanyPage {
   typical_response_days: number | null;
   open_jobs: number;
   has_logo?: boolean;
+  has_cover?: boolean;
   jobs: Array<{
     id: string;
     slug: string;

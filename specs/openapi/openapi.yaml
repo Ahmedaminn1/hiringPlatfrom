@@ -155,6 +155,26 @@ paths:
               },
           }
         '404': { $ref: '#/components/responses/NotFound' }
+  /public/jobs/{id}/cover:
+    get:
+      tags: [public]
+      operationId: getPublicJobCover
+      summary: غلاف الشركة لوظيفة معروضة (شركة موثّقة، مش وظيفة سرية). صورة PNG أو JPEG أو WebP
+      security: []
+      x-roles: [anonymous, candidate]
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          {
+            description: الصورة,
+            content:
+              {
+                image/png: { schema: { type: string, format: binary } },
+                image/jpeg: { schema: { type: string, format: binary } },
+                image/webp: { schema: { type: string, format: binary } },
+              },
+          }
+        '404': { $ref: '#/components/responses/NotFound' }
   /public/jobs/{id}/company:
     get:
       tags: [public]
@@ -178,6 +198,7 @@ paths:
                   typical_response_days: { type: [number, 'null'] }
                   open_jobs: { type: integer, minimum: 0 }
                   has_logo: { type: boolean }
+                  has_cover: { type: boolean, description: 'غلاف الشركة (لو موثّقة ورفعت صورة): GET /public/jobs/{id}/cover' }
                   contact:
                     {
                       type: [object, 'null'],
