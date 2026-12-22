@@ -4594,9 +4594,9 @@ html body main li a.cp-job:hover {
   background: transparent;
 }
 .stitch .card-company {
-  color: var(--ink);
+  color: var(--muted);
   font-size: 0.95rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.5;
 }
 .stitch .card-posted {
