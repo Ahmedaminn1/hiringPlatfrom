@@ -296,7 +296,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
                 return (
                   <article
                     key={job.id}
-                    className="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md hover:border-light-primary hover:shadow-md transition-colors duration-state-change"
+                    className="group relative rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md hover:border-light-primary hover:shadow-md transition-colors duration-state-change"
                   >
                     <div className="flex items-start justify-between gap-gutter-md">
                       <div className="flex items-center gap-gutter-md">
@@ -323,7 +323,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
                             mark
                           );
                         })()}
-                        <Link href={`/jobs/${encodeURIComponent(job.slug)}`} className="group flex flex-col gap-0.5">
+                        <Link href={`/jobs/${encodeURIComponent(job.slug)}`} className="card-stretch flex flex-col gap-0.5">
                           <h2 className="font-title text-title-lg text-light-on-surface group-hover:text-light-primary">
                             <bdi>{job.title}</bdi>
                           </h2>
@@ -333,7 +333,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
                           </p>
                         </Link>
                       </div>
-                      <div className="flex flex-wrap items-center justify-end gap-gutter-sm">
+                      <div className="card-actions flex flex-wrap items-center justify-end gap-gutter-sm shrink-0">
                         {days !== null && days <= 2 ? (
                           <span className="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
                             {t('جديدة')}

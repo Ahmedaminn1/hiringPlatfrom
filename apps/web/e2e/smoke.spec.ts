@@ -158,3 +158,15 @@ test.describe('jobs list', () => {
     expect(scroll).toBeLessThanOrEqual(client);
   });
 });
+
+test('a job card opens the job from anywhere on it, and its logo opens the company', async ({ page }) => {
+  await page.goto('/jobs');
+  const card = page.locator('article').first();
+  await card.scrollIntoViewIfNeeded();
+  const box = (await card.boundingBox())!;
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height - 20);
+  await expect(page).toHaveURL(/\/jobs\/[^/]+$/);
+  await page.goto('/jobs');
+  await page.locator('article').first().locator('.company-logo-link').click();
+  await expect(page).toHaveURL(/\/jobs\/[^/]+\/company$/);
+});

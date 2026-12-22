@@ -4624,3 +4624,7 @@ html[data-theme='dark'] body .stitch .panel .chips span {
   border-color: var(--line);
   color: var(--ink);
 }
+.stitch .card-actions {
+  position: relative;
+  z-index: 1;
+}
