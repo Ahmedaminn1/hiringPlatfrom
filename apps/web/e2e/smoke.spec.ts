@@ -148,6 +148,16 @@ test.describe('jobs list', () => {
     await expect(page).toHaveURL(/\/jobs\?q=x$/);
   });
 
+  test('typing searches by itself and the box keeps what is typed', async ({ page }) => {
+    await open(page, '/jobs');
+    await page.locator('#q').pressSequentially('مندوب مبيعات', { delay: 40 });
+    await expect(page).toHaveURL(/q=%D9%85%D9%86%D8%AF%D9%88%D8%A8\+/);
+    await expect(page.locator('#q')).toHaveValue('مندوب مبيعات');
+    await expect(page.locator('#q')).toBeFocused();
+    await page.getByRole('link', { name: 'مسح الكل' }).click();
+    await expect(page.locator('#q')).toHaveValue('');
+  });
+
   test('the search form keeps its text and fits 360 px', async ({ page }) => {
     await open(page, '/jobs');
     await page.fill('#q', 'مبيعات');

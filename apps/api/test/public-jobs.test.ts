@@ -67,6 +67,14 @@ test('P5 a search text with SQL wildcard characters matches them literally, not 
   assert.deepEqual((await get('?q=_')).body.items, []);
 });
 
+test('P5b each word is looked for on its own, in the title, description and company, with Arabic spellings read alike', async () => {
+  const slugs = async (q: string) => (await get('?q=' + encodeURIComponent(q))).body.items.map((j) => j.slug);
+  assert.deepEqual(await slugs('مبيعات j-open-1'), ['j-open-1']); // words from two places, in any order
+  assert.deepEqual(await slugs('وظيفه j-open-3'), ['j-open-3']); // ه typed for ة
+  assert.deepEqual(await slugs('وظ j-open-3'), ['j-open-3']); // half a word, while still typing
+  assert.deepEqual(await slugs('j-open-1 مفيش'), []);
+});
+
 test('P6 paging walks every job once with a cursor', async () => {
   const seen: string[] = [];
   let cursor: string | null = null;
