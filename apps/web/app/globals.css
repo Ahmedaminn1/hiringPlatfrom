@@ -4446,3 +4446,6 @@ html[data-theme='dark'] .stitch .gender-badge {
   background: #3a2d17;
   color: #f4d9a0;
 }
+html[data-theme='dark'] .stitch .cp-band {
+  background: var(--brand-soft);
+}

@@ -68,7 +68,7 @@ export default async function PublicInternships() {
           fill="none"
           aria-hidden="true"
         >
-          <circle cx="90" cy="60" r="130" fill="#F2F4F4" />
+          <circle cx="90" cy="60" r="130" style={{ fill: 'var(--surface-2)' }} />
           <path d="M-10 210C70 130 170 130 250 210" stroke="#6CF8BB" strokeWidth="20" strokeLinecap="round" opacity="0.35" />
         </svg>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">

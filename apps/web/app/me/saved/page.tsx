@@ -86,7 +86,9 @@ export default async function SavedJobs({ searchParams }: { searchParams: Promis
                         )}
                       </h2>
                       {j.listed ? (
-                        <p className="font-body text-body-md text-light-on-surface-variant">{j.company_name ?? t('شركة غير معلنة')}</p>
+                        <p dir="auto" className="font-body text-body-md text-light-on-surface-variant">
+                          {j.company_name ?? t('شركة غير معلنة')}
+                        </p>
                       ) : null}
                       <div className="flex flex-wrap gap-gutter-xs mt-1">
                         {[j.city, t(employmentLabel(j.employment_type))].map((x) => (
