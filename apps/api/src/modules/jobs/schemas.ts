@@ -99,6 +99,8 @@ export const PublicJobsQuery = z.object({
   city: searchText.optional(),
   employment_type: z.enum(EMPLOYMENT_TYPES).optional(),
   workplace: z.enum(WORKPLACES).optional(),
+  /** Jobs open to this gender: the ones for it and the ones for both. */
+  gender: z.enum(['male', 'female']).optional(),
   /** Posted within the last 1, 7 or 30 days. */
   posted: z.enum(['1', '7', '30']).optional(),
   /** Jobs whose shown salary reaches at least this (monthly, EGP). Jobs that hide their salary are left out when it is set. */
