@@ -237,12 +237,9 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
               <Link className="button" href="/me/cv">
                 {t('من بيانات ملفي وصورتي')}
               </Link>
-              <button className="button secondary" type="button" disabled aria-disabled="true">
+              <Link className="button secondary" href="/me/cv/linkedin">
                 {t('من لينكدإن')}
-                <span className="ms-2 px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
-                  {t('قريبًا')}
-                </span>
-              </button>
+              </Link>
             </section>
           </div>
         </div>

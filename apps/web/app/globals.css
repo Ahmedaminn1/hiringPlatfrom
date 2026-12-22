@@ -4602,3 +4602,25 @@ html body main li a.cp-job:hover {
 .stitch .card-posted {
   color: inherit;
 }
+html[data-theme='dark'] body .stitch .panel {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--ink);
+}
+html[data-theme='dark'] body .stitch .panel h2,
+html[data-theme='dark'] body .stitch .panel h3 {
+  color: var(--ink);
+}
+html[data-theme='dark'] body .stitch .panel .hint,
+html[data-theme='dark'] body .stitch .panel p {
+  color: var(--muted);
+}
+html[data-theme='dark'] body .stitch .panel .company,
+html[data-theme='dark'] body .stitch .panel .section-head a {
+  color: var(--brand);
+}
+html[data-theme='dark'] body .stitch .panel .chips span {
+  background: var(--surface-2);
+  border-color: var(--line);
+  color: var(--ink);
+}
