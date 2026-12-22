@@ -156,17 +156,17 @@ export default async function CompanyPublicPage({ params }: { params: Promise<{ 
               {page.jobs.length === 0 ? (
                 <p className="font-body text-body-md text-light-on-surface-variant">{t('مفيش وظايف مفتوحة دلوقتي.')}</p>
               ) : (
-                <ul className="jc-grid" aria-label={t('الوظايف المفتوحة')}>
+                <ul className="cp-jobs" aria-label={t('الوظايف المفتوحة')}>
                   {page.jobs.map((j) => {
                     const salary = salaryLabel(j.salary, loc);
                     return (
                       <li key={j.id}>
-                        <Link href={`/jobs/${encodeURIComponent(j.slug)}`} className="jd-box jd-link">
-                          <span className="jd-text">
-                            <span className="jd-v" dir="auto">
-                              {j.title}
+                        <Link href={`/jobs/${encodeURIComponent(j.slug)}`} className="cp-job">
+                          <span className="cp-job-text">
+                            <span className="cp-job-title">
+                              <bdi>{j.title}</bdi>
                             </span>
-                            <span className="jd-k">
+                            <span className="cp-job-meta">
                               {[t(employmentLabel(j.employment_type)), j.city, salary].filter(Boolean).join(' • ')}
                             </span>
                           </span>

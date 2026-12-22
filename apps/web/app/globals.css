@@ -4476,6 +4476,9 @@ html[data-theme='dark'] body .stitch form.form .button.secondary {
 .stitch .cp-band {
   position: relative;
 }
+.stitch .cp-logo {
+  position: relative;
+}
 .stitch .cp-cover {
   position: absolute;
   inset: 0;
@@ -4490,4 +4493,38 @@ html[data-theme='dark'] body .stitch form.form .button.secondary {
   object-fit: cover;
   border: 1px solid var(--line);
   border-radius: 12px;
+}
+.stitch .cp-jobs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: 1px solid var(--line);
+}
+.stitch .cp-jobs li {
+  border-block-end: 1px solid var(--line);
+}
+.stitch .cp-job {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0.25rem;
+}
+.stitch .cp-job-text {
+  min-inline-size: 0;
+}
+.stitch .cp-job-title {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.stitch .cp-job:hover .cp-job-title {
+  color: var(--brand);
+  text-decoration: underline;
+}
+.stitch .cp-job-meta {
+  display: block;
+  color: var(--muted);
+  font-size: 0.875rem;
 }
