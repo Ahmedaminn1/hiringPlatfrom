@@ -99,11 +99,25 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
               </svg>
               <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
                 <div className="flex items-center gap-gutter-md">
-                  {job.has_logo ? (
+                  {job.company_name ? (
+                    <Link
+                      href={`/jobs/${encodeURIComponent(job.slug)}/company`}
+                      className="company-logo-link"
+                      aria-label={job.company_name}
+                    >
+                      {job.has_logo ? (
+                        <img src={`/logo/${job.id}`} alt="" width={64} height={64} className="w-16 h-16 rounded-lg object-cover shrink-0" />
+                      ) : (
+                        <span className="w-16 h-16 rounded-lg bg-light-surface-variant text-light-primary flex items-center justify-center font-headline text-headline-md shrink-0">
+                          {job.company_name.trim().charAt(0)}
+                        </span>
+                      )}
+                    </Link>
+                  ) : job.has_logo ? (
                     <img src={`/logo/${job.id}`} alt="" width={64} height={64} className="w-16 h-16 rounded-lg object-cover shrink-0" />
                   ) : (
                     <span className="w-16 h-16 rounded-lg bg-light-surface-variant text-light-primary flex items-center justify-center font-headline text-headline-md shrink-0">
-                      {(job.company_name ?? 'W').trim().charAt(0)}
+                      W
                     </span>
                   )}
                   <div className="flex flex-col gap-1">
@@ -118,11 +132,10 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
                     </div>
                     <p className="font-title text-title-md text-light-primary">
                       {job.company_name ? (
-                        <Link
-                          href={`/jobs/${encodeURIComponent(job.slug)}/company`}
-                          className="inline-flex items-center min-h-[44px] hover:underline"
-                        >
-                          {job.company_name}
+                        <Link href={`/jobs/${encodeURIComponent(job.slug)}/company`} className="company-name-link">
+                          <span className="company-name" dir="auto">
+                            {job.company_name}
+                          </span>
                         </Link>
                       ) : (
                         t('شركة غير معلنة')
