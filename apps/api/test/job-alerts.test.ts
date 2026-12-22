@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { A, makeTestDb, OWNER_A } from './helpers.js';
 import { digestEmail, sendJobAlerts, unsubscribeSignature, unsubscribeSignatureValid } from '../src/jobs/job-alerts.js';
 import { MailProviderError, ResendMailer, type Email, type Mailer } from '../src/shared/mailer.js';
 
@@ -62,4 +63,23 @@ test('J4 a candidate is marked done only after their email was accepted', async 
   assert.deepEqual(r, { sent: 1, failed: 1 });
   assert.deepEqual(marked, [['b']]);
   assert.ok(sent[0]!.unsubscribeUrl!.startsWith('https://web.test/alerts/unsubscribe?c=b&s='));
+});
+
+test('J5 a chosen field decides which new jobs are emailed (migration 073)', async () => {
+  const { raw } = await makeTestDb();
+  const cand = 'c0000000-0000-0000-0000-000000000010';
+  await raw.exec(`
+    INSERT INTO app.consent_texts(purpose,version,body_ar,published_at) VALUES ('job_alerts','t9','نص', now() - interval '1 day');
+    UPDATE app.candidates SET email = 'c@x.test', city = NULL WHERE id = '${cand}';
+    INSERT INTO app.consents(candidate_id,purpose,text_version,granted_at) VALUES ('${cand}','job_alerts','t9', now() - interval '1 hour');
+    INSERT INTO app.job_alert_prefs(candidate_id,categories) VALUES ('${cand}','{design}');
+    INSERT INTO app.jobs(company_id,slug,category,title,description,city,employment_type,workplace,work_days,weekly_hours,salary_min,salary_max,salary_basis,status,published_at,created_by) VALUES
+      ('${A}','al-design','design','Designer','...','Cairo','full_time','onsite','{0}',40,8000,9000,'net','published',now(),'${OWNER_A}'),
+      ('${A}','al-sales','sales','Seller','...','Cairo','full_time','onsite','{0}',40,8000,9000,'net','published',now(),'${OWNER_A}');
+    UPDATE app.companies SET status = 'active' WHERE id = '${A}';`);
+  const pending = await raw.query<{ jobs: Array<{ slug: string }> }>('SELECT jobs FROM app.job_alert_pending(10)');
+  assert.deepEqual(
+    pending.rows.map((r) => r.jobs.map((j) => j.slug)),
+    [['al-design']],
+  );
 });

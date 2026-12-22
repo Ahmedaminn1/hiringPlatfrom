@@ -2126,8 +2126,6 @@ export const EN: Record<string, string> = {
   'معرفناش نكمّل. جرّب تاني.': 'We could not finish. Please try again.',
   'تنبيهات الوظايف على الإيميل': 'Job alerts by email',
   'ضيف إيميل لحسابك الأول عشان توصلك التنبيهات.': 'Add an email to your account first so the alerts can reach you.',
-  'شغّالة. هنبعتلك إيميل لما تنزل وظيفة جديدة تناسب مدينتك والمجالات اللي قدّمت عليها أو حفظتها، بحد أقصى إيميل في الساعة. مش هنبعتلك وظيفة قدّمت عليها قبل كده.':
-    'On. We email you when a new job matches your city and the fields of jobs you applied to or saved, at most one an hour. We never send a job you already applied to.',
   'وقّف التنبيهات': 'Stop the alerts',
   موافق: 'I agree',
   'فعّل التنبيهات': 'Turn the alerts on',
@@ -2316,4 +2314,12 @@ export const EN: Record<string, string> = {
   'إعلانات الوظايف: استخدمتوا {used} من {limit}': 'Job ads: {used} of {limit} used',
   'CVs: فتحتوا {used} من {limit}': 'CVs: {used} of {limit} opened',
   'خلصت إعلانات الوظايف اللي في باقتك.': 'You have used all the job ads in your plan.',
+  'مجال شغلك': 'Your line of work',
+  'اختار مجالك': 'Choose your field',
+  'ابعتلي وظايف مجالي أول ما تنزل': 'Send me new jobs in my field',
+  'اختار مجال شغلك.': 'Choose your line of work.',
+  'حفظنا مجالك.': 'Your field is saved.',
+  'احفظ المجال': 'Save field',
+  'شغّالة. هنبعتلك إيميل لما تنزل وظيفة جديدة تناسب مدينتك ومجالك، بحد أقصى إيميل في الساعة. لو المجال مش محدد بنمشي على الوظايف اللي قدّمت عليها أو حفظتها.':
+    'On. We email you when a new job fits your city and field, at most one email an hour. With no field set we go by the jobs you applied to or saved.',
 };
