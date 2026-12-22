@@ -13,10 +13,18 @@ import { getLangAndT } from '../../../../lib/i18n/server';
 export const dynamic = 'force-dynamic';
 
 /** The company's public page. It opens from one of its listed jobs, so the company's own id is never in the address. */
-export default async function CompanyPublicPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function CompanyPublicPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ tab?: string }>;
+}) {
   const loc = await getLangAndT();
   const { t } = loc;
   const { slug } = await params;
+  const tab = (await searchParams).tab === 'jobs' ? 'jobs' : 'profile';
+  const base = `/jobs/${encodeURIComponent(slug)}/company`;
   let page: CompanyPage;
   let jobId: string;
   try {
@@ -113,71 +121,76 @@ export default async function CompanyPublicPage({ params }: { params: Promise<{ 
             <ShareCompany title={page.name} />
           </div>
           <nav className="cp-tabs" aria-label={t('أقسام صفحة الشركة')}>
-            <a href="#profile">{t('بروفايل الشركة')}</a>
-            <a href="#open">
+            <Link href={base} scroll={false} aria-current={tab === 'profile' ? 'page' : undefined}>
+              {t('بروفايل الشركة')}
+            </Link>
+            <Link href={`${base}?tab=jobs`} scroll={false} aria-current={tab === 'jobs' ? 'page' : undefined}>
               {t('الوظايف')} ({numberLabel(page.open_jobs, loc)})
-            </a>
+            </Link>
           </nav>
         </section>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-start">
           <div className="lg:col-span-2 flex flex-col gap-gutter-lg">
-            <section id="profile" className="jc" aria-labelledby="profile-title">
-              <div className="jc-title">
-                <span className="jd-ico">
-                  <Icon name="building" />
-                </span>
-                <h2 id="profile-title">{t('بروفايل الشركة')}</h2>
-              </div>
-              {facts.length > 0 ? (
-                <dl className="cp-facts">
-                  {facts.map(([k, v]) => (
-                    <div key={k} dir={/[\u0600-\u06FF]/.test(v) ? 'rtl' : 'ltr'}>
-                      <dt>{k}</dt>
-                      <dd>{v}</dd>
-                    </div>
-                  ))}
-                </dl>
-              ) : null}
-              {about ? (
-                <p className="font-body text-body-lg text-light-on-surface-variant whitespace-pre-line" dir="auto">
-                  {about}
-                </p>
-              ) : facts.length === 0 ? (
-                <p className="font-body text-body-md text-light-on-surface-variant">{t('الشركة لسه مكتبتش بيانات عن نفسها.')}</p>
-              ) : null}
-            </section>
-            <section id="open" className="jc" aria-labelledby="open-title">
-              <div className="jc-title">
-                <span className="jd-ico">
-                  <Icon name="briefcase" />
-                </span>
-                <h2 id="open-title">{t('الوظايف المفتوحة حالياً')}</h2>
-              </div>
-              {page.jobs.length === 0 ? (
-                <p className="font-body text-body-md text-light-on-surface-variant">{t('مفيش وظايف مفتوحة دلوقتي.')}</p>
-              ) : (
-                <ul className="cp-jobs" aria-label={t('الوظايف المفتوحة')}>
-                  {page.jobs.map((j) => {
-                    const salary = salaryLabel(j.salary, loc);
-                    return (
-                      <li key={j.id}>
-                        <Link href={`/jobs/${encodeURIComponent(j.slug)}`} className="cp-job">
-                          <span className="cp-job-text">
-                            <span className="cp-job-title">
-                              <bdi>{j.title}</bdi>
+            {tab === 'profile' ? (
+              <section key="profile" id="profile" className="jc cp-pane" aria-labelledby="profile-title">
+                <div className="jc-title">
+                  <span className="jd-ico">
+                    <Icon name="building" />
+                  </span>
+                  <h2 id="profile-title">{t('بروفايل الشركة')}</h2>
+                </div>
+                {facts.length > 0 ? (
+                  <dl className="cp-facts">
+                    {facts.map(([k, v]) => (
+                      <div key={k} dir={/[\u0600-\u06FF]/.test(v) ? 'rtl' : 'ltr'}>
+                        <dt>{k}</dt>
+                        <dd>{v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : null}
+                {about ? (
+                  <p className="font-body text-body-lg text-light-on-surface-variant whitespace-pre-line" dir="auto">
+                    {about}
+                  </p>
+                ) : facts.length === 0 ? (
+                  <p className="font-body text-body-md text-light-on-surface-variant">{t('الشركة لسه مكتبتش بيانات عن نفسها.')}</p>
+                ) : null}
+              </section>
+            ) : (
+              <section key="open" id="open" className="jc cp-pane" aria-labelledby="open-title">
+                <div className="jc-title">
+                  <span className="jd-ico">
+                    <Icon name="briefcase" />
+                  </span>
+                  <h2 id="open-title">{t('الوظايف المفتوحة حالياً')}</h2>
+                </div>
+                {page.jobs.length === 0 ? (
+                  <p className="font-body text-body-md text-light-on-surface-variant">{t('مفيش وظايف مفتوحة دلوقتي.')}</p>
+                ) : (
+                  <ul className="cp-jobs" aria-label={t('الوظايف المفتوحة')}>
+                    {page.jobs.map((j) => {
+                      const salary = salaryLabel(j.salary, loc);
+                      return (
+                        <li key={j.id}>
+                          <Link href={`/jobs/${encodeURIComponent(j.slug)}`} className="cp-job">
+                            <span className="cp-job-text">
+                              <span className="cp-job-title">
+                                <bdi>{j.title}</bdi>
+                              </span>
+                              <span className="cp-job-meta">
+                                {[t(employmentLabel(j.employment_type)), j.city, salary].filter(Boolean).join(' • ')}
+                              </span>
                             </span>
-                            <span className="cp-job-meta">
-                              {[t(employmentLabel(j.employment_type)), j.city, salary].filter(Boolean).join(' • ')}
-                            </span>
-                          </span>
-                          <GenderBadge code={j.gender_pref} t={t} />
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
-            </section>
+                            <GenderBadge code={j.gender_pref} t={t} />
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </section>
+            )}
           </div>
           <aside className="flex flex-col gap-gutter-lg">
             {benefits.length > 0 ? (

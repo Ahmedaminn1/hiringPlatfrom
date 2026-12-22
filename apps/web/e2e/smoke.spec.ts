@@ -1,5 +1,6 @@
 // Smoke test for the web app: Arabic, right-to-left, self-hosted font, fits a 360 px phone, touch targets of 44 px,
 // nothing loaded from another origin, and no match percentage shown to a candidate (rules G1-G4).
+import { pixelAllowed } from '../lib/pixel-paths';
 import { expect, test, type Page } from '@playwright/test';
 
 // The SMS-link pages are read-only here, so the two browser projects can share their stand-in links (e2e/fake-api.mjs).
@@ -53,7 +54,9 @@ for (const path of PAGES) {
       expect(await page.evaluate(() => document.fonts.check('16px "IBM Plex Sans Arabic"', 'مرحبا'))).toBe(true);
       const loaded = await page.evaluate(() => [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family));
       expect(loaded.some((f) => f.includes('IBM Plex Sans Arabic'))).toBe(true);
-      expect(foreign, `requests to other origins: ${foreign.join(', ')}`).toEqual([]);
+      // The Meta Pixel is the one outside script, and only on public pages.
+      const unexpected = pixelAllowed(path) ? foreign.filter((u) => !/(\.|\/\/)facebook\.(net|com)\//.test(u)) : foreign;
+      expect(unexpected, `requests to other origins: ${unexpected.join(', ')}`).toEqual([]);
       expect(errors, `console errors: ${errors.join(' | ')}`).toEqual([]);
     });
 

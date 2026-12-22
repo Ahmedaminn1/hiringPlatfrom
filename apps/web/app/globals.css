@@ -4418,8 +4418,32 @@ html body .stitch .rt li {
   padding-block: 0.85rem;
   border-block-end: 3px solid transparent;
   font-weight: 600;
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease;
 }
-.stitch .cp-tabs a:first-child {
+.stitch .cp-tabs a:not([aria-current='page']):hover {
+  border-block-end-color: var(--line);
+}
+.stitch .cp-pane {
+  animation: cp-pane-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes cp-pane-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stitch .cp-pane {
+    animation: none;
+  }
+}
+.stitch .cp-tabs a[aria-current='page'] {
   border-block-end-color: var(--brand-dark);
 }
 .stitch .cp-facts {
