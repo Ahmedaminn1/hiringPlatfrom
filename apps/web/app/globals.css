@@ -4628,3 +4628,316 @@ html[data-theme='dark'] body .stitch .panel .chips span {
   position: relative;
   z-index: 1;
 }
+html body .toast {
+  position: fixed;
+  inset-block-start: 5.25rem;
+  inset-inline-end: 1rem;
+  inset-inline-start: auto;
+  z-index: 60;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  inline-size: min(26rem, calc(100vw - 2rem));
+  margin: 0;
+  padding: 1rem 1.1rem;
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow:
+    0 0 0 1.5px var(--ink),
+    0 10px 28px rgb(0 0 0 / 0.2);
+  animation: toast-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+html body .toast-leaving {
+  animation: toast-out 0.22s ease-in both;
+}
+html body .toast-inline {
+  position: static;
+  inline-size: auto;
+  box-shadow: 0 0 0 1.5px var(--ink);
+  animation: toast-fade 0.3s ease-out both;
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(100% + 1.5rem));
+  }
+}
+@keyframes toast-out {
+  to {
+    opacity: 0;
+    transform: translateX(calc(100% + 1.5rem));
+  }
+}
+@keyframes toast-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+html[dir='rtl'] body .toast:not(.toast-inline) {
+  animation-name: toast-in-rtl;
+}
+html[dir='rtl'] body .toast-leaving {
+  animation-name: toast-out-rtl;
+}
+@keyframes toast-in-rtl {
+  from {
+    opacity: 0;
+    transform: translateX(calc(-100% - 1.5rem));
+  }
+}
+@keyframes toast-out-rtl {
+  to {
+    opacity: 0;
+    transform: translateX(calc(-100% - 1.5rem));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .toast,
+  html body .toast-leaving {
+    animation-duration: 0.01ms;
+  }
+}
+.toast-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+.toast-message {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.toast ul {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+  color: var(--muted);
+}
+.toast-close {
+  flex: none;
+  inline-size: 44px;
+  block-size: 44px;
+  margin: -0.6rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.toast-close:hover {
+  color: var(--ink);
+}
+html[data-theme='dark'] body .stitch .state {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+/* stitch.css fixes some colours to their light values. In the dark theme those follow the theme tokens instead. */
+html[data-theme='dark'] body .stitch {
+  color: var(--ink);
+  background: var(--bg);
+}
+html[data-theme='dark'] body .stitch .panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+html[data-theme='dark'] body .stitch form.form label {
+  color: var(--ink);
+}
+html[data-theme='dark'] body .stitch form.form input:not([type='hidden']) {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+html[data-theme='dark'] body .stitch form.form .hint {
+  color: var(--muted);
+}
+html[data-theme='dark'] body .stitch form.form .error {
+  color: var(--danger);
+}
+html[data-theme='dark'] body .stitch form.form button.button {
+  color: var(--on-brand);
+  background: var(--brand);
+}
+html[data-theme='dark'] body .stitch form.form button.button.secondary {
+  color: var(--brand);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+html[data-theme='dark'] body .stitch form.form textarea {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+html[data-theme='dark'] body .side.company,
+html[data-theme='dark'] body .side.admin {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+html[data-theme='dark'] body .side .side-brand {
+  color: var(--brand);
+}
+html[data-theme='dark'] body .side .side-brand small {
+  color: var(--muted);
+}
+html[data-theme='dark'] body .side a {
+  color: var(--muted);
+}
+html[data-theme='dark'] body .side a:hover {
+  color: var(--brand);
+  background: var(--surface-2);
+}
+html[data-theme='dark'] body .side a[aria-current='page'],
+html[data-theme='dark'] body .side a[aria-current='page']:hover {
+  color: var(--on-brand);
+  background: var(--brand);
+}
+html[data-theme='dark'] body .side-group > p {
+  color: var(--muted);
+}
+html[data-theme='dark'] body .stitch .state,
+html[data-theme='dark'] body .stitch .notice {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+html[data-theme='dark'] body .stitch .notice {
+  color: #6cf8bb;
+}
+html[data-theme='dark'] body .stitch .error {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+html[data-theme='dark'] body .stitch .kicker,
+html[data-theme='dark'] body .stitch .status {
+  color: #6cf8bb;
+}
+html[data-theme='dark'] body .stitch .facts {
+  color: var(--muted);
+}
+html[data-theme='dark'] body .stitch .pill {
+  color: var(--muted);
+  background: var(--surface-2);
+}
+html[data-theme='dark'] body .stitch .pill.on {
+  color: #6cf8bb;
+}
+html[data-theme='dark'] body .stitch nav.filters a {
+  color: var(--muted);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+html[data-theme='dark'] body .stitch nav.filters a[aria-current='page'] {
+  color: var(--on-brand);
+  background: var(--brand);
+}
+html[data-theme='dark'] body .stitch .metric {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+html[data-theme='dark'] body .stitch .metric dt {
+  color: var(--muted);
+}
+html[data-theme='dark'] body .stitch .metric dd {
+  color: var(--brand);
+}
+html[data-theme='dark'] body .stitch details.withdraw,
+html[data-theme='dark'] body .stitch details.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+html[data-theme='dark'] body .stitch details > summary {
+  color: var(--brand);
+}
+html[data-theme='dark'] body .stitch .avatar.round {
+  color: var(--on-brand);
+  background: var(--brand);
+}
+html[data-theme='dark'] body .stitch form.job-form .jf-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+html[data-theme='dark'] body .stitch form.job-form .step-title {
+  color: var(--ink);
+}
+html[data-theme='dark'] body .stitch form.job-form fieldset {
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+html[data-theme='dark'] body .stitch form.job-form legend {
+  color: var(--ink);
+}
+html[data-theme='dark'] body .stitch form.job-form select {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+html[data-theme='dark'] body .stitch form.profile-cards :is(input, select) {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+html[data-theme='dark'] body .stitch nav[aria-label] a[aria-current='page'].bg-light-secondary-container {
+  color: var(--brand);
+  background: var(--surface-2);
+}
+html[data-theme='dark'] body .stitch header details.withdraw > summary {
+  color: var(--danger);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+html[data-theme='dark'] body .stitch form.split-form > fieldset {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+html[data-theme='dark'] body main button.button:not(.secondary) {
+  background: var(--brand);
+}
+html[data-theme='dark'] body main details > summary.button:not(.secondary) {
+  color: var(--on-brand);
+  background: var(--brand);
+}
+
+/* Buttons, the header's profile button, ticks and the map's zoom control in the dark theme. */
+html[data-theme='dark'] body .button:not(.secondary):not(.danger),
+html[data-theme='dark'] body main .button:not(.secondary):not(.danger) {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
+}
+html[data-theme='dark'] body .button.secondary,
+html[data-theme='dark'] body main .button.secondary {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--brand);
+}
+html[data-theme='dark'] body .button.secondary.danger,
+html[data-theme='dark'] body main .button.secondary.danger {
+  color: var(--danger);
+}
+html[data-theme='dark'] body .acct.acct > summary,
+html[data-theme='dark'] body .acct.acct > summary span,
+html[data-theme='dark'] body .acct.acct > summary svg {
+  color: var(--on-brand) !important;
+}
+html[data-theme='dark'] body .stitch .pill.on {
+  color: #002114;
+}
+html[data-theme='dark'] body label.check {
+  background: var(--surface);
+  color: var(--ink);
+}
+html[data-theme='dark'] body .stitch .text-light-secondary-container.text-light-secondary-container {
+  color: #6cf8bb;
+}
+html[data-theme='dark'] body .leaflet-bar a {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--ink);
+}
+html[data-theme='dark'] body .leaflet-bar a:hover {
+  background: var(--surface-2);
+}
+html[data-theme='dark'] body .leaflet-tile-pane {
+  filter: brightness(0.72) saturate(0.85);
+}

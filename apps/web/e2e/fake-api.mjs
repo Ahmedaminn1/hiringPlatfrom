@@ -3,7 +3,8 @@
 //  - GET /v1/public/jobs/{slug}: synthetic-1, synthetic-2; "closed-job" answers 410, anything else 404.
 //    The job answer carries fit_hint with a match_score on purpose: the candidate screens must never show it (rule C1).
 //  - Candidate state is kept per phone, so parallel tests that use different numbers never touch each other.
-//    A number ending in 9999 has used its whole weekly quota; one ending in 8888 has already applied to synthetic-1.
+//    A number ending in 9999 has used its whole weekly quota; one ending in 8888 has already applied to synthetic-1;
+//    one ending in 6666 has a profile without a city or any skill or experience.
 import { Buffer } from 'node:buffer';
 import { randomUUID } from 'node:crypto';
 import { createServer } from 'node:http';
@@ -78,6 +79,7 @@ const mkApp = (j) => ({
   next_step: null,
   can_withdraw: true,
 });
+const missingProfile = (phone) => (phone.endsWith('6666') ? ['city', 'skills_or_experience'] : []);
 const quota = (phone) => ({
   used: phone.endsWith('9999') ? 5 : mine(phone).length,
   weekly_limit: 5,
@@ -1470,6 +1472,7 @@ createServer(async (req, res) => {
             has_active_consent: consents.has(phone),
           },
           already_applied: mine(phone).some((a) => a.job.id === j.id),
+          missing_profile: missingProfile(phone),
           quota: quota(phone),
         }),
       );
@@ -1486,6 +1489,8 @@ createServer(async (req, res) => {
       const j = byId(b.job_id);
       if (!j) return problem(res, 404, 'not_found', 'مش موجود.');
       if (!b.consent?.text_version) return problem(res, 422, 'consent_required', 'لازم توافق.');
+      if (missingProfile(phone).length)
+        return problem(res, 422, 'profile_incomplete', 'كمّل ملفك الأول.', { problem_ids: [], missing: missingProfile(phone) });
       const need = [Q_YESNO].filter((id) => !(b.answers ?? []).some((a) => a.question_id === id));
       if (!(b.requirement_answers ?? []).some((a) => a.requirement_id === REQ)) need.push(REQ);
       if (need.length) return problem(res, 422, 'answers_missing', 'في أسئلة ناقصة.', { problem_ids: need });

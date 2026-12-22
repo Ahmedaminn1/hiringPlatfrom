@@ -1,11 +1,12 @@
 'use client';
 
-import { useActionState } from 'react';
+import { useActionState, useEffect } from 'react';
 import type { ApplyForm } from '../../../../lib/candidate';
 import { keepFields } from '../../../../lib/keep-fields';
 import { numberLabel } from '../../../../lib/labels';
 import { submitApplication, type ApplyState } from './actions';
 import { useLoc } from '../../../../lib/i18n/client';
+import { Toast } from '../../../toast';
 
 export function ApplyFormView({ slug, form, idempotencyKey }: { slug: string; form: ApplyForm; idempotencyKey: string }) {
   const loc = useLoc();
@@ -13,6 +14,14 @@ export function ApplyFormView({ slug, form, idempotencyKey }: { slug: string; fo
   const [state, action, pending] = useActionState<ApplyState, FormData>(submitApplication, {});
   const bad = new Set(state.fieldIds ?? []);
   const invalid = (id: string) => (bad.has(id) ? true : undefined);
+  // The first field to look at is brought into view, so the notice and the thing it names are on screen together.
+  useEffect(() => {
+    const first = state.fieldIds?.[0];
+    if (!first) return;
+    const el = document.getElementById(first) ?? document.getElementById(`q-${first}`) ?? document.getElementById(`r-${first}`);
+    el?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    if (el instanceof HTMLElement && ['INPUT', 'SELECT', 'TEXTAREA'].includes(el.tagName)) el.focus({ preventScroll: true });
+  }, [state]);
   return (
     <form action={action} onSubmit={keepFields(action)} className="form" noValidate>
       <input type="hidden" name="slug" value={slug} />
@@ -112,11 +121,7 @@ export function ApplyFormView({ slug, form, idempotencyKey }: { slug: string; fo
         </label>
       </fieldset>
 
-      {state.error ? (
-        <p className="error" role="alert">
-          {state.error}
-        </p>
-      ) : null}
+      <Toast toast={state.toast} />
       <button className="button" type="submit" disabled={pending}>
         {pending ? t('بنبعت الطلب…') : t('ابعت الطلب')}
       </button>

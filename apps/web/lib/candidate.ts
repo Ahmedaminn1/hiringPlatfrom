@@ -10,6 +10,8 @@ export interface Problem {
   code: string;
   message_ar: string;
   problem_ids: string[];
+  /** With profile_incomplete: which parts of the profile are still empty. */
+  missing: string[];
 }
 export type Result<T> = { ok: true; status: number; data: T } | { ok: false; problem: Problem };
 
@@ -30,7 +32,7 @@ export async function call<T>(path: string, req: ApiRequest = {}): Promise<Resul
     }
   }
   if (res.ok) return { ok: true, status: res.status, data: body as T };
-  const p = (body ?? {}) as { code?: unknown; message_ar?: unknown; problem_ids?: unknown };
+  const p = (body ?? {}) as { code?: unknown; message_ar?: unknown; problem_ids?: unknown; missing?: unknown };
   if (res.status >= 500 || typeof p.code !== 'string') throw new ApiError('api_error', res.status);
   return {
     ok: false,
@@ -39,6 +41,7 @@ export async function call<T>(path: string, req: ApiRequest = {}): Promise<Resul
       code: p.code,
       message_ar: typeof p.message_ar === 'string' ? p.message_ar : 'حصل خطأ. جرّب تاني.',
       problem_ids: Array.isArray(p.problem_ids) ? p.problem_ids.filter((x): x is string => typeof x === 'string') : [],
+      missing: Array.isArray(p.missing) ? p.missing.filter((x): x is string => typeof x === 'string') : [],
     },
   };
 }
@@ -154,6 +157,8 @@ export interface ApplyForm {
     has_active_consent: boolean;
   };
   already_applied: boolean;
+  /** What the profile still lacks before a first application (empty when nothing). */
+  missing_profile?: string[];
   quota: { used: number; weekly_limit: number; resets_at: string | null };
 }
 export const getApplyForm = (jobId: string, token: string) =>

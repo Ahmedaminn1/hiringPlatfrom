@@ -6,12 +6,17 @@ import { createApplication, getApplyForm, grantProcessingConsent, type ApplyBody
 import { ACCESS_COOKIE } from '../../../../lib/session';
 import { cookies } from 'next/headers';
 import { getT } from '../../../../lib/i18n/server';
+import { profileToast, refusalToast, type ToastData } from './reasons';
 
 export interface ApplyState {
   error?: string;
   /** Ids of the questions or requirements to look at again (the API's problem_ids, or what is missing here). */
   fieldIds?: string[];
+  /** Why the application did not go through, shown as a notice that stays until it is closed. */
+  toast?: ToastData;
 }
+
+const say = (message: string): ToastData => ({ key: Date.now(), message });
 
 const KEY = /^[A-Za-z0-9_-]{8,100}$/;
 
@@ -25,20 +30,22 @@ export async function submitApplication(_prev: ApplyState, form: FormData): Prom
   const back = `/jobs/${encodeURIComponent(slug)}/apply`;
   const token = (await cookies()).get(ACCESS_COOKIE)?.value;
   if (!token) redirect(`/session/refresh?next=${encodeURIComponent(back)}`);
-  if (!KEY.test(key) || !jobId) return { error: t('الصفحة قديمة. حدّثها وحاول تاني.') };
-  if (form.get('consent') !== 'on') return { error: t('لازم توافق على معالجة بياناتك عشان تقدّم.'), fieldIds: ['consent'] };
+  const stale = refusalToast({ status: 0, code: 'consent_text_not_current', message_ar: '', problem_ids: [], missing: [] }, t, slug);
+  if (!KEY.test(key) || !jobId) return { toast: stale };
+  if (form.get('consent') !== 'on') return { toast: say(t('لازم توافق على معالجة بياناتك عشان تقدّم.')), fieldIds: ['consent'] };
   if (form.get('cv_consent') !== 'on')
-    return { error: t('لازم توافق صراحةً إن الشركة تشوف سيرتك الذاتية وبيانات ملفك عشان تقدّم.'), fieldIds: ['cv_consent'] };
-  if (!textVersion || !policyVersion) return { error: t('الصفحة قديمة. حدّثها وحاول تاني.') };
+    return { toast: say(t('لازم توافق صراحةً إن الشركة تشوف سيرتك الذاتية وبيانات ملفك عشان تقدّم.')), fieldIds: ['cv_consent'] };
+  if (!textVersion || !policyVersion) return { toast: stale };
 
-  let outcome: 'created' | { error: string; fieldIds?: string[] };
+  let outcome: 'created' | { toast: ToastData; fieldIds?: string[] };
   try {
     // What the job asks for is read again here, so the answers are built from the questions as they are now, not from the page.
     const f = await getApplyForm(jobId, token);
     if (!f.ok) {
       if (f.problem.status === 401) redirect(`/session/refresh?next=${encodeURIComponent(back)}`);
-      return { error: f.problem.message_ar };
+      return { toast: refusalToast(f.problem, t, slug) };
     }
+    if (f.data.missing_profile?.length) return { toast: profileToast(f.data.missing_profile, t, slug) };
     const answers: ApplyBody['answers'] = [];
     const missing: string[] = [];
     for (const q of f.data.questions) {
@@ -56,11 +63,11 @@ export async function submitApplication(_prev: ApplyState, form: FormData): Prom
       if (raw !== 'yes' && raw !== 'no') missing.push(r.id);
       else requirement_answers.push({ requirement_id: r.id, answer: raw === 'yes' });
     }
-    if (missing.length) return { error: t('في أسئلة لسه ما جاوبتش عليها.'), fieldIds: missing };
+    if (missing.length) return { toast: say(t('في أسئلة لسه ما جاوبتش عليها.')), fieldIds: missing };
 
     // The consent is the candidate's tick on this form, for the version they saw. Granting it again while one is active is harmless.
     const g = await grantProcessingConsent(textVersion, token);
-    if (!g.ok) return { error: g.problem.message_ar };
+    if (!g.ok) return { toast: refusalToast(g.problem, t, slug) };
     const r = await createApplication(
       {
         job_id: jobId,
@@ -73,9 +80,9 @@ export async function submitApplication(_prev: ApplyState, form: FormData): Prom
     );
     if (r.ok) outcome = 'created';
     else if (r.problem.status === 401) redirect(`/session/refresh?next=${encodeURIComponent(back)}`);
-    else outcome = { error: r.problem.message_ar, fieldIds: r.problem.problem_ids.length ? r.problem.problem_ids : undefined };
+    else outcome = { toast: refusalToast(r.problem, t, slug), fieldIds: r.problem.problem_ids.length ? r.problem.problem_ids : undefined };
   } catch (e) {
-    if (e instanceof ApiError) return { error: t('مقدرناش نوصّل للخدمة دلوقتي. اضغط «ابعت» تاني وهيتبعت مرة واحدة بس.') };
+    if (e instanceof ApiError) return { toast: say(t('مقدرناش نوصّل للخدمة دلوقتي. اضغط «ابعت» تاني وهيتبعت مرة واحدة بس.')) };
     throw e;
   }
   if (outcome === 'created') redirect('/me/applications?applied=1');

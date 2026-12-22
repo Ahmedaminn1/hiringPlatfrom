@@ -96,6 +96,7 @@ export const ERRORS = {
   document_not_uploaded_yet: { status: 422, message_ar: 'الموظف لسه ما رفعش المستند.' },
   reject_note_required: { status: 422, message_ar: 'اكتب سبب رفض المستند.' },
   item_status_not_allowed: { status: 422, message_ar: 'الحالة دي مش مناسبة للبند ده.' },
+  profile_incomplete: { status: 422, message_ar: 'كمّل ملفك الأول: الاسم والمدينة ومهارة أو خبرة واحدة على الأقل.' },
   cv_required: { status: 422, message_ar: 'ارفع سيرتك الذاتية (CV) من «ملفي» الأول، وبعدها قدّم.' },
   item_not_found: { status: 404, message_ar: NOT_FOUND },
   item_not_uploadable: { status: 409, message_ar: 'البند ده مش مستني مستند.' },

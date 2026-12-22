@@ -2267,4 +2267,17 @@ export const EN: Record<string, string> = {
   'وظيفة قدّم عليها': 'Jobs applied to',
   'قدّم على': 'Applied to',
   'آخر تقديم': 'Last applied',
+  'قبل ما تقدّم: كمّل ملفك': 'Before you apply: finish your profile',
+  'الشركة بتشوف ملفك مع طلبك، فمحتاجين الأساسيات الأول.':
+    'The company sees your profile with your application, so we need the basics first.',
+  'ملفك لسه ناقص، كمّله وبعدين قدّم.': 'Your profile is not complete yet. Finish it, then apply.',
+  'كمّل ملفك': 'Finish your profile',
+  'محتاج ترفع سيرتك الذاتية (CV) الأول.': 'Upload your CV first.',
+  'ارفع سيرتك': 'Upload your CV',
+  'خلّصت حصة التقديم لهذا الأسبوع. بتتجدد يوم السبت.': "You have used this week's applications. They renew on Saturday.",
+  'شوف طلباتك': 'See your applications',
+  'حدّث الصفحة': 'Refresh the page',
+  '← كمّل التقديم': '← Back to the application',
+  اقفل: 'Close',
+  'مهارة واحدة أو خبرة على الأقل': 'At least one skill or one work experience',
 };

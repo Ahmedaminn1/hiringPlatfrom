@@ -3,11 +3,12 @@
 import { expect, test, type Page } from '@playwright/test';
 
 const digits = (n: number) => String(Math.floor(Math.random() * 10 ** n)).padStart(n, '0');
-// 11 digits starting 010. A suffix pins the last digits (8888 = already applied, 9999 = quota used up, 7777 = too many code requests).
+// 11 digits starting 010. A suffix pins the last digits (8888 = already applied, 9999 = quota used up, 7777 = too many code requests,
+// 6666 = a profile without a city or any skill).
 function phone(suffix = ''): string {
   for (;;) {
     const n = `010${digits(8 - suffix.length)}${suffix}`;
-    if (suffix || !/(9999|8888|7777)$/.test(n)) return n;
+    if (suffix || !/(9999|8888|7777|6666)$/.test(n)) return n;
   }
 }
 
@@ -135,7 +136,7 @@ test.describe('apply', () => {
     await expect(page.getByLabel('أنا موافق على معالجة بياناتي لتقديم الطلب ده')).not.toBeChecked();
     await expect(page.getByLabel(/أوافق صراحةً إن سيرتي الذاتية/)).not.toBeChecked();
     await page.getByRole('button', { name: 'ابعت الطلب' }).click();
-    await expect(page.locator('p.error')).toContainText('لازم توافق');
+    await expect(page.locator('.toast')).toContainText('لازم توافق');
     await expect(page).toHaveURL(/\/apply$/);
   });
 
@@ -148,7 +149,7 @@ test.describe('apply', () => {
     await question.check();
     await text.fill('عشان قريبة من البيت');
     await page.getByRole('button', { name: 'ابعت الطلب' }).click(); // consent forgotten
-    await expect(page.locator('p.error')).toContainText('لازم توافق');
+    await expect(page.locator('.toast')).toContainText('لازم توافق');
     await expect(requirement).toBeChecked();
     await expect(question).toBeChecked();
     await expect(text).toHaveValue('عشان قريبة من البيت');
@@ -158,7 +159,7 @@ test.describe('apply', () => {
     await signIn(page, phone(), '/jobs/synthetic-1/apply');
     await page.getByLabel('أنا موافق على معالجة بياناتي لتقديم الطلب ده').check();
     await page.getByRole('button', { name: 'ابعت الطلب' }).click();
-    await expect(page.locator('p.error')).toContainText('سيرتك الذاتية');
+    await expect(page.locator('.toast')).toContainText('سيرتك الذاتية');
   });
 
   test('missing answers are named and the questions are marked', async ({ page }) => {
@@ -166,7 +167,7 @@ test.describe('apply', () => {
     await page.getByLabel('أنا موافق على معالجة بياناتي لتقديم الطلب ده').check();
     await page.getByLabel(/أوافق صراحةً إن سيرتي الذاتية/).check();
     await page.getByRole('button', { name: 'ابعت الطلب' }).click();
-    await expect(page.locator('p.error')).toContainText('لسه ما جاوبتش');
+    await expect(page.locator('.toast')).toContainText('لسه ما جاوبتش');
     await expect(page.locator('[aria-invalid="true"]')).toHaveCount(2); // the yes/no question and the requirement
   });
 
@@ -181,6 +182,31 @@ test.describe('apply', () => {
     await expect(page.getByRole('status')).toContainText('الطلب اتبعت');
     await expect(page.getByRole('list', { name: 'طلباتك' }).getByText('مندوب مبيعات تجريبي')).toBeVisible();
     await expect(page.getByText('حصتك الأسبوعية: ١ من ٥')).toBeVisible();
+  });
+
+  test('a profile that is not complete is named before the form, with a button to finish it and a way back', async ({ page }) => {
+    await signIn(page, phone('6666'), '/jobs/synthetic-1/apply');
+    await expect(page.getByRole('heading', { name: 'قبل ما تقدّم: كمّل ملفك' })).toBeVisible();
+    const toast = page.locator('.toast');
+    await expect(toast).toContainText('ملفك لسه ناقص');
+    await expect(toast).toContainText('المدينة');
+    await expect(toast).toContainText('مهارة واحدة أو خبرة على الأقل');
+    await expect(page.getByRole('button', { name: 'ابعت الطلب' })).toHaveCount(0);
+    await toast.getByRole('link', { name: 'كمّل ملفك' }).click();
+    await expect(page).toHaveURL(/\/me\/profile\/edit\?tab=general&back=%2Fjobs%2Fsynthetic-1%2Fapply$/);
+    await page.getByRole('link', { name: '← كمّل التقديم' }).click();
+    await expect(page).toHaveURL(/\/jobs\/synthetic-1\/apply$/);
+  });
+
+  test('a refused application shows why in a notice that stays until it is closed', async ({ page }) => {
+    await signIn(page, phone(), '/jobs/synthetic-1/apply');
+    await page.getByRole('button', { name: 'ابعت الطلب' }).click();
+    const toast = page.locator('.toast');
+    await expect(toast).toBeVisible();
+    await page.waitForTimeout(1500);
+    await expect(toast).toBeVisible();
+    await toast.getByRole('button', { name: 'اقفل' }).click();
+    await expect(toast).toHaveCount(0);
   });
 
   test('already applied and quota used up are explained, with no form', async ({ page }) => {

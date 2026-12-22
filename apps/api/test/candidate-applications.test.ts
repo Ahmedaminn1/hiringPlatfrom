@@ -44,6 +44,8 @@ before(async () => {
     INSERT INTO app.admin_users(id,full_name,email,status) VALUES ('${ADMIN}','Admin','admin@x.test','active');
     INSERT INTO app.candidates(id,full_name,phone_e164,phone_verified_at) VALUES ('${CAND2}','C2','+201100000020',now());
     INSERT INTO app.candidate_files(candidate_id,kind,storage_key,mime_type,size_bytes) SELECT id,'cv','cv/'||id||'.pdf','application/pdf',10 FROM app.candidates;
+    UPDATE app.candidates SET full_name = coalesce(nullif(full_name,''),'Test Candidate'), city = coalesce(nullif(city,''),'Cairo');
+    INSERT INTO app.profile_facts(candidate_id,fact_type,value,source,status) SELECT id,'skill','{"name":"sales"}'::jsonb,'manual','candidate_confirmed' FROM app.candidates;
     INSERT INTO app.jobs(id,company_id,slug,category,title,description,city,employment_type,workplace,work_days,weekly_hours,salary_min,salary_max,salary_basis,show_salary,status,published_at,created_by) VALUES
       ('${A1}','${A}','a-1','sales','A1','...','Cairo','full_time','onsite','{0,1,2}',40,8000,9000,'net',true,'published',now() - interval '1 hour','${OWNER_A}'),
       ('${A9}','${A}','a-9','sales','A9','...','Cairo','full_time','onsite','{0,1,2}',40,8000,9000,'net',false,'closed',now() - interval '1 hour','${OWNER_A}');
@@ -357,6 +359,49 @@ test('A4 withdrawing the processing consent withdraws every open application; a 
   assert.equal(again.statusCode, 409);
   assert.equal((await call('POST', `/me/consents/${consentId}/withdraw`, 'cand2')).statusCode, 404);
   assert.equal((await call('GET', `/me/jobs/${b(7)}/apply-form`, 'cand')).json().consent.has_active_consent, false);
+});
+
+test('PI a candidate whose profile lacks the name, city or any skill or experience cannot apply and is told which', async () => {
+  await raw.exec(`UPDATE app.candidates SET city = NULL WHERE id = '${CAND}'`);
+  await raw.exec(`DELETE FROM app.profile_facts WHERE candidate_id = '${CAND}'`);
+  const before = (await raw.query(`SELECT 1 FROM app.applications WHERE candidate_id = '${CAND}'`)).rows.length;
+  const body = {
+    job_id: A1,
+    idempotency_key: 'pi-key-00001',
+    consent: { text_version: 'v1', policy_version: 'p1' },
+    answers: [],
+    requirement_answers: [],
+    method: 'cv',
+  };
+  const send = () =>
+    inject(app, { method: 'POST', url: '/v1/me/applications', headers: { authorization: `Bearer ${tokens.cand}` }, payload: body });
+  const r = await send();
+  assert.equal(r.statusCode, 422, r.body);
+  assert.equal(r.json().code, 'profile_incomplete');
+  assert.deepEqual(r.json().missing, ['city', 'skills_or_experience']);
+  const form = await inject(app, {
+    method: 'GET',
+    url: `/v1/me/jobs/${A1}/apply-form`,
+    headers: { authorization: `Bearer ${tokens.cand}` },
+  });
+  assert.deepEqual(form.json().missing_profile, ['city', 'skills_or_experience']);
+  assert.equal((await raw.query(`SELECT 1 FROM app.applications WHERE candidate_id = '${CAND}'`)).rows.length, before);
+  // an unconfirmed experience does not count, a confirmed skill does
+  await raw.exec(
+    `INSERT INTO app.profile_facts(candidate_id,fact_type,value,source,status) VALUES ('${CAND}','experience','{"title":"x"}'::jsonb,'manual','extracted')`,
+  );
+  assert.deepEqual((await send()).json().missing, ['city', 'skills_or_experience']);
+  await raw.exec(`UPDATE app.candidates SET city = 'Cairo' WHERE id = '${CAND}'`);
+  await raw.exec(
+    `INSERT INTO app.profile_facts(candidate_id,fact_type,value,source,status) VALUES ('${CAND}','skill','{"name":"sales"}'::jsonb,'manual','candidate_confirmed')`,
+  );
+  assert.notEqual((await send()).json().code, 'profile_incomplete');
+  const done = await inject(app, {
+    method: 'GET',
+    url: `/v1/me/jobs/${A1}/apply-form`,
+    headers: { authorization: `Bearer ${tokens.cand}` },
+  });
+  assert.deepEqual(done.json().missing_profile, []);
 });
 
 test('CVR a candidate with no CV cannot apply, and can once it is uploaded', async () => {

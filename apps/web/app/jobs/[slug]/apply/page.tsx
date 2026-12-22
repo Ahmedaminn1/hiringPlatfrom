@@ -8,6 +8,8 @@ import { requireAccessToken } from '../../../../lib/session';
 import { CvBox } from '../../../me/profile/cv-box';
 import { ApplyFormView } from './apply-form';
 import { getLangAndT } from '../../../../lib/i18n/server';
+import { Toast } from '../../../toast';
+import { profileToast } from './reasons';
 
 export const dynamic = 'force-dynamic';
 
@@ -109,6 +111,20 @@ export default async function Apply({ params }: { params: Promise<{ slug: string
             {t('طلباتي')}
           </Link>
         </section>
+      </main>
+    );
+  }
+
+  if (form.missing_profile && form.missing_profile.length > 0) {
+    const toast = profileToast(form.missing_profile, t, slug);
+    return (
+      <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
+        <p>
+          <Link href={`/jobs/${encodeURIComponent(slug)}`}>{t('← الوظيفة')}</Link>
+        </p>
+        <h1 className="font-headline text-headline-lg text-light-on-surface">{t('قبل ما تقدّم: كمّل ملفك')}</h1>
+        <p>{t('الشركة بتشوف ملفك مع طلبك، فمحتاجين الأساسيات الأول.')}</p>
+        <Toast inline toast={toast} />
       </main>
     );
   }

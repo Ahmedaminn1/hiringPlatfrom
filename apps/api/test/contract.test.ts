@@ -284,6 +284,10 @@ test('C12 applying matches the spec: apply form, consent, one job, a batch, my a
   await raw.exec(
     `INSERT INTO app.candidate_files(candidate_id,kind,storage_key,mime_type,size_bytes) VALUES ('${CAND}','cv','cv/contract.pdf','application/pdf',10)`,
   );
+  await raw.exec(`UPDATE app.candidates SET full_name = coalesce(nullif(full_name,''),'Contract Candidate'), city = coalesce(nullif(city,''),'Cairo') WHERE id = '${CAND}'`);
+  await raw.exec(
+    `INSERT INTO app.profile_facts(candidate_id,fact_type,value,source,status) VALUES ('${CAND}','skill','{"name":"sales"}'::jsonb,'manual','candidate_confirmed')`,
+  );
   const created = await call(op('createApplication'), { headers: cand, payload: one });
   assert.equal(created.status, 201);
   conforms(op('createApplication'), created);
@@ -299,6 +303,10 @@ test('C12 applying matches the spec: apply form, consent, one job, a batch, my a
   await raw.exec(`INSERT INTO app.candidates(id,full_name,phone_e164,phone_verified_at) VALUES ('${other}','C2','+201100000099',now())`);
   await raw.exec(
     `INSERT INTO app.candidate_files(candidate_id,kind,storage_key,mime_type,size_bytes) VALUES ('${other}','cv','cv/other.pdf','application/pdf',10)`,
+  );
+  await raw.exec(`UPDATE app.candidates SET city = 'Cairo' WHERE id = '${other}'`);
+  await raw.exec(
+    `INSERT INTO app.profile_facts(candidate_id,fact_type,value,source,status) VALUES ('${other}','skill','{"name":"sales"}'::jsonb,'manual','candidate_confirmed')`,
   );
   const rejected = await call(op('createApplication'), {
     headers: { authorization: `Bearer ${await token({ actor_kind: 'candidate', sub: other, candidate_id: other })}` },
