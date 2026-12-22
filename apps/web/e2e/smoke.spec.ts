@@ -128,6 +128,13 @@ test.describe('jobs list', () => {
     expect(errors).toEqual([]);
   });
 
+  test('the visitor can ask for the jobs open to women or to men', async ({ page }) => {
+    await open(page, '/jobs');
+    const filters = page.getByRole('navigation', { name: 'نوع الشغل' });
+    await filters.getByRole('link', { name: 'إناث' }).click();
+    await expect(page).toHaveURL(/gender=female/);
+    await expect(filters.getByRole('link', { name: 'إناث' })).toHaveAttribute('aria-current', 'true');
+  });
   test('a filter is added to the address, marked as on, and taken off by a second press', async ({ page }) => {
     await open(page, '/jobs?q=x');
     const filters = page.getByRole('navigation', { name: 'نوع الشغل' });

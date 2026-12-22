@@ -127,3 +127,13 @@ test('P-gender shows who the job is for on the list and the job page, any when t
   const one = await inject(app, { method: 'GET', url: '/v1/public/jobs/j-open-1', headers: {} });
   assert.equal((one.json() as { gender_pref: string }).gender_pref, 'female');
 });
+
+test('P-gender-filter a gender keeps the jobs for it and the jobs for both, and the counts follow', async () => {
+  const slugs = (r: Page) => r.items.map((j) => j.slug);
+  const men = (await get('?gender=male')).body;
+  assert.deepEqual(slugs(men), ['j-open-3', 'j-open-2']);
+  assert.equal(Object.values(men.facets.category ?? {}).reduce((a, b) => a + b, 0), 2);
+  const women = (await get('?gender=female')).body;
+  assert.deepEqual(slugs(women), ['j-open-3', 'j-open-2', 'j-open-1']);
+  assert.equal((await get('?gender=other')).status, 400);
+});

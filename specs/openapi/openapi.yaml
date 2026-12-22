@@ -51,6 +51,12 @@ paths:
             description: 'المرتب المعروض يوصل للرقم ده على الأقل (جنيه في الشهر). الوظايف اللي مخبّية المرتب بتتشال لما يتحدد',
             schema: { type: integer, minimum: 0 },
           }
+        - {
+            name: gender,
+            in: query,
+            description: 'الوظايف المفتوحة للنوع ده: اللي ليه واللي للاتنين',
+            schema: { type: string, enum: [male, female] },
+          }
         - $ref: '#/components/parameters/Cursor'
         - $ref: '#/components/parameters/Limit'
       responses:

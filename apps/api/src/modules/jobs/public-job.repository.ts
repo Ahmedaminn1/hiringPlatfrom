@@ -7,12 +7,21 @@ export interface PublicJobRow extends PublicJobColumns {
   cursor_ts: string;
 }
 
-/** q, category, city, employment_type, workplace, posted days, minimum salary: each null when not filtered. */
-export type PublicJobFilters = [string | null, string | null, string | null, string | null, string | null, number | null, number | null];
+/** q, category, city, employment_type, workplace, posted days, minimum salary, who the job is for: each null when not filtered. */
+export type PublicJobFilters = [
+  string | null,
+  string | null,
+  string | null,
+  string | null,
+  string | null,
+  number | null,
+  number | null,
+  string | null,
+];
 
 /**
  * Reads only through app.public_job_list(), which already hides unpublished, expired and inactive-company jobs, the salary when
- * the company hid it and the company name of a confidential job. Runs with no caller context. The five filter conditions are
+ * the company hid it and the company name of a confidential job. Runs with no caller context. The filter conditions are
  * written out in each query on purpose: SQL is never assembled from pieces (lint rule).
  */
 export class PublicJobRepository extends BaseRepository {
@@ -33,9 +42,11 @@ export class PublicJobRepository extends BaseRepository {
           AND ($5::text IS NULL OR workplace::text = $5)
           AND ($6::int IS NULL OR published_at > now() - make_interval(days => $6::int))
           AND ($7::numeric IS NULL OR coalesce(salary_max, salary_min) >= $7::numeric)
-          AND ($8::text IS NULL OR (published_at, id) < ($8::timestamptz, $9::uuid))
+          AND ($8::text IS NULL OR id IN (SELECT g.job_id FROM app.public_job_genders(ARRAY(SELECT l.id FROM app.public_job_list() l)) g
+                                           WHERE g.gender_pref IN ('any', $8::text)))
+          AND ($9::text IS NULL OR (published_at, id) < ($9::timestamptz, $10::uuid))
         ORDER BY published_at DESC, id DESC
-        LIMIT $10`,
+        LIMIT $11`,
       [...filters, after?.ts ?? null, after?.id ?? null, limit],
     );
   }
@@ -43,7 +54,7 @@ export class PublicJobRepository extends BaseRepository {
   /** Counts next to each filter, over everything the current filters match (not just one page). */
   async facets(filters: PublicJobFilters): Promise<Record<string, Record<string, number>>> {
     const rows = await this.many<{ facet: string; value: string; n: number }>(
-      `WITH base AS (SELECT category::text AS category, city, employment_type::text AS employment_type, workplace::text AS workplace
+      `WITH base AS (SELECT id, category::text AS category, city, employment_type::text AS employment_type, workplace::text AS workplace
                        FROM app.public_job_list()
                       WHERE ($1::text IS NULL OR strpos(lower(title), lower($1)) > 0 OR strpos(lower(description), lower($1)) > 0)
                         AND ($2::text IS NULL OR category::text = $2)
@@ -51,7 +62,9 @@ export class PublicJobRepository extends BaseRepository {
                         AND ($4::text IS NULL OR employment_type::text = $4)
                         AND ($5::text IS NULL OR workplace::text = $5)
                         AND ($6::int IS NULL OR published_at > now() - make_interval(days => $6::int))
-                        AND ($7::numeric IS NULL OR coalesce(salary_max, salary_min) >= $7::numeric))
+                        AND ($7::numeric IS NULL OR coalesce(salary_max, salary_min) >= $7::numeric)
+                        AND ($8::text IS NULL OR id IN (SELECT g.job_id FROM app.public_job_genders(ARRAY(SELECT l.id FROM app.public_job_list() l)) g
+                                                         WHERE g.gender_pref IN ('any', $8::text))))
        SELECT 'category' AS facet, category AS value, count(*)::int AS n FROM base GROUP BY category
        UNION ALL SELECT 'city', city, count(*)::int FROM base GROUP BY city
        UNION ALL SELECT 'employment_type', employment_type, count(*)::int FROM base GROUP BY employment_type

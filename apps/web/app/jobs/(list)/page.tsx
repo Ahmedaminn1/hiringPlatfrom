@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { MIcon } from '../../material-icons';
 import { ApiError, listPublicJobs, type JobsPage, type JobsQuery } from '../../../lib/api';
 import { CATEGORIES, CATEGORY_LABELS } from '../../../lib/job-form';
-import { daysSince, employmentLabel, numberLabel, salaryLabel, workplaceLabel } from '../../../lib/labels';
+import { daysSince, employmentLabel, genderLabel, numberLabel, salaryLabel, workplaceLabel } from '../../../lib/labels';
 import { getLangAndT } from '../../../lib/i18n/server';
 import { msg } from '../../../lib/i18n/lang';
 import { SaveButton } from '../../save-button';
@@ -13,6 +13,7 @@ import { accessTokenOrNull } from '../../../lib/session';
 const TYPES = ['full_time', 'part_time', 'freelance'];
 const PLACES = ['onsite', 'remote', 'hybrid'];
 const POSTED = ['1', '7', '30'];
+const GENDERS = ['male', 'female'];
 const SALARIES = ['5000', '8000', '12000', '20000'];
 const postedLabel = (v: string) => (v === '1' ? msg('آخر 24 ساعة') : v === '7' ? msg('آخر أسبوع') : msg('آخر شهر'));
 
@@ -27,7 +28,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
   const { t } = loc;
   const params = await searchParams;
   const query: JobsQuery = {};
-  for (const key of ['q', 'category', 'city', 'employment_type', 'workplace', 'posted', 'min_salary', 'cursor'] as const)
+  for (const key of ['q', 'category', 'city', 'employment_type', 'workplace', 'gender', 'posted', 'min_salary', 'cursor'] as const)
     query[key] = first(params[key]);
 
   let page: JobsPage | null = null;
@@ -49,7 +50,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
   const q = query.q;
   // What the visitor chose, kept when they change one thing.
   const chosen: Record<string, string> = {};
-  for (const key of ['q', 'category', 'city', 'employment_type', 'workplace', 'posted', 'min_salary'] as const)
+  for (const key of ['q', 'category', 'city', 'employment_type', 'workplace', 'gender', 'posted', 'min_salary'] as const)
     if (query[key]) chosen[key] = query[key];
   const href = (change: Record<string, string | undefined>) => {
     const next = new URLSearchParams();
@@ -61,6 +62,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
   const groups = [
     { key: 'employment_type' as const, title: t('نوع الدوام'), values: TYPES, label: employmentLabel },
     { key: 'workplace' as const, title: t('مكان العمل'), values: PLACES, label: workplaceLabel },
+    { key: 'gender' as const, title: t('الوظيفة لمين؟'), values: GENDERS, label: (g: string) => genderLabel(g) ?? g },
     { key: 'category' as const, title: t('التخصص'), values: CATEGORIES, label: (c: string) => CATEGORY_LABELS[c] ?? c },
     { key: 'posted' as const, title: t('وقت النشر'), values: POSTED, label: postedLabel },
     {
@@ -81,6 +83,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
     if (k === 'category') return t(CATEGORY_LABELS[v] ?? v);
     if (k === 'employment_type') return t(employmentLabel(v));
     if (k === 'workplace') return t(workplaceLabel(v));
+    if (k === 'gender') return t(genderLabel(v) ?? v);
     if (k === 'posted') return t(postedLabel(v));
     return t('من {n} جنيه', { n: numberLabel(Number(v), loc) });
   };

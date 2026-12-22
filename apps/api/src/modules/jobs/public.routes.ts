@@ -85,6 +85,7 @@ export function registerPublicJobRoutes(app: Router, { db, webBaseUrl }: ModuleD
       q.workplace ?? null,
       q.posted ? Number(q.posted) : null,
       q.min_salary ?? null,
+      q.gender ?? null,
     ];
     return c.json(
       await withSession(db, null, async (tx) => {
