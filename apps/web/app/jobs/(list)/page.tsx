@@ -9,6 +9,7 @@ import { msg } from '../../../lib/i18n/lang';
 import { SaveButton } from '../../save-button';
 import { savedAmong } from '../../../lib/saved-jobs';
 import { accessTokenOrNull } from '../../../lib/session';
+import { LiveSearchForm } from './live-search';
 
 const TYPES = ['full_time', 'part_time', 'freelance'];
 const PLACES = ['onsite', 'remote', 'hybrid'];
@@ -120,7 +121,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
               </span>
             ) : null}
           </div>
-          <form
+          <LiveSearchForm
             action="/jobs"
             method="get"
             role="search"
@@ -149,6 +150,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
               <>
                 <div className="hidden sm:block w-px h-7 bg-light-outline-variant"></div>
                 <select
+                  key={query.city ?? ''}
                   name="city"
                   defaultValue={query.city ?? ''}
                   aria-label={t('المدينة')}
@@ -169,7 +171,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
             >
               <span>{t('بحث')}</span>
             </button>
-          </form>
+          </LiveSearchForm>
         </div>
       </section>
       <div className="max-w-7xl mx-auto px-4 sm:px-page-margin py-8 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">

@@ -23,6 +23,7 @@ export type PublicJobFilters = [
  * Reads only through app.public_job_list(), which already hides unpublished, expired and inactive-company jobs, the salary when
  * the company hid it and the company name of a confidential job. Runs with no caller context. The filter conditions are
  * written out in each query on purpose: SQL is never assembled from pieces (lint rule).
+ * The text search matches word by word over title, description and company, with common Arabic spellings read alike.
  */
 export class PublicJobRepository extends BaseRepository {
   /** Newest first; (published_at, id) never repeats, so it is the cursor. */
@@ -35,7 +36,9 @@ export class PublicJobRepository extends BaseRepository {
               company_name, industry, published_at, expires_at, avg_response_days::float8 AS avg_response_days,
               published_at::text AS cursor_ts
          FROM app.public_job_list()
-        WHERE ($1::text IS NULL OR strpos(lower(title), lower($1)) > 0 OR strpos(lower(description), lower($1)) > 0)
+        WHERE ($1::text IS NULL OR NOT EXISTS (
+               SELECT 1 FROM unnest(regexp_split_to_array(translate(lower($1), 'أإآىة', 'ااايه'), '[[:space:]]+')) AS word
+                WHERE strpos(translate(lower(concat_ws(' ', title, description, company_name)), 'أإآىة', 'ااايه'), word) = 0))
           AND ($2::text IS NULL OR category::text = $2)
           AND ($3::text IS NULL OR city = $3)
           AND ($4::text IS NULL OR employment_type::text = $4)
@@ -56,7 +59,9 @@ export class PublicJobRepository extends BaseRepository {
     const rows = await this.many<{ facet: string; value: string; n: number }>(
       `WITH base AS (SELECT id, category::text AS category, city, employment_type::text AS employment_type, workplace::text AS workplace
                        FROM app.public_job_list()
-                      WHERE ($1::text IS NULL OR strpos(lower(title), lower($1)) > 0 OR strpos(lower(description), lower($1)) > 0)
+                      WHERE ($1::text IS NULL OR NOT EXISTS (
+               SELECT 1 FROM unnest(regexp_split_to_array(translate(lower($1), 'أإآىة', 'ااايه'), '[[:space:]]+')) AS word
+                WHERE strpos(translate(lower(concat_ws(' ', title, description, company_name)), 'أإآىة', 'ااايه'), word) = 0))
                         AND ($2::text IS NULL OR category::text = $2)
                         AND ($3::text IS NULL OR city = $3)
                         AND ($4::text IS NULL OR employment_type::text = $4)
