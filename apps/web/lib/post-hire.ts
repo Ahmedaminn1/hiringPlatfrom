@@ -70,9 +70,12 @@ export interface Inbox {
   offers: number;
   interviews: number;
   absences: number;
+  /** Applications a company moved since the candidate last opened the list. */
+  updates: number;
   total: number;
 }
 export const getMyInbox = (token: string) => call<Inbox>('/v1/me/inbox', { token });
+export const markInboxSeen = (token: string) => call<unknown>('/v1/me/inbox/seen', { method: 'POST', token });
 export const askAboutMyOffer = (id: string, body: string, token: string) =>
   call<unknown>(`/v1/me/offers/${enc(id)}/question`, { method: 'POST', token, body: { body } });
 export const listOfferQuestions = (id: string, token: string) =>

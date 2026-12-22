@@ -105,7 +105,7 @@ test('OF2 the candidate sees the offer in their profile, and accepting makes the
   assert.equal((await call('GET', '/me/offers', 'ownerA')).statusCode, 403, "a company cannot read a candidate's offers");
   const inbox = await call('GET', '/me/inbox', 'cand', undefined, 'getMyInbox');
   assert.equal(inbox.statusCode, 200, inbox.body);
-  assert.deepEqual(inbox.json(), { offers: 1, interviews: 0, absences: 0, total: 1 });
+  assert.deepEqual(inbox.json(), { offers: 1, interviews: 0, absences: 0, updates: 0, total: 1 });
   assert.equal((await call('GET', '/me/inbox', 'ownerA')).statusCode, 403);
   const mine = await call('GET', '/me/offers', 'cand', undefined, 'listMyOffers');
   assert.equal(mine.statusCode, 200, mine.body);
@@ -219,4 +219,15 @@ test('OF5 probation: reviews are written, then one final decision', async () => 
   assert.equal(done.statusCode, 201, done.body);
   assert.equal((await call('POST', url, 'ownerA', { outcome: 'confirm', targets_met: 'yes' })).statusCode, 409);
   assert.equal((await call('GET', `/employer/employees/${id}`, 'ownerA')).json().status, 'confirmed');
+});
+
+test('OF-news the bell counts what a company moved since the candidate last looked, and opening the list clears it', async () => {
+  await raw.exec(`INSERT INTO app.application_status_history(application_id,company_id,from_status,to_status,changed_by_kind,changed_by,changed_at)
+    VALUES ('${APP}','${A}','submitted','under_review','staff','${OWNER_A}', now());`);
+  const before = (await call('GET', '/me/inbox', 'cand', undefined, 'getMyInbox')).json();
+  assert.equal(before.updates, 1);
+  assert.equal(before.total, 1);
+  assert.equal((await call('POST', '/me/inbox/seen', 'ownerA')).statusCode, 403);
+  assert.equal((await call('POST', '/me/inbox/seen', 'cand', undefined, 'markMyInboxSeen')).statusCode, 204);
+  assert.equal((await call('GET', '/me/inbox', 'cand')).json().updates, 0);
 });

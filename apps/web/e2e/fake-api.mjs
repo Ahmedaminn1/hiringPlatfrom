@@ -836,7 +836,11 @@ createServer(async (req, res) => {
     const offers = offersOfPhone(phone).filter((o) => o.status === 'sent').length;
     const interviews = interviewsOfPhone(phone).filter((i) => i.open && ['proposed', 'reschedule_requested'].includes(i.status)).length;
     const absences = absencesOfPhone(phone).filter((a) => a.open).length;
-    return res.end(JSON.stringify({ offers, interviews, absences, total: offers + interviews + absences }));
+    return res.end(JSON.stringify({ offers, interviews, absences, updates: 0, total: offers + interviews + absences }));
+  }
+  if (path === '/v1/me/inbox/seen' && req.method === 'POST') {
+    res.statusCode = 204;
+    return res.end();
   }
   const myIvRoute = /^\/v1\/me\/(interviews|absences)(?:\/([^/]+)\/(actions|response))?$/.exec(path);
   if (myIvRoute) {
