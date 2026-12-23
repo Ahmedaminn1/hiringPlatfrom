@@ -1734,7 +1734,8 @@ html body .stitch .adm-contact.compact small {
   block-size: 1px;
   overflow: hidden;
   clip-path: inset(50%);
-}html body .stitch .adm-contact a {
+}
+html body .stitch .adm-contact a {
   display: inline-flex;
   align-items: center;
   min-block-size: 44px;
