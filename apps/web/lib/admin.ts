@@ -215,6 +215,8 @@ export interface Applicant {
 export interface ApplicantProfile {
   candidate: { id: string; full_name: string; city: string | null; job_search_status: string | null };
   facts: { id: string; fact_type: string; value: Record<string, unknown> }[];
+  /** Missing while the API is older than the website. */
+  contact?: { phone_e164: string; email: string | null } | null;
   applications: {
     id: string;
     job_id: string;

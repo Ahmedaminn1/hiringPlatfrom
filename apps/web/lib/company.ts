@@ -103,6 +103,8 @@ export interface ApplicantRow {
     links: { site: string; url: string }[];
     has_photo: boolean;
   };
+  /** Owner and recruiter only; null when withdrawn or the CV is not open to the plan. */
+  contact?: { phone_e164: string; email: string | null } | null;
 }
 export const listJobApplications = (id: string, token: string, opts: { status?: string; cursor?: string } = {}) => {
   const q = new URLSearchParams();

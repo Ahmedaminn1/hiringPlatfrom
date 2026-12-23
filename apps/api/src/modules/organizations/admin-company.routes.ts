@@ -102,6 +102,11 @@ class AdminCompanyRepository extends BaseRepository {
     );
   }
 
+  /** Phone and email are not readable columns: this definer function is the only way, and it audits each read. */
+  contact(id: string): Promise<{ phone_e164: string; email: string | null } | null> {
+    return this.maybeOne('SELECT phone_e164, email FROM app.admin_candidate_contact($1)', [id]);
+  }
+
   applicants(jobId: string): Promise<ApplicantRow[]> {
     return this.many<ApplicantRow>(
       `SELECT a.id, cd.full_name AS candidate_name, cd.city AS candidate_city, a.status::text AS status, a.submitted_at
@@ -150,7 +155,8 @@ export function registerAdminCompanyRoutes(app: Router, { db }: ModuleDeps): voi
       const repo = new AdminCompanyRepository(tx);
       const candidate = await repo.person(id);
       if (!candidate) return null;
-      return { candidate, facts: await repo.personFacts(id), applications: await repo.personApplications(id) };
+      const contact = await repo.contact(id);
+      return { candidate, contact, facts: await repo.personFacts(id), applications: await repo.personApplications(id) };
     });
     if (!out) throw fail('candidate_not_found');
     return c.json({ ...out, applications: out.applications.map((r) => ({ ...r, submitted_at: iso(r.submitted_at) })) });

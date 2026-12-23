@@ -111,7 +111,7 @@ test('AC5 the company list carries job and applicant counts', async () => {
   assert.equal(c.applicants_count, 2);
 });
 
-test('AC6 an admin lists applicants with how many jobs each applied to, and opens a profile without contact details', async () => {
+test('AC6 an admin lists applicants with how many jobs each applied to, and opens a profile with the phone and email', async () => {
   assert.equal((await call('GET', '/admin/applicants', 'ownerA')).statusCode, 403);
   const list = await call('GET', '/admin/applicants', 'plain', undefined, 'listAdminApplicants');
   assert.equal(list.statusCode, 200, list.body);
@@ -125,5 +125,7 @@ test('AC6 an admin lists applicants with how many jobs each applied to, and open
   assert.equal(r.json().candidate.full_name, 'Omar');
   assert.equal(r.json().applications[0].job_title, 'Sales rep');
   assert.equal('phone_e164' in r.json().candidate, false);
+  assert.match(r.json().contact.phone_e164, /^\+/);
+  assert.ok('email' in r.json().contact);
   assert.equal((await call('GET', '/admin/applicants/c0000000-0000-0000-0000-00000000ffff', 'plain')).statusCode, 404);
 });

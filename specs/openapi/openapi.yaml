@@ -2131,7 +2131,7 @@ paths:
       tags: [admin]
       operationId: getAdminApplicant
       x-roles: [admin, senior_admin]
-      summary: بروفايل مرشح (من غير بيانات تواصل) والوظايف اللي قدّم عليها
+      summary: بروفايل مرشح ورقمه وإيميله (كل قراية بتتسجل) والوظايف اللي قدّم عليها
       parameters: [{ $ref: '#/components/parameters/Id' }]
       responses:
         '200':
@@ -2140,7 +2140,7 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [candidate, facts, applications]
+                required: [candidate, contact, facts, applications]
                 properties:
                   candidate:
                     type: object
@@ -2150,6 +2150,12 @@ paths:
                       full_name: { type: string }
                       city: { type: [string, 'null'] }
                       job_search_status: { type: [string, 'null'] }
+                  contact:
+                    type: object
+                    required: [phone_e164, email]
+                    properties:
+                      phone_e164: { type: string }
+                      email: { type: [string, 'null'] }
                   facts:
                     type: array
                     items:
@@ -3051,6 +3057,13 @@ components:
               { type: [object, 'null'], properties: { degree: { type: string }, school: { type: string }, year: { type: string } } }
             links: { type: array, items: { type: object, properties: { site: { type: string }, url: { type: string } } } }
             has_photo: { type: boolean }
+        contact:
+          description: رقم المتقدم وإيميله، لصاحب الشركة ومسؤول التوظيف بس ولما الـ CV متاح، وبيتسجل مين شافه
+          type: [object, 'null']
+          required: [phone_e164, email]
+          properties:
+            phone_e164: { type: string }
+            email: { type: [string, 'null'] }
 
     ShortlistEntry:
       allOf:

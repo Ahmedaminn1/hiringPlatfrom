@@ -175,6 +175,7 @@ export const EN: Record<string, string> = {
   'اكتب الإيميل أو رقم موبايل مصري صح.': 'Enter your email or a valid Egyptian mobile number.',
   'اكتب الباسورد.': 'Enter your password.',
   'رقم الموبايل': 'Mobile number',
+  'ما كتبش إيميل': 'No email added',
   'هنبعتلك كود على الرقم ده عشان نتأكد إنه رقمك.': 'We will send a code to this number to confirm it is yours.',
   'بنبعت الكود…': 'Sending the code…',
   'ابعتلي الكود': 'Send me the code',
@@ -198,8 +199,8 @@ export const EN: Record<string, string> = {
   '{n} شركة': '{n} companies',
   'اكتب كود تطبيق التحقق.': 'Enter the verification app code.',
   'كود تطبيق التحقق عند دخول الأدمن': 'Verification app code when an admin signs in',
-  'أوافق صراحة إن سيرتي الذاتية (CV) وبيانات ملفي من خبرة ومهارات وتعليم تتشاف للشركة دي':
-    'I explicitly agree that my CV and my profile details (experience, skills, education) are seen by this company',
+  'أوافق صراحة إن سيرتي الذاتية (CV) وبيانات ملفي من خبرة ومهارات وتعليم ورقمي وإيميلي تتشاف للشركة دي':
+    'I explicitly agree that my CV and my profile details (experience, skills, education) are seen by this company, along with my phone number and email',
   'لازم توافق صراحة إن الشركة تشوف سيرتك الذاتية وبيانات ملفك عشان تقدم.':
     'You must explicitly agree that the company sees your CV and profile details to apply.',
   'ملف المتقدم': 'Applicant profile',

@@ -1,4 +1,5 @@
 import { ApplicantAvatar } from '../../applicant-card';
+import { ContactLines } from '../../../contact-lines';
 import { msg } from '../../../../lib/i18n/lang';
 import Link from 'next/link';
 import { MIcon } from '../../../material-icons';
@@ -67,7 +68,7 @@ export default async function EmployerApplication({
       <p>
         <Link href="/employer">{t('← كل الوظايف')}</Link>
       </p>
-      <section className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+      <section className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-gutter-md">
         <div className="flex items-center gap-gutter-md">
           <ApplicantAvatar a={a} size={56} />
           <div className="flex flex-col gap-1">
@@ -82,6 +83,7 @@ export default async function EmployerApplication({
             </p>
           </div>
         </div>
+        {a.contact ? <ContactLines contact={a.contact} t={t} /> : null}
         {['under_review', 'shortlisted', 'interview_scheduled', 'offer', 'hired'].includes(a.status) ? (
           <Link
             className="button inline-flex items-center gap-gutter-xs self-start sm:self-auto"

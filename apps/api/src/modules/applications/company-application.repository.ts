@@ -188,6 +188,15 @@ export class CompanyApplicationRepository extends BaseRepository {
     );
   }
 
+  /** Audited, and empty for a role or application that may not see it: the database decides (migration 074). */
+  async contacts(applicationIds: string[]): Promise<Map<string, { phone_e164: string; email: string | null }>> {
+    const rows = await this.many<{ application_id: string; phone_e164: string; email: string | null }>(
+      'SELECT application_id, phone_e164, email FROM app.company_applicant_contacts($1::uuid[])',
+      [applicationIds],
+    );
+    return new Map(rows.map((x) => [x.application_id, { phone_e164: x.phone_e164, email: x.email }]));
+  }
+
   detail(id: string): Promise<DetailColumns | null> {
     return this.maybeOne<DetailColumns>(
       `SELECT a.id AS application_id, a.job_id, c.full_name, c.city, a.method::text AS method, a.status::text AS status, a.submitted_at,

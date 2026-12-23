@@ -1666,3 +1666,87 @@ html body .stitch .pro-salary footer a:last-child {
 html[dir='ltr'] body .stitch .pro-salary footer svg {
   transform: scaleX(-1);
 }
+
+/* An English name in an Arabic page keeps its own word order but lines up on the right with everything around it. */
+html[dir='rtl'] body :is(h1, h2, h3, strong, a, span)[dir='auto'] {
+  text-align: right;
+}
+
+/* An applicant's phone and email, across from the name; under it on a narrow screen. */
+html body .stitch .adm-person {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+html body .stitch .adm-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+}
+html body .stitch .adm-contact li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-inline-size: 0;
+}
+html body .stitch .adm-contact .icon {
+  box-sizing: content-box;
+  flex: none;
+  padding: 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+html body .stitch .adm-contact li > span {
+  display: grid;
+  justify-items: start;
+  min-inline-size: 0;
+}
+html body .stitch .adm-contact small {
+  opacity: 0.7;
+}
+html body .stitch .adm-contact :is(a, em) {
+  font-weight: 700;
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+html body .stitch .adm-contact a:hover {
+  text-decoration: underline;
+}
+
+/* In the applicants list the two sit on one quiet line: the icon says what each is. */
+html body .stitch .adm-contact.compact {
+  gap: 0.25rem 1.5rem;
+}
+html body .stitch .adm-contact.compact li {
+  gap: 0.4rem;
+}
+html body .stitch .adm-contact.compact .icon {
+  inline-size: 16px;
+  block-size: 16px;
+  padding: 0;
+  border: 0;
+}
+html body .stitch .adm-contact.compact small {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+html body .stitch .adm-contact a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}
+/* A phone number is read in one piece; and on a narrow screen the card's details take a full line instead of a sliver. */
+html body .stitch .adm-contact :is(a[href^='tel:'], em) {
+  white-space: nowrap;
+}
+html body .stitch li.applicant {
+  flex-wrap: wrap;
+}
+html body .stitch li.applicant > div {
+  flex: 1 1 12rem;
+}

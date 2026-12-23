@@ -255,7 +255,9 @@ const CARD = {
   links: [{ site: 'linkedin', url: 'https://www.linkedin.com/in/someone' }],
   has_photo: false,
 };
-const rowOf = (a) => ({ ...row(a.id, a.name, a.status), card: a.id === A1 ? CARD : undefined });
+const contactOf = (a) =>
+  a.status === 'withdrawn' ? null : { phone_e164: '+201012340002', email: 'ahmed.mohamed.abdelrahman.sales@example.test' };
+const rowOf = (a) => ({ ...row(a.id, a.name, a.status), card: a.id === A1 ? CARD : undefined, contact: contactOf(a) });
 const detailOf = (a) => ({
   ...rowOf(a),
   checks: [{ requirement: 'خبرة سنتين في المبيعات', kind: 'must', result: 'unverified', evidence_text: 'المتقدم قال أيوه' }],
@@ -1407,6 +1409,7 @@ createServer(async (req, res) => {
       return res.end(
         JSON.stringify({
           candidate: { id: '74000000-0000-4000-8000-000000000001', full_name: 'منى سامي', city: 'القاهرة', job_search_status: 'immediate' },
+          contact: { phone_e164: '+201012340001', email: 'mona.sami@example.test' },
           facts: [{ id: '75000000-0000-4000-8000-000000000001', fact_type: 'skill', value: { name: 'إكسل' } }],
           applications: [
             {

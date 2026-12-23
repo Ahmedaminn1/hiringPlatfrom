@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { ContactLines } from '../../../../contact-lines';
 import { getApplicantProfile } from '../../../../../lib/admin';
 import { loadForAdmin } from '../../../../../lib/admin-page';
 import { appStatusLabel, dateLabel, JOB_SEARCH, numberLabel } from '../../../../../lib/labels';
@@ -36,13 +37,16 @@ export default async function ApplicantProfilePage({ params }: { params: Promise
       ) : (
         <>
           <header className="adm-stack" style={{ gap: '1rem' }}>
-            <div className="adm-stack">
-              <h1 className="font-headline text-headline-lg text-light-on-surface">{data.candidate.full_name}</h1>
-              <p className="font-body text-body-md text-light-on-surface-variant">
-                {[data.candidate.city, data.candidate.job_search_status ? t(JOB_SEARCH[data.candidate.job_search_status] ?? '') : '']
-                  .filter(Boolean)
-                  .join(' — ')}
-              </p>
+            <div className="adm-person">
+              <div className="adm-stack">
+                <h1 className="font-headline text-headline-lg text-light-on-surface">{data.candidate.full_name}</h1>
+                <p className="font-body text-body-md text-light-on-surface-variant">
+                  {[data.candidate.city, data.candidate.job_search_status ? t(JOB_SEARCH[data.candidate.job_search_status] ?? '') : '']
+                    .filter(Boolean)
+                    .join(' — ')}
+                </p>
+              </div>
+              {data.contact && <ContactLines contact={data.contact} t={t} />}
             </div>
             <Figures
               items={[

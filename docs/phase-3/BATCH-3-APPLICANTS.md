@@ -47,8 +47,9 @@ yes/no as the evidence of an uncertain requirement (C6). Scores and evidence plu
   1000 characters. The candidate sees the outcome, never the reason or the note.
 - **B10 Record.** Every move writes one status-history row naming the person, the reason and the note, and one audit row.
 - **B11 Shortlist.** shortlisted, interview_scheduled, offer and hired applicants, with full names and the requirement checks.
-- **B12 Contact (T6).** Opens only from the shortlist on (409 `contact_locked` before), for owner or recruiter, and every unlock writes
-  a `contact.unlock` audit row on the candidate.
+- **B12 Contact (T6, changed by the owner).** The application page carries the phone and email for the owner or recruiter at any
+  stage, on the applicants list and page (not for a withdrawn application or a locked CV). A `contact.unlock` audit row is
+  written on the candidate once a day per staff member.
 - **B13 No automatic stage change (G5).** Only candidates (sending, withdrawing) and company staff (moves) write status history in
   this batch.
 - **B14 Contract.** Every answer matches `specs/openapi/openapi.yaml`; errors are RFC 9457 problem documents.
