@@ -87,7 +87,7 @@ export interface JobsPage {
 }
 
 /** Only these filters are passed on, whatever the address of the page contains. */
-const FILTERS = ['q', 'category', 'city', 'employment_type', 'workplace', 'gender', 'posted', 'min_salary', 'cursor'] as const;
+const FILTERS = ['q', 'category', 'city', 'employment_type', 'workplace', 'gender', 'posted', 'min_salary', 'cursor', 'limit'] as const;
 export type JobsQuery = Partial<Record<(typeof FILTERS)[number], string>>;
 
 export async function listPublicJobs(query: JobsQuery): Promise<JobsPage> {

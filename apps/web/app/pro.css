@@ -756,6 +756,10 @@ html body .stitch .pro-pay a {
   color: var(--muted);
 }
 html body .stitch .pro-pay-title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   font-weight: 700;
 }
 html body .stitch .pro-pay-bar {
@@ -1464,4 +1468,201 @@ html body .pro-cc-panel ul {
 .pro-cc-panel p {
   margin: 0.4rem 0.6rem;
   color: var(--muted);
+}
+
+/* The salary cards: a little more than four across, with the arrows underneath. */
+html body .stitch .pro-slider .pro-row-scroll {
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+html body .stitch .pro-slider ul {
+  display: flex;
+  gap: 0.875rem;
+  margin: 0;
+  padding: 0.5rem 0 1.25rem;
+  list-style: none;
+}
+html body .stitch .pro-slider li {
+  flex: none;
+  inline-size: 82%;
+  scroll-snap-align: start;
+}
+@media (min-width: 40rem) {
+  html body .stitch .pro-slider li {
+    inline-size: 44%;
+  }
+}
+@media (min-width: 64rem) {
+  html body .stitch .pro-slider li {
+    inline-size: 23.4%;
+  }
+}
+html body .stitch .pro-slider-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+html body .stitch .pro-round {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 48px;
+  block-size: 48px;
+  border: 2px solid var(--brand);
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--on-brand);
+  cursor: pointer;
+  transition:
+    transform 0.2s var(--ease),
+    opacity 0.2s var(--ease);
+}
+html body .stitch .pro-round:hover:not(:disabled) {
+  transform: scale(1.08);
+}
+html body .stitch .pro-round:disabled {
+  background: transparent;
+  color: var(--brand);
+  opacity: 0.4;
+  cursor: default;
+}
+html[dir='rtl'] body .stitch .pro-round > svg {
+  transform: scaleX(-1);
+}
+html body .stitch .pro-progress {
+  position: relative;
+  flex: 0 1 16rem;
+  block-size: 6px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+}
+html body .stitch .pro-progress i {
+  position: absolute;
+  inset-block: 0;
+  border-radius: 999px;
+  background: var(--brand);
+  transition: inset-inline-start 0.15s linear;
+}
+
+/* One role: what it pays at mid level first, then the two levels drawn on the same scale. */
+html body .stitch .pro-salary {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  transition:
+    border-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+html body .stitch .pro-salary:hover {
+  border-color: var(--brand);
+  box-shadow: 0 10px 26px rgb(15 23 42 / 0.12);
+}
+html body .stitch .pro-salary > * {
+  padding-inline: 1rem;
+}
+html body .stitch .pro-salary header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-block: 0.625rem 0;
+}
+html body .stitch .pro-salary h2 {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+html body .stitch .pro-salary header > span {
+  flex: none;
+  padding: 0.15rem 0.65rem;
+  border-radius: 6px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+html body .stitch .pro-salary-figure {
+  flex: 1;
+  padding-block: 0.125rem 0.5rem;
+  border-block-end: 1px solid var(--line);
+}
+html body .stitch .pro-salary-figure p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+html body .stitch .pro-salary-figure strong {
+  display: block;
+  color: var(--brand);
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+html body .stitch .pro-salary dl {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding-block: 0.5rem;
+}
+html body .stitch .pro-salary dl > div {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(1.5rem, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+}
+html body .stitch .pro-salary dt {
+  font-weight: 700;
+}
+html body .stitch .pro-salary dd {
+  margin: 0;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+html body .stitch .pro-salary .pro-salary-bar {
+  position: relative;
+  block-size: 6px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+}
+html body .stitch .pro-salary-bar i {
+  position: absolute;
+  inset-block: 0;
+  border-radius: 999px;
+  background: var(--brand);
+}
+html body .stitch .pro-salary-junior .pro-salary-bar i {
+  opacity: 0.45;
+}
+html body .stitch .pro-salary footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0;
+  border-block-start: 1px solid var(--line);
+}
+html body .stitch .pro-salary footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-block-size: 44px;
+  font-size: 0.8125rem;
+}
+html body .stitch .pro-salary footer a:first-child {
+  color: var(--muted);
+  text-decoration: underline;
+}
+html body .stitch .pro-salary footer a:last-child {
+  color: var(--brand);
+  font-weight: 700;
+}
+html[dir='ltr'] body .stitch .pro-salary footer svg {
+  transform: scaleX(-1);
 }

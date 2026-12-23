@@ -1,8 +1,9 @@
 import Link from 'next/link';
+import { CardSlider } from '../card-slider';
 import { MIcon } from '../material-icons';
 import { getLangAndT } from '../../lib/i18n/server';
 import { numberLabel } from '../../lib/labels';
-import { MARKET_SALARIES } from '../../lib/market-salaries';
+import { CVPRO, MARKET_SALARIES } from '../../lib/market-salaries';
 
 export const dynamic = 'force-dynamic';
 export async function generateMetadata() {
@@ -15,7 +16,7 @@ export default async function Salaries() {
   const { t } = loc;
   const rangeLabel = ([a, b]: [number, number]) => t('من {a} إلى {b}', { a: numberLabel(a, loc), b: numberLabel(b, loc) });
   const top = Math.max(...MARKET_SALARIES.map((r) => r.mid[1]));
-  const cards = MARKET_SALARIES.slice(0, 3);
+  const cards = [...MARKET_SALARIES].sort((a, b) => b.mid[1] - a.mid[1]);
   const pct = (n: number) => `${Math.round((n / top) * 100)}%`;
   return (
     <main id="salaries" className="stitch flex-1">
@@ -34,34 +35,53 @@ export default async function Salaries() {
         </div>
       </section>
       <section className="max-w-7xl mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-xl">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
-          {cards.map((r) => (
-            <article
-              key={r.title}
-              className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
-            >
-              <span className="font-title text-title-md text-light-on-surface">
-                <bdi>{r.title}</bdi>
-              </span>
-              <div className="font-headline text-headline-md text-light-primary tabular-nums">{rangeLabel(r.mid)}</div>
-              <div
-                className="relative h-2 rounded-full bg-light-surface-container-high"
-                role="img"
-                aria-label={t('المبتدئ {a} والخبرة المتوسطة {b}', { a: rangeLabel(r.junior), b: rangeLabel(r.mid) })}
-              >
-                <span
-                  className="absolute inset-y-0 rounded-full bg-light-primary-container opacity-40"
-                  style={{ insetInlineStart: pct(r.junior[0]), width: `${Math.round(((r.junior[1] - r.junior[0]) / top) * 100)}%` }}
-                />
-                <span
-                  className="absolute inset-y-0 rounded-full bg-light-primary"
-                  style={{ insetInlineStart: pct(r.mid[0]), width: `${Math.round(((r.mid[1] - r.mid[0]) / top) * 100)}%` }}
-                />
-              </div>
-              <p className="font-label text-label-sm text-light-on-surface-variant">{t('الفاتح مبتدئ، والغامق خبرة متوسطة')}</p>
-            </article>
-          ))}
-        </div>
+        <CardSlider>
+          <ul>
+            {cards.map((r) => (
+              <li key={r.title}>
+                <article className="pro-salary">
+                  <header>
+                    <h2>
+                      <bdi>{r.title}</bdi>
+                    </h2>
+                    <span>{r.source === CVPRO ? t('صافي') : t('قبل الضرايب')}</span>
+                  </header>
+                  <div className="pro-salary-figure">
+                    <p>
+                      {t('خبرة متوسطة')} · {t('جنيه في الشهر')}
+                    </p>
+                    <strong>{rangeLabel(r.mid)}</strong>
+                  </div>
+                  <dl>
+                    {(
+                      [
+                        ['junior', t('مبتدئ'), r.junior],
+                        ['mid', t('متوسط'), r.mid],
+                      ] as const
+                    ).map(([level, label, range]) => (
+                      <div key={level} className={`pro-salary-${level}`}>
+                        <dt>{label}</dt>
+                        <dd className="pro-salary-bar" aria-hidden="true">
+                          <i style={{ insetInlineStart: pct(range[0]), inlineSize: pct(range[1] - range[0]) }} />
+                        </dd>
+                        <dd>{rangeLabel(range)}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <footer>
+                    <a href={r.source.href} target="_blank" rel="noopener noreferrer">
+                      {r.source.name}
+                    </a>
+                    <Link href={`/jobs?q=${encodeURIComponent(r.title.split(' ')[0] ?? r.title)}`}>
+                      {t('شوف الوظايف')}
+                      <MIcon name="arrow_back" size={16} />
+                    </Link>
+                  </footer>
+                </article>
+              </li>
+            ))}
+          </ul>
+        </CardSlider>
         <section className="flex flex-col gap-gutter-md">
           <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
             <h2 className="font-headline text-headline-md text-light-on-surface">{t('جدول مقارنة الرواتب حسب الخبرة')}</h2>

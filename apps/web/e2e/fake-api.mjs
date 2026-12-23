@@ -480,6 +480,14 @@ createServer(async (req, res) => {
     const q = url.searchParams.get('q');
     if (q === 'boom') return problem(res, 500, 'internal_error', 'خطأ');
     const facets = { category: {}, city: { القاهرة: 2, الجيزة: 1 }, employment_type: {}, workplace: {} };
+    // The salary figures ask for every job, a hundred a page.
+    if (url.searchParams.get('limit') === '100') {
+      const items = [
+        job(4, { title: 'مندوب مبيعات تجريبي', salary: { min: 7000, max: 11000, basis: 'net' } }),
+        job(5, { title: 'مصمم تجريبي', salary: { min: 8000, max: 15000, basis: 'gross' } }),
+      ];
+      return res.end(JSON.stringify({ items, facets, next_cursor: null }));
+    }
     if (q === 'none') return res.end(JSON.stringify({ items: [], facets, next_cursor: null }));
     if (url.searchParams.get('cursor'))
       return res.end(JSON.stringify({ items: [job(3, { title: 'محاسب تجريبي' })], facets, next_cursor: null }));

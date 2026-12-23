@@ -12,7 +12,7 @@ import { CategoryRow } from './category-row';
 import { AppCarousel } from './app-carousel';
 import { getLangAndT } from '../lib/i18n/server';
 import { PostedBadge } from './posted-badge';
-import { MARKET_SALARIES } from '../lib/market-salaries';
+import { jobSalaries, type JobSalary } from '../lib/job-salaries';
 import { dateLabel, employmentLabel, numberLabel, salaryLabel, workplaceLabel } from '../lib/labels';
 
 export const dynamic = 'force-dynamic';
@@ -20,9 +20,6 @@ export const dynamic = 'force-dynamic';
 const TONES = ['teal', 'plum', 'copper', 'olive', 'steel'];
 
 const POPULAR = ['social_media', 'content', 'design', 'sales', 'accounting', 'customer_service'];
-
-const TOP_PAY = [...MARKET_SALARIES].sort((a, b) => b.mid[1] - a.mid[1]).slice(0, 6);
-const TOP_PAY_MAX = TOP_PAY[0]?.mid[1] ?? 1;
 
 /** The newest jobs. The home page still works when they cannot be loaded. */
 async function latestJobs(): Promise<{ items: PublicJob[]; total: number }> {
@@ -33,6 +30,17 @@ async function latestJobs(): Promise<{ items: PublicJob[]; total: number }> {
     if (!(e instanceof ApiError)) throw e;
     console.error(JSON.stringify({ event: 'home_jobs_load_failed', reason: e.message, status: e.status }));
     return { items: [], total: 0 };
+  }
+}
+
+/** The six best paying published jobs; none when the list cannot be read. */
+async function topPay(): Promise<JobSalary[]> {
+  try {
+    return (await jobSalaries()).slice(0, 6);
+  } catch (e) {
+    if (!(e instanceof ApiError)) throw e;
+    console.error(JSON.stringify({ event: 'home_salaries_load_failed', reason: e.message, status: e.status }));
+    return [];
   }
 }
 
@@ -50,6 +58,7 @@ export default async function Home() {
   const loc = await getLangAndT();
   const { t } = loc;
   const { items: jobs, total } = await latestJobs();
+  const pay = await topPay();
   const cities = [...new Set(jobs.map((j) => j.city).filter((c): c is string => Boolean(c)))];
   const applications = await sentApplications();
   const rangeLabel = ([a, b]: [number, number]) => t('من {a} إلى {b}', { a: numberLabel(a, loc), b: numberLabel(b, loc) });
@@ -311,33 +320,35 @@ export default async function Home() {
           </div>
         </section>
       ) : null}
-      <section id="market" className="pro-wrap pro-section">
-        <div className="pro-head">
-          <div>
-            <h2>{t('رواتب السوق في مصر (تقريبية)')}</h2>
-            <p>{t('بالجنيه في الشهر، من أدلة مرتبات عامة على النت. تقديرات للاسترشاد وتختلف من مصدر للتاني.')}</p>
+      {pay.length > 0 ? (
+        <section id="market" className="pro-wrap pro-section">
+          <div className="pro-head">
+            <div>
+              <h2>{t('الوظايف دي بتدفع كام؟')}</h2>
+              <p>{t('بالجنيه في الشهر، المرتب المعلن لكل وظيفة.')}</p>
+            </div>
+            <Link href="/salaries" className="pro-more">
+              <span>{t('رواتب السوق عموما')}</span>
+              <MIcon name="arrow_back" size={16} />
+            </Link>
           </div>
-          <Link href="/salaries" className="pro-more">
-            <span>{t('شوف كل الرواتب')}</span>
-            <MIcon name="arrow_back" size={16} />
-          </Link>
-        </div>
-        <ol className="pro-pay">
-          {TOP_PAY.map((r) => (
-            <li key={r.title}>
-              <bdi className="pro-pay-title">{r.title}</bdi>
-              <span className="pro-pay-bar" aria-hidden="true">
-                <i style={{ inlineSize: `${Math.round((r.mid[1] / TOP_PAY_MAX) * 100)}%` }} />
-              </span>
-              <span className="pro-pay-range">{rangeLabel(r.mid)}</span>
-              <a href={r.source.href} target="_blank" rel="noopener noreferrer">
-                {r.source.name}
-              </a>
-            </li>
-          ))}
-        </ol>
-        <p className="pro-note">{t('المرتبات دي لخبرة متوسطة.')}</p>
-      </section>
+          <ol className="pro-pay">
+            {pay.map((r) => (
+              <li key={`${r.title}-${r.basis}`}>
+                <bdi className="pro-pay-title">{r.title}</bdi>
+                <span className="pro-pay-bar" aria-hidden="true">
+                  <i style={{ inlineSize: `${Math.round((r.max / pay[0]!.max) * 100)}%` }} />
+                </span>
+                <span className="pro-pay-range">
+                  {rangeLabel([r.min, r.max])} ({r.basis === 'net' ? t('صافي') : t('إجمالي')})
+                </span>
+                <Link href={r.href}>{r.jobs === 1 ? t('شوف الوظيفة') : t('عدد الوظايف: {n}', { n: numberLabel(r.jobs, loc) })}</Link>
+              </li>
+            ))}
+          </ol>
+          <p className="pro-note">{t('محسوبة من المرتبات المعلنة في الوظايف المنشورة دلوقتي.')}</p>
+        </section>
+      ) : null}
       <section id="employer" className="pro-employer">
         <div className="pro-wrap">
           <div>
