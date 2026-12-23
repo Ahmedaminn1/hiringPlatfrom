@@ -135,7 +135,8 @@ html body .stitch form[role='search']:focus-within {
 html body .stitch :is(.pro-band, .pro-hero) {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
+  /* clip, not hidden: hidden can still be scrolled by focus or a script, which shoves the whole hero sideways. */
+  overflow: clip;
   background: var(--band);
   color: var(--band-ink);
 }
@@ -319,6 +320,172 @@ html body .stitch .pro-track ol li > span:last-child {
   font-size: 1rem;
   color: var(--band-ink);
 }
+/* The candidate's applications, one to a slide. */
+html body .stitch .pro-apps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-inline-size: 0;
+}
+html body .stitch .pro-slides-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+html body .stitch .pro-slide {
+  flex: 0 0 100%;
+  min-inline-size: 0;
+  scroll-snap-align: start;
+}
+html body .stitch .pro-app {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  block-size: 100%;
+  padding: 1.25rem;
+  border: 1px solid var(--band-2);
+  border-radius: 14px;
+}
+html body .stitch .pro-app:hover {
+  border-color: var(--band-mint);
+}
+html body .stitch .pro-app:focus-visible {
+  outline: 3px solid var(--band-mint);
+  outline-offset: -3px;
+}
+html body .stitch .pro-app-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+html body .stitch .pro-app-name {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+html body .stitch .pro-app-name > strong {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-height: 1.5;
+}
+html body .stitch .pro-app-name > span,
+html body .stitch .pro-app-meta {
+  color: var(--band-muted);
+  font-size: 0.875rem;
+}
+html body .stitch .pro-app-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-block: 0.75rem 0.25rem;
+  border-block-start: 1px solid var(--band-2);
+}
+html body .stitch .pro-app-status {
+  padding: 0.2rem 0.8rem;
+  border-radius: 999px;
+  background: var(--band-mint);
+  color: #002114;
+  font-weight: 700;
+}
+html body .stitch .pro-slides-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block-start: 0.75rem;
+  color: var(--band-muted);
+  font-size: 0.875rem;
+}
+html body .stitch .pro-slides-nav > button {
+  display: grid;
+  place-items: center;
+  inline-size: 48px;
+  block-size: 48px;
+  border: 2px solid var(--band-mint);
+  border-radius: 10px;
+  background: var(--band-mint);
+  color: #002114;
+  cursor: pointer;
+}
+html body .stitch .pro-slides-nav > button > svg {
+  inline-size: 24px;
+  block-size: 24px;
+}
+html body .stitch .pro-slides-nav > button:last-child {
+  margin-inline-start: auto;
+}
+html body .stitch .pro-slides-nav > button:hover:not(:disabled) {
+  background: #fff;
+  border-color: #fff;
+}
+html body .stitch .pro-slides-nav > button:disabled {
+  background: transparent;
+  color: var(--band-mint);
+  opacity: 0.55;
+  cursor: default;
+}
+html[dir='rtl'] body .stitch .pro-slides-nav > button > svg {
+  transform: scaleX(-1);
+}
+html body .stitch .pro-dots {
+  display: flex;
+}
+html body .stitch .pro-dots button {
+  display: grid;
+  place-items: center;
+  inline-size: 24px;
+  block-size: 44px;
+  cursor: pointer;
+}
+html body .stitch .pro-dots button::before {
+  content: '';
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 999px;
+  background: var(--band-muted);
+  transition:
+    inline-size 0.2s var(--ease),
+    background-color 0.2s var(--ease);
+}
+html body .stitch .pro-dots button[aria-current='true']::before {
+  inline-size: 20px;
+  background: var(--band-mint);
+}
+/* Inside an application the steps run across, joined by a dashed line. */
+html body .stitch .pro-track .pro-apps ol {
+  flex-direction: row;
+}
+html body .stitch .pro-track .pro-apps ol li {
+  flex: 1;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding-block: 0;
+}
+html body .stitch .pro-track .pro-apps ol li:not(:last-child)::after {
+  inset-block: 1rem auto;
+  inset-inline: calc(50% + 1.25rem) calc(-50% + 1.25rem);
+  border-inline-start: 0;
+  border-block-start: 2px dashed var(--band-muted);
+}
+html body .stitch .pro-track .pro-apps ol li > span:last-child {
+  font-size: 0.8125rem;
+}
+/* A ring round the steps still to come, so all four can be seen. */
+html body .stitch .pro-track .pro-apps ol li > span:first-child {
+  box-shadow: inset 0 0 0 1px var(--band-muted);
+}
+html body .stitch .pro-apps .pro-app-all {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: var(--band-mint);
+  font-weight: 700;
+}
 html body .stitch .pro-count {
   display: flex;
   align-items: center;
@@ -434,20 +601,26 @@ html body .stitch .pro-arrow {
   place-items: center;
   inline-size: 48px;
   block-size: 48px;
-  border: 1px solid var(--line);
+  border: 2px solid var(--brand);
   border-radius: 12px;
-  background: var(--surface);
-  color: var(--ink);
+  background: var(--brand);
+  color: var(--on-brand);
   cursor: pointer;
   transition:
     background-color 0.2s var(--ease),
     opacity 0.2s var(--ease);
 }
+html body .stitch .pro-arrow > svg {
+  inline-size: 26px;
+  block-size: 26px;
+}
 html body .stitch .pro-arrow:hover:not(:disabled) {
-  background: var(--brand-soft);
+  filter: brightness(1.2);
 }
 html body .stitch .pro-arrow:disabled {
-  opacity: 0.35;
+  background: transparent;
+  color: var(--brand);
+  opacity: 0.45;
   cursor: default;
 }
 html[dir='rtl'] body .stitch .pro-arrow > svg {

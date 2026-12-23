@@ -9,10 +9,11 @@ import { ApiError, listPublicJobs, type PublicJob } from '../lib/api';
 import { CATEGORIES, CATEGORY_LABELS } from '../lib/job-form';
 import { CategoryIcon } from './category-icons';
 import { CategoryRow } from './category-row';
+import { AppCarousel } from './app-carousel';
 import { getLangAndT } from '../lib/i18n/server';
 import { PostedBadge } from './posted-badge';
 import { MARKET_SALARIES } from '../lib/market-salaries';
-import { employmentLabel, numberLabel, salaryLabel, workplaceLabel } from '../lib/labels';
+import { dateLabel, employmentLabel, numberLabel, salaryLabel, workplaceLabel } from '../lib/labels';
 
 export const dynamic = 'force-dynamic';
 
@@ -35,15 +36,14 @@ async function latestJobs(): Promise<{ items: PublicJob[]; total: number }> {
   }
 }
 
-/** The candidate's most recent sent application, for the tracker on the front page; nothing when signed out or none yet. */
-async function lastApplication(): Promise<MyApplication | null> {
+/** The candidate's sent applications, newest first, for the tracker on the front page; none when signed out. */
+async function sentApplications(): Promise<MyApplication[]> {
   const token = await accessTokenOrNull();
-  if (!token) return null;
+  if (!token) return [];
   const r = await listMyApplications(token).catch(() => null);
-  if (!r?.ok) return null;
+  if (!r?.ok) return [];
   const sent = r.data.filter((a) => a.submitted_at);
-  sent.sort((x, y) => String(y.submitted_at).localeCompare(String(x.submitted_at)));
-  return sent[0] ?? null;
+  return sent.sort((x, y) => String(y.submitted_at).localeCompare(String(x.submitted_at)));
 }
 
 export default async function Home() {
@@ -51,7 +51,7 @@ export default async function Home() {
   const { t } = loc;
   const { items: jobs, total } = await latestJobs();
   const cities = [...new Set(jobs.map((j) => j.city).filter((c): c is string => Boolean(c)))];
-  const last = await lastApplication();
+  const applications = await sentApplications();
   const rangeLabel = ([a, b]: [number, number]) => t('من {a} إلى {b}', { a: numberLabel(a, loc), b: numberLabel(b, loc) });
   return (
     <main id="top" className="stitch stitch-home flex-1">
@@ -123,26 +123,35 @@ export default async function Home() {
             </div>
           </div>
           <aside className="pro-track">
-            {last ? (
-              <Link href="/me/applications" className="flex flex-col gap-gutter-md" aria-label={t('طلباتي')}>
-                <header className="flex items-center justify-between gap-gutter-sm">
-                  <div className="flex items-center gap-gutter-sm min-w-0">
-                    <CompanyLogo jobId={last.job.id} name={last.job.company_name ?? 'W'} hasLogo={last.job.has_logo === true} />
-                    <div className="min-w-0">
-                      <h2 className="font-title text-title-md text-light-on-surface">
-                        <bdi>{last.job.title}</bdi>
-                      </h2>
-                      <p className="font-body text-body-md text-light-on-surface-variant">
-                        <bdi>{last.job.company_name ?? t('شركة غير معلنة')}</bdi>
-                      </p>
-                    </div>
-                  </div>
-                  <span className="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md shrink-0">
-                    {t(last.status_label_ar)}
-                  </span>
-                </header>
-                <Progress status={last.status} />
-              </Link>
+            {applications.length > 0 ? (
+              <div className="pro-apps">
+                <h2 className="font-title text-title-md text-light-on-surface">{t('طلباتك')}</h2>
+                <AppCarousel>
+                  {applications.slice(0, 10).map((a) => (
+                    <Link key={a.id} href="/me/applications" className="pro-app">
+                      <span className="pro-app-head">
+                        <CompanyLogo jobId={a.job.id} name={a.job.company_name ?? 'W'} hasLogo={a.job.has_logo === true} />
+                        <span className="pro-app-name">
+                          <strong>
+                            <bdi>{a.job.title}</bdi>
+                          </strong>
+                          <span>
+                            <bdi>{a.job.company_name ?? t('شركة غير معلنة')}</bdi>
+                          </span>
+                        </span>
+                      </span>
+                      <span className="pro-app-meta">
+                        <span className="pro-app-status">{t(a.status_label_ar)}</span>
+                        <span>{t('قدمت يوم {date}', { date: dateLabel(a.submitted_at, loc) ?? '' })}</span>
+                      </span>
+                      <Progress status={a.status} />
+                    </Link>
+                  ))}
+                </AppCarousel>
+                <Link href="/me/applications" className="pro-app-all">
+                  {t('شوف كل طلباتك ({n})', { n: numberLabel(applications.length, loc) })}
+                </Link>
+              </div>
             ) : (
               <>
                 <header className="flex items-center gap-gutter-sm">

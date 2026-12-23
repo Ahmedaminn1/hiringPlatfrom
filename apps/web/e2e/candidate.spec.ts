@@ -375,7 +375,12 @@ test.describe('front page tracker', () => {
     await expect(page.getByText('تابع طلباتك هنا')).toBeVisible();
     await expect(page.getByText('متابعة الطلب')).toHaveCount(0);
     await signIn(page, phone('8888'), '/');
-    await expect(page.getByRole('link', { name: 'طلباتي' }).filter({ hasText: 'مندوب مبيعات تجريبي' })).toBeVisible();
+    await expect(
+      page
+        .locator('.pro-apps')
+        .getByRole('link', { name: /مندوب مبيعات تجريبي/ })
+        .first(),
+    ).toBeVisible();
     await expect(page.getByText('تابع طلباتك هنا')).toHaveCount(0);
   });
 });

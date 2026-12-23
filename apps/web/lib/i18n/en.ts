@@ -2377,4 +2377,10 @@ export const EN: Record<string, string> = {
   'بمكافأة شهرية ومدرب من الشركة بيتابعك.': 'A monthly stipend and a company mentor who follows your work.',
   'التخصصات اللي قبل': 'Previous categories',
   'التخصصات اللي بعد': 'More categories',
+  'شوف كل طلباتك ({n})': 'See all your applications ({n})',
+  'الطلب اللي قبل': 'Previous application',
+  'الطلب اللي بعد': 'Next application',
+  'الطلب {n}': 'Application {n}',
+  '{n} من {total}': '{n} of {total}',
+  'قدمت يوم {date}': 'Applied on {date}',
 };
