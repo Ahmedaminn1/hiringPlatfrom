@@ -1671,3 +1671,46 @@ html[dir='ltr'] body .stitch .pro-salary footer svg {
 html[dir='rtl'] body :is(h1, h2, h3, strong, a, span)[dir='auto'] {
   text-align: right;
 }
+
+/* An applicant's phone and email, across from the name; under it on a narrow screen. */
+html body .stitch .adm-person {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+html body .stitch .adm-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+}
+html body .stitch .adm-contact li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-inline-size: 0;
+}
+html body .stitch .adm-contact .icon {
+  box-sizing: content-box;
+  flex: none;
+  padding: 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+html body .stitch .adm-contact li > span {
+  display: grid;
+  justify-items: start;
+  min-inline-size: 0;
+}
+html body .stitch .adm-contact small {
+  opacity: 0.7;
+}
+html body .stitch .adm-contact :is(a, em) {
+  font-weight: 700;
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+html body .stitch .adm-contact a:hover {
+  text-decoration: underline;
+}

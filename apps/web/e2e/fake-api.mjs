@@ -1407,6 +1407,7 @@ createServer(async (req, res) => {
       return res.end(
         JSON.stringify({
           candidate: { id: '74000000-0000-4000-8000-000000000001', full_name: 'منى سامي', city: 'القاهرة', job_search_status: 'immediate' },
+          contact: { phone_e164: '+201012340001', email: 'mona.sami@example.test' },
           facts: [{ id: '75000000-0000-4000-8000-000000000001', fact_type: 'skill', value: { name: 'إكسل' } }],
           applications: [
             {

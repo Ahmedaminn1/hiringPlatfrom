@@ -175,6 +175,7 @@ export const EN: Record<string, string> = {
   'اكتب الإيميل أو رقم موبايل مصري صح.': 'Enter your email or a valid Egyptian mobile number.',
   'اكتب الباسورد.': 'Enter your password.',
   'رقم الموبايل': 'Mobile number',
+  'ما كتبش إيميل': 'No email added',
   'هنبعتلك كود على الرقم ده عشان نتأكد إنه رقمك.': 'We will send a code to this number to confirm it is yours.',
   'بنبعت الكود…': 'Sending the code…',
   'ابعتلي الكود': 'Send me the code',
