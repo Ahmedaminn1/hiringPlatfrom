@@ -13,6 +13,8 @@ export interface LoginState {
   /** Only after the code was requested: the number the code went to, in the form the API wants. */
   phone?: string;
   error?: string;
+  /** The country code picked from the list, kept with what was typed. */
+  cc?: string;
   /** What was typed, when the number is refused: React empties the form, so it is put back. */
   typed?: string;
 }
@@ -24,13 +26,14 @@ export async function login(_prev: LoginState, form: FormData): Promise<LoginSta
 
   if (intent === 'send') {
     const typed = String(form.get('phone') ?? '');
-    const phone = toE164(typed);
-    if (!phone) return { step: 'phone', error: t('اكتب رقم موبايل مصري صح، زي 01012345678.'), typed };
+    const cc = String(form.get('phone_cc') ?? '') || undefined;
+    const phone = toE164(typed, cc);
+    if (!phone) return { step: 'phone', error: t('الرقم مش مظبوط للبلد اللي اخترتها.'), typed, cc };
     try {
       const r = await requestOtp(phone);
-      if (!r.ok) return { step: 'phone', error: r.problem.message_ar, typed };
+      if (!r.ok) return { step: 'phone', error: r.problem.message_ar, typed, cc };
     } catch (e) {
-      if (e instanceof ApiError) return { step: 'phone', error: t('مقدرناش نوصل للخدمة دلوقتي. جرب تاني.'), typed };
+      if (e instanceof ApiError) return { step: 'phone', error: t('مقدرناش نوصل للخدمة دلوقتي. جرب تاني.'), typed, cc };
       throw e;
     }
     return { step: 'code', phone };

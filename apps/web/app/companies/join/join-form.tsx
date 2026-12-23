@@ -4,6 +4,7 @@ import { useActionState } from 'react';
 import { keepFields } from '../../../lib/keep-fields';
 import { joinAction, type JoinState } from './actions';
 import { useT } from '../../../lib/i18n/client';
+import { PhoneInput } from '../../phone-input';
 
 export function JoinForm() {
   const t = useT();
@@ -21,7 +22,7 @@ export function JoinForm() {
       <label htmlFor="contact_name">{t('اسمك')}</label>
       <input id="contact_name" name="contact_name" type="text" maxLength={120} required autoComplete="name" />
       <label htmlFor="phone">{t('رقم الموبايل')}</label>
-      <input id="phone" name="phone" type="tel" dir="ltr" required autoComplete="tel-national" />
+      <PhoneInput id="phone" required />
       <label htmlFor="email">{t('الإيميل')}</label>
       <input id="email" name="email" type="email" dir="ltr" required autoComplete="email" />
       <label htmlFor="industry">{t('مجال الشركة')}</label>

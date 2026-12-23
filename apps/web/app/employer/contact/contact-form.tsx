@@ -5,6 +5,7 @@ import { useLoc, useT } from '../../../lib/i18n/client';
 import { SIZE_BANDS, sizeBandLabel } from '../../../lib/labels';
 import { MapView } from '../../map-view';
 import { saveContactAction, type ContactState } from './actions';
+import { PhoneInput } from '../../phone-input';
 
 interface Props {
   phone: string | null;
@@ -29,16 +30,7 @@ export function ContactForm({ phone, email, address, lat, lng, about, city, bene
     <form action={action} className="form" aria-label={t('بيانات الشركة والموقع')} noValidate>
       <div className="field">
         <label htmlFor="c-phone">{t('موبايل الشركة')}</label>
-        <input
-          id="c-phone"
-          name="phone"
-          type="tel"
-          dir="ltr"
-          maxLength={20}
-          defaultValue={phone ?? ''}
-          autoComplete="off"
-          placeholder="+20 100 123 4567"
-        />
+        <PhoneInput id="c-phone" landline maxLength={20} defaultValue={phone ?? ''} autoComplete="off" />
       </div>
       <div className="field">
         <label htmlFor="c-email">{t('إيميل الشركة')}</label>

@@ -4,6 +4,7 @@ import { useActionState } from 'react';
 import { maskPhone } from '../../lib/phone';
 import { login, type LoginState } from './actions';
 import { useT } from '../../lib/i18n/client';
+import { PhoneInput } from '../phone-input';
 
 export function LoginForm({ next, reset }: { next: string; reset?: boolean }) {
   const t = useT();
@@ -15,14 +16,11 @@ export function LoginForm({ next, reset }: { next: string; reset?: boolean }) {
       {state.step === 'phone' ? (
         <>
           <label htmlFor="phone">{t('رقم الموبايل')}</label>
-          <input
+          <PhoneInput
+            key={state.typed ?? ''}
             id="phone"
-            name="phone"
-            type="tel"
             defaultValue={state.typed}
-            inputMode="numeric"
-            autoComplete="tel-national"
-            dir="ltr"
+            defaultCountry={state.cc}
             placeholder="01012345678"
             required
             aria-invalid={state.error ? true : undefined}

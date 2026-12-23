@@ -57,7 +57,7 @@ test.describe('sign-in', () => {
     await page.goto('/login?new=1');
     await page.getByLabel('رقم الموبايل').fill('12345');
     await page.getByRole('button', { name: 'ابعتلي الكود' }).click();
-    await expect(page.locator('p.error')).toContainText('رقم موبايل مصري');
+    await expect(page.locator('p.error')).toContainText('الرقم مش مظبوط');
     await expect(page.getByLabel('رقم الموبايل')).toHaveValue('12345'); // kept, to be corrected
     await page.getByLabel('رقم الموبايل').fill(phone('7777'));
     await page.getByRole('button', { name: 'ابعتلي الكود' }).click();

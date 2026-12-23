@@ -6,13 +6,17 @@ import { Progress } from './me/applications/progress';
 import { listMyApplications, type MyApplication } from '../lib/candidate';
 import { accessTokenOrNull } from '../lib/session';
 import { ApiError, listPublicJobs, type PublicJob } from '../lib/api';
-import { CATEGORY_LABELS } from '../lib/job-form';
+import { CATEGORIES, CATEGORY_LABELS } from '../lib/job-form';
+import { CategoryIcon } from './category-icons';
+import { CategoryRow } from './category-row';
 import { getLangAndT } from '../lib/i18n/server';
 import { PostedBadge } from './posted-badge';
 import { MARKET_SALARIES } from '../lib/market-salaries';
 import { employmentLabel, numberLabel, salaryLabel, workplaceLabel } from '../lib/labels';
 
 export const dynamic = 'force-dynamic';
+
+const TONES = ['teal', 'plum', 'copper', 'olive', 'steel'];
 
 const POPULAR = ['social_media', 'content', 'design', 'sales', 'accounting', 'customer_service'];
 
@@ -180,32 +184,30 @@ export default async function Home() {
           </li>
         </ul>
       </section>
-      <section className="pro-wrap pro-cats">
-        <Link href="/jobs?category=software_development" className="pro-cat" data-tone="teal">
-          <MIcon name="code" size={24} />
-          <span>{t('برمجة وتطوير')}</span>
-        </Link>
-        <Link href="/jobs?category=design" className="pro-cat" data-tone="plum">
-          <MIcon name="palette" size={24} />
-          <span>{t('تصميم UI/UX')}</span>
-        </Link>
-        <Link href="/jobs?category=marketing" className="pro-cat" data-tone="copper">
-          <MIcon name="campaign" size={24} />
-          <span>{t('تسويق ومبيعات')}</span>
-        </Link>
-        <Link href="/jobs?category=accounting" className="pro-cat" data-tone="olive">
-          <MIcon name="account_balance" size={24} />
-          <span>{t('محاسبة ومالية')}</span>
-        </Link>
-        <Link href="/jobs?category=ai_automation" className="pro-cat" data-tone="steel">
-          <MIcon name="smart_toy" size={24} />
-          <span>{t('ذكاء اصطناعي')}</span>
-        </Link>
-        <Link href="/internships" className="pro-cat" data-tone="mint">
+      <section className="pro-wrap pro-intern">
+        <Link href="/internships" className="pro-intern-link">
           <MIcon name="school" size={24} />
-          <span>{t('تدريب مدفوع')}</span>
+          <span>
+            <strong>{t('تدريب مدفوع')}</strong>
+            <span>{t('بمكافأة شهرية ومدرب من الشركة بيتابعك.')}</span>
+          </span>
+          <span className="pro-intern-go">{t('شوف التدريبات')}</span>
         </Link>
       </section>
+      <nav className="pro-wrap pro-cats" aria-label={t('التخصصات')}>
+        <CategoryRow>
+          <ul>
+            {CATEGORIES.map((c, i) => (
+              <li key={c}>
+                <Link href={`/jobs?category=${c}`} className="pro-cat" data-tone={TONES[i % TONES.length]}>
+                  <CategoryIcon category={c} />
+                  <span>{t(CATEGORY_LABELS[c]!)}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </CategoryRow>
+      </nav>
       {jobs.length > 0 ? (
         <section id="jobs" className="pro-wrap pro-section">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">

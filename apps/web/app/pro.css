@@ -362,16 +362,96 @@ html body .stitch .pro-trust li {
 }
 
 /* ---------- categories: a circle in its own colour, the name under it ---------- */
-html body .stitch .pro-cats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem 0.5rem;
+html body .stitch .pro-intern {
   padding-block: 2.5rem 0;
 }
-@media (min-width: 64rem) {
-  html body .stitch .pro-cats {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
+html body .stitch .pro-intern-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.25rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 18px;
+  background: #6cf8bb;
+  color: #002114;
+  transition: transform 0.2s var(--ease);
+}
+html body .stitch .pro-intern-link:hover {
+  transform: translateY(-3px);
+}
+html body .stitch .pro-intern-link > svg {
+  flex: none;
+  inline-size: 3rem;
+  block-size: 3rem;
+}
+html body .stitch .pro-intern-link > span:not(.pro-intern-go) {
+  display: flex;
+  flex: 1 1 14rem;
+  flex-direction: column;
+}
+html body .stitch .pro-intern-link strong {
+  font-size: 1.375rem;
+}
+html body .stitch .pro-intern-go {
+  padding: 0.6rem 1.25rem;
+  border-radius: 8px;
+  background: #002114;
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Every category in one row, moved by the arrows at its ends. */
+html body .stitch .pro-cats {
+  padding-block: 2rem 0;
+}
+html body .stitch .pro-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+html body .stitch .pro-row-scroll {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+html body .stitch .pro-row ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html body .stitch .pro-row li {
+  flex: none;
+  inline-size: 8.75rem;
+  padding-block: 0.6rem;
+  scroll-snap-align: start;
+}
+html body .stitch .pro-arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 48px;
+  block-size: 48px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease),
+    opacity 0.2s var(--ease);
+}
+html body .stitch .pro-arrow:hover:not(:disabled) {
+  background: var(--brand-soft);
+}
+html body .stitch .pro-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+html[dir='rtl'] body .stitch .pro-arrow > svg {
+  transform: scaleX(-1);
 }
 html body .stitch .pro-cat {
   display: flex;
@@ -383,10 +463,10 @@ html body .stitch .pro-cat {
 }
 html body .stitch .pro-cat > svg {
   box-sizing: border-box;
-  inline-size: clamp(5rem, 22vw, 7.5rem);
-  block-size: clamp(5rem, 22vw, 7.5rem);
-  padding: clamp(1.5rem, 6.5vw, 2.25rem);
-  border-radius: 50%;
+  inline-size: clamp(5rem, 18vw, 6.5rem);
+  block-size: clamp(5rem, 18vw, 6.5rem);
+  padding: clamp(1.4rem, 5vw, 1.9rem);
+  border-radius: 18px;
   background: var(--tone);
   color: #fff;
   outline: 3px solid transparent;
@@ -409,12 +489,6 @@ html body .stitch .pro-cat[data-tone='olive'] {
 }
 html body .stitch .pro-cat[data-tone='steel'] {
   --tone: #2c4a6e;
-}
-html body .stitch .pro-cat[data-tone='mint'] {
-  --tone: #6cf8bb;
-}
-html body .stitch .pro-cat[data-tone='mint'] > svg {
-  color: #002114;
 }
 html body .stitch .pro-cat:hover > svg {
   transform: translateY(-6px);
@@ -476,7 +550,7 @@ html body .stitch .pro-joblist {
   }
 }
 html body .stitch .pro-joblist article {
-  padding: 1.5rem 0.75rem;
+  padding: 1.5rem 1.25rem;
   border-block-end: 1px solid var(--line);
 }
 html body .stitch .pro-joblist article footer {
@@ -638,7 +712,7 @@ html body .stitch#jobs-list article {
   border-width: 0 0 1px;
   box-shadow: none;
   background: transparent;
-  padding-inline: 1rem;
+  padding-inline: 1.25rem;
 }
 html body .stitch#jobs-list article > div:last-child {
   border: 0;
@@ -1014,6 +1088,8 @@ html body .stitch :is(.pro-joblist, #jobs-list .lg\:col-span-9) article::after {
   z-index: -1;
   inset: 0;
   border-radius: 8px;
+  /* Lifts the one row under the pointer; the rest of the list stays flat on its rules. */
+  box-shadow: 0 10px 26px rgb(15 23 42 / 0.12);
   background: color-mix(in srgb, var(--brand-soft) 60%, var(--surface));
   opacity: 0;
   transform: scale(0.96, 0.8);
@@ -1025,11 +1101,10 @@ html body .stitch :is(.pro-joblist, #jobs-list .lg\:col-span-9) article:is(:hove
   opacity: 1;
   transform: none;
 }
-html body .stitch .pro-joblist article:is(:hover, :focus-within) {
-  padding-inline: 1.5rem 0;
-}
+/* The content slides over under the pointer and still keeps clear of both edges of the fill. */
+html body .stitch .pro-joblist article:is(:hover, :focus-within),
 html body .stitch#jobs-list article:is(:hover, :focus-within) {
-  padding-inline: 1.75rem 0.25rem;
+  padding-inline: 1.75rem 0.75rem;
 }
 html body .stitch :is(.pro-joblist, #jobs-list) article :is(h2, h3) {
   transition: color 0.35s var(--ease);
@@ -1131,4 +1206,89 @@ html body footer.foot .logo-mark {
   font-weight: 700;
   font-size: 1.15em;
   line-height: 1;
+}
+
+/* Country code and number read left to right, in Arabic pages too. */
+.pro-phone {
+  display: flex;
+  direction: ltr;
+  gap: 0.5rem;
+}
+html body .pro-phone > input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+.pro-phone img {
+  flex: none;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+html body .pro-phone > input[type='tel'] {
+  flex: 1 1 0;
+  min-width: 0;
+  width: 100%;
+  margin-block: 0;
+}
+.pro-cc {
+  position: relative;
+  flex: none;
+}
+html body .pro-cc-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 100%;
+  min-height: 48px;
+  padding: 0 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.pro-cc-panel {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 4px);
+  z-index: 40;
+  width: min(19rem, 78vw);
+  padding: 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 0.14);
+}
+html body .pro-cc-panel input {
+  width: 100%;
+  margin: 0 0 0.4rem;
+}
+html body .pro-cc-panel ul {
+  max-height: 15rem;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pro-cc-panel li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.pro-cc-panel li > span:nth-of-type(1) {
+  flex: 1;
+}
+.pro-cc-panel li.active,
+.pro-cc-panel li:hover {
+  background: var(--brand-soft);
+}
+.pro-cc-panel li[aria-selected='true'] {
+  font-weight: 700;
+}
+.pro-cc-panel p {
+  margin: 0.4rem 0.6rem;
+  color: var(--muted);
 }

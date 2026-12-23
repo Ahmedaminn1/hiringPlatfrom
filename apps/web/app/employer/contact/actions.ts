@@ -6,6 +6,7 @@ import { ApiError } from '../../../lib/api';
 import { setMyContact } from '../../../lib/company';
 import { requireStaffToken } from '../../../lib/staff-session';
 import { getT } from '../../../lib/i18n/server';
+import { toPhone } from '../../../lib/phone';
 
 export interface ContactState {
   done?: boolean;
@@ -24,7 +25,8 @@ const num = (v: FormDataEntryValue | null): number | null => {
 export async function saveContactAction(_prev: ContactState, form: FormData): Promise<ContactState> {
   const t = await getT();
   const token = await requireStaffToken(HERE);
-  const phone = String(form.get('phone') ?? '').trim();
+  const typedPhone = String(form.get('phone') ?? '').trim();
+  const phone = typedPhone ? (toPhone(typedPhone, String(form.get('phone_cc') ?? '') || undefined) ?? '') : '';
   const email = String(form.get('email') ?? '').trim();
   const address = String(form.get('address') ?? '').trim();
   const lat = num(form.get('lat'));
@@ -39,7 +41,7 @@ export async function saveContactAction(_prev: ContactState, form: FormData): Pr
     .split('\n')
     .map((x) => x.trim())
     .filter(Boolean);
-  if (phone && !/^\+?[0-9 ()-]{7,20}$/.test(phone)) return { error: t('رقم الموبايل مش مظبوط. اكتب أرقام بس (ينفع + في الأول).') };
+  if (typedPhone && !phone) return { error: t('الرقم مش مظبوط للبلد اللي اخترتها.') };
   if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { error: t('الإيميل مش مظبوط.') };
   if (address.length > 300) return { error: t('العنوان طويل (300 حرف بالكتير).') };
   if (about.length > 1500) return { error: t('نبذة الشركة طويلة (1500 حرف بالكتير).') };

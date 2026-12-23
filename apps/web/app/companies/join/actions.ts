@@ -23,11 +23,11 @@ export async function joinAction(_prev: JoinState, form: FormData): Promise<Join
   const about = text('about');
   const yearText = text('founded_year');
   const founded_year = yearText ? Number(yearText) : undefined;
-  const phone = toE164(text('phone'));
+  const phone = toE164(text('phone'), text('phone_cc'));
   // Everything but the website is asked for.
   if (!company_name || !contact_name || !text('phone') || !email || !industry || !city || !yearText || !about || !need)
     return { error: t('املا كل الخانات. موقع الشركة بس هو الاختياري.') };
-  if (!phone) return { error: t('اكتب رقم موبايل مصري صح، زي 01012345678.') };
+  if (!phone) return { error: t('الرقم مش مظبوط للبلد اللي اخترتها.') };
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: t('اكتب إيميل صح.') };
   if (founded_year === undefined || !Number.isInteger(founded_year) || founded_year < 1900 || founded_year > new Date().getFullYear())
     return { error: t('اكتب سنة تأسيس صح، زي 2015.') };

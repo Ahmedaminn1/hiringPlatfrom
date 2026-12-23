@@ -16,7 +16,8 @@ function* files(dir) {
     const p = join(dir, n);
     if (n === 'node_modules' || n === '.next' || n === 'e2e') continue;
     if (statSync(p).isDirectory()) yield* files(p);
-    else if (/\.tsx?$/.test(n) && p !== dictFile) yield p;
+    // The country list carries its own English names, so it does not go through the dictionary.
+    else if (/\.tsx?$/.test(n) && p !== dictFile && n !== 'phone-countries.ts') yield p;
   }
 }
 
