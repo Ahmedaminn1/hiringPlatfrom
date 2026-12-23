@@ -2354,4 +2354,8 @@ export const EN: Record<string, string> = {
   'صفحة الشركة — وظفني': 'Company page — Wuzzafny',
   '{title} — وظفني': '{title} — Wuzzafny',
   'الوظيفة — وظفني': 'Job — Wuzzafny',
+  'الشركة بدأت سنة كام؟': 'What year did the company start?',
+  'نبذة عن الشركة': 'About the company',
+  'املا كل الخانات. موقع الشركة بس هو الاختياري.': 'Fill in every field. Only the company website is optional.',
+  'اكتب سنة تأسيس صح، زي 2015.': 'Enter a valid founding year, like 2015.',
 };
