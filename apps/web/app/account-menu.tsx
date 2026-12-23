@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Icon } from './icons';
 import { useT } from '../lib/i18n/client';
 import { logout } from './me/applications/actions';
@@ -23,6 +23,14 @@ export function AccountMenu({
   const total = offers + interviews;
   const ref = useRef<HTMLDetailsElement>(null);
   const path = usePathname();
+  // A photo that does not load (a lapsed session, a lost connection) gives way to the plain button, not a broken picture.
+  const [broken, setBroken] = useState(false);
+  const img = useRef<HTMLImageElement>(null);
+  useEffect(() => {
+    // It may have failed before the page's script was ready to hear about it.
+    if (img.current?.complete && img.current.naturalWidth === 0) setBroken(true);
+  }, []);
+  const showPhoto = photo && !broken;
   // The header stays mounted between pages, so close the menu after a choice and when the visitor taps elsewhere.
   useEffect(() => {
     ref.current?.removeAttribute('open');
@@ -35,10 +43,10 @@ export function AccountMenu({
     return () => document.removeEventListener('click', away);
   }, []);
   return (
-    <details className={photo ? 'acct has-photo' : 'acct'} ref={ref}>
+    <details className={showPhoto ? 'acct has-photo' : 'acct'} ref={ref}>
       <summary aria-label={t('ملفي')}>
-        {photo ? (
-          <img className="acct-photo" src="/me/photo/file" alt="" width={40} height={40} />
+        {showPhoto ? (
+          <img ref={img} className="acct-photo" src="/me/photo/file" alt="" width={40} height={40} onError={() => setBroken(true)} />
         ) : (
           <>
             <Icon name="user" />

@@ -1750,3 +1750,31 @@ html body .stitch li.applicant {
 html body .stitch li.applicant > div {
   flex: 1 1 12rem;
 }
+
+/* The header on a phone: signed in, the buttons leave no room for the full name and squeezed it, so the mark stands in. */
+html body .stitch-wrap header .logo-mark {
+  display: none;
+}
+@media (max-width: 30rem) {
+  html body .stitch-wrap header:has(.acct) .logo-mark {
+    display: block;
+    flex: none;
+  }
+  html body .stitch-wrap header:has(.acct) .wordmark {
+    display: none !important;
+  }
+}
+
+/* The chosen tab in the dark theme took a filled background in the colour of its own text. */
+html[data-theme='dark'] body .stitch nav.pro-tabs a {
+  background: transparent !important;
+}
+html[data-theme='dark'] body .stitch nav.pro-tabs a[aria-current] {
+  color: var(--brand) !important;
+}
+
+/* The photo in the header is a circle: the button's 44px minimum height was stretching it. */
+html body .acct.has-photo > summary {
+  inline-size: 44px;
+  block-size: 44px;
+}

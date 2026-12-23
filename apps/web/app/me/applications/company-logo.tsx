@@ -1,10 +1,15 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 /** The company logo of a listed job; the company's first letter when the job has none or the picture does not load. */
 export function CompanyLogo({ jobId, name, hasLogo }: { jobId: string; name: string; hasLogo?: boolean }) {
   const [failed, setFailed] = useState(false);
+  const img = useRef<HTMLImageElement>(null);
+  useEffect(() => {
+    // It may have failed before the page's script was ready to hear about it.
+    if (img.current?.complete && img.current.naturalWidth === 0) setFailed(true);
+  }, []);
   if (hasLogo === false || failed) {
     return (
       <span
@@ -17,6 +22,7 @@ export function CompanyLogo({ jobId, name, hasLogo }: { jobId: string; name: str
   }
   return (
     <img
+      ref={img}
       src={`/logo/${jobId}`}
       alt=""
       width={48}
