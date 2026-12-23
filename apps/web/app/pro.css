@@ -753,8 +753,16 @@ html body footer.foot nav.foot-cols a {
     color 0.18s var(--ease),
     padding 0.18s var(--ease);
 }
+html body footer.foot nav.foot-cols a:is(:hover, :focus-visible, :active),
+html body footer.foot .foot-social a:is(:hover, :focus-visible, :active) {
+  background: transparent !important;
+  color: #fff !important;
+}
+html body footer.foot .foot-social a:hover {
+  border-color: var(--band-mint);
+}
 html body footer.foot nav.foot-cols a:hover {
-  color: #fff;
+  color: var(--band-mint) !important;
   padding-inline-start: 6px;
 }
 
