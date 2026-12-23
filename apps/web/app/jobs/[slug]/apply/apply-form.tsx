@@ -35,7 +35,7 @@ export function ApplyFormView({ slug, form, idempotencyKey }: { slug: string; fo
           <legend>{t('أكد الشروط دي')}</legend>
           <p className="hint">{t('لو إجابتك «لأ» تقدر تقدم برضه. الشركة هي اللي هتقرر.')}</p>
           {form.confirm_requirements.map((r) => (
-            <div key={r.id} className="field" role="group" aria-labelledby={`r-${r.id}`} aria-invalid={invalid(r.id)}>
+            <div key={r.id} className="field" data-required role="group" aria-labelledby={`r-${r.id}`} aria-invalid={invalid(r.id)}>
               <p id={`r-${r.id}`} className="q">
                 {r.text}
               </p>
@@ -58,7 +58,7 @@ export function ApplyFormView({ slug, form, idempotencyKey }: { slug: string; fo
           {form.questions.map((q) => (
             <div key={q.id} className="field">
               {q.qtype === 'yes_no' ? (
-                <div role="group" aria-labelledby={`q-${q.id}`} aria-invalid={invalid(q.id)}>
+                <div role="group" data-required={q.required || undefined} aria-labelledby={`q-${q.id}`} aria-invalid={invalid(q.id)}>
                   <p id={`q-${q.id}`} className="q">
                     {q.prompt}
                     {q.required ? '' : ` ${t('(اختياري)')}`}
@@ -78,7 +78,7 @@ export function ApplyFormView({ slug, form, idempotencyKey }: { slug: string; fo
                     {q.prompt}
                     {q.required ? '' : ` ${t('(اختياري)')}`}
                   </label>
-                  <select id={`q-${q.id}`} name={`q_${q.id}`} defaultValue="" aria-invalid={invalid(q.id)}>
+                  <select id={`q-${q.id}`} name={`q_${q.id}`} aria-required={q.required} defaultValue="" aria-invalid={invalid(q.id)}>
                     <option value="">{t('اختار')}</option>
                     {(q.options ?? []).map((o) => (
                       <option key={o} value={o}>
@@ -93,7 +93,14 @@ export function ApplyFormView({ slug, form, idempotencyKey }: { slug: string; fo
                     {q.prompt}
                     {q.required ? '' : ` ${t('(اختياري)')}`}
                   </label>
-                  <textarea id={`q-${q.id}`} name={`q_${q.id}`} rows={3} maxLength={2000} aria-invalid={invalid(q.id)} />
+                  <textarea
+                    id={`q-${q.id}`}
+                    name={`q_${q.id}`}
+                    aria-required={q.required}
+                    rows={3}
+                    maxLength={2000}
+                    aria-invalid={invalid(q.id)}
+                  />
                 </>
               )}
             </div>
@@ -112,11 +119,11 @@ export function ApplyFormView({ slug, form, idempotencyKey }: { slug: string; fo
           </p>
         ) : null}
         <label className="check" htmlFor="consent">
-          <input id="consent" name="consent" type="checkbox" aria-invalid={invalid('consent')} />{' '}
+          <input id="consent" name="consent" type="checkbox" aria-required="true" aria-invalid={invalid('consent')} />{' '}
           {t('أنا موافق على معالجة بياناتي لتقديم الطلب ده')}
         </label>
         <label className="check" htmlFor="cv_consent">
-          <input id="cv_consent" name="cv_consent" type="checkbox" aria-invalid={invalid('cv_consent')} />{' '}
+          <input id="cv_consent" name="cv_consent" type="checkbox" aria-required="true" aria-invalid={invalid('cv_consent')} />{' '}
           {t('أوافق صراحة إن سيرتي الذاتية (CV) وبيانات ملفي من خبرة ومهارات وتعليم تتشاف للشركة دي')}
         </label>
       </fieldset>

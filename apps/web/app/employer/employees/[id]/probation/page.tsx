@@ -84,7 +84,7 @@ export default async function ProbationPage({
                       {t('ميعاده {date}', { date: dateLabel(r.due_on, loc) ?? '' })}
                     </p>
                     <label htmlFor={`rating-${r.id}`}>{t('ماشي إزاي؟')}</label>
-                    <select id={`rating-${r.id}`} name="rating" defaultValue="">
+                    <select id={`rating-${r.id}`} name="rating" aria-required="true" defaultValue="">
                       <option value="">{t('اختار')}</option>
                       <Options from={RATINGS} />
                     </select>
@@ -128,12 +128,12 @@ export default async function ProbationPage({
                 <form action={decisionAction} className="form">
                   <input type="hidden" name="employee" value={id} />
                   <label htmlFor="targets_met">{t('الأهداف اتحققت؟')}</label>
-                  <select id="targets_met" name="targets_met" defaultValue="">
+                  <select id="targets_met" name="targets_met" aria-required="true" defaultValue="">
                     <option value="">{t('اختار')}</option>
                     <Options from={TARGETS_MET} />
                   </select>
                   <label htmlFor="outcome">{t('القرار')}</label>
-                  <select id="outcome" name="outcome" defaultValue="">
+                  <select id="outcome" name="outcome" aria-required="true" defaultValue="">
                     <option value="">{t('اختار')}</option>
                     <option value="confirm">{t('تثبيت')}</option>
                     <option value="end">{t('إنهاء خلال التجربة')}</option>

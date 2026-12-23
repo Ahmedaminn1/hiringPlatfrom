@@ -42,6 +42,7 @@ export function CompanyForm({ prefill }: { prefill: Prefill }) {
     id: name,
     name,
     defaultValue: prefill[name],
+    'aria-required': true,
     required: true,
     'aria-invalid': state.field === name ? true : undefined,
     'aria-describedby': state.field === name ? 'company-error' : undefined,

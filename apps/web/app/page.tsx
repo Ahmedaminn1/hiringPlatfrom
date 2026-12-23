@@ -6,13 +6,18 @@ import { Progress } from './me/applications/progress';
 import { listMyApplications, type MyApplication } from '../lib/candidate';
 import { accessTokenOrNull } from '../lib/session';
 import { ApiError, listPublicJobs, type PublicJob } from '../lib/api';
-import { CATEGORY_LABELS } from '../lib/job-form';
+import { CATEGORIES, CATEGORY_LABELS } from '../lib/job-form';
+import { CategoryIcon } from './category-icons';
+import { CategoryRow } from './category-row';
+import { AppCarousel } from './app-carousel';
 import { getLangAndT } from '../lib/i18n/server';
 import { PostedBadge } from './posted-badge';
-import { MARKET_SALARIES } from '../lib/market-salaries';
-import { daysSince, employmentLabel, numberLabel, salaryLabel, workplaceLabel } from '../lib/labels';
+import { jobSalaries, type JobSalary } from '../lib/job-salaries';
+import { dateLabel, employmentLabel, numberLabel, salaryLabel, workplaceLabel } from '../lib/labels';
 
 export const dynamic = 'force-dynamic';
+
+const TONES = ['teal', 'plum', 'copper', 'olive', 'steel'];
 
 const POPULAR = ['social_media', 'content', 'design', 'sales', 'accounting', 'customer_service'];
 
@@ -28,72 +33,50 @@ async function latestJobs(): Promise<{ items: PublicJob[]; total: number }> {
   }
 }
 
-/** The candidate's most recent sent application, for the tracker on the front page; nothing when signed out or none yet. */
-async function lastApplication(): Promise<MyApplication | null> {
+/** The six best paying published jobs; none when the list cannot be read. */
+async function topPay(): Promise<JobSalary[]> {
+  try {
+    return (await jobSalaries()).slice(0, 6);
+  } catch (e) {
+    if (!(e instanceof ApiError)) throw e;
+    console.error(JSON.stringify({ event: 'home_salaries_load_failed', reason: e.message, status: e.status }));
+    return [];
+  }
+}
+
+/** The candidate's sent applications, newest first, for the tracker on the front page; none when signed out. */
+async function sentApplications(): Promise<MyApplication[]> {
   const token = await accessTokenOrNull();
-  if (!token) return null;
+  if (!token) return [];
   const r = await listMyApplications(token).catch(() => null);
-  if (!r?.ok) return null;
+  if (!r?.ok) return [];
   const sent = r.data.filter((a) => a.submitted_at);
-  sent.sort((x, y) => String(y.submitted_at).localeCompare(String(x.submitted_at)));
-  return sent[0] ?? null;
+  return sent.sort((x, y) => String(y.submitted_at).localeCompare(String(x.submitted_at)));
 }
 
 export default async function Home() {
   const loc = await getLangAndT();
   const { t } = loc;
   const { items: jobs, total } = await latestJobs();
+  const pay = await topPay();
   const cities = [...new Set(jobs.map((j) => j.city).filter((c): c is string => Boolean(c)))];
-  const last = await lastApplication();
-  const topMid = Math.max(...MARKET_SALARIES.map((r) => (r.mid[0] + r.mid[1]) / 2));
+  const applications = await sentApplications();
   const rangeLabel = ([a, b]: [number, number]) => t('من {a} إلى {b}', { a: numberLabel(a, loc), b: numberLabel(b, loc) });
   return (
     <main id="top" className="stitch stitch-home flex-1">
-      <section className="relative overflow-hidden bg-light-surface-container-lowest border-b border-light-outline-variant">
-        <svg
-          className="pointer-events-none absolute top-0 left-0 w-full h-full opacity-90"
-          viewBox="0 0 1280 580"
-          fill="none"
-          preserveAspectRatio="xMidYMid slice"
-          aria-hidden="true"
-        >
-          <circle cx="140" cy="110" r="240" style={{ fill: 'var(--surface-2)' }} />
-          <circle cx="140" cy="110" r="170" stroke="#DBE4E5" strokeWidth="2" strokeDasharray="6 8" />
-          <path d="M-40 520C80 390 230 390 350 520" stroke="#6CF8BB" strokeWidth="24" strokeLinecap="round" opacity="0.35" />
-          <rect x="70" y="420" width="96" height="20" rx="10" fill="#0F5E63" opacity="0.12" />
-          <g fill="#004549" opacity="0.14">
-            <circle cx="420" cy="64" r="2.5" />
-            <circle cx="444" cy="64" r="2.5" />
-            <circle cx="468" cy="64" r="2.5" />
-            <circle cx="492" cy="64" r="2.5" />
-            <circle cx="420" cy="88" r="2.5" />
-            <circle cx="444" cy="88" r="2.5" />
-            <circle cx="468" cy="88" r="2.5" />
-            <circle cx="492" cy="88" r="2.5" />
-            <circle cx="420" cy="112" r="2.5" />
-            <circle cx="444" cy="112" r="2.5" />
-            <circle cx="468" cy="112" r="2.5" />
-            <circle cx="492" cy="112" r="2.5" />
-          </g>
-        </svg>
-        <div className="relative max-w-7xl mx-auto px-page-margin py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-          <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
-            <div className="flex flex-wrap items-center gap-gutter-sm">
-              <span className="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-light-surface-variant text-light-primary font-label text-label-md">
-                <MIcon name="verified" size={14} fill className="text-light-secondary" />
-                <span>{t('وظايف متراجعة قبل النشر')}</span>
-              </span>
-            </div>
-            <div className="flex flex-col gap-gutter-md">
-              <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">
-                {t('قدم على شغلك الجاي في دقايق، وتابع طلبك خطوة بخطوة')}
-              </h1>
-              <p className="hidden sm:block font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
-                {t(
-                  'فرص حقيقية في شركات موثوقة بمصر، من غير تقديم في فراغ أو روابط وهمية — حالة طلبك بتفضل قدامك من أول ما تبعت لحد المقابلة.',
-                )}
-              </p>
-            </div>
+      <section className="pro-hero">
+        <div className="pro-wrap pro-hero-grid">
+          <div className="pro-hero-main">
+            <p className="pro-eyebrow">
+              <MIcon name="verified" size={16} fill />
+              <span>{t('وظايف متراجعة قبل النشر')}</span>
+            </p>
+            <h1>{t('قدم على شغلك الجاي في دقايق، وتابع طلبك خطوة بخطوة')}</h1>
+            <p className="pro-lead">
+              {t(
+                'فرص حقيقية في شركات موثوقة بمصر، من غير تقديم في فراغ أو روابط وهمية — حالة طلبك بتفضل قدامك من أول ما تبعت لحد المقابلة.',
+              )}
+            </p>
             <form
               action="/jobs"
               method="get"
@@ -139,172 +122,112 @@ export default async function Home() {
                 <span>{t('بحث')}</span>
               </button>
             </form>
-            <div className="flex flex-wrap items-center gap-gutter-sm">
-              <span className="font-label text-label-md text-light-on-surface-variant">{t('الأكثر بحثا:')}</span>
+            <div className="pro-popular">
+              <span>{t('الأكثر بحثا:')}</span>
               {POPULAR.map((c) => (
-                <Link
-                  key={c}
-                  href={`/jobs?category=${c}`}
-                  className="inline-flex items-center min-h-[44px] px-3.5 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors duration-state-change"
-                >
-                  <span>{t(CATEGORY_LABELS[c] ?? c)}</span>
+                <Link key={c} href={`/jobs?category=${c}`}>
+                  {t(CATEGORY_LABELS[c] ?? c)}
                 </Link>
               ))}
             </div>
-            <div className="hidden sm:flex pt-gutter-xs flex-wrap items-center justify-between gap-gutter-md">
-              <div className="flex flex-wrap items-center gap-gutter-lg text-light-on-surface-variant">
-                <span className="inline-flex items-center gap-1.5 font-label text-label-md">
-                  <MIcon name="check_circle" size={16} className="text-light-secondary" />
-                  {t('دخول من غير باسورد')}
-                </span>
-                <span className="inline-flex items-center gap-1.5 font-label text-label-md">
-                  <MIcon name="visibility" size={16} className="text-light-secondary" />
-                  {t('حالة طلبك قدامك')}
-                </span>
-                <span className="inline-flex items-center gap-1.5 font-label text-label-md">
-                  <MIcon name="shield" size={16} className="text-light-secondary" />
-                  {t('شركات موثقة')}
-                </span>
-              </div>
-              <Link
-                href="/jobs"
-                className="inline-flex items-center gap-1.5 min-h-[44px] font-label text-label-lg text-light-primary hover:underline"
-              >
-                {t('شوف كل الوظايف')}
-                <MIcon name="arrow_back" size={16} />
-              </Link>
-            </div>
           </div>
-          <div className="lg:col-span-5 relative flex flex-col gap-gutter-md">
-            <article className="relative rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-md flex flex-col gap-gutter-md">
-              {last ? (
-                <Link href="/me/applications" className="flex flex-col gap-gutter-md" aria-label={t('طلباتي')}>
-                  <header className="flex items-center justify-between gap-gutter-sm">
-                    <div className="flex items-center gap-gutter-sm min-w-0">
-                      <CompanyLogo jobId={last.job.id} name={last.job.company_name ?? 'W'} hasLogo={last.job.has_logo === true} />
-                      <div className="min-w-0">
-                        <h2 className="font-title text-title-md text-light-on-surface">
-                          <bdi>{last.job.title}</bdi>
-                        </h2>
-                        <p className="font-body text-body-md text-light-on-surface-variant">
-                          <bdi>{last.job.company_name ?? t('شركة غير معلنة')}</bdi>
-                        </p>
-                      </div>
-                    </div>
-                    <span className="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md shrink-0">
-                      {t(last.status_label_ar)}
-                    </span>
-                  </header>
-                  <Progress status={last.status} />
+          <aside className="pro-track">
+            {applications.length > 0 ? (
+              <div className="pro-apps">
+                <h2 className="font-title text-title-md text-light-on-surface">{t('طلباتك')}</h2>
+                <AppCarousel>
+                  {applications.slice(0, 10).map((a) => (
+                    <Link key={a.id} href="/me/applications" className="pro-app">
+                      <span className="pro-app-head">
+                        <CompanyLogo jobId={a.job.id} name={a.job.company_name ?? 'W'} hasLogo={a.job.has_logo === true} />
+                        <span className="pro-app-name">
+                          <strong>
+                            <bdi>{a.job.title}</bdi>
+                          </strong>
+                          <span>
+                            <bdi>{a.job.company_name ?? t('شركة غير معلنة')}</bdi>
+                          </span>
+                        </span>
+                      </span>
+                      <span className="pro-app-meta">
+                        <span className="pro-app-status">{t(a.status_label_ar)}</span>
+                        <span>{t('قدمت يوم {date}', { date: dateLabel(a.submitted_at, loc) ?? '' })}</span>
+                      </span>
+                      <Progress status={a.status} />
+                    </Link>
+                  ))}
+                </AppCarousel>
+                <Link href="/me/applications" className="pro-app-all">
+                  {t('شوف كل طلباتك ({n})', { n: numberLabel(applications.length, loc) })}
                 </Link>
-              ) : (
-                <>
-                  <header className="flex items-center gap-gutter-sm">
-                    <span
-                      className="w-12 h-12 rounded-md bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0"
-                      aria-hidden="true"
-                    >
-                      <MIcon name="manage_search" size={22} />
-                    </span>
-                    <div className="min-w-0">
-                      <h2 className="font-title text-title-md text-light-on-surface">{t('تابع طلباتك هنا')}</h2>
-                      <p className="font-body text-body-md text-light-on-surface-variant">
-                        {t('أول ما تقدم على وظيفة، هتشوف وصلت لحد فين.')}
-                      </p>
-                    </div>
-                  </header>
-                  <Progress status="" idle />
-                </>
-              )}
-            </article>
-            <div className="grid grid-cols-2 gap-gutter-md">
-              <div className="rounded-lg bg-light-primary text-light-on-primary p-gutter-md flex flex-col justify-between gap-gutter-sm relative overflow-hidden">
-                <svg className="absolute -bottom-4 -left-4 w-20 h-20 opacity-15" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-                  <circle cx="40" cy="40" r="36" stroke="#6CF8BB" strokeWidth="8" />
-                </svg>
-                <MIcon name="verified_user" size={22} className="relative text-light-secondary-container" />
-                <div className="relative">
-                  <div className="font-headline text-headline-md tabular-nums text-light-on-primary">{numberLabel(total, loc)}</div>
-                  <div className="font-label text-label-md text-light-on-primary">{t('وظيفة متراجعة يدويا')}</div>
-                </div>
               </div>
-              <div className="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
-                <div className="flex items-center justify-between">
-                  <span className="font-label text-label-md text-light-on-surface-variant">{t('رواتب السوق')}</span>
-                  <MIcon name="trending_up" size={18} className="text-light-secondary" />
-                </div>
-                <div className="flex items-end gap-1.5 h-10 pt-2" aria-hidden="true">
-                  <div className="flex-1 h-4 rounded-sm bg-light-surface-variant"></div>
-                  <div className="flex-1 h-6 rounded-sm bg-light-surface-variant"></div>
-                  <div className="flex-1 h-8 rounded-sm bg-light-primary-container"></div>
-                  <div className="flex-1 h-10 rounded-sm bg-light-secondary"></div>
-                </div>
-                <div className="font-label text-label-sm text-light-on-surface">{t('من أدلة مرتبات عامة')}</div>
-              </div>
-            </div>
-          </div>
+            ) : (
+              <>
+                <header className="flex items-center gap-gutter-sm">
+                  <span
+                    className="w-12 h-12 rounded-md bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0"
+                    aria-hidden="true"
+                  >
+                    <MIcon name="manage_search" size={22} />
+                  </span>
+                  <div className="min-w-0">
+                    <h2 className="font-title text-title-md text-light-on-surface">{t('تابع طلباتك هنا')}</h2>
+                    <p className="font-body text-body-md text-light-on-surface-variant">
+                      {t('أول ما تقدم على وظيفة، هتشوف وصلت لحد فين.')}
+                    </p>
+                  </div>
+                </header>
+                <Progress status="" idle />
+              </>
+            )}
+            <Link href="/jobs" className="pro-count">
+              <strong>{numberLabel(total, loc)}</strong>
+              <span>{t('وظيفة متراجعة يدويا')}</span>
+              <MIcon name="arrow_back" size={20} />
+            </Link>
+          </aside>
         </div>
+        <ul className="pro-wrap pro-trust">
+          <li>
+            <MIcon name="check_circle" size={18} />
+            {t('دخول من غير باسورد')}
+          </li>
+          <li>
+            <MIcon name="visibility" size={18} />
+            {t('حالة طلبك قدامك')}
+          </li>
+          <li>
+            <MIcon name="shield" size={18} />
+            {t('شركات موثقة')}
+          </li>
+        </ul>
       </section>
-      <section className="max-w-7xl mx-auto px-page-margin pt-12 pb-4">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-md">
-          <Link
-            href="/jobs?category=software_development"
-            className="group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center gap-gutter-sm hover:border-light-primary transition-colors duration-state-change"
-          >
-            <span className="w-10 h-10 rounded-md bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0">
-              <MIcon name="code" size={18} />
-            </span>
-            <span className="font-label text-label-lg text-light-on-surface group-hover:text-light-primary">{t('برمجة وتطوير')}</span>
-          </Link>
-          <Link
-            href="/jobs?category=design"
-            className="group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center gap-gutter-sm hover:border-light-primary transition-colors duration-state-change"
-          >
-            <span className="w-10 h-10 rounded-md bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0">
-              <MIcon name="palette" size={18} />
-            </span>
-            <span className="font-label text-label-lg text-light-on-surface group-hover:text-light-primary">{t('تصميم UI/UX')}</span>
-          </Link>
-          <Link
-            href="/jobs?category=marketing"
-            className="group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center gap-gutter-sm hover:border-light-primary transition-colors duration-state-change"
-          >
-            <span className="w-10 h-10 rounded-md bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0">
-              <MIcon name="campaign" size={18} />
-            </span>
-            <span className="font-label text-label-lg text-light-on-surface group-hover:text-light-primary">{t('تسويق ومبيعات')}</span>
-          </Link>
-          <Link
-            href="/jobs?category=accounting"
-            className="group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center gap-gutter-sm hover:border-light-primary transition-colors duration-state-change"
-          >
-            <span className="w-10 h-10 rounded-md bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0">
-              <MIcon name="account_balance" size={18} />
-            </span>
-            <span className="font-label text-label-lg text-light-on-surface group-hover:text-light-primary">{t('محاسبة ومالية')}</span>
-          </Link>
-          <Link
-            href="/jobs?category=ai_automation"
-            className="group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center gap-gutter-sm hover:border-light-primary transition-colors duration-state-change"
-          >
-            <span className="w-10 h-10 rounded-md bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0">
-              <MIcon name="smart_toy" size={18} />
-            </span>
-            <span className="font-label text-label-lg text-light-on-surface group-hover:text-light-primary">{t('ذكاء اصطناعي')}</span>
-          </Link>
-          <Link
-            href="/internships"
-            className="group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center gap-gutter-sm hover:border-light-primary transition-colors duration-state-change"
-          >
-            <span className="w-10 h-10 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
-              <MIcon name="school" size={18} />
-            </span>
-            <span className="font-label text-label-lg text-light-on-surface group-hover:text-light-primary">{t('تدريب مدفوع')}</span>
-          </Link>
-        </div>
+      <section className="pro-wrap pro-intern">
+        <Link href="/internships" className="pro-intern-link">
+          <MIcon name="school" size={24} />
+          <span>
+            <strong>{t('تدريب مدفوع')}</strong>
+            <span>{t('بمكافأة شهرية ومدرب من الشركة بيتابعك.')}</span>
+          </span>
+          <span className="pro-intern-go">{t('شوف التدريبات')}</span>
+        </Link>
       </section>
+      <nav className="pro-wrap pro-cats" aria-label={t('التخصصات')}>
+        <CategoryRow>
+          <ul>
+            {CATEGORIES.map((c, i) => (
+              <li key={c}>
+                <Link href={`/jobs?category=${c}`} className="pro-cat" data-tone={TONES[i % TONES.length]}>
+                  <CategoryIcon category={c} />
+                  <span>{t(CATEGORY_LABELS[c]!)}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </CategoryRow>
+      </nav>
       {jobs.length > 0 ? (
-        <section id="jobs" className="max-w-7xl mx-auto px-page-margin py-12 flex flex-col gap-gutter-lg">
+        <section id="jobs" className="pro-wrap pro-section">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
             <div className="flex flex-col gap-gutter-xs">
               <h2 className="font-headline text-headline-lg text-light-on-surface">{t('أحدث الوظايف')}</h2>
@@ -318,16 +241,11 @@ export default async function Home() {
               <MIcon name="arrow_back" size={16} />
             </Link>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <div className="pro-joblist">
             {jobs.map((job) => {
               const salary = salaryLabel(job.salary, loc);
-              const days = daysSince(job.published_at);
-              const fresh = days !== null && days <= 3;
               return (
-                <article
-                  key={job.id}
-                  className="home-job group relative h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md hover:border-light-primary hover:shadow-md transition-colors duration-state-change ease-state-change"
-                >
+                <article key={job.id} className="home-job group relative h-full flex flex-col gap-gutter-md">
                   <header className="flex items-start justify-between gap-gutter-md">
                     <div className="flex items-center gap-gutter-md">
                       {(() => {
@@ -372,11 +290,6 @@ export default async function Home() {
                       </div>
                     </div>
                     <div className="flex flex-wrap items-center justify-end gap-gutter-sm">
-                      {fresh ? (
-                        <span className="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
-                          {t('جديدة')}
-                        </span>
-                      ) : null}
                       <GenderBadge code={job.gender_pref} t={t} />
                     </div>
                   </header>
@@ -407,105 +320,46 @@ export default async function Home() {
           </div>
         </section>
       ) : null}
-      <section id="market" className="max-w-7xl mx-auto px-page-margin py-8 flex flex-col gap-gutter-lg">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
-          <div className="flex flex-col gap-gutter-xs">
-            <h2 className="font-headline text-headline-lg text-light-on-surface">{t('رواتب السوق في مصر (تقريبية)')}</h2>
-            <p className="font-body text-body-md text-light-on-surface-variant max-w-prose">
-              {t('بالجنيه في الشهر، من أدلة مرتبات عامة على النت. تقديرات للاسترشاد وتختلف من مصدر للتاني.')}
-            </p>
-          </div>
-          <span className="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface-variant self-start">
-            <MIcon name="analytics" size={16} className="text-light-primary" />
-            {t('مقارنة المبتدئ والخبرة المتوسطة')}
-          </span>
-        </div>
-        <div className="w-full overflow-x-auto rounded-lg border border-light-outline-variant bg-light-surface-container-lowest shadow-sm">
-          <table className="salary-table w-full text-right border-collapse">
-            <thead className="bg-light-surface-container-low border-b border-light-outline-variant">
-              <tr>
-                <th scope="col" className="px-gutter-lg py-3.5 text-light-on-surface-variant font-label text-label-md">
-                  <span>{t('الوظيفة')}</span>
-                </th>
-                <th scope="col" className="px-gutter-lg py-3.5 text-light-on-surface-variant font-label text-label-md">
-                  <span>{t('مبتدئ (ج.م)')}</span>
-                </th>
-                <th scope="col" className="px-gutter-lg py-3.5 text-light-on-surface-variant font-label text-label-md">
-                  <span>{t('خبرة متوسطة (ج.م)')}</span>
-                </th>
-                <th scope="col" className="px-gutter-lg py-3.5 text-light-on-surface-variant font-label text-label-md">
-                  <span>{t('المؤشر')}</span>
-                </th>
-                <th scope="col" className="px-gutter-lg py-3.5 text-light-on-surface-variant font-label text-label-md">
-                  <span>{t('المصدر')}</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-light-outline-variant">
-              {MARKET_SALARIES.map((r) => (
-                <tr key={r.title} className="hover:bg-light-surface-container-low transition-colors duration-state-change">
-                  <td className="px-gutter-lg py-3.5 font-title text-title-md text-light-on-surface">
-                    <bdi>{r.title}</bdi>
-                  </td>
-                  <td className="px-gutter-lg py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">
-                    <span>{rangeLabel(r.junior)}</span>
-                  </td>
-                  <td className="px-gutter-lg py-3.5 font-body text-body-md text-light-on-surface tabular-nums">
-                    <span>{rangeLabel(r.mid)}</span>
-                  </td>
-                  <td className="px-gutter-lg py-3.5 w-36">
-                    <div className="h-2 rounded-full bg-light-surface-container-high overflow-hidden">
-                      <div
-                        className="h-full rounded-full bg-light-primary"
-                        style={{ width: `${Math.round(((r.mid[0] + r.mid[1]) / 2 / topMid) * 100)}%` }}
-                      ></div>
-                    </div>
-                  </td>
-                  <td className="px-gutter-lg py-3.5 font-label text-label-md text-light-primary">
-                    <a
-                      className="inline-flex items-center min-h-[44px] underline"
-                      href={r.source.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {r.source.name}
-                    </a>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-      <section id="employer" className="max-w-7xl mx-auto px-page-margin py-12">
-        <div className="relative overflow-hidden rounded-xl bg-light-primary text-light-on-primary p-gutter-xl lg:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-gutter-xl">
-          <svg
-            className="pointer-events-none absolute left-0 top-0 h-full w-80 opacity-25"
-            viewBox="0 0 320 220"
-            fill="none"
-            aria-hidden="true"
-          >
-            <circle cx="60" cy="180" r="140" stroke="#6CF8BB" strokeWidth="24" />
-            <circle cx="220" cy="30" r="70" fill="#0F5E63" />
-          </svg>
-          <div className="relative flex flex-col gap-gutter-sm max-w-2xl">
-            <span className="font-label text-label-md text-light-secondary-container">{t('لأصحاب الأعمال والشركات')}</span>
-            <h2 className="font-headline text-headline-lg text-balance text-light-on-primary">
-              {t('بتوظف في شركتك؟ انشر وظايفك واستقبل مرشحين جاهزين في دقائق')}
-            </h2>
-            <p className="font-body text-body-md text-light-on-primary-container">
-              {t('لوحة تحكم واضحة لإدارة الطلبات، القائمة المختصرة، وتوثيق حساب شركتك بدون تعقيد.')}
-            </p>
-          </div>
-          <div className="relative flex flex-wrap items-center gap-gutter-md shrink-0">
-            <Link
-              href="/companies/join"
-              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change"
-            >
-              <span>{t('سجل شركتك دلوقتي')}</span>
+      {pay.length > 0 ? (
+        <section id="market" className="pro-wrap pro-section">
+          <div className="pro-head">
+            <div>
+              <h2>{t('الوظايف دي بتدفع كام؟')}</h2>
+              <p>{t('بالجنيه في الشهر، المرتب المعلن لكل وظيفة.')}</p>
+            </div>
+            <Link href="/salaries" className="pro-more">
+              <span>{t('رواتب السوق عموما')}</span>
               <MIcon name="arrow_back" size={16} />
             </Link>
           </div>
+          <ol className="pro-pay">
+            {pay.map((r) => (
+              <li key={`${r.title}-${r.basis}`}>
+                <bdi className="pro-pay-title">{r.title}</bdi>
+                <span className="pro-pay-bar" aria-hidden="true">
+                  <i style={{ inlineSize: `${Math.round((r.max / pay[0]!.max) * 100)}%` }} />
+                </span>
+                <span className="pro-pay-range">
+                  {rangeLabel([r.min, r.max])} ({r.basis === 'net' ? t('صافي') : t('إجمالي')})
+                </span>
+                <Link href={r.href}>{r.jobs === 1 ? t('شوف الوظيفة') : t('عدد الوظايف: {n}', { n: numberLabel(r.jobs, loc) })}</Link>
+              </li>
+            ))}
+          </ol>
+          <p className="pro-note">{t('محسوبة من المرتبات المعلنة في الوظايف المنشورة دلوقتي.')}</p>
+        </section>
+      ) : null}
+      <section id="employer" className="pro-employer">
+        <div className="pro-wrap">
+          <div>
+            <p className="pro-eyebrow">{t('لأصحاب الأعمال والشركات')}</p>
+            <h2>{t('بتوظف في شركتك؟ انشر وظايفك واستقبل مرشحين جاهزين في دقائق')}</h2>
+            <p>{t('لوحة تحكم واضحة لإدارة الطلبات، القائمة المختصرة، وتوثيق حساب شركتك بدون تعقيد.')}</p>
+          </div>
+          <Link href="/companies/join" className="pro-cta">
+            <span>{t('سجل شركتك دلوقتي')}</span>
+            <MIcon name="arrow_back" size={18} />
+          </Link>
         </div>
       </section>
     </main>

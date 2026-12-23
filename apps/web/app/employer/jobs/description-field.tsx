@@ -4,7 +4,7 @@ import { useRef, useState, type KeyboardEvent, type TextareaHTMLAttributes } fro
 import { RichText } from '../../rich-text';
 import { useLoc } from '../../../lib/i18n/client';
 
-type Aria = Pick<TextareaHTMLAttributes<HTMLTextAreaElement>, 'aria-invalid' | 'aria-describedby'>;
+type Aria = Pick<TextareaHTMLAttributes<HTMLTextAreaElement>, 'aria-invalid' | 'aria-describedby' | 'aria-required'>;
 
 /** The job description with three buttons that put the marks in (heading, bullet, bold) and a preview of the result. */
 export function DescriptionField({ defaultValue, ...aria }: { defaultValue: string } & Aria) {

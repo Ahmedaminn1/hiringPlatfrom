@@ -1,6 +1,6 @@
-/** The compact Wuzzafny mark (the green zz tile): shown on narrow screens and in the footer. */
+/** The compact Wuzzafny mark (a head over a tick, on a dark circle): shown on narrow screens and in the footer. */
 export function LogoMark({ size = 36 }: { size?: number }) {
-  return <img className="logo-mark" src="/wuzzafny-mark.png" alt="" aria-hidden="true" width={size} height={size} />;
+  return <img className="logo-mark" src="/wuzzafny-tick.png" alt="" aria-hidden="true" width={size} height={size} />;
 }
 
 /** The full Wuzzafny wordmark: one image per theme, the stylesheet shows the one that fits. */

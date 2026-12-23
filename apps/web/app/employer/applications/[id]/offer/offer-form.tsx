@@ -45,15 +45,15 @@ export function OfferForm({ applicationId, name, draft }: { applicationId: strin
         <div className="fields">
           <div>
             <label htmlFor="title">{t('المسمى')}</label>
-            <input {...field('title')} type="text" maxLength={120} />
+            <input {...field('title')} aria-required="true" type="text" maxLength={120} />
           </div>
           <div>
             <label htmlFor="start_date">{t('تاريخ البداية')}</label>
-            <input {...field('start_date')} type="date" dir="ltr" />
+            <input {...field('start_date')} aria-required="true" type="date" dir="ltr" />
           </div>
           <div>
             <label htmlFor="salary_amount">{t('المرتب الشهري (جنيه)')}</label>
-            <input {...field('salary_amount')} type="text" inputMode="numeric" dir="ltr" />
+            <input {...field('salary_amount')} aria-required="true" type="text" inputMode="numeric" dir="ltr" />
           </div>
           <div>
             <label htmlFor="salary_basis">{t('صافي ولا إجمالي')}</label>
@@ -77,7 +77,13 @@ export function OfferForm({ applicationId, name, draft }: { applicationId: strin
           </div>
           <div>
             <label htmlFor="schedule_text">{t('نظام العمل والمواعيد')}</label>
-            <input {...field('schedule_text')} type="text" maxLength={300} placeholder={t('الأحد–الخميس · 9 ص – 5 م')} />
+            <input
+              {...field('schedule_text')}
+              aria-required="true"
+              type="text"
+              maxLength={300}
+              placeholder={t('الأحد–الخميس · 9 ص – 5 م')}
+            />
           </div>
           <div>
             <label htmlFor="commission_text">{t('العمولة (اختياري)')}</label>

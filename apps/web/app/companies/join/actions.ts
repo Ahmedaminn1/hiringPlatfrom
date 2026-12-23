@@ -23,24 +23,26 @@ export async function joinAction(_prev: JoinState, form: FormData): Promise<Join
   const about = text('about');
   const yearText = text('founded_year');
   const founded_year = yearText ? Number(yearText) : undefined;
-  const phone = toE164(text('phone'));
-  if (!company_name || !contact_name || !need) return { error: t('املا اسم الشركة واسمك ومحتاج إيه.') };
-  if (!phone) return { error: t('اكتب رقم موبايل مصري صح، زي 01012345678.') };
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: t('اكتب إيميل صح أو سيبه فاضي.') };
-  if (founded_year !== undefined && (!Number.isInteger(founded_year) || founded_year < 1900 || founded_year > new Date().getFullYear()))
-    return { error: t('اكتب سنة تأسيس صح، زي 2015، أو سيبها فاضية.') };
+  const phone = toE164(text('phone'), text('phone_cc'));
+  // Everything but the website is asked for.
+  if (!company_name || !contact_name || !text('phone') || !email || !industry || !city || !yearText || !about || !need)
+    return { error: t('املا كل الخانات. موقع الشركة بس هو الاختياري.') };
+  if (!phone) return { error: t('الرقم مش مظبوط للبلد اللي اخترتها.') };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: t('اكتب إيميل صح.') };
+  if (founded_year === undefined || !Number.isInteger(founded_year) || founded_year < 1900 || founded_year > new Date().getFullYear())
+    return { error: t('اكتب سنة تأسيس صح، زي 2015.') };
   try {
     const r = await sendCompanyLead({
       company_name,
       contact_name,
       phone,
       need,
-      ...(email ? { email } : {}),
-      ...(industry ? { industry } : {}),
-      ...(city ? { city } : {}),
-      ...(founded_year !== undefined ? { founded_year } : {}),
+      email,
+      industry,
+      city,
+      founded_year,
       ...(website ? { website } : {}),
-      ...(about ? { about } : {}),
+      about,
     });
     return r.ok ? { sent: true } : { error: r.problem.message_ar };
   } catch (e) {

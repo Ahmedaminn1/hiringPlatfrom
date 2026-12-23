@@ -19,18 +19,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<Re
   if (reset) {
     return (
       <main className="stitch">
-        <div className="relative overflow-hidden flex flex-col justify-center items-center px-4 py-12">
-          <svg
-            className="pointer-events-none absolute inset-0 w-full h-full"
-            viewBox="0 0 1280 800"
-            fill="none"
-            preserveAspectRatio="xMidYMid slice"
-            aria-hidden="true"
-          >
-            <circle cx="160" cy="140" r="210" fill="#DBE4E5" opacity="0.55" />
-            <circle cx="1140" cy="680" r="260" fill="#ECEEEE" />
-            <path d="M980 80C1060 160 1160 160 1240 80" stroke="#6CF8BB" strokeWidth="20" strokeLinecap="round" opacity="0.35" />
-          </svg>
+        <div className="pro-auth flex flex-col justify-center items-center px-4 py-12">
           <div className="relative w-full max-w-md flex flex-col gap-gutter-lg">
             <div className="flex flex-col items-center gap-gutter-sm text-center">
               <h1 className="font-headline text-headline-lg text-light-on-surface">{t('نسيت الباسورد')}</h1>
@@ -50,18 +39,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<Re
   if (sp.new === '1') {
     return (
       <main className="stitch">
-        <div className="relative overflow-hidden flex flex-col justify-center items-center px-4 py-12">
-          <svg
-            className="pointer-events-none absolute inset-0 w-full h-full"
-            viewBox="0 0 1280 800"
-            fill="none"
-            preserveAspectRatio="xMidYMid slice"
-            aria-hidden="true"
-          >
-            <circle cx="160" cy="140" r="210" fill="#DBE4E5" opacity="0.55" />
-            <circle cx="1140" cy="680" r="260" fill="#ECEEEE" />
-            <path d="M980 80C1060 160 1160 160 1240 80" stroke="#6CF8BB" strokeWidth="20" strokeLinecap="round" opacity="0.35" />
-          </svg>
+        <div className="pro-auth flex flex-col justify-center items-center px-4 py-12">
           <div className="relative w-full max-w-md flex flex-col gap-gutter-lg">
             <div className="flex flex-col items-center gap-gutter-sm text-center">
               <h1 className="font-headline text-headline-lg text-light-on-surface">{t('أول مرة هنا؟')}</h1>
@@ -85,18 +63,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<Re
   }
   return (
     <main className="stitch">
-      <div className="relative overflow-hidden flex flex-col justify-center items-center px-4 py-12">
-        <svg
-          className="pointer-events-none absolute inset-0 w-full h-full"
-          viewBox="0 0 1280 800"
-          fill="none"
-          preserveAspectRatio="xMidYMid slice"
-          aria-hidden="true"
-        >
-          <circle cx="160" cy="140" r="210" fill="#DBE4E5" opacity="0.55" />
-          <circle cx="1140" cy="680" r="260" fill="#ECEEEE" />
-          <path d="M980 80C1060 160 1160 160 1240 80" stroke="#6CF8BB" strokeWidth="20" strokeLinecap="round" opacity="0.35" />
-        </svg>
+      <div className="pro-auth flex flex-col justify-center items-center px-4 py-12">
         <div className="relative w-full max-w-md flex flex-col gap-gutter-lg">
           <div className="flex flex-col items-center gap-gutter-sm text-center">
             <h1 className="font-headline text-headline-lg text-light-on-surface">{t('دخول لحسابك')}</h1>

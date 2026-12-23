@@ -9,6 +9,14 @@ import { postedAgo } from '../lib/posted-ago';
 import { refusalToast } from '../app/jobs/[slug]/apply/reasons';
 
 test.describe('phone numbers', () => {
+  test('a number from another listed country', () => {
+    expect(toE164('0501234567', 'SA')).toBe('+966501234567');
+    expect(toE164('+966 50 123 4567')).toBe('+966501234567');
+    expect(toE164('501234567')).toBeNull(); // not Egyptian unless the list says Saudi
+    expect(toE164('01012345678', 'SA')).toBeNull();
+    expect(toE164('+44 7911 123456')).toBe('+447911123456');
+    expect(toE164('+1 212 555 0123')).toBe('+12125550123');
+  });
   test('Egyptian mobile numbers in the ways people type them', () => {
     for (const v of [
       '01012345678',
@@ -31,7 +39,7 @@ test.describe('phone numbers', () => {
       '0101234567',
       '010123456789',
       '01312345678',
-      '+966501234567',
+      '+999123456789',
       '0212345678',
       'abcdefghijk',
       '+20 1012345678 ; drop',

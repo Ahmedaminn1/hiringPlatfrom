@@ -15,6 +15,7 @@ import { Outcome } from '../../outcome';
 import { callAction, paymentAction, trialAction, verificationAction } from './actions';
 import { SetupLinkForm } from './setup-link';
 import { getLangAndT } from '../../../../lib/i18n/server';
+import { PhoneInput } from '../../../phone-input';
 
 export const dynamic = 'force-dynamic';
 export async function generateMetadata() {
@@ -99,7 +100,7 @@ async function Verification({ c, documents }: { c: AdminCompany; documents: Comp
       <form action={callAction} className="form">
         <input type="hidden" name="id" value={c.id} />
         <label htmlFor={`ph-${c.id}`}>{t('الرقم اللي اتصلت بيه')}</label>
-        <input id={`ph-${c.id}`} name="phone" type="tel" dir="ltr" required />
+        <PhoneInput id={`ph-${c.id}`} landline required />
         <label htmlFor={`res-${c.id}`}>{t('نتيجة المكالمة')}</label>
         <select id={`res-${c.id}`} name="result" defaultValue="passed">
           <option value="passed">{t('نجحت')}</option>

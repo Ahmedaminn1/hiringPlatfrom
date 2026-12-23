@@ -8,6 +8,7 @@ import { CompanyContact } from '../../company-contact';
 import { savedAmong } from '../../../lib/saved-jobs';
 import { accessTokenOrNull } from '../../../lib/session';
 import { notFound } from 'next/navigation';
+import { cache } from 'react';
 import { ApiError, listPublicJobs } from '../../../lib/api';
 import { getPublicJob, type JobDetail } from '../../../lib/candidate';
 import { numberLabel, salaryLabel, salaryParts } from '../../../lib/labels';
@@ -15,6 +16,16 @@ import { getLangAndT } from '../../../lib/i18n/server';
 import { JobDetails } from './job-details';
 
 export const dynamic = 'force-dynamic';
+
+// One request for both the tab's title and the page.
+const loadJob = cache(getPublicJob);
+
+/** The tab says which job it is; anything that goes wrong is left for the page itself to explain. */
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { t } = await getLangAndT();
+  const r = await loadJob((await params).slug).catch(() => null);
+  return { title: r?.ok ? t('{title} — وظفني', { title: r.data.title }) : t('الوظيفة — وظفني') };
+}
 
 export default async function JobPage({ params }: { params: Promise<{ slug: string }> }) {
   const loc = await getLangAndT();
@@ -24,7 +35,7 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
   let gone = false;
   let failed = false;
   try {
-    const r = await getPublicJob(slug);
+    const r = await loadJob(slug);
     if (r.ok) job = r.data;
     else if (r.problem.status === 404) notFound();
     else if (r.problem.status === 410) gone = true;
@@ -88,15 +99,6 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
           <div className="lg:col-span-8 flex flex-col gap-gutter-lg">
             <section className="jc relative overflow-hidden flex flex-col gap-gutter-lg">
-              <svg
-                className="pointer-events-none absolute top-0 left-0 w-48 h-48 opacity-60"
-                viewBox="0 0 200 200"
-                fill="none"
-                aria-hidden="true"
-              >
-                <circle cx="20" cy="20" r="110" style={{ fill: 'var(--surface-2)' }} />
-                <circle cx="20" cy="20" r="70" stroke="#6CF8BB" strokeWidth="4" opacity="0.5" />
-              </svg>
               <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
                 <div className="flex items-center gap-gutter-md">
                   {job.company_name ? (

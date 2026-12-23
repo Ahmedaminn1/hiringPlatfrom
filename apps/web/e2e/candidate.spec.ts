@@ -57,7 +57,7 @@ test.describe('sign-in', () => {
     await page.goto('/login?new=1');
     await page.getByLabel('رقم الموبايل').fill('12345');
     await page.getByRole('button', { name: 'ابعتلي الكود' }).click();
-    await expect(page.locator('p.error')).toContainText('رقم موبايل مصري');
+    await expect(page.locator('p.error')).toContainText('الرقم مش مظبوط');
     await expect(page.getByLabel('رقم الموبايل')).toHaveValue('12345'); // kept, to be corrected
     await page.getByLabel('رقم الموبايل').fill(phone('7777'));
     await page.getByRole('button', { name: 'ابعتلي الكود' }).click();
@@ -375,7 +375,12 @@ test.describe('front page tracker', () => {
     await expect(page.getByText('تابع طلباتك هنا')).toBeVisible();
     await expect(page.getByText('متابعة الطلب')).toHaveCount(0);
     await signIn(page, phone('8888'), '/');
-    await expect(page.getByRole('link', { name: 'طلباتي' }).filter({ hasText: 'مندوب مبيعات تجريبي' })).toBeVisible();
+    await expect(
+      page
+        .locator('.pro-apps')
+        .getByRole('link', { name: /مندوب مبيعات تجريبي/ })
+        .first(),
+    ).toBeVisible();
     await expect(page.getByText('تابع طلباتك هنا')).toHaveCount(0);
   });
 });

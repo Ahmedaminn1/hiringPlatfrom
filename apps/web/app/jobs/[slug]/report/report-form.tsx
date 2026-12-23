@@ -19,7 +19,7 @@ export function ReportForm({ slug }: { slug: string }) {
     <form action={action} onSubmit={keepFields(action)} className="form" noValidate>
       <input type="hidden" name="slug" value={slug} />
       <label htmlFor="reason_code">{t('السبب')}</label>
-      <select id="reason_code" name="reason_code" defaultValue="">
+      <select id="reason_code" name="reason_code" aria-required="true" defaultValue="">
         <option value="">{t('اختار السبب')}</option>
         {Object.entries(REPORT_REASONS).map(([code, label]) => (
           <option key={code} value={code}>

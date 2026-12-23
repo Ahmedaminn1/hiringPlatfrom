@@ -11,6 +11,7 @@ import './globals.css';
 import './design.css';
 import './theme.css';
 import './stitch.css';
+import './pro.css';
 import { accessTokenOrNull, hasSession } from '../lib/session';
 import { getMyPhoto } from '../lib/photo';
 import { getProfile } from '../lib/profile';
@@ -132,22 +133,35 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           </div>
           {children}
           <footer className="foot">
-            <nav aria-label={t('روابط تانية')}>
-              <Link href="/jobs">{t('كل الوظايف')}</Link>
-              <Link href="/internships">{t('التدريب المدفوع')}</Link>
-              <Link href="/salaries">{t('رواتب السوق')}</Link>
-              <Link href="/me/applications">{t('طلباتي')}</Link>
-              <Link href="/me/privacy">{t('خصوصيتي')}</Link>
-              <Link href="/companies/join">{t('سجل شركتك')}</Link>
-              <Link href="/employer/login">{t('دخول الشركات')}</Link>
-              <Link href="/privacy">{t('سياسة الخصوصية')}</Link>
-              <Link href="/terms">{t('الشروط')}</Link>
-            </nav>
-            <SocialLinks t={t} />
-            <p className="foot-brand">
-              <LogoMark size={22} />
-              <span>{t('وظفني — وظايف متراجعة قبل النشر')}</span>
-            </p>
+            <div className="foot-grid">
+              <div className="foot-about">
+                <p className="foot-brand">
+                  <LogoMark size={40} />
+                  <span>{t('وظفني — وظايف متراجعة قبل النشر')}</span>
+                </p>
+                <SocialLinks t={t} />
+              </div>
+              <nav aria-label={t('روابط تانية')} className="foot-cols">
+                <div>
+                  <p>{t('بتدور على شغل')}</p>
+                  <Link href="/jobs">{t('كل الوظايف')}</Link>
+                  <Link href="/internships">{t('التدريب المدفوع')}</Link>
+                  <Link href="/salaries">{t('رواتب السوق')}</Link>
+                  <Link href="/me/applications">{t('طلباتي')}</Link>
+                </div>
+                <div>
+                  <p>{t('للشركات')}</p>
+                  <Link href="/companies/join">{t('سجل شركتك')}</Link>
+                  <Link href="/employer/login">{t('دخول الشركات')}</Link>
+                </div>
+                <div>
+                  <p>{t('الخصوصية والشروط')}</p>
+                  <Link href="/me/privacy">{t('خصوصيتي')}</Link>
+                  <Link href="/privacy">{t('سياسة الخصوصية')}</Link>
+                  <Link href="/terms">{t('الشروط')}</Link>
+                </div>
+              </nav>
+            </div>
           </footer>
         </LangProvider>
       </body>

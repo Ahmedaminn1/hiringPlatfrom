@@ -12,9 +12,9 @@ export function InviteForm({ jobs }: { jobs: { id: string; title: string }[] }) 
   return (
     <form action={action} onSubmit={keepFields(action)} className="form" noValidate>
       <label htmlFor="team-email">{t('الإيميل')}</label>
-      <input id="team-email" name="email" type="email" dir="ltr" autoComplete="off" />
+      <input id="team-email" name="email" aria-required="true" type="email" dir="ltr" autoComplete="off" />
       <label htmlFor="team-role">{t('الدور')}</label>
-      <select id="team-role" name="role" defaultValue="">
+      <select id="team-role" name="role" aria-required="true" defaultValue="">
         <option value="" disabled>
           {t('اختار الدور')}
         </option>

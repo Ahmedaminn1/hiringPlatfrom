@@ -53,7 +53,7 @@ export default async function Privacy({ searchParams }: { searchParams: Promise<
   const data = await load(await requireAccessToken(HERE));
   return (
     <main className="stitch flex-1 max-w-4xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-lg">
-      <div className="flex flex-col gap-gutter-xs">
+      <div className="pro-title-band flex flex-col gap-gutter-xs">
         <h1 className="font-headline text-headline-lg text-light-on-surface">{t('موافقاتي وبياناتي')}</h1>
         <p className="font-body text-body-md text-light-on-surface-variant">
           {t('كل موافقة لغرض واحد. تقدر تسحبها في أي وقت، والسحب بيتنفذ فورا.')}

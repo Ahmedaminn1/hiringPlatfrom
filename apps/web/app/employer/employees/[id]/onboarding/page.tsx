@@ -120,7 +120,7 @@ export default async function Onboarding({
           <form action={addDocumentAction} className="form">
             <input type="hidden" name="employee" value={id} />
             <label htmlFor="doc-title">{t('اطلب مستند')}</label>
-            <input id="doc-title" name="title" type="text" maxLength={120} />
+            <input id="doc-title" name="title" aria-required="true" type="text" maxLength={120} />
             <label className="check">
               <input type="checkbox" name="sensitive" /> {t('حساس (صاحب الشركة والتوظيف بس)')}
             </label>
@@ -152,7 +152,7 @@ export default async function Onboarding({
           <form action={addTaskAction} className="form">
             <input type="hidden" name="employee" value={id} />
             <label htmlFor="title">{t('مهمة جديدة')}</label>
-            <input id="title" name="title" type="text" maxLength={120} />
+            <input id="title" name="title" aria-required="true" type="text" maxLength={120} />
             <label htmlFor="assignee">{t('على مين')}</label>
             <select id="assignee" name="assignee" defaultValue="company">
               <option value="company">{t('الشركة')}</option>

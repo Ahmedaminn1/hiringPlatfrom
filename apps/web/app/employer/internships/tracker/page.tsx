@@ -163,7 +163,7 @@ export default async function Tracker({ searchParams }: { searchParams: Promise<
                         {back}
                         <input type="hidden" name="id" value={d.id} />
                         <label htmlFor={`f-${d.id}`}>{t('ملاحظتك على التسليم')}</label>
-                        <textarea id={`f-${d.id}`} name="feedback" rows={2} maxLength={1000} />
+                        <textarea id={`f-${d.id}`} name="feedback" aria-required="true" rows={2} maxLength={1000} />
                         <label className="check">
                           <input type="checkbox" name="portfolio" />
                           <span>{t('يظهر في بورتفوليو المتدرب')}</span>
@@ -201,7 +201,7 @@ export default async function Tracker({ searchParams }: { searchParams: Promise<
                         {back}
                         <input type="hidden" name="id" value={r.id} />
                         <label htmlFor={`r-${r.id}`}>{t('ماشي إزاي؟')}</label>
-                        <select id={`r-${r.id}`} name="rating" defaultValue="">
+                        <select id={`r-${r.id}`} name="rating" aria-required="true" defaultValue="">
                           <option value="">{t('اختار')}</option>
                           {Object.entries(RATINGS).map(([code, label]) => (
                             <option key={code} value={code}>
@@ -210,7 +210,7 @@ export default async function Tracker({ searchParams }: { searchParams: Promise<
                           ))}
                         </select>
                         <label htmlFor={`n-${r.id}`}>{t('ملاحظة (10 حروف على الأقل)')}</label>
-                        <textarea id={`n-${r.id}`} name="note" rows={2} maxLength={1000} />
+                        <textarea id={`n-${r.id}`} name="note" aria-required="true" rows={2} maxLength={1000} />
                         <button className="button secondary" type="submit">
                           {t('سجل التقييم')}
                         </button>
@@ -259,7 +259,7 @@ export default async function Tracker({ searchParams }: { searchParams: Promise<
                   {back}
                   <input type="hidden" name="id" value={p.id} />
                   <label htmlFor="outcome">{t('النتيجة')}</label>
-                  <select id="outcome" name="outcome" defaultValue="">
+                  <select id="outcome" name="outcome" aria-required="true" defaultValue="">
                     <option value="">{t('اختار')}</option>
                     {Object.entries(END_OUTCOMES).map(([code, label]) => (
                       <option key={code} value={code}>

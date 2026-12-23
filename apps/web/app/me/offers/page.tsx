@@ -59,7 +59,7 @@ export default async function MyInbox({ searchParams }: { searchParams: Promise<
   return (
     <main className="stitch flex-1 max-w-4xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-lg">
       <InboxNav current="offers" />
-      <header className="flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-md">
+      <header className="pro-title-band flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-md">
         <div>
           <h1 className="font-headline text-headline-lg text-light-on-surface">{t('العروض الوظيفية')}</h1>
           <p className="font-body text-body-md text-light-on-surface-variant">

@@ -12,9 +12,9 @@ export function ApplyForm({ id }: { id: string }) {
     <form action={action} onSubmit={keepFields(action)} className="form" noValidate>
       <input type="hidden" name="id" value={id} />
       <label htmlFor="motivation">{t('ليه المجال ده؟ (سطرين)')}</label>
-      <textarea id="motivation" name="motivation" rows={3} maxLength={600} />
+      <textarea id="motivation" name="motivation" aria-required="true" rows={3} maxLength={600} />
       <label htmlFor="answer">{t('إجابة مهمة الدخول')}</label>
-      <textarea id="answer" name="answer" rows={6} maxLength={4000} />
+      <textarea id="answer" name="answer" aria-required="true" rows={6} maxLength={4000} />
       {state.error ? (
         <p className="error" role="alert">
           {state.error}

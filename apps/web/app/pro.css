@@ -1,0 +1,1668 @@
+/*
+ * Loaded last. Colour comes from flat blocks: the brand teal, mint and copper, plus plum, olive and steel on the
+ * category tiles and profile section marks. Shape comes from the slanted stroke of the "zz" in the logo, movement from
+ * short transitions. No gradients, no floating shadows, no coloured card edges.
+ */
+
+:root:root {
+  --band: #06494d;
+  --band-2: #0c5a5f;
+  --band-ink: #f2fbf8;
+  --band-muted: #b9dcda;
+  --band-mint: #6cf8bb;
+  --copper: #5e330f;
+  --copper-ink: #fff3e8;
+  --copper-soft: #ffdcc2;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --slant: polygon(34% 0, 100% 0, 66% 100%, 0 100%);
+}
+html:root[data-theme='dark'] {
+  --band: #0f3f43;
+  --band-2: #164e52;
+  --copper: #4a2a10;
+}
+
+/* ---------- header: the current page is underlined, the line grows on hover ---------- */
+html body .stitch.stitch-wrap header {
+  border-block-start: 4px solid var(--band);
+}
+html body .stitch-wrap header .site-main-nav a {
+  position: relative;
+}
+html body .stitch-wrap header nav.site-main-nav a::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 4px;
+  block-size: 3px;
+  background: var(--brand);
+  transform: scaleX(0);
+  transition: transform 0.2s var(--ease);
+}
+html body .stitch-wrap header nav.site-main-nav a:hover::after,
+html body .stitch-wrap header nav.site-main-nav a[aria-current='page']::after {
+  transform: scaleX(1);
+}
+html body .stitch-wrap header nav.site-main-nav a[aria-current='page'] {
+  border-block-end-color: transparent;
+}
+
+/* ---------- movement, shared by every page ---------- */
+html body :is(.button, button, [type='submit'], .pro-cta, .pro-more, .pro-cat, .filters a, summary) {
+  transition:
+    background-color 0.18s var(--ease),
+    border-color 0.18s var(--ease),
+    color 0.18s var(--ease),
+    transform 0.18s var(--ease),
+    opacity 0.18s var(--ease);
+}
+html body :is(.button, button[type='submit'], .stitch form button, .pro-cta, .pro-more):active {
+  transform: translateY(1px) scale(0.985);
+}
+html body main :is(input:not([type='checkbox']):not([type='radio']), select, textarea) {
+  transition:
+    border-color 0.18s var(--ease),
+    outline-color 0.18s var(--ease);
+}
+html body main :is(input:not([type='checkbox']):not([type='radio']):not([type='search']), select, textarea):focus-visible {
+  outline: 3px solid var(--band-mint);
+  outline-offset: 1px;
+}
+html body :is(main, .shell-main) :is(table tbody tr) {
+  transition: background-color 0.15s var(--ease);
+}
+html body :is(main, .shell-main) table tbody tr:hover {
+  background: var(--surface-2);
+}
+@keyframes pro-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+/* "backwards" leaves no transform behind once it has run, so fixed children keep working. */
+html body main > * {
+  animation: pro-in 0.45s var(--ease) backwards;
+}
+html body main > :nth-child(2) {
+  animation-delay: 0.07s;
+}
+html body main > :nth-child(3) {
+  animation-delay: 0.14s;
+}
+
+/* ---------- the slanted mark on headings ---------- */
+html body main :is(h2.pro-mark, .pro-head h2, .section-head h2, .panel > h2)::before {
+  content: '';
+  display: inline-block;
+  inline-size: 1.1em;
+  block-size: 0.62em;
+  margin-inline-end: 0.45em;
+  background: var(--brand);
+  clip-path: var(--slant);
+}
+html body .stitch .panel {
+  transition: border-color 0.2s var(--ease);
+}
+html body .stitch .panel:hover {
+  border-color: var(--brand);
+}
+
+/* ---------- logos are shown whole, never cropped ---------- */
+html body img[src^='/logo/'] {
+  object-fit: contain !important;
+  background: #fff;
+  padding: 3px;
+  border: 1px solid var(--line);
+}
+
+/* ---------- search bars: one frame, not a field inside a field ---------- */
+html body .stitch form[role='search'] input[type='search'] {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
+html body .stitch form[role='search'] {
+  transition: outline-color 0.18s var(--ease);
+  outline: 3px solid transparent;
+}
+html body .stitch form[role='search']:focus-within {
+  outline-color: var(--band-mint);
+}
+
+/* ---------- the deep teal band at the head of public pages ---------- */
+html body .stitch :is(.pro-band, .pro-hero) {
+  position: relative;
+  isolation: isolate;
+  /* clip, not hidden: hidden can still be scrolled by focus or a script, which shoves the whole hero sideways. */
+  overflow: clip;
+  background: var(--band);
+  color: var(--band-ink);
+}
+html body .stitch :is(.pro-band, .pro-hero)::before,
+html body .stitch :is(.pro-band, .pro-hero)::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inline-size: 26rem;
+  inset-inline-end: -6rem;
+  background: var(--band-2);
+  clip-path: var(--slant);
+}
+html body .stitch :is(.pro-band, .pro-hero)::after {
+  inline-size: 7rem;
+  inset-inline-end: 21rem;
+  opacity: 0.6;
+}
+html[dir='rtl'] body .stitch :is(.pro-band, .pro-hero)::before,
+html[dir='rtl'] body .stitch :is(.pro-band, .pro-hero)::after {
+  clip-path: polygon(0 0, 66% 0, 100% 100%, 34% 100%);
+}
+html body .stitch .pro-band :is(h1, p, .text-light-on-surface, .text-light-on-surface-variant) {
+  color: var(--band-ink);
+}
+html body .stitch .pro-band p a {
+  color: var(--band-mint);
+  text-decoration: underline;
+}
+/* the search bar stays a light sheet on the band */
+html body .stitch .pro-band form[role='search'] :is(input, select, svg, span) {
+  color: var(--ink);
+}
+html body .stitch .pro-band form[role='search'] button span {
+  color: var(--on-brand);
+}
+
+/* ---------- home hero ---------- */
+html body .stitch .pro-wrap {
+  inline-size: 100%;
+  max-inline-size: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+html body .stitch .pro-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  padding-block: 2.5rem 2rem;
+}
+@media (min-width: 62rem) {
+  html body .stitch .pro-hero-grid {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 4rem;
+    padding-block: 4rem 3rem;
+    align-items: center;
+  }
+}
+html body .stitch .pro-hero-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+html body .stitch .pro-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  color: var(--band-mint);
+}
+html body .stitch .pro-hero h1 {
+  font-size: clamp(2rem, 4.6vw, 3.5rem);
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--band-ink);
+  text-wrap: balance;
+}
+html body .stitch .pro-hero h1::after {
+  content: '';
+  display: block;
+  inline-size: 6rem;
+  block-size: 0.7rem;
+  margin-block-start: 1rem;
+  background: var(--band-mint);
+  clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+}
+html body .stitch .pro-lead {
+  max-inline-size: 36rem;
+  font-size: 1.0625rem;
+  color: var(--band-muted);
+}
+html body .stitch .pro-popular {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  color: var(--band-muted);
+  font-size: 0.875rem;
+}
+html body .stitch .pro-popular a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  color: var(--band-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--band-mint);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transition:
+    color 0.18s var(--ease),
+    text-underline-offset 0.18s var(--ease);
+}
+html body .stitch .pro-popular a:hover {
+  color: var(--band-mint);
+  text-underline-offset: 10px;
+}
+
+/* the application stages, as one line running down the band */
+html body .stitch .pro-track {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-inline-start: 1.5rem;
+  border-inline-start: 2px solid var(--band-2);
+}
+html body .stitch .pro-track :is(h2, p, .text-light-on-surface, .text-light-on-surface-variant, .text-light-primary) {
+  color: var(--band-ink);
+}
+html body .stitch .pro-track header > span.w-12 {
+  background: var(--band-mint);
+  color: #002114;
+}
+html body .stitch .pro-track ol {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  background: transparent;
+  text-align: start;
+}
+html body .stitch .pro-track ol li {
+  position: relative;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.875rem;
+  padding-block: 0.5rem;
+  animation: pro-in 0.5s var(--ease) backwards;
+}
+html body .stitch .pro-track ol li:nth-child(2) {
+  animation-delay: 0.12s;
+}
+html body .stitch .pro-track ol li:nth-child(3) {
+  animation-delay: 0.24s;
+}
+html body .stitch .pro-track ol li:nth-child(4) {
+  animation-delay: 0.36s;
+}
+html body .stitch .pro-track ol li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: calc(1rem - 1px);
+  inset-block: calc(50% + 1rem) calc(-50% + 1rem);
+  border-inline-start: 2px dashed var(--band-muted);
+  opacity: 0.5;
+}
+html body .stitch .pro-track ol li > span:first-child {
+  inline-size: 2rem;
+  block-size: 2rem;
+  flex: none;
+  background: var(--band-2);
+  color: var(--band-mint);
+}
+html body .stitch .pro-track ol li > span:first-child:is(.bg-light-primary, .bg-light-secondary) {
+  background: var(--band-mint);
+  color: #002114;
+}
+html body .stitch .pro-track ol li > span:last-child {
+  font-size: 1rem;
+  color: var(--band-ink);
+}
+/* The candidate's applications, one to a slide. */
+html body .stitch .pro-apps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-inline-size: 0;
+}
+html body .stitch .pro-slides-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+html body .stitch .pro-slide {
+  flex: 0 0 100%;
+  min-inline-size: 0;
+  scroll-snap-align: start;
+}
+html body .stitch .pro-app {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  block-size: 100%;
+  padding: 1.25rem;
+  border: 1px solid var(--band-2);
+  border-radius: 14px;
+}
+html body .stitch .pro-app:hover {
+  border-color: var(--band-mint);
+}
+html body .stitch .pro-app:focus-visible {
+  outline: 3px solid var(--band-mint);
+  outline-offset: -3px;
+}
+html body .stitch .pro-app-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+html body .stitch .pro-app-name {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+html body .stitch .pro-app-name > strong {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-height: 1.5;
+}
+html body .stitch .pro-app-name > span,
+html body .stitch .pro-app-meta {
+  color: var(--band-muted);
+  font-size: 0.875rem;
+}
+html body .stitch .pro-app-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-block: 0.75rem 0.25rem;
+  border-block-start: 1px solid var(--band-2);
+}
+html body .stitch .pro-app-status {
+  padding: 0.2rem 0.8rem;
+  border-radius: 999px;
+  background: var(--band-mint);
+  color: #002114;
+  font-weight: 700;
+}
+html body .stitch .pro-slides-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block-start: 0.75rem;
+  color: var(--band-muted);
+  font-size: 0.875rem;
+}
+html body .stitch .pro-slides-nav > button {
+  display: grid;
+  place-items: center;
+  inline-size: 48px;
+  block-size: 48px;
+  border: 2px solid var(--band-mint);
+  border-radius: 10px;
+  background: var(--band-mint);
+  color: #002114;
+  cursor: pointer;
+}
+html body .stitch .pro-slides-nav > button > svg {
+  inline-size: 24px;
+  block-size: 24px;
+}
+html body .stitch .pro-slides-nav > button:last-child {
+  margin-inline-start: auto;
+}
+html body .stitch .pro-slides-nav > button:hover:not(:disabled) {
+  background: #fff;
+  border-color: #fff;
+}
+html body .stitch .pro-slides-nav > button:disabled {
+  background: transparent;
+  color: var(--band-mint);
+  opacity: 0.55;
+  cursor: default;
+}
+html[dir='rtl'] body .stitch .pro-slides-nav > button > svg {
+  transform: scaleX(-1);
+}
+html body .stitch .pro-dots {
+  display: flex;
+}
+html body .stitch .pro-dots button {
+  display: grid;
+  place-items: center;
+  inline-size: 24px;
+  block-size: 44px;
+  cursor: pointer;
+}
+html body .stitch .pro-dots button::before {
+  content: '';
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 999px;
+  background: var(--band-muted);
+  transition:
+    inline-size 0.2s var(--ease),
+    background-color 0.2s var(--ease);
+}
+html body .stitch .pro-dots button[aria-current='true']::before {
+  inline-size: 20px;
+  background: var(--band-mint);
+}
+/* Inside an application the steps run across, joined by a dashed line. */
+html body .stitch .pro-track .pro-apps ol {
+  flex-direction: row;
+}
+html body .stitch .pro-track .pro-apps ol li {
+  flex: 1;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding-block: 0;
+}
+html body .stitch .pro-track .pro-apps ol li:not(:last-child)::after {
+  inset-block: 1rem auto;
+  inset-inline: calc(50% + 1.25rem) calc(-50% + 1.25rem);
+  border-inline-start: 0;
+  border-block-start: 2px dashed var(--band-muted);
+}
+html body .stitch .pro-track .pro-apps ol li > span:last-child {
+  font-size: 0.8125rem;
+}
+/* A ring round the steps still to come, so all four can be seen. */
+html body .stitch .pro-track .pro-apps ol li > span:first-child {
+  box-shadow: inset 0 0 0 1px var(--band-muted);
+}
+html body .stitch .pro-apps .pro-app-all {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: var(--band-mint);
+  font-weight: 700;
+}
+html body .stitch .pro-count {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-block-size: 44px;
+  padding-block-start: 1rem;
+  border-block-start: 2px solid var(--band-2);
+  color: var(--band-ink);
+}
+html body .stitch .pro-count strong {
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--band-mint);
+}
+html body .stitch .pro-count span {
+  flex: 1;
+}
+html body .stitch .pro-count svg {
+  transition: transform 0.2s var(--ease);
+}
+html[dir='ltr'] body .stitch .pro-count svg,
+html[dir='ltr'] body .stitch :is(.pro-more, .pro-cta) svg {
+  transform: scaleX(-1);
+}
+html[dir='rtl'] body .stitch .pro-count:hover svg {
+  transform: translateX(-6px);
+}
+html body .stitch .pro-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  padding-block: 1rem 1.25rem;
+  border-block-start: 1px solid var(--band-2);
+  color: var(--band-muted);
+  font-size: 0.875rem;
+}
+html body .stitch .pro-trust li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ---------- categories: a circle in its own colour, the name under it ---------- */
+html body .stitch .pro-intern {
+  padding-block: 2.5rem 0;
+}
+html body .stitch .pro-intern-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.25rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 18px;
+  background: #6cf8bb;
+  color: #002114;
+  transition: transform 0.2s var(--ease);
+}
+html body .stitch .pro-intern-link:hover {
+  transform: translateY(-3px);
+}
+html body .stitch .pro-intern-link > svg {
+  flex: none;
+  inline-size: 3rem;
+  block-size: 3rem;
+}
+html body .stitch .pro-intern-link > span:not(.pro-intern-go) {
+  display: flex;
+  flex: 1 1 14rem;
+  flex-direction: column;
+}
+html body .stitch .pro-intern-link strong {
+  font-size: 1.375rem;
+}
+html body .stitch .pro-intern-go {
+  padding: 0.6rem 1.25rem;
+  border-radius: 8px;
+  background: #002114;
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Every category in one row, moved by the arrows at its ends. */
+html body .stitch .pro-cats {
+  padding-block: 2rem 0;
+}
+html body .stitch .pro-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+html body .stitch .pro-row-scroll {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+html body .stitch .pro-row ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html body .stitch .pro-row li {
+  flex: none;
+  inline-size: 8.75rem;
+  padding-block: 0.6rem;
+  scroll-snap-align: start;
+}
+html body .stitch .pro-arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 48px;
+  block-size: 48px;
+  border: 2px solid var(--brand);
+  border-radius: 12px;
+  background: var(--brand);
+  color: var(--on-brand);
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease),
+    opacity 0.2s var(--ease);
+}
+html body .stitch .pro-arrow > svg {
+  inline-size: 26px;
+  block-size: 26px;
+}
+html body .stitch .pro-arrow:hover:not(:disabled) {
+  filter: brightness(1.2);
+}
+html body .stitch .pro-arrow:disabled {
+  background: transparent;
+  color: var(--brand);
+  opacity: 0.45;
+  cursor: default;
+}
+html[dir='rtl'] body .stitch .pro-arrow > svg {
+  transform: scaleX(-1);
+}
+html body .stitch .pro-cat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+  font-weight: 700;
+}
+html body .stitch .pro-cat > svg {
+  box-sizing: border-box;
+  inline-size: clamp(5rem, 18vw, 6.5rem);
+  block-size: clamp(5rem, 18vw, 6.5rem);
+  padding: clamp(1.4rem, 5vw, 1.9rem);
+  border-radius: 18px;
+  background: var(--tone);
+  color: #fff;
+  outline: 3px solid transparent;
+  outline-offset: 4px;
+  transition:
+    transform 0.2s var(--ease),
+    outline-color 0.2s var(--ease);
+}
+html body .stitch .pro-cat[data-tone='teal'] {
+  --tone: #0b5f64;
+}
+html body .stitch .pro-cat[data-tone='plum'] {
+  --tone: #6a3553;
+}
+html body .stitch .pro-cat[data-tone='copper'] {
+  --tone: #8a4a17;
+}
+html body .stitch .pro-cat[data-tone='olive'] {
+  --tone: #56621f;
+}
+html body .stitch .pro-cat[data-tone='steel'] {
+  --tone: #2c4a6e;
+}
+html body .stitch .pro-cat:hover > svg {
+  transform: translateY(-6px);
+  outline-color: var(--tone);
+}
+
+/* ---------- section heads ---------- */
+html body .stitch .pro-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-block: 3.5rem 0;
+}
+html body .stitch .pro-head,
+html body .stitch #jobs > div:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block-end: 1rem;
+  border-block-end: 3px solid var(--ink);
+}
+html body .stitch .pro-head h2,
+html body .stitch #jobs h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+}
+html body .stitch .pro-head p {
+  color: var(--muted);
+  max-inline-size: 40rem;
+}
+html body .stitch .pro-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 44px;
+  padding-inline: 1.25rem;
+  border: 2px solid var(--brand);
+  border-radius: 6px;
+  color: var(--brand);
+  font-weight: 700;
+}
+html body .stitch .pro-more:hover {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+/* ---------- latest jobs: a ruled list, not a wall of cards ---------- */
+html body .stitch .pro-joblist {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 3rem;
+  margin-block-start: -1.5rem;
+}
+@media (min-width: 52rem) {
+  html body .stitch .pro-joblist {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+html body .stitch .pro-joblist article {
+  padding: 1.5rem 1.25rem;
+  border-block-end: 1px solid var(--line);
+}
+html body .stitch .pro-joblist article footer {
+  border: 0;
+  padding: 0;
+}
+html body .stitch .pro-joblist article footer > span:first-child {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+/* ---------- salaries excerpt ---------- */
+html body .stitch .pro-pay li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  padding-block: 0.5rem;
+  border-block-end: 1px solid var(--line);
+}
+html body .stitch .pro-pay a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  font-size: 0.8125rem;
+  text-decoration: underline;
+  color: var(--muted);
+}
+html body .stitch .pro-pay-title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-weight: 700;
+}
+html body .stitch .pro-pay-bar {
+  display: block;
+  grid-column: 1 / -1;
+  grid-row: 3;
+  block-size: 12px;
+  background: var(--surface-2);
+}
+html body .stitch .pro-pay-bar i {
+  display: block;
+  block-size: 100%;
+  background: var(--brand);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
+}
+html[dir='rtl'] body .stitch .pro-pay-bar i {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 7px 100%);
+}
+html body .stitch .pro-pay li:nth-child(even) .pro-pay-bar i {
+  background: var(--band-2);
+}
+html body .stitch .pro-pay-range {
+  font-variant-numeric: tabular-nums;
+  justify-self: end;
+}
+html body .stitch .pro-pay a {
+  grid-column: 2;
+  grid-row: 1;
+}
+html body .stitch .pro-pay-range {
+  grid-column: 1;
+  grid-row: 2;
+  justify-self: start;
+}
+@media (min-width: 52rem) {
+  html body .stitch .pro-pay li {
+    grid-template-columns: 16rem minmax(0, 1fr) 14rem 7rem;
+  }
+  html body .stitch .pro-pay li > * {
+    grid-row: 1;
+    grid-column: auto;
+  }
+}
+@keyframes pro-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+html body .stitch .pro-pay-bar i {
+  transform-origin: left;
+  animation: pro-grow 0.7s var(--ease) backwards;
+}
+html[dir='rtl'] body .stitch .pro-pay-bar i {
+  transform-origin: right;
+}
+html body .stitch .pro-note {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* ---------- companies block ---------- */
+html body .stitch .pro-employer {
+  margin-block-start: 4rem;
+  margin-block-end: -2rem;
+  background: var(--copper);
+  color: var(--copper-ink);
+}
+html body .stitch .pro-employer .pro-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-block: 3.5rem;
+}
+html body .stitch .pro-employer .pro-wrap > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-inline-size: 40rem;
+}
+html body .stitch .pro-employer .pro-eyebrow {
+  color: var(--copper-soft);
+}
+html body .stitch .pro-employer h2 {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.4;
+  font-weight: 700;
+  color: var(--copper-ink);
+}
+html body .stitch .pro-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-block-size: 56px;
+  padding-inline: 2rem;
+  border-radius: 6px;
+  background: var(--copper-soft);
+  color: #2f1400;
+  font-weight: 700;
+}
+html body .stitch .pro-cta:hover {
+  background: #fff;
+}
+
+/* ---------- sign-in pages ---------- */
+html body .stitch .pro-auth {
+  position: relative;
+  isolation: isolate;
+}
+html body .stitch .pro-auth::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset-inline: 0;
+  inset-block-start: 0;
+  block-size: 19rem;
+  background: var(--band);
+}
+html body .stitch .pro-auth > div > div:first-child :is(h1, p) {
+  color: var(--band-ink);
+}
+
+/* ---------- jobs list: rows on one sheet ---------- */
+html body .stitch#jobs-list article {
+  border-radius: 0;
+  border-width: 0 0 1px;
+  box-shadow: none;
+  background: transparent;
+  padding-inline: 1.25rem;
+}
+html body .stitch#jobs-list article > div:last-child {
+  border: 0;
+  padding: 0;
+}
+html body .stitch#jobs-list article > div:last-child > span:first-child {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--brand);
+}
+html body .stitch .jobs-filters {
+  border-width: 4px 0 0;
+  border-block-start-color: var(--ink);
+  border-radius: 0;
+}
+
+/* wide tables become stacked rows on a phone */
+@media (max-width: 40rem) {
+  html body .stitch .pro-table thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  html body .stitch .pro-table tr {
+    display: flex;
+    flex-direction: column;
+    padding-block: 0.75rem;
+    border-block-end: 1px solid var(--line);
+  }
+  html body .stitch .pro-table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.25rem;
+    border: 0;
+  }
+  html body .stitch .pro-table td[data-label]::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+}
+
+/* ---------- footer ---------- */
+html body footer.foot {
+  background: #062c2f;
+  border: 0;
+  border-block-start: 6px solid var(--band-mint);
+  color: #cfe6e4;
+  text-align: start;
+  padding: 3rem 1.5rem;
+}
+html body footer.foot .foot-grid {
+  display: grid;
+  gap: 2.5rem;
+  max-inline-size: 80rem;
+  margin-inline: auto;
+}
+@media (min-width: 52rem) {
+  html body footer.foot .foot-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+html body footer.foot .foot-about {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+html body footer.foot p {
+  margin: 0;
+  color: #fff;
+  font-weight: 700;
+  justify-content: flex-start;
+}
+html body footer.foot .foot-social {
+  justify-content: flex-start;
+}
+html body footer.foot .foot-social a {
+  background: transparent;
+  border-color: #2b6266;
+  color: #fff;
+}
+html body footer.foot nav.foot-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+html body footer.foot nav.foot-cols > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+html body footer.foot nav.foot-cols p {
+  margin-block-end: 0.5rem;
+  color: var(--band-mint);
+}
+html body footer.foot nav.foot-cols a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  margin: 0;
+  padding: 0;
+  color: #cfe6e4;
+  transition:
+    color 0.18s var(--ease),
+    padding 0.18s var(--ease);
+}
+html body footer.foot nav.foot-cols a:is(:hover, :focus-visible, :active),
+html body footer.foot .foot-social a:is(:hover, :focus-visible, :active) {
+  background: transparent !important;
+  color: #fff !important;
+}
+html body footer.foot .foot-social a:hover {
+  border-color: var(--band-mint);
+}
+html body footer.foot nav.foot-cols a:hover {
+  color: var(--band-mint) !important;
+  padding-inline-start: 6px;
+}
+
+/* ---------- signed-in pages: the side menu ---------- */
+html body .side a {
+  transition:
+    background-color 0.18s var(--ease),
+    color 0.18s var(--ease),
+    padding 0.18s var(--ease);
+}
+html body .side a:hover:not([aria-current='page']) {
+  padding-inline-start: 1.1rem;
+}
+
+/* ---------- signed-in shell: a deep teal menu beside the work ---------- */
+html body .shell .side-col nav.side {
+  background: var(--band);
+  border-color: var(--band);
+  border-radius: 6px;
+  color: var(--band-ink);
+}
+html body .shell .side-col nav.side :is(p, small, strong, a, a .icon, button, svg) {
+  color: var(--band-ink);
+}
+html body .shell .side-col nav.side .side-group > p {
+  color: var(--band-mint);
+  font-weight: 700;
+}
+html body .shell .side-col nav.side a {
+  border-radius: 4px;
+}
+html body .shell .side-col nav.side a:hover {
+  background: var(--band-2);
+}
+html body .shell .side-col nav.side a[aria-current='page'] {
+  background: var(--band-mint);
+}
+html body .shell .side-col nav.side a[aria-current='page'] :is(span, .icon, svg),
+html body .shell .side-col nav.side a[aria-current='page'] {
+  color: #002114;
+}
+html body .shell .side-col nav.side button {
+  background: var(--band-2);
+  border-color: var(--band-2);
+}
+html body .shell .side-col nav.side .wordmark-light {
+  display: none !important;
+}
+html body .shell .side-col nav.side .wordmark-dark {
+  display: inline-block !important;
+}
+html body .shell .side-col nav.side .side-badge {
+  background: #ffdad6;
+  color: #7a0a0a;
+}
+
+/* ---------- page titles carry the mark; sections a rule ---------- */
+html body .shell-main h1::before,
+html body main#me-applications h1::before,
+html body main h1.pro-title::before {
+  content: '';
+  display: inline-block;
+  inline-size: 1.15em;
+  block-size: 0.66em;
+  margin-inline-end: 0.4em;
+  background: var(--brand);
+  clip-path: var(--slant);
+}
+html body .shell-main section > h2 {
+  padding-block-end: 0.6rem;
+  border-block-end: 3px solid var(--ink);
+}
+
+/* number tiles answer the pointer */
+html body .shell-main ul.grid > li > a {
+  transition:
+    transform 0.2s var(--ease),
+    background-color 0.2s var(--ease);
+}
+html body .shell-main ul.grid > li > a:hover {
+  transform: translateY(-3px);
+  background: var(--brand-soft);
+}
+html body .shell-main dl.grid > div.bg-light-primary {
+  background: var(--band);
+}
+
+/* tables: a dark head */
+html body :is(.shell-main, #salaries) table thead,
+html body :is(.shell-main, #salaries) table thead tr {
+  background: var(--band);
+}
+html body :is(.shell-main, #salaries) table thead th {
+  color: var(--band-ink);
+  font-weight: 700;
+}
+/* crisper corners everywhere the old sheets used very round ones */
+html body .stitch main .rounded-xl,
+html body .stitch.stitch .rounded-xl,
+html body main.stitch .rounded-xl,
+html body .shell-main .rounded-xl,
+html body .stitch .panel {
+  border-radius: 6px;
+}
+
+/* ---------- job page ---------- */
+html body .stitch .jc {
+  border-radius: 6px;
+}
+html body .stitch .jd-ico {
+  background: var(--band);
+  border-color: var(--band);
+  color: var(--band-mint);
+}
+html body .stitch .jd-box {
+  border-radius: 6px;
+  border-width: 0;
+  transition: background-color 0.2s var(--ease);
+}
+html body .stitch .jd-box:hover {
+  background: var(--brand-soft);
+}
+
+/* ---------- profile ---------- */
+html body .stitch .pf-part .pf-mark {
+  background: var(--tone, var(--band));
+  color: #fff;
+}
+html body .stitch .pf-part:nth-of-type(5n + 2) {
+  --tone: #8a4a17;
+}
+html body .stitch .pf-part:nth-of-type(5n + 3) {
+  --tone: #2c4a6e;
+}
+html body .stitch .pf-part:nth-of-type(5n + 4) {
+  --tone: #6a3553;
+}
+html body .stitch .pf-part:nth-of-type(5n + 5) {
+  --tone: #56621f;
+}
+html body .stitch .pf-add {
+  transition:
+    background-color 0.18s var(--ease),
+    color 0.18s var(--ease);
+}
+html body .stitch .pf-add:hover {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+/* an action inside an empty state keeps its own width */
+html body .stitch section[aria-live] > a {
+  align-self: flex-start;
+}
+
+/* ---------- companies join: the three points as ruled notes ---------- */
+html body .stitch .pro-band + section h2 {
+  font-weight: 700;
+}
+
+/* ---------- candidate pages: the title sits on a teal block ---------- */
+html body .stitch .pro-title-band {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 1.75rem 1.5rem;
+  border-radius: 6px;
+  background: var(--band);
+  color: var(--band-ink);
+}
+html body .stitch .pro-title-band::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline-end: 2rem;
+  inline-size: 9rem;
+  background: var(--band-2);
+  clip-path: var(--slant);
+}
+html[dir='rtl'] body .stitch .pro-title-band::after {
+  clip-path: polygon(0 0, 66% 0, 100% 100%, 34% 100%);
+}
+html body .stitch h1.pro-title-band,
+html body .stitch .pro-title-band :is(h1, p) {
+  color: var(--band-ink);
+}
+html body .stitch .pro-title-band nav a {
+  background: transparent;
+  border: 1px solid var(--band-muted);
+  color: var(--band-ink);
+}
+html body .stitch .pro-title-band nav a:hover {
+  background: var(--band-mint);
+  border-color: var(--band-mint);
+  color: #002114;
+}
+
+/* who you are, as one solid head on the first profile card */
+html body .stitch .pro-id {
+  overflow: hidden;
+}
+html body .stitch .pro-id > div:first-child {
+  margin: -1.5rem -1.5rem 0;
+  padding: 1.5rem;
+  background: var(--band);
+}
+html body .stitch .pro-id > div:first-child :is(h2, p, a) {
+  color: var(--band-ink);
+}
+html body .stitch .pro-id > div:first-child .rounded-full.w-16 {
+  background: var(--band-mint);
+  color: #002114;
+}
+
+/* applications: underlined tabs and ruled rows */
+html body .stitch nav.pro-tabs {
+  gap: 0;
+  border-block-end: 2px solid var(--line);
+}
+html body .stitch nav.pro-tabs a {
+  border: 0;
+  border-radius: 0;
+  border-block-end: 4px solid transparent;
+  background: transparent;
+  color: var(--muted);
+}
+html body .stitch nav.pro-tabs a[aria-current] {
+  border-block-end-color: var(--brand);
+  color: var(--brand);
+}
+html body .stitch ul.pro-rows > li {
+  border-width: 0 0 1px;
+  border-radius: 0;
+  background: transparent;
+  padding-inline: 0.5rem;
+}
+
+/* ---------- job rows under the pointer ---------- */
+/* No transform on the row's children: the title link covers the whole row, and a transform would shrink it. */
+html body .stitch :is(.pro-joblist, #jobs-list .lg\:col-span-9) article {
+  position: relative;
+  isolation: isolate;
+  transition: padding 0.35s var(--ease);
+}
+html body .stitch :is(.pro-joblist, #jobs-list .lg\:col-span-9) article::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 8px;
+  /* Lifts the one row under the pointer; the rest of the list stays flat on its rules. */
+  box-shadow: 0 10px 26px rgb(15 23 42 / 0.12);
+  background: color-mix(in srgb, var(--brand-soft) 60%, var(--surface));
+  opacity: 0;
+  transform: scale(0.96, 0.8);
+  transition:
+    opacity 0.35s var(--ease),
+    transform 0.35s var(--ease);
+}
+html body .stitch :is(.pro-joblist, #jobs-list .lg\:col-span-9) article:is(:hover, :focus-within)::after {
+  opacity: 1;
+  transform: none;
+}
+/* The content slides over under the pointer and still keeps clear of both edges of the fill. */
+html body .stitch .pro-joblist article:is(:hover, :focus-within),
+html body .stitch#jobs-list article:is(:hover, :focus-within) {
+  padding-inline: 1.75rem 0.75rem;
+}
+html body .stitch :is(.pro-joblist, #jobs-list) article :is(h2, h3) {
+  transition: color 0.35s var(--ease);
+}
+html body .stitch :is(.pro-joblist, #jobs-list) article img {
+  transition: transform 0.35s var(--ease);
+}
+html body .stitch :is(.pro-joblist, #jobs-list) article:hover img {
+  transform: scale(1.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body *,
+  html body *::before,
+  html body *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media print {
+  html body footer.foot {
+    display: none;
+  }
+}
+
+/* the dark theme's older sheets repaint these; the teal blocks keep their own colours */
+html[data-theme='dark'] body .shell .side-col nav.side {
+  background: var(--band) !important;
+}
+html[data-theme='dark'] body .shell .side-col nav.side a[aria-current='page'] {
+  background: var(--band-mint) !important;
+}
+html[data-theme='dark'] body .shell .side-col nav.side a[aria-current='page'] :is(span, svg) {
+  color: #002114 !important;
+}
+html body .stitch .pro-track ol {
+  background: transparent !important;
+}
+html body .stitch .pro-hero form[role='search'] select {
+  background-color: transparent !important;
+}
+html body .stitch.stitch-wrap header {
+  border-block-start-color: var(--band) !important;
+}
+
+/* the side menu's own scrollbar: a slim mint thumb on the teal, no track and no arrows */
+html body .shell .side-col,
+html body .shell .side-col nav.side {
+  scrollbar-gutter: auto;
+}
+html body .shell .side-col ::-webkit-scrollbar,
+html body .shell .side-col::-webkit-scrollbar {
+  inline-size: 8px;
+  block-size: 8px;
+}
+html body .shell .side-col ::-webkit-scrollbar-track,
+html body .shell .side-col::-webkit-scrollbar-track {
+  background: transparent;
+}
+html body .shell .side-col ::-webkit-scrollbar-button,
+html body .shell .side-col::-webkit-scrollbar-button {
+  display: none;
+}
+html body .shell .side-col ::-webkit-scrollbar-thumb,
+html body .shell .side-col::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 99px;
+  background: rgb(108 248 187 / 0.45) padding-box;
+}
+html body .shell .side-col ::-webkit-scrollbar-thumb:hover,
+html body .shell .side-col::-webkit-scrollbar-thumb:hover {
+  background-color: #6cf8bb;
+}
+@supports not selector(::-webkit-scrollbar) {
+  html body .shell .side-col,
+  html body .shell .side-col nav.side {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(108 248 187 / 0.45) transparent;
+  }
+}
+
+/* the dark disc of the mark would disappear into the dark footer without a ring */
+html body footer.foot .logo-mark {
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--band-mint);
+}
+
+/* A red star on every field that has to be filled in. The empty alt text keeps screen readers from saying "star";
+   they are told by the field itself. */
+:is(
+  label:has(+ :is(input, select, textarea):is(:required, [aria-required='true'])),
+  label:has(+ * > :is(input, select, textarea):is(:required, [aria-required='true'])),
+  label:has(> :is(input, select, textarea):not([type='radio']):is(:required, [aria-required='true'])),
+  [data-required] > :is(legend, .q)
+)::after {
+  content: ' *';
+  content: ' *' / '';
+  color: var(--danger);
+  font-weight: 700;
+  font-size: 1.15em;
+  line-height: 1;
+}
+
+/* Country code and number read left to right, in Arabic pages too. */
+.pro-phone {
+  display: flex;
+  direction: ltr;
+  gap: 0.5rem;
+}
+html body .pro-phone > input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+.pro-phone img {
+  flex: none;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+html body .pro-phone > input[type='tel'] {
+  flex: 1 1 0;
+  min-width: 0;
+  width: 100%;
+  margin-block: 0;
+}
+.pro-cc {
+  position: relative;
+  flex: none;
+}
+html body .pro-cc-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 100%;
+  min-height: 48px;
+  padding: 0 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.pro-cc-panel {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 4px);
+  z-index: 40;
+  width: min(19rem, 78vw);
+  padding: 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 0.14);
+}
+html body .pro-cc-panel input {
+  width: 100%;
+  margin: 0 0 0.4rem;
+}
+html body .pro-cc-panel ul {
+  max-height: 15rem;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pro-cc-panel li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.pro-cc-panel li > span:nth-of-type(1) {
+  flex: 1;
+}
+.pro-cc-panel li.active,
+.pro-cc-panel li:hover {
+  background: var(--brand-soft);
+}
+.pro-cc-panel li[aria-selected='true'] {
+  font-weight: 700;
+}
+.pro-cc-panel p {
+  margin: 0.4rem 0.6rem;
+  color: var(--muted);
+}
+
+/* The salary cards: a little more than four across, with the arrows underneath. */
+html body .stitch .pro-slider .pro-row-scroll {
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+html body .stitch .pro-slider ul {
+  display: flex;
+  gap: 0.875rem;
+  margin: 0;
+  padding: 0.5rem 0 1.25rem;
+  list-style: none;
+}
+html body .stitch .pro-slider li {
+  flex: none;
+  inline-size: 82%;
+  scroll-snap-align: start;
+}
+@media (min-width: 40rem) {
+  html body .stitch .pro-slider li {
+    inline-size: 44%;
+  }
+}
+@media (min-width: 64rem) {
+  html body .stitch .pro-slider li {
+    inline-size: 23.4%;
+  }
+}
+html body .stitch .pro-slider-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+html body .stitch .pro-round {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 48px;
+  block-size: 48px;
+  border: 2px solid var(--brand);
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--on-brand);
+  cursor: pointer;
+  transition:
+    transform 0.2s var(--ease),
+    opacity 0.2s var(--ease);
+}
+html body .stitch .pro-round:hover:not(:disabled) {
+  transform: scale(1.08);
+}
+html body .stitch .pro-round:disabled {
+  background: transparent;
+  color: var(--brand);
+  opacity: 0.4;
+  cursor: default;
+}
+html[dir='rtl'] body .stitch .pro-round > svg {
+  transform: scaleX(-1);
+}
+html body .stitch .pro-progress {
+  position: relative;
+  flex: 0 1 16rem;
+  block-size: 6px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+}
+html body .stitch .pro-progress i {
+  position: absolute;
+  inset-block: 0;
+  border-radius: 999px;
+  background: var(--brand);
+  transition: inset-inline-start 0.15s linear;
+}
+
+/* One role: what it pays at mid level first, then the two levels drawn on the same scale. */
+html body .stitch .pro-salary {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  transition:
+    border-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+html body .stitch .pro-salary:hover {
+  border-color: var(--brand);
+  box-shadow: 0 10px 26px rgb(15 23 42 / 0.12);
+}
+html body .stitch .pro-salary > * {
+  padding-inline: 1rem;
+}
+html body .stitch .pro-salary header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-block: 0.625rem 0;
+}
+html body .stitch .pro-salary h2 {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+html body .stitch .pro-salary header > span {
+  flex: none;
+  padding: 0.15rem 0.65rem;
+  border-radius: 6px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+html body .stitch .pro-salary-figure {
+  flex: 1;
+  padding-block: 0.125rem 0.5rem;
+  border-block-end: 1px solid var(--line);
+}
+html body .stitch .pro-salary-figure p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+html body .stitch .pro-salary-figure strong {
+  display: block;
+  color: var(--brand);
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+html body .stitch .pro-salary dl {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding-block: 0.5rem;
+}
+html body .stitch .pro-salary dl > div {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(1.5rem, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+}
+html body .stitch .pro-salary dt {
+  font-weight: 700;
+}
+html body .stitch .pro-salary dd {
+  margin: 0;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+html body .stitch .pro-salary .pro-salary-bar {
+  position: relative;
+  block-size: 6px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+}
+html body .stitch .pro-salary-bar i {
+  position: absolute;
+  inset-block: 0;
+  border-radius: 999px;
+  background: var(--brand);
+}
+html body .stitch .pro-salary-junior .pro-salary-bar i {
+  opacity: 0.45;
+}
+html body .stitch .pro-salary footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0;
+  border-block-start: 1px solid var(--line);
+}
+html body .stitch .pro-salary footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-block-size: 44px;
+  font-size: 0.8125rem;
+}
+html body .stitch .pro-salary footer a:first-child {
+  color: var(--muted);
+  text-decoration: underline;
+}
+html body .stitch .pro-salary footer a:last-child {
+  color: var(--brand);
+  font-weight: 700;
+}
+html[dir='ltr'] body .stitch .pro-salary footer svg {
+  transform: scaleX(-1);
+}

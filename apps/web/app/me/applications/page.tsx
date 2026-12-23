@@ -63,7 +63,7 @@ export default async function MyApplications({ searchParams }: { searchParams: P
   return (
     <main id="applications" className="stitch">
       <div className="max-w-7xl w-full mx-auto px-4 sm:px-page-margin py-8 flex flex-col gap-gutter-xl">
-        <section className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+        <section className="pro-title-band flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
           <div>
             <h1 className="font-headline text-headline-lg text-light-on-surface">{t('طلباتي')}</h1>
             <p className="font-body text-body-md text-light-on-surface-variant">{t('تابع حالة كل طلب قدمت عليه لحظة بلحظة')}</p>
@@ -144,7 +144,7 @@ export default async function MyApplications({ searchParams }: { searchParams: P
           </section>
         ) : (
           <>
-            <nav className="flex flex-wrap items-center gap-gutter-sm" aria-label={t('حالة الطلبات')}>
+            <nav className="pro-tabs flex flex-wrap items-center gap-gutter-sm" aria-label={t('حالة الطلبات')}>
               {tabs.map((tb) => (
                 <Link
                   key={tb.key}
@@ -157,7 +157,7 @@ export default async function MyApplications({ searchParams }: { searchParams: P
               ))}
             </nav>
             {shown.length === 0 ? <p className="font-body text-body-md text-light-on-surface-variant">{t('مفيش طلبات هنا.')}</p> : null}
-            <ul className="grid grid-cols-1 gap-gutter-md" aria-label={t('طلباتك')}>
+            <ul className="pro-rows grid grid-cols-1" aria-label={t('طلباتك')}>
               {shown.map((a) => (
                 <li
                   key={a.id}

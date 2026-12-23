@@ -30,7 +30,7 @@ export function SetupForm({
       <section className="panel form" aria-labelledby="s1">
         <h2 id="s1">{t('١. الأساسيات')}</h2>
         <label htmlFor="category">{t('المجال')}</label>
-        <select id="category" name="category" defaultValue={initial?.category ?? ''}>
+        <select id="category" name="category" aria-required="true" defaultValue={initial?.category ?? ''}>
           <option value="">{t('اختار المجال')}</option>
           {CATEGORIES.map((c) => (
             <option key={c} value={c}>
@@ -41,17 +41,25 @@ export function SetupForm({
         <div className="fields">
           <div>
             <label htmlFor="starts_on">{t('بيبدأ إمتى؟')}</label>
-            <input id="starts_on" name="starts_on" type="date" dir="ltr" defaultValue={initial?.starts_on} />
+            <input id="starts_on" name="starts_on" aria-required="true" type="date" dir="ltr" defaultValue={initial?.starts_on} />
           </div>
           <div>
             <label htmlFor="weeks">{t('المدة (أسابيع، من 4 لـ 12)')}</label>
-            <input id="weeks" name="weeks" type="text" inputMode="numeric" dir="ltr" defaultValue={String(initial?.weeks ?? 8)} />
+            <input
+              id="weeks"
+              name="weeks"
+              aria-required="true"
+              type="text"
+              inputMode="numeric"
+              dir="ltr"
+              defaultValue={String(initial?.weeks ?? 8)}
+            />
           </div>
         </div>
         <label htmlFor="title">{t('المسمى')}</label>
-        <input id="title" name="title" type="text" maxLength={120} defaultValue={initial?.title} />
+        <input id="title" name="title" aria-required="true" type="text" maxLength={120} defaultValue={initial?.title} />
         <label htmlFor="description">{t('وصف التدريب')}</label>
-        <textarea id="description" name="description" rows={3} maxLength={3000} defaultValue={initial?.description} />
+        <textarea id="description" name="description" aria-required="true" rows={3} maxLength={3000} defaultValue={initial?.description} />
         <div className="fields">
           <div>
             <label htmlFor="seats">{t('عدد الأماكن')}</label>
@@ -88,6 +96,7 @@ export function SetupForm({
             <input
               id="stipend_monthly"
               name="stipend_monthly"
+              aria-required="true"
               type="text"
               inputMode="numeric"
               dir="ltr"
@@ -113,7 +122,7 @@ export function SetupForm({
         <div className="fields">
           <div>
             <label htmlFor="mentor_staff_id">{t('المدرب (من فريقك)')}</label>
-            <select id="mentor_staff_id" name="mentor_staff_id" defaultValue={initial?.mentor_staff_id ?? ''}>
+            <select id="mentor_staff_id" name="mentor_staff_id" aria-required="true" defaultValue={initial?.mentor_staff_id ?? ''}>
               <option value="">{t('اختار')}</option>
               {mentors.map((m) => (
                 <option key={m.id} value={m.id}>
@@ -135,7 +144,14 @@ export function SetupForm({
           </div>
         </div>
         <label htmlFor="mentor_background">{t('خبرته في التخصص')}</label>
-        <textarea id="mentor_background" name="mentor_background" rows={2} maxLength={1000} defaultValue={initial?.mentor_background} />
+        <textarea
+          id="mentor_background"
+          name="mentor_background"
+          aria-required="true"
+          rows={2}
+          maxLength={1000}
+          defaultValue={initial?.mentor_background}
+        />
       </section>
 
       <section className="panel form" aria-labelledby="s4">
@@ -152,6 +168,7 @@ export function SetupForm({
                 <input
                   id={`from_${n}`}
                   name={`from_${n}`}
+                  aria-required={n < 4}
                   type="text"
                   inputMode="numeric"
                   dir="ltr"
@@ -163,6 +180,7 @@ export function SetupForm({
                 <input
                   id={`to_${n}`}
                   name={`to_${n}`}
+                  aria-required={n < 4}
                   type="text"
                   inputMode="numeric"
                   dir="ltr"
@@ -173,13 +191,21 @@ export function SetupForm({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
               <div className="flex flex-col gap-gutter-xs">
                 <label htmlFor={`goal_${n}`}>{t('هيتعلم إيه {n}', { n })}</label>
-                <input id={`goal_${n}`} name={`goal_${n}`} type="text" maxLength={120} defaultValue={plan[n - 1]?.title} />
+                <input
+                  id={`goal_${n}`}
+                  name={`goal_${n}`}
+                  aria-required={n < 4}
+                  type="text"
+                  maxLength={120}
+                  defaultValue={plan[n - 1]?.title}
+                />
               </div>
               <div className="flex flex-col gap-gutter-xs">
                 <label htmlFor={`deliverable_${n}`}>{t('هيسلم إيه {n}', { n })}</label>
                 <input
                   id={`deliverable_${n}`}
                   name={`deliverable_${n}`}
+                  aria-required={n < 4}
                   type="text"
                   maxLength={300}
                   defaultValue={plan[n - 1]?.deliverable}
@@ -193,7 +219,7 @@ export function SetupForm({
       <section className="panel form" aria-labelledby="s5">
         <h2 id="s5">{t('٥. مهمة الدخول')}</h2>
         <label htmlFor="entry_task">{t('المهمة')}</label>
-        <textarea id="entry_task" name="entry_task" rows={2} maxLength={1000} defaultValue={initial?.entry_task} />
+        <textarea id="entry_task" name="entry_task" aria-required="true" rows={2} maxLength={1000} defaultValue={initial?.entry_task} />
         <label htmlFor="entry_task_minutes">{t('المدة المتوقعة')}</label>
         <select id="entry_task_minutes" name="entry_task_minutes" defaultValue={String(initial?.entry_task_minutes ?? 30)}>
           <option value="15">{t('15 دقيقة')}</option>

@@ -59,15 +59,19 @@ test('E58 a company with no account leaves its details', async ({ page }) => {
   await page.getByLabel('رقم الموبايل').fill('123');
   await page.getByLabel('محتاجين إيه؟').fill('محتاجين مندوبين');
   await page.getByRole('button', { name: 'ابعت الطلب' }).click();
-  await expect(page.locator('p.error')).toContainText('رقم موبايل');
+  await expect(page.locator('p.error[role="alert"]')).toContainText('املا كل الخانات');
   await expect(page.getByLabel('اسم الشركة')).toHaveValue('مصنع تجريبي');
-  await page.getByLabel('رقم الموبايل').fill('01012345678');
-  await page.getByLabel('الشركة بدأت سنة كام؟ (اختياري)').fill('1850');
+  await page.getByLabel('الإيميل').fill('lead@example.test');
+  await page.getByLabel('مجال الشركة').fill('مصانع');
+  await page.getByLabel('المدينة').fill('القاهرة');
+  await page.getByLabel('الشركة بدأت سنة كام؟').fill('1850');
+  await page.getByLabel('نبذة عن الشركة').fill('بنصنع قطع غيار من سنة 2015.');
   await page.getByRole('button', { name: 'ابعت الطلب' }).click();
-  await expect(page.locator('p.error')).toContainText('سنة تأسيس');
-  await page.getByLabel('الشركة بدأت سنة كام؟ (اختياري)').fill('2015');
-  await page.getByLabel('مجال الشركة (اختياري)').fill('مصانع');
-  await page.getByLabel('نبذة عن الشركة (اختياري)').fill('بنصنع قطع غيار من سنة 2015.');
+  await expect(page.locator('p.error[role="alert"]')).toContainText('الرقم مش مظبوط');
+  await page.getByLabel('رقم الموبايل').fill('01012345678');
+  await page.getByRole('button', { name: 'ابعت الطلب' }).click();
+  await expect(page.locator('p.error[role="alert"]')).toContainText('سنة تأسيس');
+  await page.getByLabel('الشركة بدأت سنة كام؟').fill('2015');
   await page.getByRole('button', { name: 'ابعت الطلب' }).click();
   await expect(page.getByRole('status')).toContainText('طلبكم وصل');
 });
@@ -90,4 +94,16 @@ test('E62-E63 the profile is saved, a fact is confirmed, and a consent is withdr
   await page.getByRole('button', { name: 'اسحب الموافقة' }).click();
   await expect(page.getByText('سحبنا الموافقة.')).toBeVisible();
   await expect(page.getByText('مفيش موافقات سارية')).toBeVisible();
+});
+
+test('the country is picked from the list and the number is checked for it', async ({ page }) => {
+  await page.goto('/login?new=1');
+  await page.getByRole('button', { name: /مفتاح البلد/ }).click();
+  await page.getByLabel('دوّر على البلد أو المفتاح').fill('السعودية');
+  await page.getByRole('option', { name: /\+966/ }).click();
+  await expect(page.getByRole('button', { name: /مفتاح البلد/ })).toContainText('+966');
+  await page.getByLabel('رقم الموبايل').fill('01012345678');
+  await page.getByRole('button', { name: 'ابعتلي الكود' }).click();
+  await expect(page.locator('p.error[role="alert"]')).toContainText('الرقم مش مظبوط');
+  await expect(page.getByRole('button', { name: /مفتاح البلد/ })).toContainText('+966');
 });

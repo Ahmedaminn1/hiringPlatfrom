@@ -6,6 +6,7 @@ import { actAsAdmin } from '../../../../lib/admin-page';
 import { requireAdminToken } from '../../../../lib/admin-session';
 import { ApiError } from '../../../../lib/api';
 import { getT } from '../../../../lib/i18n/server';
+import { toPhone } from '../../../../lib/phone';
 
 const HERE = '/admin/companies/all';
 const text = (form: FormData, k: string) => String(form.get(k) ?? '').trim();
@@ -26,8 +27,8 @@ export async function paymentAction(form: FormData): Promise<void> {
 }
 
 export async function callAction(form: FormData): Promise<void> {
-  const phone_called = text(form, 'phone');
-  if (phone_called.length < 5) redirect(`${HERE}?problem=phone_required`);
+  const phone_called = toPhone(text(form, 'phone'), text(form, 'phone_cc') || undefined);
+  if (!phone_called) redirect(`${HERE}?problem=phone_required`);
   await actAsAdmin(HERE, (t) => recordVerificationCall(text(form, 'id'), { result: text(form, 'result'), phone_called }, t));
 }
 
