@@ -110,7 +110,7 @@ html body .stitch .panel:hover {
 
 /* ---------- logos are shown whole, never cropped ---------- */
 html body img[src^='/logo/'] {
-  object-fit: contain;
+  object-fit: contain !important;
   background: #fff;
   padding: 3px;
   border: 1px solid var(--line);
