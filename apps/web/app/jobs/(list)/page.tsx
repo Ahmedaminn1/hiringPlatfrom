@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { MIcon } from '../../material-icons';
 import { ApiError, listPublicJobs, type JobsPage, type JobsQuery } from '../../../lib/api';
 import { CATEGORIES, CATEGORY_LABELS } from '../../../lib/job-form';
-import { daysSince, employmentLabel, genderLabel, numberLabel, salaryLabel, workplaceLabel } from '../../../lib/labels';
+import { employmentLabel, genderLabel, numberLabel, salaryLabel, workplaceLabel } from '../../../lib/labels';
 import { getLangAndT } from '../../../lib/i18n/server';
 import { msg } from '../../../lib/i18n/lang';
 import { SaveButton } from '../../save-button';
@@ -94,16 +94,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
 
   return (
     <main id="jobs-list" className="stitch flex-1">
-      <section className="relative overflow-hidden bg-light-surface-container-lowest border-b border-light-outline-variant">
-        <svg
-          className="pointer-events-none absolute top-0 left-0 w-96 h-full opacity-70"
-          viewBox="0 0 400 220"
-          fill="none"
-          aria-hidden="true"
-        >
-          <circle cx="80" cy="40" r="140" style={{ fill: 'var(--surface-2)' }} />
-          <path d="M-20 200C60 120 150 120 230 200" stroke="#6CF8BB" strokeWidth="18" strokeLinecap="round" opacity="0.35" />
-        </svg>
+      <section className="pro-band">
         <div className="relative max-w-7xl mx-auto px-4 sm:px-page-margin py-8 flex flex-col gap-gutter-md">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
             <div>
@@ -286,7 +277,6 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
             <>
               {page.items.map((job) => {
                 const salary = salaryLabel(job.salary, loc);
-                const days = daysSince(job.published_at);
                 const company = job.company_name ?? t('شركة غير معلنة');
                 return (
                   <article
@@ -328,11 +318,6 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
                         </Link>
                       </div>
                       <div className="card-actions flex flex-wrap items-center justify-end gap-gutter-sm shrink-0">
-                        {days !== null && days <= 2 ? (
-                          <span className="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
-                            {t('جديدة')}
-                          </span>
-                        ) : null}
                         <GenderBadge code={job.gender_pref} t={t} />
                         <SaveButton jobId={job.id} saved={saved.has(job.id)} next={here} variant="stitch" />
                       </div>

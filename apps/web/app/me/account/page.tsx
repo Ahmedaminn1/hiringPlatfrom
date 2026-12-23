@@ -35,7 +35,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
   const alertsText = alerts?.ok ? alerts.data.text_ar : null;
   return (
     <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
-      <h1 className="font-headline text-headline-lg text-light-on-surface">{reset ? t('باسورد جديد') : t('اعمل حسابك')}</h1>
+      <h1 className="pro-title-band font-headline text-headline-lg text-light-on-surface">{reset ? t('باسورد جديد') : t('اعمل حسابك')}</h1>
       <p>
         {reset
           ? t('اكتب باسورد جديد. بعد كده تدخل بيه مع الإيميل أو الموبايل.')

@@ -61,16 +61,7 @@ export default async function PublicInternships() {
   const program = programs.find((p) => places.some((i) => i.program_slug === p.slug)) ?? programs[0];
   return (
     <main id="internships" className="stitch">
-      <section className="relative overflow-hidden bg-light-surface-container-lowest border-b border-light-outline-variant">
-        <svg
-          className="pointer-events-none absolute top-0 left-0 w-96 h-full opacity-80"
-          viewBox="0 0 400 240"
-          fill="none"
-          aria-hidden="true"
-        >
-          <circle cx="90" cy="60" r="130" style={{ fill: 'var(--surface-2)' }} />
-          <path d="M-10 210C70 130 170 130 250 210" stroke="#6CF8BB" strokeWidth="20" strokeLinecap="round" opacity="0.35" />
-        </svg>
+      <section className="pro-band">
         <div className="relative max-w-7xl mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
           <span className="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md self-start">
             <MIcon name="school" size={16} />

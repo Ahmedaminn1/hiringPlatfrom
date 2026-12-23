@@ -64,7 +64,7 @@ export default async function MyInternships({ searchParams }: { searchParams: Pr
   const done = doneKey ? t(doneKey) : undefined;
   return (
     <main className="stitch flex-1 max-w-4xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-lg">
-      <header>
+      <header className="pro-title-band">
         <h1 className="font-headline text-headline-lg text-light-on-surface">{t('تدريبي')}</h1>
         <p className="font-body text-body-md text-light-on-surface-variant">{t('متابعة مدة التدريب، المكافآت الشهرية، وتسليم المهام')}</p>
       </header>

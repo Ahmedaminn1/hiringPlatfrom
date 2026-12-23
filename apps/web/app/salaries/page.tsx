@@ -19,7 +19,7 @@ export default async function Salaries() {
   const pct = (n: number) => `${Math.round((n / top) * 100)}%`;
   return (
     <main id="salaries" className="stitch flex-1">
-      <section className="bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <section className="pro-band">
         <div className="max-w-7xl mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md max-w-2xl">
           <span className="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md self-start">
             <MIcon name="insights" size={16} />
@@ -68,7 +68,7 @@ export default async function Salaries() {
             <span className="font-label text-label-md text-light-on-surface-variant">{t('بالجنيه في الشهر')}</span>
           </div>
           <div className="overflow-x-auto rounded-lg border border-light-outline-variant bg-light-surface-container-lowest">
-            <table className="w-full text-right border-collapse">
+            <table className="pro-table w-full text-right border-collapse">
               <thead>
                 <tr className="bg-light-surface-container-low border-b border-light-outline-variant">
                   {[t('الوظيفة'), t('مبتدئ (ج.م)'), t('خبرة متوسطة (ج.م)'), t('المصدر'), t('الوظايف المفتوحة')].map((h) => (
@@ -84,11 +84,19 @@ export default async function Salaries() {
                     <td className="px-4 py-3.5 font-title text-title-md text-light-on-surface">
                       <bdi>{r.title}</bdi>
                     </td>
-                    <td className="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">
+                    <td
+                      data-label={t('مبتدئ (ج.م)')}
+                      className="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums"
+                    >
                       {rangeLabel(r.junior)}
                     </td>
-                    <td className="px-4 py-3.5 font-label text-label-lg text-light-primary tabular-nums">{rangeLabel(r.mid)}</td>
-                    <td className="px-4 py-3.5 font-label text-label-md">
+                    <td
+                      data-label={t('خبرة متوسطة (ج.م)')}
+                      className="px-4 py-3.5 font-label text-label-lg text-light-primary tabular-nums"
+                    >
+                      {rangeLabel(r.mid)}
+                    </td>
+                    <td data-label={t('المصدر')} className="px-4 py-3.5 font-label text-label-md">
                       <a
                         className="inline-flex items-center min-h-[44px] text-light-primary underline"
                         href={r.source.href}
@@ -98,7 +106,7 @@ export default async function Salaries() {
                         {r.source.name}
                       </a>
                     </td>
-                    <td className="px-4 py-3.5">
+                    <td data-label={t('الوظايف المفتوحة')} className="px-4 py-3.5">
                       <Link
                         className="inline-flex items-center min-h-[44px] font-label text-label-md text-light-primary hover:underline"
                         href={`/jobs?q=${encodeURIComponent(r.title.split(' ')[0] ?? r.title)}`}

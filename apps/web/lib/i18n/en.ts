@@ -2345,4 +2345,8 @@ export const EN: Record<string, string> = {
   'احفظ المجال': 'Save field',
   'شغالة. هنبعتلك إيميل لما تنزل وظيفة جديدة تناسب مدينتك ومجالك، بحد أقصى إيميل في الساعة. لو المجال مش محدد بنمشي على الوظايف اللي قدمت عليها أو حفظتها.':
     'On. We email you when a new job fits your city and field, at most one email an hour. With no field set we go by the jobs you applied to or saved.',
+  'بتدور على شغل': 'Looking for work',
+  'الخصوصية والشروط': 'Privacy and terms',
+  'شوف كل الرواتب': 'All salaries',
+  'المرتبات دي لخبرة متوسطة.': 'These figures are for mid-level experience.',
 };

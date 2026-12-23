@@ -88,15 +88,6 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
           <div className="lg:col-span-8 flex flex-col gap-gutter-lg">
             <section className="jc relative overflow-hidden flex flex-col gap-gutter-lg">
-              <svg
-                className="pointer-events-none absolute top-0 left-0 w-48 h-48 opacity-60"
-                viewBox="0 0 200 200"
-                fill="none"
-                aria-hidden="true"
-              >
-                <circle cx="20" cy="20" r="110" style={{ fill: 'var(--surface-2)' }} />
-                <circle cx="20" cy="20" r="70" stroke="#6CF8BB" strokeWidth="4" opacity="0.5" />
-              </svg>
               <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
                 <div className="flex items-center gap-gutter-md">
                   {job.company_name ? (

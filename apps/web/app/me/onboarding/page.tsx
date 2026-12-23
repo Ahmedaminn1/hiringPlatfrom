@@ -34,7 +34,7 @@ export default async function MyOnboarding() {
       <p>
         <Link href="/me/applications">{t('← طلباتي')}</Link>
       </p>
-      <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+      <header className="pro-title-band flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
         <div>
           <h1 className="font-headline text-headline-lg text-light-on-surface">{t('استلامي')}</h1>
           <p className="font-body text-body-md text-light-on-surface-variant">{t('جهز الأوراق المطلوبة قبل أول يوم عمل')}</p>

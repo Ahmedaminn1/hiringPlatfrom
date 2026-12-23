@@ -81,7 +81,7 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
   const cvName = cv?.ok && cv.data.has_cv ? (cv.data.file_name ?? t('مرفوعة')) : null;
   return (
     <main id="profile" className="stitch flex-1 max-w-6xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-lg">
-      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('ملفي')}</h1>
+      <h1 className="pro-title-band font-headline text-headline-lg text-light-on-surface">{t('ملفي')}</h1>
       {sp.problem ? (
         <p className="error" role="alert">
           {t('مقدرناش ننفذ الخطوة. جرب تاني.')}
@@ -94,7 +94,7 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-start">
           <div className="lg:col-span-2 flex flex-col gap-gutter-lg">
-            <section className={card} id="basic-details" aria-label={t('ملفي')}>
+            <section className={`pro-id ${card}`} id="basic-details" aria-label={t('ملفي')}>
               <div className="flex items-start justify-between gap-gutter-md">
                 <div className="flex items-center gap-gutter-md">
                   {hasPhoto ? (

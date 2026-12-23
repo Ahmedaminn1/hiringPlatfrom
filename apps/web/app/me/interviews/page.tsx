@@ -76,7 +76,7 @@ export default async function MyInterviews({ searchParams }: { searchParams: Pro
   return (
     <main className="stitch flex-1 max-w-4xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-lg">
       <InboxNav current="interviews" />
-      <header>
+      <header className="pro-title-band">
         <h1 className="font-headline text-headline-lg text-light-on-surface">{t('مقابلاتي')}</h1>
         <p className="font-body text-body-md text-light-on-surface-variant">
           {t('مواعيد المقابلات اللي الشركات اقترحتها عليك وردك عليها')}

@@ -18,16 +18,7 @@ export default async function Join() {
   const { t } = await getLangAndT();
   return (
     <main className="stitch">
-      <section className="relative overflow-hidden bg-light-primary text-light-on-primary py-12">
-        <svg
-          className="pointer-events-none absolute top-0 left-0 w-96 h-full opacity-20"
-          viewBox="0 0 360 260"
-          fill="none"
-          aria-hidden="true"
-        >
-          <circle cx="60" cy="200" r="160" stroke="#6CF8BB" strokeWidth="26" />
-          <circle cx="260" cy="40" r="60" fill="#92D5DA" />
-        </svg>
+      <section className="pro-band py-12">
         <div className="relative max-w-4xl mx-auto px-4 sm:px-page-margin text-center flex flex-col items-center gap-gutter-md">
           <h1 className="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-primary">{t('سجل شركتك على وظفني')}</h1>
           <p className="font-body text-body-lg text-light-on-primary max-w-prose">{t('سيب بياناتك وهنكلمك نعمل حساب للشركة.')}</p>
