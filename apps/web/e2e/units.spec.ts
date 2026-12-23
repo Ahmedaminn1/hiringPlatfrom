@@ -12,6 +12,8 @@ test.describe('phone numbers', () => {
   test('a number from another listed country', () => {
     expect(toE164('0501234567', 'SA')).toBe('+966501234567');
     expect(toE164('+966 50 123 4567')).toBe('+966501234567');
+    // The leading zero is optional, after the country code too.
+    for (const typed of ['01012345678', '1012345678', '+2001012345678']) expect(toE164(typed)).toBe('+201012345678');
     expect(toE164('501234567')).toBeNull(); // not Egyptian unless the list says Saudi
     expect(toE164('01012345678', 'SA')).toBeNull();
     expect(toE164('+44 7911 123456')).toBe('+447911123456');

@@ -29,7 +29,7 @@ function parse(input: string, iso: string, landline: boolean): string | null {
   for (const c of countries) {
     const rest = digits.startsWith(c.cc) ? digits.slice(c.cc.length) : '';
     // Most countries drop the leading zero abroad; a few keep it as part of the number.
-    const tries = international ? [rest] : [digits.replace(/^0/, ''), digits, rest];
+    const tries = international ? [rest, rest.replace(/^0/, '')] : [digits.replace(/^0/, ''), digits, rest, rest.replace(/^0/, '')];
     const number = tries.find((n) => fits(c, n, landline));
     if (number) return `+${c.cc}${number}`;
   }
