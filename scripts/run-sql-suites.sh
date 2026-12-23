@@ -25,7 +25,7 @@ for t in $(ls "$TESTS"/*.sql | sort); do
   done
   [ $ok = 1 ] || { fail=$((fail+1)); continue; }
   # Consent text rows a migration seeds are published "now", so they would outrank the versions the suites create; the suites start without them.
-  docker exec "$C" psql -U postgres -d "$db" -qAt -c "DELETE FROM app.consent_texts WHERE version = 'cv-v1'" >/dev/null 2>&1
+  docker exec "$C" psql -U postgres -d "$db" -qAt -c "DELETE FROM app.consent_texts WHERE version LIKE 'cv-%'" >/dev/null 2>&1
   if [ -n "${PRE_SQL:-}" ]; then docker exec "$C" psql -U "${PRE_USER:-postgres}" -d "$db" -qAt -c "$PRE_SQL" >/dev/null 2>&1 || echo "WARN pre-suite SQL failed"; fi   # e.g. Supabase image: let the non-superuser migration role SET ROLE to the suite login role
   out=$("${PSQLT[@]}" -d "$db" < "$t" 2>&1); rc=$?
   pass=$(echo "$out" | grep -c 'NOTICE:  PASS')
