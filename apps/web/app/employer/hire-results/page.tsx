@@ -63,7 +63,7 @@ export default async function HireResults({ searchParams }: { searchParams: Prom
                     <summary>{t('سجل تقييم الـ 90 يوم')}</summary>
                     <form action={hireOutcomeAction} className="form">
                       <input type="hidden" name="id" value={h.decision_id} />
-                      <fieldset>
+                      <fieldset data-required>
                         <legend>{t('الموظف لسه شغال؟')}</legend>
                         <label className="check">
                           <input type="radio" name="still_employed" value="yes" /> {t('أيوه')}

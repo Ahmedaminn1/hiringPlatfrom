@@ -26,7 +26,7 @@ export function AppealForm({ applications }: { applications: { id: string; title
   return (
     <form action={action} onSubmit={keepFields(action)} className="form" noValidate>
       <label htmlFor="application_id">{t('أنهي طلب؟')}</label>
-      <select id="application_id" name="application_id" defaultValue="">
+      <select id="application_id" name="application_id" aria-required="true" defaultValue="">
         <option value="">{t('اختار الطلب')}</option>
         {applications.map((a) => (
           <option key={a.id} value={a.id}>
@@ -35,7 +35,7 @@ export function AppealForm({ applications }: { applications: { id: string; title
         ))}
       </select>
       <label htmlFor="kind">{t('نوع الاعتراض')}</label>
-      <select id="kind" name="kind" defaultValue="human_review">
+      <select id="kind" name="kind" aria-required="true" defaultValue="human_review">
         {Object.entries(CANDIDATE_APPEAL_KINDS).map(([code, label]) => (
           <option key={code} value={code}>
             {label}
@@ -43,7 +43,7 @@ export function AppealForm({ applications }: { applications: { id: string; title
         ))}
       </select>
       <label htmlFor="body">{t('اشرح')}</label>
-      <textarea id="body" name="body" rows={4} maxLength={2000} />
+      <textarea id="body" name="body" aria-required="true" rows={4} maxLength={2000} />
       <Answer state={state} />
       <button className="button" type="submit" disabled={pending}>
         {t('ابعت الاعتراض')}

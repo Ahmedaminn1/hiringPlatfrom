@@ -248,7 +248,7 @@ export default async function EmployerApplication({
                     {[1, 2, 3].map((n) => (
                       <div key={n}>
                         <label htmlFor={`start_${n}`}>{t('بداية الميعاد {n}', { n })}</label>
-                        <input id={`start_${n}`} name={`start_${n}`} type="datetime-local" dir="ltr" />
+                        <input id={`start_${n}`} name={`start_${n}`} type="datetime-local" dir="ltr" aria-required={n === 1} />
                         <label htmlFor={`end_${n}`}>{t('نهاية الميعاد {n} (اختياري)', { n })}</label>
                         <input id={`end_${n}`} name={`end_${n}`} type="datetime-local" dir="ltr" />
                       </div>

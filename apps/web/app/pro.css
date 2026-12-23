@@ -1116,3 +1116,19 @@ html body footer.foot .logo-mark {
   border-radius: 50%;
   box-shadow: 0 0 0 2px var(--band-mint);
 }
+
+/* A red star on every field that has to be filled in. The empty alt text keeps screen readers from saying "star";
+   they are told by the field itself. */
+:is(
+  label:has(+ :is(input, select, textarea):is(:required, [aria-required='true'])),
+  label:has(+ * > :is(input, select, textarea):is(:required, [aria-required='true'])),
+  label:has(> :is(input, select, textarea):not([type='radio']):is(:required, [aria-required='true'])),
+  [data-required] > :is(legend, .q)
+)::after {
+  content: ' *';
+  content: ' *' / '';
+  color: var(--danger);
+  font-weight: 700;
+  font-size: 1.15em;
+  line-height: 1;
+}

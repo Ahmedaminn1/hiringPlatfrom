@@ -182,6 +182,7 @@ export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
         <div className="jf-grid">
           <Field k="category" label={t('القطاع')}>
             <SearchSelect
+              aria-required="true"
               id="category"
               name="category"
               defaultValue={str('category')}
@@ -192,21 +193,35 @@ export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
             />
           </Field>
           <Field k="title" label={t('مسمى الوظيفة')}>
-            <input id="title" name="title" type="text" maxLength={120} defaultValue={str('title')} {...invalid('title')} />
+            <input
+              id="title"
+              name="title"
+              aria-required="true"
+              type="text"
+              maxLength={120}
+              defaultValue={str('title')}
+              {...invalid('title')}
+            />
           </Field>
         </div>
         <Field k="description" label={t('وصف الوظيفة')} wide>
-          <DescriptionField defaultValue={str('description')} {...invalid('description')} />
+          <DescriptionField aria-required="true" defaultValue={str('description')} {...invalid('description')} />
         </Field>
         <div className="jf-grid jf-grid-4">
           <Field k="city" label={t('المدينة')}>
-            <input id="city" name="city" type="text" defaultValue={str('city')} {...invalid('city')} />
+            <input id="city" name="city" aria-required="true" type="text" defaultValue={str('city')} {...invalid('city')} />
           </Field>
           <Field k="area" label={t('المنطقة (اختياري)')}>
             <input id="area" name="area" type="text" defaultValue={str('area')} />
           </Field>
           <Field k="employment_type" label={t('نوع التوظيف')}>
-            <select id="employment_type" name="employment_type" defaultValue={str('employment_type')} {...invalid('employment_type')}>
+            <select
+              id="employment_type"
+              name="employment_type"
+              aria-required="true"
+              defaultValue={str('employment_type')}
+              {...invalid('employment_type')}
+            >
               <option value="" disabled>
                 {t('اختار')}
               </option>
@@ -218,7 +233,7 @@ export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
             </select>
           </Field>
           <Field k="workplace" label={t('مكان الشغل')}>
-            <select id="workplace" name="workplace" defaultValue={str('workplace')} {...invalid('workplace')}>
+            <select id="workplace" name="workplace" aria-required="true" defaultValue={str('workplace')} {...invalid('workplace')}>
               <option value="" disabled>
                 {t('اختار')}
               </option>
@@ -245,7 +260,7 @@ export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
         <h2 id="jf-2" className="step-title">
           {t('٢. المواعيد والمرتب')}
         </h2>
-        <fieldset className="days">
+        <fieldset className="days" data-required>
           <legend>{t('أيام الشغل')}</legend>
           {DAYS.map((d, i) => (
             <label key={d} className="check">
@@ -280,6 +295,7 @@ export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
             <input
               id="weekly_hours"
               name="weekly_hours"
+              aria-required="true"
               type="text"
               inputMode="decimal"
               dir="ltr"
@@ -306,6 +322,7 @@ export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
               <input
                 id="salary_min"
                 name="salary_min"
+                aria-required="true"
                 type="text"
                 inputMode="numeric"
                 dir="ltr"
@@ -317,6 +334,7 @@ export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
               <input
                 id="salary_max"
                 name="salary_max"
+                aria-required="true"
                 type="text"
                 inputMode="numeric"
                 dir="ltr"
@@ -325,7 +343,7 @@ export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
               />
             </Field>
             <Field k="salary_basis" label={t('صافي ولا إجمالي')}>
-              <select id="salary_basis" name="salary_basis" defaultValue={str('salary_basis') || 'net'}>
+              <select id="salary_basis" name="salary_basis" aria-required="true" defaultValue={str('salary_basis') || 'net'}>
                 <option value="net">{t('صافي')}</option>
                 <option value="gross">{t('إجمالي')}</option>
               </select>

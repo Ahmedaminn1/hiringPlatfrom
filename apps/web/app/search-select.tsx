@@ -31,7 +31,7 @@ export function matchOptions(options: SearchOption[], query: string): SearchOpti
   return [...first, ...later];
 }
 
-type InputProps = Pick<InputHTMLAttributes<HTMLInputElement>, 'aria-invalid' | 'aria-describedby'>;
+type InputProps = Pick<InputHTMLAttributes<HTMLInputElement>, 'aria-invalid' | 'aria-describedby' | 'aria-required'>;
 
 /**
  * A dropdown you can type into: the list narrows to the options that start with the letters typed. The chosen value goes
