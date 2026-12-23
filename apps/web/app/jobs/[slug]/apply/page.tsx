@@ -13,6 +13,11 @@ import { profileToast } from './reasons';
 
 export const dynamic = 'force-dynamic';
 
+export async function generateMetadata() {
+  const { t } = await getLangAndT();
+  return { title: t('التقديم — وظفني') };
+}
+
 export default async function Apply({ params }: { params: Promise<{ slug: string }> }) {
   const loc = await getLangAndT();
   const { t } = loc;

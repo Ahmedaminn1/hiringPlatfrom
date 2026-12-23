@@ -8,6 +8,7 @@ import { CompanyContact } from '../../company-contact';
 import { savedAmong } from '../../../lib/saved-jobs';
 import { accessTokenOrNull } from '../../../lib/session';
 import { notFound } from 'next/navigation';
+import { cache } from 'react';
 import { ApiError, listPublicJobs } from '../../../lib/api';
 import { getPublicJob, type JobDetail } from '../../../lib/candidate';
 import { numberLabel, salaryLabel, salaryParts } from '../../../lib/labels';
@@ -15,6 +16,16 @@ import { getLangAndT } from '../../../lib/i18n/server';
 import { JobDetails } from './job-details';
 
 export const dynamic = 'force-dynamic';
+
+// One request for both the tab's title and the page.
+const loadJob = cache(getPublicJob);
+
+/** The tab says which job it is; anything that goes wrong is left for the page itself to explain. */
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { t } = await getLangAndT();
+  const r = await loadJob((await params).slug).catch(() => null);
+  return { title: r?.ok ? t('{title} — وظفني', { title: r.data.title }) : t('الوظيفة — وظفني') };
+}
 
 export default async function JobPage({ params }: { params: Promise<{ slug: string }> }) {
   const loc = await getLangAndT();
@@ -24,7 +35,7 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
   let gone = false;
   let failed = false;
   try {
-    const r = await getPublicJob(slug);
+    const r = await loadJob(slug);
     if (r.ok) job = r.data;
     else if (r.problem.status === 404) notFound();
     else if (r.problem.status === 410) gone = true;

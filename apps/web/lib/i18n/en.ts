@@ -2349,4 +2349,9 @@ export const EN: Record<string, string> = {
   'الخصوصية والشروط': 'Privacy and terms',
   'شوف كل الرواتب': 'All salaries',
   'المرتبات دي لخبرة متوسطة.': 'These figures are for mid-level experience.',
+  'الوظايف — وظفني': 'Jobs — Wuzzafny',
+  'التقديم — وظفني': 'Apply — Wuzzafny',
+  'صفحة الشركة — وظفني': 'Company page — Wuzzafny',
+  '{title} — وظفني': '{title} — Wuzzafny',
+  'الوظيفة — وظفني': 'Job — Wuzzafny',
 };

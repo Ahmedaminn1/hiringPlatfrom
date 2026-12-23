@@ -12,6 +12,11 @@ import { getLangAndT } from '../../../../lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
 
+export async function generateMetadata() {
+  const { t } = await getLangAndT();
+  return { title: t('صفحة الشركة — وظفني') };
+}
+
 /** The company's public page. It opens from one of its listed jobs, so the company's own id is never in the address. */
 export default async function CompanyPublicPage({
   params,

@@ -26,6 +26,11 @@ export const dynamic = 'force-dynamic';
 type Params = Record<string, string | string[] | undefined>;
 const first = (v: string | string[] | undefined): string | undefined => (Array.isArray(v) ? v[0] : v) || undefined;
 
+export async function generateMetadata() {
+  const { t } = await getLangAndT();
+  return { title: t('الوظايف — وظفني') };
+}
+
 export default async function Jobs({ searchParams }: { searchParams: Promise<Params> }) {
   const loc = await getLangAndT();
   const { t } = loc;
