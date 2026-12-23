@@ -199,8 +199,8 @@ export const EN: Record<string, string> = {
   '{n} شركة': '{n} companies',
   'اكتب كود تطبيق التحقق.': 'Enter the verification app code.',
   'كود تطبيق التحقق عند دخول الأدمن': 'Verification app code when an admin signs in',
-  'أوافق صراحة إن سيرتي الذاتية (CV) وبيانات ملفي من خبرة ومهارات وتعليم تتشاف للشركة دي':
-    'I explicitly agree that my CV and my profile details (experience, skills, education) are seen by this company',
+  'أوافق صراحة إن سيرتي الذاتية (CV) وبيانات ملفي من خبرة ومهارات وتعليم ورقمي وإيميلي تتشاف للشركة دي':
+    'I explicitly agree that my CV and my profile details (experience, skills, education) are seen by this company, along with my phone number and email',
   'لازم توافق صراحة إن الشركة تشوف سيرتك الذاتية وبيانات ملفك عشان تقدم.':
     'You must explicitly agree that the company sees your CV and profile details to apply.',
   'ملف المتقدم': 'Applicant profile',

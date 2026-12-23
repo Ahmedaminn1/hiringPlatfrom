@@ -120,7 +120,7 @@ test('B3 the list: newest first, short names before the shortlist, answered coun
   assert.equal(items[0].scores, null);
   assert.equal(items[0].scores_status, 'pending');
   assert.equal(items[0].answered, '1/1');
-  assert.doesNotMatch(r.body, /phone|\+2011/);
+  assert.equal(items[0].contact.phone_e164, '+201100000020'); // every applicant's, from the start
   assert.equal(r.json().next_cursor, null);
 });
 
@@ -161,7 +161,9 @@ test("B6 B7 opening an application: answers, history, checks with the candidate'
   assert.deepEqual([must.result, must.evidence_text, must.evidence_source], ['unverified', 'المرشح قال: لأ', 'manual']);
   assert.equal(d.checks.find((c: { kind: string }) => c.kind === 'nice').evidence_text, null);
   assert.equal((await raw.query(`SELECT 1 FROM app.audit_log WHERE action = 'candidate.view' AND entity_id = '${CAND2}'`)).rows.length, 1);
-  assert.doesNotMatch(r.body, /\+2011/);
+  // The contact comes with the page from the first open, and the candidate's record shows who took it.
+  assert.equal(d.contact.phone_e164, '+201100000020');
+  assert.equal((await raw.query(`SELECT 1 FROM app.audit_log WHERE action = 'contact.unlock' AND entity_id = '${CAND2}'`)).rows.length, 2); // once for the recruiter's list, once for the owner's page
 });
 
 test('B8 B9 B10 moves: reason needed to reject, only listed reasons, disallowed moves 409, the same move twice is fine', async () => {
@@ -188,17 +190,19 @@ test('B8 B9 B10 moves: reason needed to reject, only listed reasons, disallowed 
   assert.doesNotMatch(JSON.stringify(mine), /stronger_candidates|شكرا/);
 });
 
-test('B11 B12 the shortlist shows full names and checks; the contact details are never shown', async () => {
+test('B11 B12 the shortlist shows full names and checks; owner and recruiter get the contact, a manager does not', async () => {
   const s = await call('GET', `/company/jobs/${JOB}/shortlist`, 'managerA');
   assert.equal(s.statusCode, 404); // not the manager's job
   const list = (await call('GET', `/company/jobs/${JOB}/shortlist`, 'ownerA')).json();
   assert.equal(list.length, 1);
   assert.equal(list[0].candidate_display_name, 'Mona Ali Hassan');
   assert.equal(list[0].checks.length, 2);
-  // The phone and email never reach the company, at any stage.
+  // The applicants list and the application page carry it for the owner and the recruiter, not for a manager.
+  const rows = (await call('GET', `/company/jobs/${JOB}/applications`, 'ownerA')).json().items;
+  assert.ok(JSON.stringify(rows).includes('+201100000010'));
   assert.equal((await call('POST', `/company/applications/${apps.cand}/contact`, 'recruiterA')).statusCode, 404);
   const seen = (await call('GET', `/company/applications/${apps.cand}`, 'ownerA')).body;
-  assert.ok(!seen.includes('+201100000010'));
+  assert.equal(JSON.parse(seen).contact.phone_e164, '+201100000010');
 });
 
 test('B13 no stage ever changes by itself: only the moves above wrote history by staff', async () => {

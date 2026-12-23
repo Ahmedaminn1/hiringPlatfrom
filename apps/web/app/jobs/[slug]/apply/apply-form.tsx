@@ -124,7 +124,7 @@ export function ApplyFormView({ slug, form, idempotencyKey }: { slug: string; fo
         </label>
         <label className="check" htmlFor="cv_consent">
           <input id="cv_consent" name="cv_consent" type="checkbox" aria-required="true" aria-invalid={invalid('cv_consent')} />{' '}
-          {t('أوافق صراحة إن سيرتي الذاتية (CV) وبيانات ملفي من خبرة ومهارات وتعليم تتشاف للشركة دي')}
+          {t('أوافق صراحة إن سيرتي الذاتية (CV) وبيانات ملفي من خبرة ومهارات وتعليم ورقمي وإيميلي تتشاف للشركة دي')}
         </label>
       </fieldset>
 

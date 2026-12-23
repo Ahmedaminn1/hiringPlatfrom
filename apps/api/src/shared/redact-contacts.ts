@@ -1,4 +1,5 @@
-// A company never gets an applicant's phone or email, so the ones typed inside profile text or answers are covered too.
+// A company gets an applicant's phone and email only through the audited lookup, so ones typed inside profile text or answers
+// stay covered (they would otherwise reach roles and lists that may not see them).
 const EMAIL = /[\p{L}\p{N}._%+-]+@[\p{L}\p{N}.-]+\.\p{L}{2,}/gu;
 const D = '[0-9\u0660-\u0669]';
 const SEP = '[\\s().-]?';

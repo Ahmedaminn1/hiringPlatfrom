@@ -72,8 +72,13 @@ export class CompanyApplicationService {
     const page = rows.slice(0, q.limit);
     const last = page[page.length - 1];
     const cards = await this.cards(page);
+    // Only where the CV may be read, so a plan's CV limit is not walked around through the list.
+    const contacts = await this.repo.contacts([...(await this.repo.readable(page.map((r) => r.application_id)))]);
     return {
-      items: page.map((r) => presentApplicant(r, cards.get(r.application_id))),
+      items: page.map((r) => ({
+        ...presentApplicant(r, cards.get(r.application_id)),
+        contact: contacts.get(r.application_id) ?? null,
+      })),
       next_cursor: rows.length > q.limit && last ? encodeCursor(last.sort_ts, last.application_id) : null,
     };
   }
@@ -106,7 +111,8 @@ export class CompanyApplicationService {
     if (!open) return presentDetail(row, { checks: [], answers: [], history, facts: [], locked: true });
     const [checks, answers, facts] = [await this.repo.checks([id]), await this.repo.answers(id), await this.repo.facts(id)];
     const card = (await this.cards([row])).get(id);
-    return presentDetail(row, { checks, answers, history, facts, card });
+    const contact = (await this.repo.contacts([id])).get(id) ?? null;
+    return presentDetail(row, { checks, answers, history, facts, card, contact });
   }
 
   async changeStage(id: string, input: StageInput) {

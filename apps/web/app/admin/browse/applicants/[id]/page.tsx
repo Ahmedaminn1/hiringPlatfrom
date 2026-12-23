@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Icon } from '../../../../icons';
+import { ContactLines } from '../../../../contact-lines';
 import { getApplicantProfile } from '../../../../../lib/admin';
 import { loadForAdmin } from '../../../../../lib/admin-page';
 import { appStatusLabel, dateLabel, JOB_SEARCH, numberLabel } from '../../../../../lib/labels';
@@ -46,32 +46,7 @@ export default async function ApplicantProfilePage({ params }: { params: Promise
                     .join(' — ')}
                 </p>
               </div>
-              {data.contact && (
-                <ul className="adm-contact">
-                  <li>
-                    <Icon name="phone" />
-                    <span>
-                      <small>{t('رقم الموبايل')}</small>
-                      <a dir="ltr" href={`tel:${data.contact.phone_e164}`}>
-                        {data.contact.phone_e164}
-                      </a>
-                    </span>
-                  </li>
-                  <li>
-                    <Icon name="mail" />
-                    <span>
-                      <small>{t('الإيميل')}</small>
-                      {data.contact.email ? (
-                        <a dir="ltr" href={`mailto:${data.contact.email}`}>
-                          {data.contact.email}
-                        </a>
-                      ) : (
-                        <em>{t('ما كتبش إيميل')}</em>
-                      )}
-                    </span>
-                  </li>
-                </ul>
-              )}
+              {data.contact && <ContactLines contact={data.contact} t={t} />}
             </div>
             <Figures
               items={[

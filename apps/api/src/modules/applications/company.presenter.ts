@@ -138,6 +138,7 @@ export function presentDetail(
     facts: FactColumns[];
     card?: ApplicantCard;
     locked?: boolean;
+    contact?: { phone_e164: string; email: string | null } | null;
   },
 ) {
   return {
@@ -148,6 +149,7 @@ export function presentDetail(
     cv_locked: x.locked === true,
     history: x.history,
     contact_unlocked: r.contact_unlocked_at !== null,
+    contact: x.contact ?? null,
     first_viewed_at: r.first_viewed_at,
   };
 }

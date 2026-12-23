@@ -255,7 +255,8 @@ const CARD = {
   links: [{ site: 'linkedin', url: 'https://www.linkedin.com/in/someone' }],
   has_photo: false,
 };
-const rowOf = (a) => ({ ...row(a.id, a.name, a.status), card: a.id === A1 ? CARD : undefined });
+const contactOf = (a) => (a.status === 'withdrawn' ? null : { phone_e164: '+201012340002', email: null });
+const rowOf = (a) => ({ ...row(a.id, a.name, a.status), card: a.id === A1 ? CARD : undefined, contact: contactOf(a) });
 const detailOf = (a) => ({
   ...rowOf(a),
   checks: [{ requirement: 'خبرة سنتين في المبيعات', kind: 'must', result: 'unverified', evidence_text: 'المتقدم قال أيوه' }],

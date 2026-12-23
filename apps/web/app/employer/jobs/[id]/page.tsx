@@ -1,4 +1,5 @@
 import { ApplicantAvatar, ApplicantCardInfo } from '../../applicant-card';
+import { ContactLines } from '../../../contact-lines';
 import { msg } from '../../../../lib/i18n/lang';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -232,6 +233,7 @@ export default async function EmployerJob({
                       {a.city ?? t('مدينة غير محددة')} · إجابات الأسئلة: {a.answered} · قدم {dateLabel(a.applied_at, loc)}
                     </p>
                     <ApplicantCardInfo card={a.card} />
+                    {a.contact ? <ContactLines contact={a.contact} t={t} compact /> : null}
                   </div>
                   <Link
                     href={`/employer/applications/${a.application_id}`}
