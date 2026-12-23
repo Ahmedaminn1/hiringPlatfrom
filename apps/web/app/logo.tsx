@@ -1,4 +1,4 @@
-/** The compact Wuzzafny mark (the green zz tile): shown on narrow screens and in the footer. */
+/** The compact Wuzzafny mark (the green W that ends in a tick): shown on narrow screens and in the footer. */
 export function LogoMark({ size = 36 }: { size?: number }) {
   return <img className="logo-mark" src="/wuzzafny-mark.png" alt="" aria-hidden="true" width={size} height={size} />;
 }
