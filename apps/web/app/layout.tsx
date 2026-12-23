@@ -76,6 +76,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             <header className="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
               <div className="max-w-7xl mx-auto px-4 sm:px-page-margin py-3 flex items-center justify-between gap-gutter-sm sm:gap-gutter-lg">
                 <Link href="/" className="flex items-center gap-gutter-sm px-1 min-w-0 min-h-[44px]" aria-label={t('الرئيسية')}>
+                  <LogoMark />
                   <Wordmark />
                 </Link>
                 <nav aria-label={t('التنقل')} className="site-main-nav hidden md:flex items-center gap-gutter-lg">

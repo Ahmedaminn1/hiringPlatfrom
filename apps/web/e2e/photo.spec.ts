@@ -46,3 +46,24 @@ test('with a photo, the header account button is the round photo and still opens
   await summary.click();
   await expect(page.getByRole('link', { name: 'عروض الشغل' })).toBeVisible();
 });
+
+test('a header photo that does not load gives way to the plain account button', async ({ page }) => {
+  await signIn(page, `01095${digits(6)}`, '/me/profile/edit?tab=general');
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==', 'base64');
+  await page.getByLabel('ارفع صورة').setInputFiles({ name: 'me.png', mimeType: 'image/png', buffer: png });
+  await page.getByRole('button', { name: 'احفظ الصورة' }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'الصورة اتحفظت' })).toBeVisible();
+  await page.route('**/me/photo/file', (r) => r.fulfill({ status: 401 }));
+  await page.goto('/me/applications');
+  await expect(page.locator('header .acct > summary svg')).toBeVisible();
+  await expect(page.locator('header img.acct-photo')).toHaveCount(0);
+});
+
+test('the live site moves plain http to https, where the session cookies are kept', async ({ request, baseURL }) => {
+  const ask = (host: string, proto: string) =>
+    request.get(`${baseURL}/jobs?q=a`, { headers: { host, 'x-forwarded-proto': proto }, maxRedirects: 0 });
+  const http = await ask('wuzzafny.com', 'http');
+  expect(http.status()).toBe(308);
+  expect(http.headers()['location']).toBe('https://wuzzafny.com/jobs?q=a');
+  expect((await ask('wuzzafny.com', 'https')).status()).toBe(200);
+});
