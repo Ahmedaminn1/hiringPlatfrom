@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { pixelAllowed } from '../lib/pixel-paths';
 
-const PIXEL_ID = '29503300275993476';
+const PIXEL_ID = '1473327987762441';
 
 type Fbq = ((...args: unknown[]) => void) & {
   callMethod?: (...args: unknown[]) => void;
