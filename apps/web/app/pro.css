@@ -1666,3 +1666,8 @@ html body .stitch .pro-salary footer a:last-child {
 html[dir='ltr'] body .stitch .pro-salary footer svg {
   transform: scaleX(-1);
 }
+
+/* An English name in an Arabic page keeps its own word order but lines up on the right with everything around it. */
+html[dir='rtl'] body :is(h1, h2, h3, strong, a, span)[dir='auto'] {
+  text-align: right;
+}
