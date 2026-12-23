@@ -30,3 +30,9 @@ END $$;
 
 REVOKE EXECUTE ON FUNCTION app.company_applicant_contacts(uuid[]) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION app.company_applicant_contacts(uuid[]) TO app_user;
+
+-- The consent an applicant agrees to now says the company gets the phone and email too.
+INSERT INTO app.consent_texts(purpose, version, body_ar)
+VALUES ('application_processing', 'cv-v2',
+        'بتقدّمك على الوظيفة دي هتشارك مع الشركة المعلنة بياناتك ورقم موبايلك وإيميلك وإجاباتك وسيرتك الذاتية (CV) وبيانات ملفك: الخبرة والمهارات والتعليم. الشركة بتستخدمهم لمراجعة ترشيحك للوظيفة دي والتواصل معاك بخصوصها بس. تقدر تسحب موافقتك في أي وقت من صفحة «خصوصيتي»، وفتح الشركة للـ CV وبيانات التواصل بيتسجّل وبتشوفه.')
+ON CONFLICT (purpose, version) DO NOTHING;

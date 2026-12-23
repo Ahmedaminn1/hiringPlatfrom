@@ -24,7 +24,7 @@ for (const suite of sqlFiles('tests')) {
     t.after(() => db.close());
     for (const m of migrations) await db.exec(m.sql);
     // A consent text a migration seeds is published "now" and would outrank the versions the suites create.
-    await db.exec("DELETE FROM app.consent_texts WHERE version = 'cv-v1'");
+    await db.exec("DELETE FROM app.consent_texts WHERE version LIKE 'cv-%'");
     let passes = 0;
     await db.exec(suite.sql, {
       onNotice: (n) => {

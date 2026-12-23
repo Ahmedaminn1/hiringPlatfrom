@@ -52,7 +52,7 @@ Hiding a button is not authorization.
 | S3 | `admin_users` and `admin_actions` are admin only |
 | S4 | Composite keys including `company_id` on 48 references; a voice recording consent must be the same candidate's, for the same job |
 | S5 | A candidate edits a draft, submits it, or withdraws an open application |
-| S6 | `app_user` cannot read a candidate's phone or email columns. The candidate uses `my_contact()`; the owner or recruiter uses `unlock_contact()` from the shortlist onwards, and `company_applicant_contact()` from the application on (the application page), logged and visible to the candidate; admins use `admin_candidate_contact()`, logged; the message sender uses `notification_contact()` |
+| S6 | `app_user` cannot read a candidate's phone or email columns. The candidate uses `my_contact()`; the owner or recruiter uses `unlock_contact()` from the shortlist onwards, and `company_applicant_contacts()` from the application on (the applicants list and page, within the plan's CV limit, logged once a day per staff member), logged and visible to the candidate; admins use `admin_candidate_contact()`, logged; the message sender uses `notification_contact()` |
 | S7 | Only the company owner changes the team and job assignments; staff edit their own name and phone |
 | S8 | Audit rows carry the writer's own actor type, identifier and company |
 | S9 | `notifications`, `campaigns` and `referral_codes` are tenant scoped |

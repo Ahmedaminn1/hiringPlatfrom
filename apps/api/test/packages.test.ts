@@ -116,6 +116,13 @@ test('PK2 the CV limit: the first applicant opens and stays open, the next one i
   const second = (await call('GET', `/company/applications/${apps.cand2}`, 'ownerA')).json();
   assert.equal(second.cv_locked, true);
   assert.deepEqual([second.facts, second.answers, second.checks], [[], [], []]);
+  // Nor the contact: neither on the page nor in the list, until the CV is opened.
+  assert.equal(second.contact, null);
+  assert.ok(first.contact.phone_e164);
+  const listed = (await call('GET', `/company/jobs/${JOB}/applications`, 'ownerA')).json().items;
+  const contactOf = (id: string) => listed.find((x: { application_id: string }) => x.application_id === id).contact;
+  assert.equal(contactOf(apps.cand2), null);
+  assert.ok(contactOf(apps.cand).phone_e164);
   assert.equal((await call('GET', `/company/applications/${apps.cand}`, 'ownerA')).json().cv_locked, false);
   const mine = (await call('GET', '/employer/subscription', 'ownerA')).json();
   assert.deepEqual(mine.usage, { job_posts: 0, cvs: 1 });

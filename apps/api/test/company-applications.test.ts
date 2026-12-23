@@ -216,3 +216,19 @@ test('B13 no stage ever changes by itself: only the moves above wrote history by
     { k: 'staff', n: 2 },
   ]);
 });
+
+test('a manager assigned to the job sees the applicants but not their contact; a withdrawn application gives none', async () => {
+  await raw.exec(`INSERT INTO app.staff_job_access(staff_id,job_id,company_id) VALUES ('${MANAGER_A}','${JOB}','${A}')`);
+  const rows = (await call('GET', `/company/jobs/${JOB}/applications`, 'managerA')).json().items;
+  assert.equal(rows.length, 2);
+  assert.deepEqual(
+    rows.map((x: { contact: unknown }) => x.contact),
+    [null, null],
+  );
+  assert.equal((await call('GET', `/company/applications/${apps.cand}`, 'managerA')).json().contact, null);
+
+  const gone = await call('POST', `/me/applications/${apps.cand}/withdraw`, 'cand');
+  assert.equal(gone.statusCode, 200, gone.body);
+  const after = (await call('GET', `/company/jobs/${JOB}/applications`, 'ownerA')).json().items;
+  assert.equal(after.find((x: { application_id: string }) => x.application_id === apps.cand).contact, null);
+});
