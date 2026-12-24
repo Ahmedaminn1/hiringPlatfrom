@@ -183,6 +183,10 @@ export const EN: Record<string, string> = {
   'بعتنا كود من 6 أرقام على {phone}.': 'We sent a 6-digit code to {phone}.',
   'بنتأكد…': 'Checking…',
   'غير الرقم': 'Change the number',
+  'ابعت الكود تاني': 'Send the code again',
+  'ابعت الكود تاني بعد {n} ثانية': 'Send the code again in {n} s',
+  'مقدرناش نبعت الكود على واتساب دلوقتي. جرب تاني بعد شوية.':
+    'We could not send the code on WhatsApp right now. Try again in a little while.',
   'دخول — وظفني': 'Sign in — Wuzzafny',
   'نسيت الباسورد': 'Forgot your password',
   'اكتب رقم موبايلك، هنبعتلك كود، وبعدها تحط باسورد جديد.':

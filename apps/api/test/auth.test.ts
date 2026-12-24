@@ -85,11 +85,31 @@ test('B8 حد الطلبات: 3 لكل رقم كل 10 دقايق (الرابع 4
   const r = await post('/v1/auth/otp/request', { phone_e164: p }, '10.1.9.9');
   assert.equal(r.statusCode, 429); assert.equal(r.json().code, 'too_many_requests');
 });
-test('B9 حد الـ IP: 10 في الساعة', async () => {
+test('B9 حد الـ IP: 30 في الساعة', async () => {
   const ip = '10.77.0.1';
-  for (let i = 0; i < 10; i++) assert.equal((await post('/v1/auth/otp/request', { phone_e164: phone() }, ip)).statusCode, 202);
+  for (let i = 0; i < 30; i++) assert.equal((await post('/v1/auth/otp/request', { phone_e164: phone() }, ip)).statusCode, 202);
   assert.equal((await post('/v1/auth/otp/request', { phone_e164: phone() }, ip)).statusCode, 429);
   assert.equal((await post('/v1/auth/otp/request', { phone_e164: phone() }, '10.77.0.2')).statusCode, 202);
+});
+test('B9b a number gets 10 codes a day, however they are spread', async () => {
+  const p = phone();
+  for (let i = 0; i < 10; i++) {
+    assert.equal((await post('/v1/auth/otp/request', { phone_e164: p })).statusCode, 202);
+    await raw.query("UPDATE app.otp_challenges SET created_at = created_at - interval '11 minutes' WHERE phone_e164 = $1", [p]);
+  }
+  assert.equal((await post('/v1/auth/otp/request', { phone_e164: p })).statusCode, 429);
+  await raw.query("UPDATE app.otp_challenges SET created_at = created_at - interval '1 day' WHERE phone_e164 = $1", [p]);
+  assert.equal((await post('/v1/auth/otp/request', { phone_e164: p })).statusCode, 202);
+});
+test('B9c a message the provider refused is said, the same for a known and an unknown number, and still counts', async () => {
+  const known = (await login()).p, unknown = phone();
+  const refusing = buildApp({ db, jwt: JWT_CFG, clientIp: testClientIp, otpPepper: PEPPER, sms: { async sendOtp() { throw new Error('refused'); }, async sendText() {} } });
+  const ask = (p: string) => inject(refusing, { method: 'POST', url: '/v1/auth/otp/request', payload: { phone_e164: p }, remoteAddress: freshIp() });
+  const a = await ask(known), b = await ask(unknown);
+  assert.equal(a.statusCode, 503); assert.equal(b.statusCode, 503);
+  assert.equal(a.json().code, 'otp_not_sent'); assert.equal(b.json().code, 'otp_not_sent');
+  assert.equal((await ask(unknown)).statusCode, 503); assert.equal((await ask(unknown)).statusCode, 503);
+  assert.equal((await ask(unknown)).statusCode, 429);
 });
 test('B10 التجديد بيغير التوكن، واستخدام قديم بيلغي الجلسة كلها', async () => {
   const t = await login();

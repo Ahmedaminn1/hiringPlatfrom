@@ -1,10 +1,33 @@
 'use client';
 
-import { useActionState } from 'react';
+import { useActionState, useEffect, useState } from 'react';
 import { maskPhone } from '../../lib/phone';
 import { login, type LoginState } from './actions';
 import { useT } from '../../lib/i18n/client';
 import { PhoneInput } from '../phone-input';
+
+const RESEND_AFTER = 60;
+
+/** Another code, once the first has had a minute to arrive. */
+function ResendButton({ pending }: { pending: boolean }) {
+  const t = useT();
+  const [left, setLeft] = useState(RESEND_AFTER);
+  useEffect(() => {
+    // Counted from the clock: a phone pauses timers while the visitor is in WhatsApp.
+    const until = Date.now() + RESEND_AFTER * 1000;
+    const timer = setInterval(() => {
+      const s = Math.max(0, Math.ceil((until - Date.now()) / 1000));
+      setLeft(s);
+      if (s === 0) clearInterval(timer);
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+  return (
+    <button className="button secondary" type="submit" name="intent" value="resend" formNoValidate disabled={pending || left > 0}>
+      {left > 0 ? t('ابعت الكود تاني بعد {n} ثانية', { n: left }) : t('ابعت الكود تاني')}
+    </button>
+  );
+}
 
 export function LoginForm({ next, reset }: { next: string; reset?: boolean }) {
   const t = useT();
@@ -64,6 +87,7 @@ export function LoginForm({ next, reset }: { next: string; reset?: boolean }) {
           <button className="button" type="submit" name="intent" value="verify" disabled={pending}>
             {pending ? t('بنتأكد…') : t('دخول')}
           </button>
+          <ResendButton key={state.sentAt} pending={pending} />
           <button className="button secondary" type="submit" name="intent" value="back" formNoValidate disabled={pending}>
             {t('غير الرقم')}
           </button>

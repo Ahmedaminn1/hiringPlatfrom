@@ -59,8 +59,8 @@ export interface TokenPair {
   refresh_token: string;
   expires_in: number;
 }
-export const requestOtp = (phone_e164: string) =>
-  call<unknown>('/v1/auth/otp/request', { method: 'POST', body: { phone_e164, purpose: 'login' } });
+export const requestOtp = (phone_e164: string, visitorIp?: string) =>
+  call<unknown>('/v1/auth/otp/request', { method: 'POST', body: { phone_e164, purpose: 'login' }, visitorIp });
 export const verifyOtp = (phone_e164: string, code: string) =>
   call<TokenPair>('/v1/auth/otp/verify', { method: 'POST', body: { phone_e164, code } });
 export interface Account {

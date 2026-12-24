@@ -65,6 +65,28 @@ test.describe('sign-in', () => {
     await expect(page.getByLabel('رقم الموبايل')).toHaveValue(/7777$/);
   });
 
+  test('a code that could not be sent is said on the spot, with the number kept', async ({ page }) => {
+    await page.goto('/login?new=1');
+    await page.getByLabel('رقم الموبايل').fill(phone('5030'));
+    await page.getByRole('button', { name: 'ابعتلي الكود' }).click();
+    await expect(page.locator('p.error')).toContainText('مقدرناش نبعت الكود');
+    await expect(page.getByLabel('رقم الموبايل')).toHaveValue(/5030$/);
+  });
+
+  test('another code can be asked for after a minute, and the wait starts again', async ({ page }) => {
+    await page.clock.install();
+    await page.goto('/login?new=1');
+    await page.getByLabel('رقم الموبايل').fill(phone());
+    await page.getByRole('button', { name: 'ابعتلي الكود' }).click();
+    const resend = page.getByRole('button', { name: /^ابعت الكود تاني/ });
+    await expect(resend).toBeDisabled();
+    await page.clock.runFor(61_000);
+    await expect(resend).toBeEnabled();
+    await resend.click();
+    await expect(resend).toBeDisabled();
+    await expect(page.getByLabel('كود التحقق')).toBeVisible();
+  });
+
   test('"after sign-in" never leaves the site', async ({ page }) => {
     await signIn(page, phone(), '//evil.test/x');
     await expect(page).toHaveURL(/\/me\/applications$/);
