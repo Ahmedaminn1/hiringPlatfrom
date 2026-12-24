@@ -13,7 +13,7 @@ export function CompanyLogo({ jobId, name, hasLogo }: { jobId: string; name: str
   if (hasLogo === false || failed) {
     return (
       <span
-        className="w-12 h-12 rounded-md bg-light-surface-variant text-light-primary flex items-center justify-center font-headline text-title-lg shrink-0"
+        className="letter w-12 h-12 rounded-md bg-light-surface-variant text-light-primary flex items-center justify-center font-headline text-title-lg shrink-0"
         aria-hidden="true"
       >
         {name.trim().charAt(0)}

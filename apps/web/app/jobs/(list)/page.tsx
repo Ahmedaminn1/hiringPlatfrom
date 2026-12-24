@@ -301,7 +301,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
                               className="w-12 h-12 rounded-md object-cover shrink-0"
                             />
                           ) : (
-                            <span className="w-12 h-12 rounded-md bg-light-surface-variant text-light-primary flex items-center justify-center font-headline text-title-lg shrink-0">
+                            <span className="letter w-12 h-12 rounded-md bg-light-surface-variant text-light-primary flex items-center justify-center font-headline text-title-lg shrink-0">
                               {company.trim().charAt(0)}
                             </span>
                           );

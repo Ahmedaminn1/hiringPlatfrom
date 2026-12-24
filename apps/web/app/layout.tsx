@@ -12,6 +12,7 @@ import './design.css';
 import './theme.css';
 import './stitch.css';
 import './pro.css';
+import './look.css';
 import { accessTokenOrNull, hasSession } from '../lib/session';
 import { getMyPhoto } from '../lib/photo';
 import { getProfile } from '../lib/profile';

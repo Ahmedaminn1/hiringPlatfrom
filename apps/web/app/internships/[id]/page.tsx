@@ -1,3 +1,4 @@
+import { OwnText } from '../../own-text';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ApiError } from '../../../lib/api';
@@ -72,7 +73,7 @@ export default async function InternshipDetails({ params }: { params: Promise<{ 
       </section>
       <section className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
         <h2 className="font-headline text-headline-md text-light-on-surface">{t('عن التدريب')}</h2>
-        <p className="font-body text-body-lg text-light-on-surface-variant whitespace-pre-line">{item.description}</p>
+        <OwnText text={item.description} className="font-body text-body-lg text-light-on-surface-variant" />
       </section>
       {item.learning_plan.length > 0 ? (
         <section className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">

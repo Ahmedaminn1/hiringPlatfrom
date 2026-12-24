@@ -5,7 +5,8 @@ import { loadForAdmin } from '../../../../../../lib/admin-page';
 import { appStatusLabel, dateLabel, jobStatusLabel, numberLabel } from '../../../../../../lib/labels';
 import { getLangAndT } from '../../../../../../lib/i18n/server';
 import { Icon } from '../../../../../icons';
-import { Chip, Figures, HEAD, ROW, applicationTone, jobTone } from '../../../../browse/ui';
+import { Figures, HEAD, ROW } from '../../../../browse/ui';
+import { Chip, applicationTone, jobTone } from '../../../../../status-chip';
 
 export const dynamic = 'force-dynamic';
 export async function generateMetadata() {
@@ -25,7 +26,7 @@ export default async function AdminJobApplicants({ params }: { params: Promise<{
   if (data && data.job.company_id !== id) notFound();
 
   return (
-    <main className="stitch adm-page">
+    <main data-tone="plum" className="stitch adm-page">
       <p>
         <Link href={`/admin/companies/${id}`} className="font-label text-label-lg adm-link">
           {t('رجوع للشركة')}
@@ -37,7 +38,7 @@ export default async function AdminJobApplicants({ params }: { params: Promise<{
         </p>
       ) : (
         <>
-          <header className="adm-stack" style={{ gap: '1rem' }}>
+          <header className="adm-stack area-band" style={{ gap: '1rem' }}>
             <div className="adm-stack">
               <h1 className="font-headline text-headline-lg text-light-on-surface">{data.job.title}</h1>
               <span>

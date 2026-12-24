@@ -40,7 +40,7 @@ export default async function SubscriptionPage({ searchParams }: { searchParams:
   ].filter((x): x is string => x !== null);
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
-      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('الاشتراك')}</h1>
+      <h1 className="area-band font-headline text-headline-lg text-light-on-surface">{t('الاشتراك')}</h1>
       <Flash sp={sp} done={{ cancelled: t('وقفنا التجديد. الاشتراك بيفضل شغال لحد آخر الفترة.') }} />
       {!s ? (
         <Unavailable here={here} forbidden={forbidden} what={t('الاشتراك')} />

@@ -17,7 +17,7 @@ export default async function ContactPage() {
   const { data: c, forbidden } = await loadForPage(getMyContact(token), here);
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
-      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('بيانات الشركة والموقع')}</h1>
+      <h1 className="area-band font-headline text-headline-lg text-light-on-surface">{t('بيانات الشركة والموقع')}</h1>
       {!c ? (
         <Unavailable here={here} forbidden={forbidden} what={t('بيانات الشركة')} />
       ) : (

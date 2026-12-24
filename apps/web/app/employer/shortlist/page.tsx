@@ -5,6 +5,7 @@ import { jobStatusLabel, numberLabel } from '../../../lib/labels';
 import { requireStaffToken } from '../../../lib/staff-session';
 import { getLangAndT } from '../../../lib/i18n/server';
 import { ShortlistCard } from '../shortlist-card';
+import { Chip, jobTone } from '../../status-chip';
 
 export const dynamic = 'force-dynamic';
 export async function generateMetadata() {
@@ -40,7 +41,7 @@ export default async function CompanyShortlist() {
   const total = (jobs ?? []).reduce((n, j) => n + (j.counts?.shortlisted ?? 0), 0);
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
-      <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+      <header className="area-band flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
         <div>
           <h1 className="font-headline text-headline-lg text-light-on-surface">{t('القايمة المختصرة')}</h1>
           <p className="font-body text-body-md text-light-on-surface-variant">
@@ -85,9 +86,7 @@ export default async function CompanyShortlist() {
                 className="font-headline text-headline-md text-light-on-surface flex flex-wrap items-center gap-gutter-sm"
               >
                 {j.title}
-                <span className="px-2.5 py-0.5 rounded-full bg-light-surface-container-high text-light-on-surface-variant font-label text-label-sm">
-                  {t(jobStatusLabel(j.status))}
-                </span>
+                <Chip tone={jobTone(j.status)}>{t(jobStatusLabel(j.status))}</Chip>
               </h2>
               <Link
                 className="inline-flex items-center min-h-[44px] font-label text-label-md text-light-primary hover:underline"

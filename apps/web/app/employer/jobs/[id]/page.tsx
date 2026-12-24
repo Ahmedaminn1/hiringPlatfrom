@@ -1,3 +1,4 @@
+import { OwnText } from '../../../own-text';
 import { ApplicantAvatar, ApplicantCardInfo } from '../../applicant-card';
 import { ContactLines } from '../../../contact-lines';
 import { msg } from '../../../../lib/i18n/lang';
@@ -21,6 +22,7 @@ import { SelectAll } from './select-all';
 import { requireStaffToken } from '../../../../lib/staff-session';
 import { bulkMoveAction, jobAction, undoBulkAction } from '../../actions';
 import { getLangAndT } from '../../../../lib/i18n/server';
+import { Chip, applicationTone, jobTone } from '../../../status-chip';
 
 export const dynamic = 'force-dynamic';
 export async function generateMetadata() {
@@ -62,7 +64,7 @@ export default async function EmployerJob({
 
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
-      <header className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+      <header className="area-band flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
         <div className="flex flex-col gap-1">
           <div className="flex items-center gap-gutter-sm">
             <Link
@@ -71,9 +73,7 @@ export default async function EmployerJob({
             >
               {t('← كل الوظايف')}
             </Link>
-            <span className="status px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
-              {t(jobStatusLabel(job.status))}
-            </span>
+            <Chip tone={jobTone(job.status)}>{t(jobStatusLabel(job.status))}</Chip>
           </div>
           <h1 dir="auto" className="font-headline text-headline-lg text-light-on-surface">
             {job.title}
@@ -173,7 +173,7 @@ export default async function EmployerJob({
             {t(RETURN_REASON)}
             {job.review.reason_code ? `: ${t(jobReturnReasonLabel(job.review.reason_code))}` : ''}.
           </p>
-          {job.review.note ? <p>{job.review.note}</p> : null}
+          {job.review.note ? <OwnText text={job.review.note} /> : null}
         </section>
       ) : null}
 
@@ -225,9 +225,7 @@ export default async function EmployerJob({
                       <h3 className="font-title text-title-md text-light-on-surface">
                         <Link href={`/employer/applications/${a.application_id}`}>{a.candidate_display_name}</Link>
                       </h3>
-                      <span className="status px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
-                        {t(appStatusLabel(a.status))}
-                      </span>
+                      <Chip tone={applicationTone(a.status)}>{t(appStatusLabel(a.status))}</Chip>
                     </div>
                     <p className="facts font-body text-body-md text-light-on-surface-variant">
                       {a.city ?? t('مدينة غير محددة')} · إجابات الأسئلة: {a.answered} · قدم {dateLabel(a.applied_at, loc)}

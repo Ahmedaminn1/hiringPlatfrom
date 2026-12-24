@@ -11,8 +11,10 @@ import { newestFirst } from '../../../../../lib/experience-order';
 import { appStatusLabel, dateLabel, FACT_TYPES, JOB_SEARCH, numberLabel } from '../../../../../lib/labels';
 import { LINK_SITES, linksOf } from '../../../../../lib/profile-links';
 import { isProject, projectsOf } from '../../../../../lib/profile-projects';
+import { textDir } from '../../../../../lib/text-dir';
 import { getLangAndT } from '../../../../../lib/i18n/server';
-import { Chip, HEAD, ROW, applicationTone } from '../../ui';
+import { HEAD, ROW } from '../../ui';
+import { Chip, applicationTone } from '../../../../status-chip';
 
 export const dynamic = 'force-dynamic';
 export async function generateMetadata() {
@@ -88,7 +90,7 @@ export default async function ApplicantProfilePage({
         </Link>
       </p>
 
-      <header className="ap-head">
+      <header className="ap-head area-band">
         <h1 className="font-headline text-headline-lg text-light-on-surface">
           <bdi>{candidate.full_name}</bdi>
         </h1>
@@ -132,13 +134,9 @@ export default async function ApplicantProfilePage({
                       ) : null}
                       <small>{lengthLabel(monthsWorked([j]), loc)}</small>
                     </p>
-                    <div>
-                      <h3 dir="auto">{j.title || j.company}</h3>
-                      {j.title && j.company ? (
-                        <p className="ap-company" dir="auto">
-                          {j.company}
-                        </p>
-                      ) : null}
+                    <div className="own-entry" dir={textDir(j.description || j.title || j.company)}>
+                      <h3>{j.title || j.company}</h3>
+                      {j.title && j.company ? <p className="ap-company">{j.company}</p> : null}
                       {j.description ? <DescLines text={j.description} className="ap-desc" /> : null}
                     </div>
                   </li>
@@ -152,8 +150,8 @@ export default async function ApplicantProfilePage({
               <h2 id="projects-h">{t('المشاريع')}</h2>
               <ul className="ap-lines">
                 {projects.map((p) => (
-                  <li key={p.id}>
-                    <h3 dir="auto">{p.name}</h3>
+                  <li key={p.id} className="own-entry" dir={textDir(p.description || p.name)}>
+                    <h3>{p.name}</h3>
                     {p.url ? (
                       <a href={p.url} target="_blank" rel="noopener noreferrer nofollow" dir="ltr" className="adm-link">
                         {p.text}

@@ -6,6 +6,7 @@ import { EMPLOYER_PROBLEMS } from '../../lib/employer-problems';
 import { jobStatusLabel, numberLabel } from '../../lib/labels';
 import { requireStaffToken } from '../../lib/staff-session';
 import { getLangAndT } from '../../lib/i18n/server';
+import { Chip, jobTone } from '../status-chip';
 
 export const dynamic = 'force-dynamic';
 export async function generateMetadata() {
@@ -43,10 +44,9 @@ export default async function EmployerJobs({ searchParams }: { searchParams: Pro
   const inReview = (jobs ?? []).filter((j) => j.status === 'pending_review').length;
   const applicants = sum((j) => Object.values(j.counts ?? {}).reduce((n, v) => n + v, 0));
   const shortlisted = sum((j) => j.counts?.shortlisted ?? 0);
-  const card = 'rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm';
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
-      <div className="flex flex-wrap items-start justify-between gap-gutter-md">
+      <div className="area-band flex flex-wrap items-center justify-between gap-gutter-md">
         <div>
           <h1 className="font-headline text-headline-lg text-light-on-surface">{t('وظايف الشركة')}</h1>
           <p className="font-body text-body-md text-light-on-surface-variant">{t('الوظايف النشطة والمتقدمين وحالة كل وظيفة.')}</p>
@@ -74,26 +74,18 @@ export default async function EmployerJobs({ searchParams }: { searchParams: Pro
       ) : null}
       {jobs && !status ? (
         <dl className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md" aria-label={t('الأرقام')}>
-          <div className="relative overflow-hidden rounded-xl bg-light-primary text-light-on-primary p-gutter-lg flex flex-col gap-gutter-sm">
-            <dt className="font-label text-label-md">{t('الوظايف النشطة')}</dt>
-            <dd className="font-headline text-display-lg-mobile leading-none tabular-nums">{numberLabel(active, loc)}</dd>
-            {inReview > 0 ? (
-              <dd className="font-label text-label-sm text-light-secondary-container">
-                {t('{n} قيد المراجعة', { n: numberLabel(inReview, loc) })}
-              </dd>
-            ) : null}
+          <div className="tile" data-tone="teal" data-empty={active ? undefined : ''}>
+            <dt>{t('الوظايف النشطة')}</dt>
+            <dd className="tile-n">{numberLabel(active, loc)}</dd>
+            {inReview > 0 ? <dd>{t('{n} قيد المراجعة', { n: numberLabel(inReview, loc) })}</dd> : null}
           </div>
-          <div className={card}>
-            <dt className="font-label text-label-md text-light-on-surface-variant">{t('إجمالي المتقدمين')}</dt>
-            <dd className="font-headline text-display-lg-mobile leading-none tabular-nums text-light-on-surface">
-              {numberLabel(applicants, loc)}
-            </dd>
+          <div className="tile" data-tone="plum" data-empty={applicants ? undefined : ''}>
+            <dt>{t('إجمالي المتقدمين')}</dt>
+            <dd className="tile-n">{numberLabel(applicants, loc)}</dd>
           </div>
-          <div className={card}>
-            <dt className="font-label text-label-md text-light-on-surface-variant">{t('القايمة المختصرة')}</dt>
-            <dd className="font-headline text-display-lg-mobile leading-none tabular-nums text-light-on-surface">
-              {numberLabel(shortlisted, loc)}
-            </dd>
+          <div className="tile" data-tone="copper" data-empty={shortlisted ? undefined : ''}>
+            <dt>{t('القايمة المختصرة')}</dt>
+            <dd className="tile-n">{numberLabel(shortlisted, loc)}</dd>
           </div>
         </dl>
       ) : null}
@@ -153,11 +145,7 @@ export default async function EmployerJobs({ searchParams }: { searchParams: Pro
                       <p className="font-label text-label-sm text-light-on-surface-variant">{j.city}</p>
                     </td>
                     <td className="px-gutter-lg py-4">
-                      <span
-                        className={`px-3 py-1 rounded-full font-label text-label-sm ${j.status === 'published' ? 'bg-light-secondary-container text-light-on-secondary-container' : 'bg-light-surface-container-high text-light-on-surface-variant'}`}
-                      >
-                        {t(jobStatusLabel(j.status))}
-                      </span>
+                      <Chip tone={jobTone(j.status)}>{t(jobStatusLabel(j.status))}</Chip>
                     </td>
                     <td className="px-gutter-lg py-4 font-body text-body-md tabular-nums">
                       {numberLabel(

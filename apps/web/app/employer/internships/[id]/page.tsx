@@ -1,3 +1,4 @@
+import { OwnText } from '../../../own-text';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { unwrapForCompanyPage } from '../../../../lib/company';
@@ -37,7 +38,7 @@ export default async function InternApplicants({
       <p>
         <Link href="/employer/internships">{t('← التدريب المدفوع')}</Link>
       </p>
-      <div className="row-head">
+      <div className="row-head area-band">
         <h1 dir="auto" className="font-headline text-headline-lg text-light-on-surface">
           {item.title}
         </h1>
@@ -58,7 +59,7 @@ export default async function InternApplicants({
         <h2 id="details" className="font-title text-title-lg text-light-on-surface">
           {t('تفاصيل التدريب')}
         </h2>
-        {item.description ? <p className="prose">{item.description}</p> : null}
+        {item.description ? <OwnText text={item.description} className="prose" /> : null}
         <p className="font-body text-body-md text-light-on-surface-variant">
           {t('يبدأ {date}', { date: dateLabel(item.starts_on, loc) ?? '' })} · {t('{n} أسابيع', { n: numberLabel(item.weeks, loc) })} ·{' '}
           {t('{n} أماكن', { n: numberLabel(item.seats, loc) })}

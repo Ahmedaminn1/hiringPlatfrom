@@ -30,7 +30,7 @@ export default async function EditInternship({ params }: { params: Promise<{ id:
       <p>
         <Link href={`/employer/internships/${id}`}>← {item.title}</Link>
       </p>
-      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('تعديل التدريب')}</h1>
+      <h1 className="area-band font-headline text-headline-lg text-light-on-surface">{t('تعديل التدريب')}</h1>
       <p>{t('ده لسه مسودة، فتقدر تعدل أي حاجة. بعد النشر الشروط بتتثبت.')}</p>
       <SetupForm mentors={mentors} initial={item} />
     </main>

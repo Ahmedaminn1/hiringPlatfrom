@@ -10,6 +10,9 @@ export interface MenuGroup {
   links: { href: string; label: string; exact?: boolean; icon?: IconName; badge?: number }[];
 }
 
+/** One colour per part of the menu; the pages under it take the same one (look.css). */
+const TONES = { admin: ['teal', 'plum', 'steel'], company: ['teal', 'plum'] };
+
 /**
  * The signed-in menu of the company and the admin: a dark column beside the page on a wide screen, one row that scrolls
  * sideways on a phone (docs/product/source/1-Core/screens).
@@ -40,8 +43,8 @@ export async function SideMenu({
             <small>{t(tone === 'admin' ? 'لوحة الإدارة' : 'حساب الشركات')}</small>
           </p>
           {header}
-          {groups.map((g) => (
-            <div key={g.title} className="side-group">
+          {groups.map((g, i) => (
+            <div key={g.title} className="side-group" data-tone={TONES[tone][i]}>
               <p aria-hidden="true">{t(g.title)}</p>
               {g.links.map((l) => (
                 <NavLink key={l.href} href={l.href} exact={l.exact}>

@@ -606,6 +606,30 @@ test.describe('E33-E40 team and hire results', () => {
     await page.goto('/employer/team');
     await expect(page.getByText('الفريق متاح لصاحب الشركة بس')).toBeVisible();
   });
+  test('E34 each box in the jobs list is a small square right beside its words', async ({ page }, info) => {
+    await signIn(page, ownerOf(info.project.name));
+    await page.goto('/employer/team');
+    const boxes = await page
+      .getByRole('group', { name: 'الوظايف اللي يشوفها مدير القسم' })
+      .getByRole('checkbox')
+      .evaluateAll((inputs) =>
+        inputs.map((input) => {
+          const box = input.getBoundingClientRect();
+          const words = document.createRange();
+          words.selectNodeContents(input.parentElement!);
+          words.setStartAfter(input);
+          const text = [...words.getClientRects()].filter((r) => r.width > 2);
+          return { w: box.width, h: box.height, gap: box.left - Math.max(...text.map((r) => r.right)) };
+        }),
+      );
+    expect(boxes.length).toBeGreaterThan(0);
+    for (const b of boxes) {
+      expect(Math.abs(b.w - b.h)).toBeLessThan(1);
+      expect(b.w).toBeLessThan(28);
+      expect(b.gap).toBeGreaterThan(4);
+      expect(b.gap).toBeLessThan(20);
+    }
+  });
   test('E34 an invite checks the email and role first and keeps what was typed', async ({ page }, info) => {
     await signIn(page, ownerOf(info.project.name));
     await page.goto('/employer/team');

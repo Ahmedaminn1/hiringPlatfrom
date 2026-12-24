@@ -164,7 +164,7 @@ export default async function Home() {
               <>
                 <header className="flex items-center gap-gutter-sm">
                   <span
-                    className="w-12 h-12 rounded-md bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0"
+                    className="letter w-12 h-12 rounded-md bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0"
                     aria-hidden="true"
                   >
                     <MIcon name="manage_search" size={22} />
@@ -258,7 +258,7 @@ export default async function Home() {
                             className="w-12 h-12 rounded-md object-cover shrink-0"
                           />
                         ) : (
-                          <span className="w-12 h-12 rounded-md bg-light-surface-variant text-light-primary flex items-center justify-center font-headline text-title-lg shrink-0">
+                          <span className="letter w-12 h-12 rounded-md bg-light-surface-variant text-light-primary flex items-center justify-center font-headline text-title-lg shrink-0">
                             {(job.company_name ?? 'W').trim().charAt(0)}
                           </span>
                         );

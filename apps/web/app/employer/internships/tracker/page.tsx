@@ -72,7 +72,7 @@ export default async function Tracker({ searchParams }: { searchParams: Promise<
       <p>
         <Link href="/employer/internships">{t('← التدريب المدفوع')}</Link>
       </p>
-      <div className="page-head">
+      <div className="page-head area-band">
         <h1 className="font-headline text-headline-lg text-light-on-surface">{t('متابعة المتدربين')}</h1>
         <Link className="button secondary" href="/employer/internships/new">
           {t('+ تدريب جديد')}

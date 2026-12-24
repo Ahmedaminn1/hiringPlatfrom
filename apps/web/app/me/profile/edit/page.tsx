@@ -52,7 +52,7 @@ export default async function EditProfile({ searchParams }: { searchParams: Prom
   const one = (k: string) => (typeof sp[k] === 'string' ? (sp[k] as string) : undefined);
   return (
     <main className="stitch edit-main flex-1 max-w-6xl w-full mx-auto px-4 sm:px-page-margin py-8 sm:py-10 flex flex-col gap-gutter-lg">
-      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
+      <header className="pro-title-band flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
         <div className="flex flex-col gap-1">
           <Link
             href="/me/profile"

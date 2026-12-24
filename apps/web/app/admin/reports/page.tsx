@@ -1,3 +1,4 @@
+import { OwnText } from '../../own-text';
 import { msg } from '../../../lib/i18n/lang';
 import Link from 'next/link';
 import { getAdminAudit, getAppeals, getReports } from '../../../lib/admin';
@@ -30,7 +31,7 @@ export default async function Reports({ searchParams }: { searchParams: Promise<
   const td = 'px-gutter-lg py-4 font-body text-body-md text-light-on-surface';
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
-      <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+      <header className="area-band flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
         <div>
           <h1 className="font-headline text-headline-lg text-light-on-surface">{t('البلاغات')}</h1>
           <p className="font-body text-body-md text-light-on-surface-variant">
@@ -134,10 +135,10 @@ export default async function Reports({ searchParams }: { searchParams: Promise<
                 {r.overdue ? `${t('متأخر.')} ` : ''}
                 {dateTimeLabel(r.created_at, loc)}
               </p>
-              {r.body ? <p>{r.body}</p> : null}
+              {r.body ? <OwnText text={r.body} /> : null}
               {/* The API gives only ids for what was reported. */}
-              <p className="font-label text-label-sm text-light-on-surface-variant" dir="ltr">
-                {r.job_id ?? r.company_id ?? ''}
+              <p className="font-label text-label-sm text-light-on-surface-variant">
+                {r.job_id ? t('رقم الوظيفة: {id}', { id: r.job_id }) : r.company_id ? t('رقم الشركة: {id}', { id: r.company_id }) : ''}
               </p>
               <form action={decideReportAction} className="form">
                 <input type="hidden" name="id" value={r.id} />

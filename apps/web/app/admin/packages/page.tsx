@@ -3,8 +3,8 @@ import { loadForAdmin } from '../../../lib/admin-page';
 import { numberLabel } from '../../../lib/labels';
 import { getLangAndT } from '../../../lib/i18n/server';
 import { Outcome } from '../outcome';
-import { Chip } from '../browse/ui';
 import { savePlanAction } from './actions';
+import { Chip } from '../../status-chip';
 
 export const dynamic = 'force-dynamic';
 export async function generateMetadata() {
@@ -59,7 +59,7 @@ export default async function Packages({ searchParams }: { searchParams: Promise
 
   return (
     <main className="stitch adm-page">
-      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('الباقات')}</h1>
+      <h1 className="area-band font-headline text-headline-lg text-light-on-surface">{t('الباقات')}</h1>
       <p className="font-body text-body-md text-light-on-surface-variant">
         {t('سيب خانة الإعلانات أو الـ CVs فاضية لو مفيش حد. التعديل بيسري على الشركات اللي على الباقة.')}
       </p>

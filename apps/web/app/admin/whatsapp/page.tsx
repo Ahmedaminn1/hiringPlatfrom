@@ -28,7 +28,7 @@ export default async function WhatsAppSettings({ searchParams }: { searchParams:
   const periodName = (d: number) => (d === 1 ? t('النهارده') : d === 7 ? t('آخر أسبوع') : t('آخر شهر'));
   return (
     <main className="stitch adm-page">
-      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('رسايل الواتساب')}</h1>
+      <h1 className="area-band font-headline text-headline-lg text-light-on-surface">{t('رسايل الواتساب')}</h1>
       <p className="font-body text-body-md text-light-on-surface-variant">
         {t('أكواد الدخول اللي بتتبعت للمتقدمين. التغيير بيسري على طول، ولمشرف أول بس.')}
       </p>

@@ -1784,10 +1784,6 @@ html body .stitch.ap {
   inline-size: 100%;
   max-inline-size: 76rem;
 }
-html[dir='rtl'] body .stitch.ap :is(p, li)[dir='auto'],
-html[dir='rtl'] body .stitch.ap .ap-desc li {
-  text-align: right;
-}
 html body .stitch.ap .ap-head {
   display: grid;
   gap: 0.4rem;

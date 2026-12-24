@@ -55,7 +55,7 @@ export default async function Onboarding({
       <p>
         <Link href="/employer/employees">{t('← الموظفين الجداد')}</Link>
       </p>
-      <h1 className="font-headline text-headline-lg text-light-on-surface">
+      <h1 className="area-band font-headline text-headline-lg text-light-on-surface">
         {t('استلام {name}', { name: employee.full_name })} · {employee.job_title}
       </h1>
       <p>{t('أول يوم: {date}', { date: dateLabel(employee.start_date, loc) ?? '' })}</p>

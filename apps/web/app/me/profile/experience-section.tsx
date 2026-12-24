@@ -2,6 +2,7 @@ import { newestFirst } from '../../../lib/experience-order';
 import type { Fact } from '../../../lib/profile';
 import { getLangAndT } from '../../../lib/i18n/server';
 import { factAction, saveExperienceAction } from './actions';
+import { textDir } from '../../../lib/text-dir';
 import { DescLines } from './desc-lines';
 import { MIcon } from '../../material-icons';
 import {
@@ -164,13 +165,18 @@ export async function ExperienceSection({ facts, result }: { facts: Fact[]; resu
           {items.map((e) => (
             <li key={e.id}>
               <article className={ITEM}>
-                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-sm">
+                <div
+                  className="own-entry flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-sm"
+                  dir={textDir(e.description || e.title)}
+                >
                   <div className="flex flex-col gap-1">
                     <h3 className={H3}>{e.title}</h3>
                     <span className="font-label text-label-md text-light-primary">{e.company}</span>
                   </div>
                   <span className="px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant tabular-nums self-start">
-                    {monthLabel(e.from, lang)} — {e.to ? monthLabel(e.to, lang) : t('لحد دلوقتي')}
+                    <bdi>
+                      {monthLabel(e.from, lang)} — {e.to ? monthLabel(e.to, lang) : t('لحد دلوقتي')}
+                    </bdi>
                   </span>
                 </div>
                 {e.description ? <DescLines text={e.description} className={`${SUB} text-pretty`} /> : null}

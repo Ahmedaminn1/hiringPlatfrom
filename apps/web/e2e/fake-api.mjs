@@ -150,7 +150,7 @@ const acct = (who) => {
             : [
                 {
                   doc_type: 'commercial_register',
-                  status: 'uploaded',
+                  status: 'pending',
                   reason_code: null,
                   note: null,
                   uploaded_at: '2026-12-01T00:00:00.000Z',
@@ -1436,7 +1436,14 @@ createServer(async (req, res) => {
             {
               id: '75000000-0000-4000-8000-000000000003',
               fact_type: 'experience',
-              value: { title: 'كاشير', company: 'سوبر ماركت تجريبي', from: '2022-01', to: '2024-02', description: 'تقفيل الخزنة اليومي' },
+              value: {
+                title: 'كاشير',
+                company: 'سوبر ماركت تجريبي',
+                from: '2022-01',
+                to: '2024-02',
+                description:
+                  '• Handled the daily cash • Trained two new cashiers on the register, the returns desk and the closing count at night • 5 days a week',
+              },
             },
             {
               id: '75000000-0000-4000-8000-000000000004',
@@ -1446,7 +1453,7 @@ createServer(async (req, res) => {
                 company: 'Test Trading',
                 from: '2024-03',
                 to: null,
-                description: '- بيع للتجزئة\n- متابعة العملاء بعد البيع',
+                description: '- بيع للتجزئة\n- متابعة العملاء بعد البيع\n- CRM وتقارير المبيعات كل أسبوع',
               },
             },
             {

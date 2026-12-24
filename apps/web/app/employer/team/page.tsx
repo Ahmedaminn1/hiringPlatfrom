@@ -31,7 +31,7 @@ export default async function Team() {
   const jobs = team ? await loadForPage(listCompanyJobs(token), here) : { data: null };
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
-      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('الفريق والصلاحيات')}</h1>
+      <h1 className="area-band font-headline text-headline-lg text-light-on-surface">{t('الفريق والصلاحيات')}</h1>
       {!team ? (
         <Unavailable here={here} forbidden={forbidden} what={t('الفريق')} />
       ) : (
@@ -46,7 +46,7 @@ export default async function Team() {
                   key={m.id}
                   className="flex flex-wrap items-center gap-gutter-md p-gutter-md border-b border-light-outline-variant last:border-b-0"
                 >
-                  <span className="avatar round" aria-hidden="true">
+                  <span className="letter avatar round" aria-hidden="true">
                     {m.name.trim().charAt(0)}
                   </span>
                   <div className="flex flex-col gap-1 flex-1 min-w-[12rem]">

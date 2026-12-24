@@ -1,0 +1,550 @@
+/*
+ * Loaded after pro.css. What people typed (its direction and its bullets), one shape for choices, fields and buttons,
+ * and the colour of the signed-in pages. The colours are the five of the category tiles; each has one job:
+ * teal for the everyday work, plum, steel, copper and olive for the other parts of the menu.
+ */
+
+/* ---------- text a person typed ---------- */
+html body .own-text,
+html body .own-entry {
+  text-align: start;
+}
+html body .own-entry :is(h3, p) {
+  text-align: start;
+}
+html body .own-breaks {
+  white-space: pre-line;
+}
+html body ul.own-points {
+  display: grid;
+  gap: 0.35rem;
+  margin-block: 0.35rem 0;
+  padding: 0;
+  padding-inline-start: 1.25rem;
+  list-style: disc outside;
+  white-space: normal;
+}
+html body ul.own-points > li {
+  display: list-item;
+  margin: 0;
+  padding: 0;
+  padding-inline-start: 0.25rem;
+  border: 0;
+  background: none;
+  text-align: start;
+  line-height: 1.75;
+}
+html body ul.own-points > li::before {
+  content: none;
+}
+html body ul.own-points > li::marker {
+  color: var(--brand);
+}
+html body .rt :is(h3, p, ul, li) {
+  text-align: start;
+}
+/* While typing, each line starts from its own side; the hint in an empty box keeps the page's side. */
+html body :is(textarea, input[type='text'], input:not([type]), input[type='search']):not([dir]) {
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+
+/* ---------- a box or a circle beside its words ---------- */
+/* :not(#look) matches everything; its weight puts these above the older width and padding rules for all inputs. */
+html body input:is([type='checkbox'], [type='radio']):not(.sr-only, #look) {
+  appearance: none;
+  flex: none;
+  display: grid;
+  place-content: center;
+  box-sizing: border-box;
+  inline-size: 1.35rem;
+  block-size: 1.35rem;
+  min-inline-size: 0;
+  min-block-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 2px solid var(--field);
+  border-radius: 5px;
+  background: var(--surface);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+html body input[type='radio']:not(.sr-only, #look) {
+  border-radius: 50%;
+}
+html body input:is([type='checkbox'], [type='radio']):not(.sr-only, #look)::before {
+  content: '';
+  inline-size: 0.8rem;
+  block-size: 0.8rem;
+  background: var(--on-brand);
+  clip-path: polygon(14% 47%, 0 62%, 40% 100%, 100% 20%, 84% 7%, 38% 68%);
+  transform: scale(0);
+  transition: transform 0.18s cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+html body input[type='radio']:not(.sr-only, #look)::before {
+  inline-size: 0.55rem;
+  block-size: 0.55rem;
+  border-radius: 50%;
+  clip-path: none;
+}
+html body input:is([type='checkbox'], [type='radio']):not(.sr-only, #look):checked {
+  border-color: var(--brand);
+  background: var(--brand);
+}
+html body input:is([type='checkbox'], [type='radio']):not(.sr-only, #look):checked::before {
+  transform: scale(1);
+}
+html body input:is([type='checkbox'], [type='radio']):not(.sr-only, #look):focus-visible {
+  outline: 3px solid var(--band-mint);
+  outline-offset: 2px;
+}
+html body main:not(#look) form label:has(> input:is([type='checkbox'], [type='radio'])):not(li.applicant > label) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.7rem;
+  inline-size: auto;
+  min-block-size: 44px;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: start;
+  cursor: pointer;
+}
+/* A group of choices: one framed row each, the chosen one filled. */
+html body main:not(#look) form :is(fieldset, .choices) label:has(> input:is([type='checkbox'], [type='radio'])),
+html body main:not(#look) form.form > label:has(> input:is([type='checkbox'], [type='radio'])) {
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: none;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+html body main:not(#look) form :is(fieldset, .choices, .form) label:has(> input:is([type='checkbox'], [type='radio']))::before {
+  content: none;
+}
+html body main:not(#look) form :is(fieldset, .choices) label:has(> input:is([type='checkbox'], [type='radio'])):hover,
+html body main:not(#look) form.form > label:has(> input:is([type='checkbox'], [type='radio'])):hover {
+  border-color: var(--brand);
+}
+html body main:not(#look) form :is(fieldset, .choices) label:has(> input:is([type='checkbox'], [type='radio']):checked),
+html body main:not(#look) form.form > label:has(> input:is([type='checkbox'], [type='radio']):checked) {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--ink);
+}
+html body main:not(#look) form fieldset.choices:has(> label > input[type='checkbox']) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: 0.6rem;
+}
+html body main:not(#look) form fieldset.choices > legend {
+  grid-column: 1 / -1;
+}
+
+/* ---------- fields and buttons: one size, one corner ---------- */
+html body main:not(#look) form label:not(.sr-only):not(:has(> input)) {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+html body main:not(#look) :is(.button, button.rounded-full, button.rounded-md, a.rounded-md, button[type='submit']):not(.pro-round) {
+  border-radius: 8px;
+}
+html body main:not(#look) :is(form :is(.button, button[type='submit']):not(.adm-eye), :is(a, summary, button).rounded-md.border) {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+html body main form[role='search'] input[type='search'] {
+  min-block-size: 44px;
+  padding-inline: 0.9rem;
+}
+html body .shell-main form[role='search'] {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem;
+  border: 1px solid var(--field);
+  border-radius: 10px;
+  background: var(--surface);
+}
+html body .shell-main form[role='search'] button {
+  min-block-size: 44px;
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+/* ---------- signed-in pages: the part of the menu you are in gives the page its colour ---------- */
+:root:root {
+  --t-teal: #0b5f64;
+  --t-plum: #6a3553;
+  --t-copper: #8a4a17;
+  --t-olive: #56621f;
+  --t-steel: #2c4a6e;
+  --t-red: #93231c;
+}
+html body [data-tone='teal'] {
+  --tone: var(--t-teal);
+}
+html body [data-tone='plum'] {
+  --tone: var(--t-plum);
+}
+html body [data-tone='copper'] {
+  --tone: var(--t-copper);
+}
+html body [data-tone='olive'] {
+  --tone: var(--t-olive);
+}
+html body [data-tone='steel'] {
+  --tone: var(--t-steel);
+}
+html body [data-tone='red'] {
+  --tone: var(--t-red);
+}
+html body .shell {
+  --area: var(--t-teal);
+}
+html body .shell:has(.side-group[data-tone='plum'] a[aria-current='page']) {
+  --area: var(--t-plum);
+}
+html body .shell:has(.side-group[data-tone='steel'] a[aria-current='page']) {
+  --area: var(--t-steel);
+}
+html body .shell:has(.side-group[data-tone='copper'] a[aria-current='page']) {
+  --area: var(--t-copper);
+}
+html body .shell:has(.side-group[data-tone='olive'] a[aria-current='page']) {
+  --area: var(--t-olive);
+}
+
+/* The head of every signed-in page: a block of the area's colour with the logo's slanted stroke. */
+html body .shell-main .area-band {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: clamp(1.25rem, 3vw, 1.9rem) clamp(1.1rem, 3vw, 2rem);
+  border: 0;
+  border-radius: 10px;
+  background: var(--area);
+  color: #fff;
+}
+html body .shell-main .area-band:has(details) {
+  overflow: visible;
+}
+html body .shell-main .area-band::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline-end: 8%;
+  inline-size: clamp(7rem, 24%, 15rem);
+  background: #fff;
+  opacity: 0.09;
+  clip-path: polygon(34% 0, 100% 0, 66% 100%, 0 100%);
+}
+html[dir='rtl'] body .shell-main .area-band::after {
+  clip-path: polygon(0 0, 66% 0, 100% 100%, 34% 100%);
+}
+html body .shell-main h1.area-band.area-band,
+html body .stitch .area-band.area-band > :not(form, details) :is(h1, p, dt, dd, small, p a),
+html body .stitch .area-band.area-band > :is(h1, p, small),
+html body .stitch .area-band.area-band .adm-figures :is(dt, dd) {
+  color: #fff;
+}
+html body .shell-main .area-band :is(.adm-figures, .adm-figures > *) {
+  border-color: rgb(255 255 255 / 0.28);
+}
+html body .stitch :is(.area-band, .pro-title-band) :is(a:not([class*='rounded']), a[class*='underline']):not(#look) {
+  color: #fff;
+}
+html body .shell-main .area-band h1::before,
+html body .shell-main h1.area-band::before {
+  background: var(--band-mint);
+}
+/* A button on the coloured head is mint, so the one thing to do there is the first thing seen. */
+html body .stitch header.area-band.area-band > a,
+html body .stitch div.area-band.area-band > a:not([class*='underline']) {
+  border-color: var(--band-mint);
+  background: var(--band-mint);
+  color: #002114;
+}
+html body .stitch .area-band.area-band > a:hover {
+  background: #fff;
+}
+html body .stitch .area-band form[role='search'] {
+  border-color: transparent;
+}
+
+html body .shell-main main[data-tone] {
+  --area: var(--tone);
+}
+html body .shell-main section > h2 {
+  padding-block-end: 0.6rem;
+  margin-block-end: 0.35rem;
+  border-block-end: 2px solid var(--line);
+  position: relative;
+}
+html body .shell-main section > h2::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-end: -2px;
+  inline-size: 4.5rem;
+  block-size: 4px;
+  background: var(--area);
+}
+html body .shell-main:not(#look) table thead,
+html body .shell-main:not(#look) table thead tr {
+  background: var(--area);
+}
+
+/* Numbers: a solid block each. A block with nothing waiting stays quiet. */
+html body .stitch .tile {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+  block-size: 100%;
+  min-block-size: 8.25rem;
+  padding: 1.15rem 1.35rem;
+  border: 1px solid var(--tone, var(--area));
+  border-radius: 10px;
+  background: var(--tone, var(--area));
+  color: #fff;
+  transition: transform 0.22s var(--ease);
+}
+html body .stitch .tile :is(dt, dd, span) {
+  color: #fff;
+}
+html body .stitch .tile > :is(dt, span:first-child) {
+  font-size: 1rem;
+  font-weight: 500;
+}
+html body .stitch .tile .tile-n {
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+html body .stitch .tile .tile-words {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+html body .stitch .tile::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline-end: -1.5rem;
+  inline-size: 7rem;
+  background: #fff;
+  opacity: 0.1;
+  clip-path: polygon(34% 0, 100% 0, 66% 100%, 0 100%);
+  transition: transform 0.35s var(--ease);
+}
+html[dir='rtl'] body .stitch .tile::after {
+  clip-path: polygon(0 0, 66% 0, 100% 100%, 34% 100%);
+}
+html body .stitch .tile:hover {
+  transform: translateY(-4px);
+}
+html[dir='rtl'] body .stitch .tile:hover::after {
+  transform: translateX(1.5rem);
+}
+html[dir='ltr'] body .stitch .tile:hover::after {
+  transform: translateX(-1.5rem);
+}
+html body .stitch .tile[data-empty] {
+  border-color: var(--line);
+  background: var(--surface);
+}
+html body .stitch .tile[data-empty] :is(dt, dd, span) {
+  color: var(--muted);
+}
+html body .stitch .tile[data-empty]::after {
+  background: var(--tone, var(--area));
+}
+
+/* Two beside each other on a phone, so the numbers do not push the work off the screen. */
+@media (max-width: 640px) {
+  html body .stitch .grid.grid:has(> .tile, > li > .tile) {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.7rem;
+  }
+  html body .stitch .tile {
+    min-block-size: 7rem;
+    padding: 0.9rem 1rem;
+  }
+  html body .stitch .grid:has(> .tile, > li > .tile) > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  html body .stitch .tile > :is(dt, span:first-child) {
+    font-size: 0.925rem;
+  }
+}
+
+/* What state a thing is in: green went well, amber waits, red stopped, blue is new, grey is over. */
+html body .stitch .adm-chip {
+  gap: 0.45rem;
+  padding: 0.2rem 0.75rem;
+  border: 0;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+html body .stitch .adm-chip::before {
+  content: '';
+  flex: none;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+html body .stitch .adm-chip-good {
+  background: #d5f3e4;
+  color: #0b5637;
+}
+html body .stitch .adm-chip-warn {
+  background: #fdebc8;
+  color: #6e4300;
+}
+html body .stitch .adm-chip-bad {
+  background: #ffdad6;
+  color: #8c1111;
+}
+html body .stitch .adm-chip-new {
+  background: #dbe7f6;
+  color: #234369;
+}
+html body .stitch .adm-chip-neutral {
+  background: #e6eaea;
+  color: #465153;
+}
+html[data-theme='dark'] body .stitch .adm-chip-good {
+  background: #14452f;
+  color: #a9efcd;
+}
+html[data-theme='dark'] body .stitch .adm-chip-warn {
+  background: #4e3a12;
+  color: #ffdf9f;
+}
+html[data-theme='dark'] body .stitch .adm-chip-bad {
+  background: #6b1512;
+  color: #ffdad6;
+}
+html[data-theme='dark'] body .stitch .adm-chip-new {
+  background: #203c5e;
+  color: #cfe2fb;
+}
+html[data-theme='dark'] body .stitch .adm-chip-neutral {
+  background: #465153;
+  color: #e6eaea;
+}
+
+/* People and companies without a photo get a colour of their own, by their place in the list. */
+html body .stitch :is(.avatar, .letter):not(:has(img)) {
+  background: var(--who, var(--t-teal));
+  color: #fff;
+}
+html body .stitch :is(li, article, tr):nth-child(5n + 2) {
+  --who: var(--t-plum);
+}
+html body .stitch :is(li, article, tr):nth-child(5n + 3) {
+  --who: var(--t-copper);
+}
+html body .stitch :is(li, article, tr):nth-child(5n + 4) {
+  --who: var(--t-steel);
+}
+html body .stitch :is(li, article, tr):nth-child(5n + 5) {
+  --who: var(--t-olive);
+}
+
+/* ---------- movement ---------- */
+@keyframes look-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes look-slant {
+  from {
+    transform: translateX(var(--from));
+  }
+}
+@keyframes look-mark {
+  from {
+    transform: scaleX(0);
+  }
+}
+/* Tiles, rows and cards arrive one after the other; from the eighth on they come together, so nobody waits. */
+html body .stitch :is(ul, ol, dl).grid > *,
+html body .shell-main :is(ul, ol) > :is(li.applicant, .adm-row),
+html body .shell-main tbody > tr {
+  animation: look-up 0.45s var(--ease) backwards;
+  animation-delay: calc(var(--n, 7) * 55ms);
+}
+html body .stitch :is(ul, ol, dl, tbody) > :nth-child(1) {
+  --n: 0;
+}
+html body .stitch :is(ul, ol, dl, tbody) > :nth-child(2) {
+  --n: 1;
+}
+html body .stitch :is(ul, ol, dl, tbody) > :nth-child(3) {
+  --n: 2;
+}
+html body .stitch :is(ul, ol, dl, tbody) > :nth-child(4) {
+  --n: 3;
+}
+html body .stitch :is(ul, ol, dl, tbody) > :nth-child(5) {
+  --n: 4;
+}
+html body .stitch :is(ul, ol, dl, tbody) > :nth-child(6) {
+  --n: 5;
+}
+html body .stitch :is(ul, ol, dl, tbody) > :nth-child(7) {
+  --n: 6;
+}
+html body .shell-main section > h2::after {
+  transform-origin: right;
+  animation: look-mark 0.6s var(--ease) 0.2s backwards;
+}
+html[dir='ltr'] body .shell-main section > h2::after {
+  transform-origin: left;
+}
+html body .shell-main .area-band::after {
+  --from: 60%;
+  animation: look-slant 0.8s var(--ease) backwards;
+}
+html[dir='rtl'] body .shell-main .area-band::after {
+  --from: -60%;
+}
+html body .side a .icon {
+  transition: transform 0.22s var(--ease);
+}
+html body .side a:hover .icon {
+  transform: scale(1.15);
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .stitch :is(ul, ol, dl).grid > *,
+  html body .shell-main :is(ul, ol) > :is(li.applicant, .adm-row),
+  html body .shell-main tbody > tr,
+  html body .shell-main .area-band::after,
+  html body .shell-main section > h2::after {
+    animation: none;
+  }
+  html body .stitch .tile:is(:hover, :hover::after),
+  html body .side a:hover .icon {
+    transform: none;
+  }
+}

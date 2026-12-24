@@ -21,7 +21,7 @@ export default async function CvFromLinkedin() {
   ];
   return (
     <main className="stitch flex-1 max-w-3xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-lg">
-      <div className="flex flex-col gap-gutter-xs">
+      <div className="pro-title-band flex flex-col gap-gutter-xs">
         <Link href="/me/profile" className="font-label text-label-md text-light-primary hover:underline">
           {t('رجوع لملفي')}
         </Link>

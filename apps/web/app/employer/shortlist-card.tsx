@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { ShortlistEntry } from '../../lib/company';
 import { appStatusLabel, checkLabel, dateLabel } from '../../lib/labels';
 import { getLangAndT } from '../../lib/i18n/server';
+import { Chip, applicationTone } from '../status-chip';
 
 /** One shortlisted applicant: name, city, date, status and the requirements as the applicant stated them. */
 export async function ShortlistCard({ a }: { a: ShortlistEntry }) {
@@ -12,7 +13,7 @@ export async function ShortlistCard({ a }: { a: ShortlistEntry }) {
       <div className="flex items-start justify-between gap-gutter-md">
         <div className="flex items-center gap-gutter-md">
           <span
-            className="w-12 h-12 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-title-lg shrink-0"
+            className="letter w-12 h-12 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-title-lg shrink-0"
             aria-hidden="true"
           >
             {a.candidate_display_name.trim().charAt(0)}
@@ -28,9 +29,7 @@ export async function ShortlistCard({ a }: { a: ShortlistEntry }) {
             </p>
           </div>
         </div>
-        <span className="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
-          {t(appStatusLabel(a.status))}
-        </span>
+        <Chip tone={applicationTone(a.status)}>{t(appStatusLabel(a.status))}</Chip>
       </div>
       <ul className="flex flex-wrap gap-gutter-xs">
         {(a.checks ?? []).map((c) => (

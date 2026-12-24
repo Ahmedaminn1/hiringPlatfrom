@@ -35,7 +35,7 @@ export default async function JoinPool({
       <p>
         <Link href="/me/applications">{t('← طلباتي')}</Link>
       </p>
-      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('بنك مواهب الشركة')}</h1>
+      <h1 className="pro-title-band font-headline text-headline-lg text-light-on-surface">{t('بنك مواهب الشركة')}</h1>
       {sp.problem ? (
         <p className="error" role="alert">
           {sp.problem === 'agree' ? t('علم على الموافقة الأول.') : t('مقدرناش نسجل موافقتك. جرب تاني.')}

@@ -6,9 +6,24 @@ import { parseJobForm, toAsciiDigits } from '../lib/job-form';
 import { lengthLabel, monthsWorked } from '../lib/experience-length';
 import { newestFirst } from '../lib/experience-order';
 import { maskPhone, toE164, toOtpCode } from '../lib/phone';
+import { pointsOf, textDir } from '../lib/text-dir';
 import { safeNext } from '../lib/safe-path';
 import { postedAgo } from '../lib/posted-ago';
 import { refusalToast } from '../app/jobs/[slug]/apply/reasons';
+
+test.describe('text a person typed', () => {
+  test('its side comes from most of its letters, not from the first one', () => {
+    expect(textDir('React وتصميم صفحات للشركات')).toBe('rtl');
+    expect(textDir('Managed the sales team in القاهرة')).toBe('ltr');
+    expect(textDir('مدير مبيعات')).toBe('rtl');
+    expect(textDir('2024 - 50%', null)).toBeUndefined();
+  });
+  test('a list is one point per line, also when it was pasted in one line', () => {
+    expect(pointsOf('- one\n\n• two\nthree')).toEqual(['one', 'two', 'three']);
+    expect(pointsOf('• one • two')).toEqual(['one', 'two']);
+    expect(pointsOf('part-time • remote')).toEqual(['part-time • remote']);
+  });
+});
 
 test.describe('phone numbers', () => {
   test('a number from another listed country', () => {

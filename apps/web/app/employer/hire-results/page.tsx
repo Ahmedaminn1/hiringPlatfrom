@@ -22,7 +22,7 @@ export default async function HireResults({ searchParams }: { searchParams: Prom
   const { data, forbidden, notReady } = await loadForPage(listHireResults(token), here, { missingIsNotReady: true });
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
-      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('نتايج التعيين')}</h1>
+      <h1 className="area-band font-headline text-headline-lg text-light-on-surface">{t('نتايج التعيين')}</h1>
       <p className="font-body text-body-md text-light-on-surface-variant">
         {t('النتيجة بتتحسب في المنصة بتعريف واحد. اللي كمل مش بالضرورة ناجح، وإحنا مش بنخمن النجاح.')}
       </p>

@@ -21,7 +21,7 @@ export default async function Internships({ searchParams }: { searchParams: Prom
   const { data, forbidden } = await loadForPage(listInternships(await requireStaffToken(HERE)), HERE);
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
-      <div className="page-head">
+      <div className="page-head area-band">
         <h1 className="font-headline text-headline-lg text-light-on-surface">{t('التدريب المدفوع')}</h1>
         <Link className="button" href={`${HERE}/new`}>
           {t('+ تدريب جديد')}

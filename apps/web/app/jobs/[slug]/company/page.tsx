@@ -1,3 +1,4 @@
+import { OwnText } from '../../../own-text';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CompanyContact } from '../../../company-contact';
@@ -155,9 +156,7 @@ export default async function CompanyPublicPage({
                   </dl>
                 ) : null}
                 {about ? (
-                  <p className="font-body text-body-lg text-light-on-surface-variant whitespace-pre-line" dir="auto">
-                    {about}
-                  </p>
+                  <OwnText text={about} className="font-body text-body-lg text-light-on-surface-variant" />
                 ) : facts.length === 0 ? (
                   <p className="font-body text-body-md text-light-on-surface-variant">{t('الشركة لسه مكتبتش بيانات عن نفسها.')}</p>
                 ) : null}

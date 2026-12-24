@@ -8,6 +8,7 @@ import { getLangAndT } from '../../../lib/i18n/server';
 import { monthLabel, read } from './experience-section';
 import { projectsOf } from '../../../lib/profile-projects';
 import { LINK_SITES, linksOf } from '../../../lib/profile-links';
+import { textDir } from '../../../lib/text-dir';
 import { DescLines } from './desc-lines';
 import { degreesOf, levelOf, skillsOf } from './skills-education';
 
@@ -121,12 +122,16 @@ export async function ProfileSections({ facts }: { facts: Fact[] }) {
         <ol className="experience-list pf-line">
           {experiences.map((e) => (
             <li key={e.id}>
-              <h3>{e.title}</h3>
-              <p className="company">{e.company}</p>
-              <p className="pf-when">
-                {monthLabel(e.from, lang)} — {e.to ? monthLabel(e.to, lang) : t('لحد دلوقتي')}
-              </p>
-              {e.description ? <DescLines text={e.description} /> : null}
+              <div className="own-entry" dir={textDir(e.description || e.title)}>
+                <h3>{e.title}</h3>
+                <p className="company">{e.company}</p>
+                <p className="pf-when">
+                  <bdi>
+                    {monthLabel(e.from, lang)} — {e.to ? monthLabel(e.to, lang) : t('لحد دلوقتي')}
+                  </bdi>
+                </p>
+                {e.description ? <DescLines text={e.description} /> : null}
+              </div>
             </li>
           ))}
         </ol>
@@ -145,9 +150,11 @@ export async function ProfileSections({ facts }: { facts: Fact[] }) {
         <ol className="experience-list pf-line">
           {degrees.map((f) => (
             <li key={f.id}>
-              <h3>{val(f, 'degree')}</h3>
-              <p className="company">{val(f, 'school')}</p>
-              <p className="pf-when">{val(f, 'year')}</p>
+              <div className="own-entry" dir={textDir(val(f, 'degree'), val(f, 'school'))}>
+                <h3>{val(f, 'degree')}</h3>
+                <p className="company">{val(f, 'school')}</p>
+                <p className="pf-when">{val(f, 'year')}</p>
+              </div>
             </li>
           ))}
         </ol>
@@ -167,15 +174,17 @@ export async function ProfileSections({ facts }: { facts: Fact[] }) {
         <ol className="experience-list pf-line">
           {projects.map((p) => (
             <li key={p.id}>
-              <h3>{p.name}</h3>
-              {p.url ? (
-                <p className="company" dir="ltr">
-                  <a href={p.url} target="_blank" rel="noopener noreferrer nofollow">
-                    {p.text}
-                  </a>
-                </p>
-              ) : null}
-              {p.description ? <DescLines text={p.description} /> : null}
+              <div className="own-entry" dir={textDir(p.description || p.name)}>
+                <h3>{p.name}</h3>
+                {p.url ? (
+                  <p className="company">
+                    <a href={p.url} target="_blank" rel="noopener noreferrer nofollow" dir="ltr">
+                      {p.text}
+                    </a>
+                  </p>
+                ) : null}
+                {p.description ? <DescLines text={p.description} /> : null}
+              </div>
             </li>
           ))}
         </ol>

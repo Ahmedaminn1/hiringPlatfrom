@@ -1,4 +1,5 @@
 import { Fragment, type ReactNode } from 'react';
+import { textDir } from '../lib/text-dir';
 
 type Block = { kind: 'h'; text: string } | { kind: 'ul'; items: string[] } | { kind: 'p'; lines: string[] };
 
@@ -40,17 +41,17 @@ export function RichText({ text }: { text: string }) {
     <div className="rt">
       {parseRichText(text).map((b, i) =>
         b.kind === 'h' ? (
-          <h3 key={i} dir="auto">
+          <h3 key={i} dir={textDir(b.text)}>
             {inline(b.text)}
           </h3>
         ) : b.kind === 'ul' ? (
-          <ul key={i} dir="auto">
+          <ul key={i} dir={textDir(...b.items)}>
             {b.items.map((it, j) => (
               <li key={j}>{inline(it)}</li>
             ))}
           </ul>
         ) : (
-          <p key={i} dir="auto">
+          <p key={i} dir={textDir(...b.lines)}>
             {b.lines.map((l, j) => (
               <Fragment key={j}>
                 {j > 0 ? <br /> : null}

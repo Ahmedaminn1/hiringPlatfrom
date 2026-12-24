@@ -1,3 +1,4 @@
+import { OwnText } from '../../own-text';
 import { listAppeals, loadForPage } from '../../../lib/company';
 import { appealStatusLabel, dateLabel } from '../../../lib/labels';
 import { Flash, Unavailable } from '../../../lib/page-state';
@@ -20,7 +21,7 @@ export default async function Appeals({ searchParams }: { searchParams: Promise<
   const sp = await searchParams;
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
-      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('اعتراضات المرشحين')}</h1>
+      <h1 className="area-band font-headline text-headline-lg text-light-on-surface">{t('اعتراضات المرشحين')}</h1>
       <Flash sp={sp} done={{ resolved: t('سجلنا ردك على الاعتراض.') }} />
       {!list ? (
         <Unavailable here={here} forbidden={forbidden} what={t('الاعتراضات')} />
@@ -39,7 +40,7 @@ export default async function Appeals({ searchParams }: { searchParams: Promise<
                 {t(appealStatusLabel(a.status))}
                 {a.overdue ? ` — ${t('عدى ميعاد الرد')}` : ''}
               </p>
-              <p>{a.body}</p>
+              <OwnText text={a.body} />
               <p className="facts">{t('الرد المطلوب قبل {date}', { date: dateLabel(a.due_at, loc) ?? '' })}</p>
               {a.resolution_note ? <p>{t('ردنا: {text}', { text: a.resolution_note })}</p> : null}
               {['submitted', 'in_review'].includes(a.status) ? (

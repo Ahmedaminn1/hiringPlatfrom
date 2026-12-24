@@ -22,7 +22,7 @@ export default async function NewInternship() {
       <p>
         <Link href="/employer/internships">{t('← التدريب المدفوع')}</Link>
       </p>
-      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('تدريب جديد')}</h1>
+      <h1 className="area-band font-headline text-headline-lg text-light-on-surface">{t('تدريب جديد')}</h1>
       <p>{t('التدريب مش وظيفة: ليه مكافأة ومدرب وخطة تعلم. مايتنشرش غير لما كل البنود تكمل.')}</p>
       <SetupForm mentors={mentors} />
     </main>

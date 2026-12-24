@@ -5,8 +5,9 @@ import { loadForAdmin } from '../../../../lib/admin-page';
 import { dateLabel, jobStatusLabel, numberLabel, SUBSCRIPTION_LABELS, SUSPEND_REASONS, VERIFICATION_LABELS } from '../../../../lib/labels';
 import { getLangAndT } from '../../../../lib/i18n/server';
 import { Outcome } from '../../outcome';
-import { Chip, Figure, Figures, HEAD, ROW, jobTone, verificationTone } from '../../browse/ui';
+import { Figure, Figures, HEAD, ROW } from '../../browse/ui';
 import { assignPlanAction, suspendAction, unsuspendAction } from './actions';
+import { Chip, jobTone, verificationTone } from '../../../status-chip';
 
 export const dynamic = 'force-dynamic';
 export async function generateMetadata() {
@@ -41,7 +42,7 @@ export default async function AdminCompany({
   const suspended = company?.status === 'suspended';
 
   return (
-    <main className="stitch adm-page">
+    <main data-tone="plum" className="stitch adm-page">
       <p>
         <Link href="/admin/browse/companies" className="font-label text-label-lg adm-link">
           {t('كل الشركات')}
@@ -53,7 +54,7 @@ export default async function AdminCompany({
         </p>
       ) : (
         <>
-          <header className="adm-stack" style={{ gap: '1rem' }}>
+          <header className="adm-stack area-band" style={{ gap: '1rem' }}>
             <div className="adm-stack">
               <h1 dir="auto" className="font-headline text-headline-lg text-light-on-surface">
                 {company.name}

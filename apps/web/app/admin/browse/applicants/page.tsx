@@ -22,7 +22,7 @@ export default async function BrowseApplicants({ searchParams }: { searchParams:
   const people = await loadForAdmin(HERE, (tk) => getApplicants(q, tk));
   return (
     <main className="stitch adm-page">
-      <header className="adm-head">
+      <header className="adm-head area-band">
         <div className="adm-stack">
           <h1 className="font-headline text-headline-lg text-light-on-surface">{t('المتقدمين')}</h1>
           <p className="font-body text-body-md text-light-on-surface-variant">

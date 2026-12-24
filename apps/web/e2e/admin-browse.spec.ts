@@ -52,4 +52,42 @@ test.describe('E70-E72 admin: companies and applicants', () => {
     await expect(page.getByText('إكسل')).toBeVisible();
     await expect(page.getByRole('link', { name: 'شركة مستنية توثيق' }).first()).toBeVisible();
   });
+
+  for (const lang of ['ar', 'en'])
+    test(`E72 the points of a job start under each other, English from the left and Arabic from the right (${lang})`, async ({
+      page,
+      context,
+    }, info) => {
+      await signIn(page, adminOf(info.project.name));
+      await context.addCookies([{ name: 'lang', value: lang, url: page.url() }]);
+      await page.goto('/admin/browse/applicants/74000000-0000-4000-8000-000000000001');
+      await expect(page.locator('html')).toHaveAttribute('lang', lang);
+      const lists = await page.locator('ul.own-points').evaluateAll((uls) =>
+        uls.map((ul) => {
+          const rtl = getComputedStyle(ul).direction === 'rtl';
+          const starts = [...ul.children].map((li) => {
+            const range = document.createRange();
+            range.selectNodeContents(li);
+            const boxes = [...range.getClientRects()];
+            return Math.round(rtl ? Math.max(...boxes.map((b) => b.right)) : Math.min(...boxes.map((b) => b.left)));
+          });
+          const own = ul.getBoundingClientRect();
+          return {
+            rtl,
+            points: starts.length,
+            spread: Math.max(...starts) - Math.min(...starts),
+            indent: rtl ? own.right - starts[0]! : starts[0]! - own.left,
+          };
+        }),
+      );
+      expect(lists.map((l) => [l.rtl, l.points])).toEqual([
+        [true, 3],
+        [false, 3],
+      ]);
+      for (const l of lists) {
+        expect(l.spread).toBeLessThanOrEqual(1);
+        expect(l.indent).toBeGreaterThan(12);
+        expect(l.indent).toBeLessThan(40);
+      }
+    });
 });

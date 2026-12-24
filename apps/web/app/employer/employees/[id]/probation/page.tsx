@@ -51,7 +51,7 @@ export default async function ProbationPage({
       <p>
         <Link href="/employer/employees">{t('← الموظفين الجداد')}</Link>
       </p>
-      <h1 className="font-headline text-headline-lg text-light-on-surface">
+      <h1 className="area-band font-headline text-headline-lg text-light-on-surface">
         {t('فترة تجربة {name}', { name: employee.full_name })} · {employee.job_title}
       </h1>
       {employee.probation_day ? <p>{t('يوم {n} من التجربة', { n: numberLabel(employee.probation_day, loc) })}</p> : null}

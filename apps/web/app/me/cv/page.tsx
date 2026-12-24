@@ -1,6 +1,7 @@
 import { newestFirst } from '../../../lib/experience-order';
 import { LinkedInSoon } from './linkedin-soon';
 import { DescLines } from '../profile/desc-lines';
+import { textDir } from '../../../lib/text-dir';
 import Link from 'next/link';
 import { ApiError } from '../../../lib/api';
 import { JOB_SEARCH } from '../../../lib/labels';
@@ -171,13 +172,15 @@ export default async function MyCv({ searchParams }: { searchParams: Promise<Rec
             ) : (
               <ol className="cv-timeline">
                 {experiences.map((e) => (
-                  <li key={e.id}>
+                  <li key={e.id} dir={textDir(e.description || e.title)}>
                     <p className="cv-role">
                       <strong>{e.title}</strong>
                       <span>{e.company}</span>
                     </p>
                     <p className="cv-dates">
-                      {monthLabel(e.from, lang)} — {e.to ? monthLabel(e.to, lang) : t('لحد دلوقتي')}
+                      <bdi>
+                        {monthLabel(e.from, lang)} — {e.to ? monthLabel(e.to, lang) : t('لحد دلوقتي')}
+                      </bdi>
                     </p>
                     {e.description ? <DescLines text={e.description} className="cv-text" /> : null}
                   </li>
@@ -190,7 +193,7 @@ export default async function MyCv({ searchParams }: { searchParams: Promise<Rec
               <h3>{t('المشاريع')}</h3>
               <ol className="cv-timeline">
                 {projects.map((p) => (
-                  <li key={p.id}>
+                  <li key={p.id} dir={textDir(p.description || p.name)}>
                     <p className="cv-role">
                       <strong>{p.name}</strong>
                       {p.text ? <span dir="ltr">{p.text}</span> : null}
@@ -206,7 +209,7 @@ export default async function MyCv({ searchParams }: { searchParams: Promise<Rec
               <h3>{t('التعليم')}</h3>
               <ol className="cv-timeline">
                 {education.map((f) => (
-                  <li key={f.id}>
+                  <li key={f.id} dir={textDir(str(f.value, 'degree'), str(f.value, 'school'))}>
                     <p className="cv-role">
                       <strong>{str(f.value, 'degree')}</strong>
                       <span>{str(f.value, 'school')}</span>
