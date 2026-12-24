@@ -27,6 +27,7 @@ import { ThemeToggle } from './theme-toggle';
 import { AutoDir } from './auto-dir';
 import { SelectHoverClose } from './select-hover-close';
 import { EnterGuard } from './enter-guard';
+import { GoogleTag } from './google-tag';
 import { MetaPixel } from './meta-pixel';
 import { LogoMark, Wordmark } from './logo';
 import { SocialLinks } from './social-links';
@@ -70,6 +71,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <SelectHoverClose />
         <EnterGuard />
         <MetaPixel />
+        <GoogleTag />
         <LangProvider lang={lang}>
           <div className="masthead" aria-hidden="true">
             <span>{t('العدد الأول · القاهرة')}</span>

@@ -54,7 +54,7 @@ for (const path of PAGES) {
       expect(await page.evaluate(() => document.fonts.check('16px "IBM Plex Sans Arabic"', 'مرحبا'))).toBe(true);
       const loaded = await page.evaluate(() => [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family));
       expect(loaded.some((f) => f.includes('IBM Plex Sans Arabic'))).toBe(true);
-      // The Meta Pixel is the one outside script, and only on public pages.
+      // The Meta Pixel is the one outside script here, and only on public pages. Google's tag runs on the live address alone.
       const unexpected = pixelAllowed(path) ? foreign.filter((u) => !/(\.|\/\/)facebook\.(net|com)\//.test(u)) : foreign;
       expect(unexpected, `requests to other origins: ${unexpected.join(', ')}`).toEqual([]);
       expect(errors, `console errors: ${errors.join(' | ')}`).toEqual([]);
