@@ -31,6 +31,7 @@ export const ERRORS = {
   invalid_credentials: { status: 401, message_ar: 'الإيميل أو الباسورد غلط، أو الحساب مقفول مؤقتا. حاول تاني بعد شوية.' },
   totp_required: { status: 401, message_ar: 'اكتب كود التطبيق (6 أرقام).' },
   totp_not_set_up: { status: 401, message_ar: 'التحقق بخطوتين مش متفعل للحساب ده. كلم مسؤول المنصة.' },
+  otp_not_sent: { status: 503, message_ar: 'مقدرناش نبعت الكود على واتساب دلوقتي. جرب تاني بعد شوية.' },
   otp_locked: { status: 429, message_ar: 'جربت كتير. استنى 10 دقايق وحاول تاني.' },
   otp_expired: { status: 401, message_ar: 'الكود انتهى. اطلب كود جديد.' },
   otp_invalid: { status: 401, message_ar: 'الكود غلط.' },

@@ -46,18 +46,21 @@ export class AuthService {
     return this.tokens({ actor_kind: 'candidate', sub: candidateId, candidate_id: candidateId }, refresh);
   }
 
-  /** The answer is the same whether the number is registered or not (no enumeration). The SMS goes out after COMMIT. */
+  /**
+   * The answer is the same whether the number is registered or not (no enumeration): a refused message says nothing about
+   * the account. The message goes out after COMMIT, so a failed one still counts towards the limit.
+   */
   async requestOtp(phone: string, purpose: string, clientIp: string): Promise<void> {
     const code = newCode();
     const { otpPepper } = this.cfg;
     await this.repo((r) => r.otpIssue(phone, purpose, hashCode(otpPepper, phone, code), hashIp(otpPepper, clientIp)));
-    // If the provider fails the caller may ask again; the rate limit protects the number.
     try {
       await this.sms.sendOtp(phone, code);
     } catch (e) {
       // A provider error is only a code (never the phone or the OTP), so it is safe to log.
       const reason = e instanceof SmsProviderError ? e.code : undefined;
       this.log.error('sms_send_failed', { error: e instanceof Error ? e.name : 'unknown', reason });
+      throw fail('otp_not_sent');
     }
   }
 

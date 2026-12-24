@@ -524,6 +524,7 @@ createServer(async (req, res) => {
   if (path === '/v1/auth/otp/request') {
     const b = await readBody(req);
     if (!/^\+201[0125][0-9]{8}$/.test(b.phone_e164 ?? '')) return problem(res, 400, 'invalid_phone', 'رقم الموبايل مش صح.');
+    if (b.phone_e164.endsWith('5030')) return problem(res, 503, 'otp_not_sent', 'مقدرناش نبعت الكود على واتساب دلوقتي. جرب تاني بعد شوية.');
     if (b.phone_e164.endsWith('7777')) return problem(res, 429, 'too_many_requests', 'طلبات كتير. استنى شوية وحاول تاني.');
     res.statusCode = 202;
     return res.end('{}');

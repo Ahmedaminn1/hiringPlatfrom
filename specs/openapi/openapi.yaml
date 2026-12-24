@@ -250,7 +250,7 @@ paths:
       summary: طلب كود تحقق SMS
       security: []
       x-roles: [anonymous]
-      x-rate-limit: 3 per 10 min per phone, 10 per hour per IP
+      x-rate-limit: 3 per 10 min and 10 per day per phone, 30 per hour per IP
       requestBody:
         required: true
         content:
@@ -264,6 +264,9 @@ paths:
       responses:
         '202': { description: اتبعت }
         '429': { $ref: '#/components/responses/TooMany' }
+        '503':
+          description: الكود ما اتبعتش (مزود الرسايل رفض أو مش متاح)
+          content: { application/problem+json: { schema: { $ref: '#/components/schemas/Error' } } }
   /auth/otp/verify:
     post:
       tags: [auth]

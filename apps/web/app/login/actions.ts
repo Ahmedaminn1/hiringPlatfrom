@@ -1,5 +1,6 @@
 'use server';
 
+import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { ApiError } from '../../lib/api';
 import { candidateLogin, getMyAccount, requestOtp, verifyOtp } from '../../lib/candidate';
@@ -12,6 +13,8 @@ export interface LoginState {
   step: 'phone' | 'code';
   /** Only after the code was requested: the number the code went to, in the form the API wants. */
   phone?: string;
+  /** When the last code was asked for: a new value starts the wait before another one. */
+  sentAt?: number;
   error?: string;
   /** The country code picked from the list, kept with what was typed. */
   cc?: string;
@@ -19,7 +22,21 @@ export interface LoginState {
   typed?: string;
 }
 
-export async function login(_prev: LoginState, form: FormData): Promise<LoginState> {
+/** Asks for a code. The text of the refusal, or undefined when the code is on its way. */
+async function sendCode(phone: string): Promise<string | undefined> {
+  const t = await getT();
+  const visitorIp = (await headers()).get('cf-connecting-ip') ?? undefined;
+  try {
+    const r = await requestOtp(phone, visitorIp);
+    return r.ok ? undefined : r.problem.message_ar;
+  } catch (e) {
+    if (!(e instanceof ApiError)) throw e;
+    if (e.status === 503) return t('مقدرناش نبعت الكود على واتساب دلوقتي. جرب تاني بعد شوية.');
+    return t('مقدرناش نوصل للخدمة دلوقتي. جرب تاني.');
+  }
+}
+
+export async function login(prev: LoginState, form: FormData): Promise<LoginState> {
   const t = await getT();
   const intent = String(form.get('intent') ?? '');
   if (intent === 'back') return { step: 'phone' };
@@ -29,29 +46,30 @@ export async function login(_prev: LoginState, form: FormData): Promise<LoginSta
     const cc = String(form.get('phone_cc') ?? '') || undefined;
     const phone = toE164(typed, cc);
     if (!phone) return { step: 'phone', error: t('الرقم مش مظبوط للبلد اللي اخترتها.'), typed, cc };
-    try {
-      const r = await requestOtp(phone);
-      if (!r.ok) return { step: 'phone', error: r.problem.message_ar, typed, cc };
-    } catch (e) {
-      if (e instanceof ApiError) return { step: 'phone', error: t('مقدرناش نوصل للخدمة دلوقتي. جرب تاني.'), typed, cc };
-      throw e;
-    }
-    return { step: 'code', phone };
+    const error = await sendCode(phone);
+    return error ? { step: 'phone', error, typed, cc } : { step: 'code', phone, sentAt: Date.now() };
   }
 
   // intent === 'verify'
   const phone = toE164(String(form.get('phone') ?? ''));
   if (!phone) return { step: 'phone', error: t('اكتب رقم الموبايل من الأول.') };
+  if (intent === 'resend') return { step: 'code', phone, error: await sendCode(phone), sentAt: Date.now() };
+  const { sentAt } = prev;
   const code = toOtpCode(String(form.get('code') ?? ''));
-  if (!code) return { step: 'code', phone, error: t('الكود 6 أرقام.') };
+  if (!code) return { step: 'code', phone, sentAt, error: t('الكود 6 أرقام.') };
   let tokens;
   try {
     const r = await verifyOtp(phone, code);
     if (!r.ok)
-      return { step: 'code', phone, error: r.problem.status === 401 ? t('الكود مش صح أو انتهى. اطلب كود جديد.') : r.problem.message_ar };
+      return {
+        step: 'code',
+        phone,
+        sentAt,
+        error: r.problem.status === 401 ? t('الكود مش صح أو انتهى. اطلب كود جديد.') : r.problem.message_ar,
+      };
     tokens = r.data;
   } catch (e) {
-    if (e instanceof ApiError) return { step: 'code', phone, error: t('مقدرناش نوصل للخدمة دلوقتي. جرب تاني.') };
+    if (e instanceof ApiError) return { step: 'code', phone, sentAt, error: t('مقدرناش نوصل للخدمة دلوقتي. جرب تاني.') };
     throw e;
   }
   await setSession(tokens);

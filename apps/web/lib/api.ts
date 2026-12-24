@@ -28,6 +28,8 @@ export interface ApiRequest {
   token?: string;
   /** The version of a picture the browser already has (If-None-Match): the API answers 304 while it is unchanged. */
   ifNoneMatch?: string;
+  /** The visitor's address, for calls the API limits per visitor. Without it every visitor counts as this server. */
+  visitorIp?: string;
 }
 
 export async function apiFetch(path: string, req: ApiRequest = {}): Promise<Response> {
@@ -35,6 +37,7 @@ export async function apiFetch(path: string, req: ApiRequest = {}): Promise<Resp
   if (req.token) headers.authorization = `Bearer ${req.token}`;
   if (req.body !== undefined) headers['content-type'] = 'application/json';
   if (req.ifNoneMatch) headers['if-none-match'] = req.ifNoneMatch;
+  if (req.visitorIp) headers['x-visitor-ip'] = req.visitorIp;
   const init = {
     method: req.method ?? 'GET',
     headers,

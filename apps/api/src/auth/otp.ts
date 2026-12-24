@@ -25,7 +25,7 @@ export class ConsoleSmsSender implements SmsSender {
   }
 }
 
-/** Preview has no SMS contract: nothing is sent and the caller sees the same generic reply as for a send failure. */
+/** Preview has no SMS contract: nothing is sent and the caller is told so, as for a send failure. */
 export class DisabledSmsSender implements SmsSender {
   async sendOtp(): Promise<void> {
     throw new Error('sms_disabled');
