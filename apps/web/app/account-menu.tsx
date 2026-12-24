@@ -5,7 +5,6 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from './icons';
 import { useT } from '../lib/i18n/client';
-import { logout } from './me/applications/actions';
 
 /** The signed-in candidate's menu in the header: the profile (CV and details) first, then the rest of their account. */
 export function AccountMenu({
@@ -132,7 +131,7 @@ export function AccountMenu({
             <span className="acct-label">{t('بياناتي وخصوصيتي')}</span>
           </Link>
         </nav>
-        <form action={logout} className="acct-out">
+        <form action="/logout" method="post" className="acct-out">
           <button type="submit">
             <Icon name="logout" />
             <span>{t('خروج')}</span>

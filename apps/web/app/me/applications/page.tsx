@@ -3,7 +3,7 @@ import { ApiError } from '../../../lib/api';
 import { getMyQuota, listMyApplications, unwrapForPage, type MyApplication } from '../../../lib/candidate';
 import { dateLabel, numberLabel } from '../../../lib/labels';
 import { requireAccessToken } from '../../../lib/session';
-import { logout, withdraw } from './actions';
+import { withdraw } from './actions';
 import { CompanyLogo } from './company-logo';
 import { BASIS, listMyOffers, markInboxSeen, type MyOffer } from '../../../lib/post-hire';
 import { myOfferAction } from '../profile/offer-actions';
@@ -264,7 +264,7 @@ export default async function MyApplications({ searchParams }: { searchParams: P
             </ul>
           </>
         )}
-        <form action={logout}>
+        <form action="/logout" method="post">
           <button
             className="inline-flex items-center px-gutter-lg py-2.5 rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low"
             type="submit"

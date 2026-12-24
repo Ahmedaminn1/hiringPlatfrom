@@ -3,8 +3,8 @@
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { ApiError } from '../../../lib/api';
-import { logoutApi, withdrawApplication } from '../../../lib/candidate';
-import { ACCESS_COOKIE, clearSession, readRefreshToken } from '../../../lib/session';
+import { withdrawApplication } from '../../../lib/candidate';
+import { ACCESS_COOKIE } from '../../../lib/session';
 
 const HERE = '/me/applications';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -25,11 +25,4 @@ export async function withdraw(form: FormData): Promise<void> {
     flag = 'problem=failed';
   }
   redirect(`${HERE}?${flag}`);
-}
-
-export async function logout(): Promise<void> {
-  const rt = await readRefreshToken();
-  if (rt) await logoutApi(rt).catch(() => undefined); // the cookies go either way
-  await clearSession();
-  redirect('/');
 }
