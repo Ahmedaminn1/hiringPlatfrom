@@ -266,7 +266,7 @@ paths:
         '429': { $ref: '#/components/responses/TooMany' }
         '503':
           description: الكود ما اتبعتش (مزود الرسايل رفض أو مش متاح)
-          content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } }
+          content: { application/problem+json: { schema: { $ref: '#/components/schemas/Error' } } }
   /auth/otp/verify:
     post:
       tags: [auth]
