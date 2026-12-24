@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import { cairoLocalToIso, candidateDateTimeLabel, dateLabel, slotLabel, workDaysLabel } from '../lib/labels';
 import { isLinkToken } from '../lib/link-token';
 import { parseJobForm, toAsciiDigits } from '../lib/job-form';
+import { lengthLabel, monthsWorked } from '../lib/experience-length';
 import { newestFirst } from '../lib/experience-order';
 import { maskPhone, toE164, toOtpCode } from '../lib/phone';
 import { safeNext } from '../lib/safe-path';
@@ -203,4 +204,23 @@ test('work experience goes newest first: still going, then by the end, then by t
     { name: 'sales', from: '2023-12', to: '2026-05' },
   ];
   expect(jobs.sort(newestFirst).map((j) => j.name)).toEqual(['still going', 'sales', 'reservation', 'craft center', 'data entry']);
+});
+
+test('time worked counts both end months, and jobs held at once count once', () => {
+  const now = new Date('2026-12-24T00:00:00Z');
+  expect(monthsWorked([{ from: '2025-12', to: '2025-12' }], now)).toBe(1);
+  expect(monthsWorked([{ from: '2026-10', to: '' }], now)).toBe(3);
+  expect(
+    monthsWorked(
+      [
+        { from: '2023-12', to: '2026-05' },
+        { from: '2024-12', to: '2025-12' },
+      ],
+      now,
+    ),
+  ).toBe(30);
+  expect(monthsWorked([{ from: '2027-03' }, { from: 'قريب' }, { from: '2025-05', to: '2025-01' }], now)).toBe(0);
+  const said = (months: number) =>
+    lengthLabel(months, { t: (ar, v) => ar.replace(/\{(\w+)\}/g, (_all, key: string) => String(v?.[key])), lang: 'ar' });
+  expect([0, 1, 12, 26, 30, 47, 132].map(said)).toEqual([null, 'شهر', 'سنة', 'سنتين وشهرين', 'سنتين و٦ شهور', '٣ سنين و١١ شهر', '١١ سنة']);
 });

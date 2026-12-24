@@ -1430,7 +1430,31 @@ createServer(async (req, res) => {
         JSON.stringify({
           candidate: { id: '74000000-0000-4000-8000-000000000001', full_name: 'منى سامي', city: 'القاهرة', job_search_status: 'immediate' },
           contact: { phone_e164: '+201012340001', email: 'mona.sami@example.test' },
-          facts: [{ id: '75000000-0000-4000-8000-000000000001', fact_type: 'skill', value: { name: 'إكسل' } }],
+          facts: [
+            { id: '75000000-0000-4000-8000-000000000001', fact_type: 'skill', value: { name: 'إكسل' } },
+            { id: '75000000-0000-4000-8000-000000000002', fact_type: 'skill', value: { name: 'Customer service' } },
+            {
+              id: '75000000-0000-4000-8000-000000000003',
+              fact_type: 'experience',
+              value: { title: 'كاشير', company: 'سوبر ماركت تجريبي', from: '2022-01', to: '2024-02', description: 'تقفيل الخزنة اليومي' },
+            },
+            {
+              id: '75000000-0000-4000-8000-000000000004',
+              fact_type: 'experience',
+              value: {
+                title: 'مندوب مبيعات',
+                company: 'Test Trading',
+                from: '2024-03',
+                to: null,
+                description: '- بيع للتجزئة\n- متابعة العملاء بعد البيع',
+              },
+            },
+            {
+              id: '75000000-0000-4000-8000-000000000005',
+              fact_type: 'education',
+              value: { degree: 'بكالوريوس تجارة', school: 'جامعة القاهرة', year: '2022' },
+            },
+          ],
           applications: [
             {
               id: '73000000-0000-4000-8000-000000000001',

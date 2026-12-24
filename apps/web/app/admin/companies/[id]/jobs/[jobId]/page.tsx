@@ -61,7 +61,10 @@ export default async function AdminJobApplicants({ params }: { params: Promise<{
                   <li key={a.id} className={`${ROW} ${COLS}`}>
                     <span className="adm-stack">
                       {a.candidate_id ? (
-                        <Link href={`/admin/browse/applicants/${a.candidate_id}`} className="font-title text-title-md adm-link">
+                        <Link
+                          href={`/admin/browse/applicants/${a.candidate_id}?job=${jobId}`}
+                          className="font-title text-title-md adm-link"
+                        >
                           <bdi>{a.candidate_name}</bdi>
                         </Link>
                       ) : (
@@ -79,7 +82,7 @@ export default async function AdminJobApplicants({ params }: { params: Promise<{
                     <span className="font-body text-body-md text-light-on-surface-variant">{dateLabel(a.submitted_at, loc)}</span>
                     {a.candidate_id ? (
                       <Link
-                        href={`/admin/browse/applicants/${a.candidate_id}`}
+                        href={`/admin/browse/applicants/${a.candidate_id}?job=${jobId}`}
                         className="adm-eye"
                         aria-label={t('افتح بروفايل {name}', { name: a.candidate_name })}
                         title={t('افتح البروفايل')}
