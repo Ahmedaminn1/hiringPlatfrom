@@ -122,6 +122,14 @@ test.describe('sign-in', () => {
     await expect(page).toHaveURL(/\/$/);
     expect((await context.cookies()).filter((c) => c.name.startsWith('hp_'))).toEqual([]);
   });
+
+  test('another site cannot sign a visitor out', async ({ page }) => {
+    await signIn(page, phone());
+    const r = await page.request.post('/logout', { headers: { 'sec-fetch-site': 'cross-site' }, maxRedirects: 0 });
+    expect(r.status()).toBe(403);
+    await page.goto('/me/applications');
+    await expect(page).toHaveURL(/\/me\/applications$/);
+  });
 });
 
 test.describe('job page', () => {
