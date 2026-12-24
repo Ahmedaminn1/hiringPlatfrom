@@ -1,7 +1,7 @@
 import { holdsContact, pixelAllowed } from './pixel-paths';
 
 /** The site's own stream in Google Analytics. It is no secret: Google asks for it to be in the page. */
-export const TAG_ID = 'G-5SLB05W5BN';
+export const TAG_ID = 'G-20BJJPGQ3E';
 
 /**
  * Google's tag reads more than the address: it looks through the page and its forms, for emails and phone numbers too.
