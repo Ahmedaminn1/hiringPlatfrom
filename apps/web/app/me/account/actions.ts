@@ -6,6 +6,7 @@ import { saveMyAccount } from '../../../lib/candidate';
 import { CATEGORIES } from '../../../lib/job-form';
 import { grantJobAlertsConsent, setJobAlerts } from '../../../lib/job-alerts';
 import { safeNext } from '../../../lib/safe-path';
+import { sendPixelLater } from '../../../lib/pixel-event';
 import { requireAccessToken } from '../../../lib/session';
 import { getT } from '../../../lib/i18n/server';
 
@@ -54,6 +55,7 @@ export async function saveAccount(_prev: AccountState, form: FormData): Promise<
     if (e instanceof ApiError) return { error: t('مقدرناش نحفظ الحساب دلوقتي. جرب تاني.'), typed };
     throw e;
   }
+  if (creating) await sendPixelLater('CompleteRegistration');
   // The account is saved by now: a failure here only sends the person to the alerts box to try again.
   if (creating && !(await saveField(field, alerts, token))) redirect('/me/saved?alerts=problem#job-alerts');
   redirect(next);

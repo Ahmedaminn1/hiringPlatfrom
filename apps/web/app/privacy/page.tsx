@@ -39,7 +39,10 @@ export default function Page() {
       <h2 className="font-headline text-headline-md text-light-on-surface mt-gutter-md">الكوكيز</h2>
       <ul>
         <li>بنستخدم كوكيز الدخول.</li>
-        <li>وبنستخدم Meta Pixel في الصفحات العامة عشان نقيس الإعلانات، وده بيبعت لفيسبوك عنوان الصفحة ويحط كوكيز منه.</li>
+        <li>
+          وبنستخدم Meta Pixel في الصفحات العامة عشان نقيس الإعلانات، وده بيبعت لفيسبوك عنوان الصفحة، ولو عملت بحث (وكلمة البحث) أو عملت حساب
+          أو رفعت سيرتك الذاتية أو نشرت وظيفة أو قدمت على وظيفة أو تدريب أو بعت طلب تسجيل شركة بيعرف إن ده حصل، وبيحط كوكيز منه.
+        </li>
       </ul>
       <p>
         <Link className="inline-flex items-center min-h-[44px] font-label text-label-md text-light-primary hover:underline" href="/">

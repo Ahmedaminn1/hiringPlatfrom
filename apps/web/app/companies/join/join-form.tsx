@@ -1,6 +1,7 @@
 'use client';
 
-import { useActionState } from 'react';
+import { useActionState, useEffect } from 'react';
+import { trackPixel } from '../../meta-pixel';
 import { keepFields } from '../../../lib/keep-fields';
 import { joinAction, type JoinState } from './actions';
 import { useT } from '../../../lib/i18n/client';
@@ -9,6 +10,9 @@ import { PhoneInput } from '../../phone-input';
 export function JoinForm() {
   const t = useT();
   const [state, action, pending] = useActionState<JoinState, FormData>(joinAction, {});
+  useEffect(() => {
+    if (state.sent) trackPixel('Lead');
+  }, [state.sent]);
   if (state.sent)
     return (
       <p className="notice" role="status">

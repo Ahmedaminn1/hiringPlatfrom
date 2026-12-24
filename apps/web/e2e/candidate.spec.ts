@@ -1,6 +1,7 @@
 // The candidate's path, against the stand-in API (e2e/fake-api.mjs): sign in, read a job, apply, follow the application, withdraw.
 // Each test uses its own phone number, so tests run in parallel without sharing state.
 import { expect, test, type Page } from '@playwright/test';
+import { holdPixel, pixelEvents } from './pixel-events';
 
 const digits = (n: number) => String(Math.floor(Math.random() * 10 ** n)).padStart(n, '0');
 // 11 digits starting 010. A suffix pins the last digits (8888 = already applied, 9999 = quota used up, 7777 = too many code requests,
@@ -210,6 +211,7 @@ test.describe('apply', () => {
   });
 
   test('answering "no" to a requirement does not block applying (C6); the application then shows in the list', async ({ page }) => {
+    await holdPixel(page);
     await signIn(page, phone(), '/jobs/synthetic-1/apply');
     await page.getByRole('group', { name: 'خبرة سنتين في المبيعات' }).getByLabel('لأ').check();
     await page.getByRole('group', { name: 'عندك رخصة قيادة؟' }).getByLabel('أيوه').check();
@@ -218,6 +220,7 @@ test.describe('apply', () => {
     await page.getByRole('button', { name: 'ابعت الطلب' }).click();
     await expect(page).toHaveURL(/\/me\/applications\?applied=1$/);
     await expect(page.getByRole('status')).toContainText('الطلب اتبعت');
+    expect((await pixelEvents(page)).filter((e) => e === 'SubmitApplication')).toHaveLength(1);
     await expect(page.getByRole('list', { name: 'طلباتك' }).getByText('مندوب مبيعات تجريبي')).toBeVisible();
     await expect(page.getByText('حصتك الأسبوعية: ١ من ٥')).toBeVisible();
   });

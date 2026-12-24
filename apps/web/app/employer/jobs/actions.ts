@@ -3,6 +3,7 @@
 import { msg } from '../../../lib/i18n/lang';
 import { redirect } from 'next/navigation';
 import { ApiError } from '../../../lib/api';
+import { sendPixelLater } from '../../../lib/pixel-event';
 import { createJob, updateJob } from '../../../lib/company';
 import { formToValues, parseJobForm, type FormValues } from '../../../lib/job-form';
 import { staffAccessTokenOrNull } from '../../../lib/staff-session';
@@ -51,5 +52,6 @@ export async function saveJob(_prev: JobFormState, form: FormData): Promise<JobF
     if (!(e instanceof ApiError)) throw e;
     return { errors: {}, values, formError: t(NETWORK) };
   }
+  if (!id) await sendPixelLater('JobPosted');
   redirect(`/employer/jobs/${saved}?${id ? 'saved' : 'created'}=1`);
 }

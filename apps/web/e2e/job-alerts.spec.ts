@@ -1,5 +1,6 @@
 // Job alerts by email, against the stand-in API: agree, then one switch to stop; and the unsubscribe link from the email.
 import { expect, test, type Page } from '@playwright/test';
+import { holdPixel, pixelEvents } from './pixel-events';
 
 const digits = (n: number) => String(Math.floor(Math.random() * 10 ** n)).padStart(n, '0');
 const phone = () => `010${digits(8)}`.replace(/(9999|8888|7777)$/, '1234');
@@ -51,6 +52,7 @@ test('JA3 the unsubscribe link needs a click, works with a good signature, and s
 });
 
 test('JA4 the field is chosen while making the account, and the emails are turned on there', async ({ page }) => {
+  await holdPixel(page);
   // 98000: the stand-in API has no account for this number yet.
   await signIn(page, `01098000${digits(3)}`);
   await page.goto('/me/account?next=%2Fme%2Fsaved');
@@ -69,4 +71,6 @@ test('JA4 the field is chosen while making the account, and the emails are turne
   await box.getByRole('button', { name: 'احفظ المجال' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'حفظنا مجالك' })).toBeVisible();
   await expect(page.getByRole('region', { name: 'تنبيهات الوظايف على الإيميل' }).getByLabel('مجال شغلك')).toHaveValue('sales');
+  await page.goto('/jobs');
+  await expect.poll(() => pixelEvents(page)).toContain('CompleteRegistration');
 });

@@ -1,6 +1,7 @@
 // Candidate privacy, job reports and company leads, against the stand-in API. Criteria E53-E58 of
 // docs/phase-4/BATCH-8-PRIVACY-AND-TRUST.md.
 import { expect, test, type Page } from '@playwright/test';
+import { holdPixel, pixelEvents } from './pixel-events';
 
 // One number per test and project, ending in 8888 so it already has an application.
 const phone = (project: string, n: number) => `0101${project === 'desktop' ? 2 : 1}${n}0${'8888'}`;
@@ -52,6 +53,7 @@ test('E57 reporting a job needs a sign-in and a reason', async ({ page }, info) 
 });
 
 test('E58 a company with no account leaves its details', async ({ page }) => {
+  await holdPixel(page);
   await page.goto('/employer/login');
   await page.getByRole('main').getByRole('link', { name: 'سجل شركتك' }).click();
   await page.getByLabel('اسم الشركة').fill('مصنع تجريبي');
@@ -74,6 +76,7 @@ test('E58 a company with no account leaves its details', async ({ page }) => {
   await page.getByLabel('الشركة بدأت سنة كام؟').fill('2015');
   await page.getByRole('button', { name: 'ابعت الطلب' }).click();
   await expect(page.getByRole('status')).toContainText('طلبكم وصل');
+  await expect.poll(async () => (await pixelEvents(page)).filter((e) => e === 'Lead')).toHaveLength(1);
 });
 
 test('E62-E63 the profile is saved, a fact is confirmed, and a consent is withdrawn only when ticked', async ({ page }, info) => {
