@@ -71,7 +71,7 @@ test('E78 onboarding: a task is ticked, one is added, and the template is saved'
 test('E79 probation: a review is written and the decision is refused until it says why', async ({ page }, info) => {
   test.skip(info.project.name !== 'mobile-360', 'one account, one project');
   await signIn(page, `/employer/employees/${EMPLOYEE}/probation`);
-  const first = page.getByRole('region', { name: 'تقييم يوم 30' });
+  const first = page.getByRole('region', { name: 'تقييم يوم ٣٠' });
   await first.getByLabel('ماشي إزاي؟').selectOption('on_track');
   await first.getByRole('button', { name: 'سجل التقييم' }).click();
   await expect(first).toContainText('ماشي كويس');

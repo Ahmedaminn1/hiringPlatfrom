@@ -1,5 +1,5 @@
 import { listHireResults, loadForPage } from '../../../lib/company';
-import { dateLabel, hireResultLabel } from '../../../lib/labels';
+import { dateLabel, hireResultLabel, numberLabel } from '../../../lib/labels';
 import { Flash, NotReady, Unavailable } from '../../../lib/page-state';
 import { requireStaffToken } from '../../../lib/staff-session';
 import { hireOutcomeAction } from '../account-actions';
@@ -46,7 +46,7 @@ export default async function HireResults({ searchParams }: { searchParams: Prom
           <ul className="facts" aria-label={t('الملخص')}>
             {COUNT_ORDER.filter((k) => data.counts[k]).map((k) => (
               <li key={k}>
-                {t(hireResultLabel(k))}: {new Intl.NumberFormat('ar-EG').format(data.counts[k] ?? 0)}
+                {t(hireResultLabel(k))}: {numberLabel(data.counts[k] ?? 0, loc)}
               </li>
             ))}
           </ul>

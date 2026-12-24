@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { getLangAndT } from '../lib/i18n/server';
+import { numberLabel } from '../lib/labels';
 import { Icon, type IconName } from './icons';
 import { Wordmark } from './logo';
 import { NavLink } from './nav-link';
@@ -32,7 +33,8 @@ export async function SideMenu({
   footer?: ReactNode;
   children: ReactNode;
 }) {
-  const { t } = await getLangAndT();
+  const loc = await getLangAndT();
+  const { t } = loc;
   return (
     <div className="shell">
       <div className="side-col">
@@ -51,8 +53,8 @@ export async function SideMenu({
                   {l.icon ? <Icon name={l.icon} /> : null}
                   <span>{t(l.label)}</span>
                   {l.badge ? (
-                    <b className="side-badge" aria-label={t('{n} جديد', { n: String(l.badge) })}>
-                      {l.badge}
+                    <b className="side-badge" aria-label={t('{n} جديد', { n: l.badge })}>
+                      {numberLabel(l.badge, loc)}
                     </b>
                   ) : null}
                 </NavLink>

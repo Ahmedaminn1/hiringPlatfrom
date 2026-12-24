@@ -70,7 +70,7 @@ export default async function EditProfile({ searchParams }: { searchParams: Prom
         </div>
         {profile ? (
           <span className="px-3.5 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm self-start sm:self-auto">
-            {t('اكتمال الملف {n}%', { n: profile.completeness_pct })}
+            {t('اكتمال الملف {n}٪', { n: profile.completeness_pct })}
           </span>
         ) : null}
       </header>
@@ -82,7 +82,7 @@ export default async function EditProfile({ searchParams }: { searchParams: Prom
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-gutter-lg items-start">
           <nav
             aria-label={t('أقسام الملف')}
-            className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm flex flex-row lg:flex-col gap-1 overflow-x-auto lg:sticky lg:top-20"
+            className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm flex flex-row lg:flex-col gap-1 overflow-x-auto lg:sticky lg:top-20 edit-tabs"
           >
             {TABS.map((x) => (
               <Link

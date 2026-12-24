@@ -394,7 +394,7 @@ test('offers and interviews have their own page, with a banner on the profile an
   await signIn(page, `01097000${digits(3)}`, '/me/profile');
   await expect(page.getByText('مستنيك ردك')).toBeVisible();
   await page.locator('summary', { hasText: 'ملفي' }).click();
-  await expect(page.getByRole('link', { name: /^عروض الشغل/ })).toContainText('1');
+  await expect(page.getByRole('link', { name: /^عروض الشغل/ })).toContainText('١');
   await expect(page.getByRole('link', { name: /^المقابلات/ })).toBeVisible();
   await page.goto('/me/offers');
   await expect(page.getByRole('heading', { name: /^عروض الشغل/ })).toBeVisible();

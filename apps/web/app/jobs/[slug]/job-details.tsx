@@ -1,6 +1,6 @@
 import { GenderBadge } from '../../gender-badge';
 import { Icon } from '../../icons';
-import { commaSep, employmentLabel, numberLabel, shiftLabel, weekDayLabels, workplaceLabel } from '../../../lib/labels';
+import { commaSep, employmentLabel, hourLabel, numberLabel, shiftLabel, weekDayLabels, workplaceLabel } from '../../../lib/labels';
 import type { Loc } from '../../../lib/labels';
 import type { JobDetail } from '../../../lib/candidate';
 
@@ -10,7 +10,9 @@ export function JobDetails({ job, loc }: { job: JobDetail; loc: Loc }) {
   const days = weekDayLabels(loc);
   const works = new Set(job.schedule.work_days);
   const hours =
-    job.schedule.start_time && job.schedule.end_time ? t('من {a} إلى {b}', { a: job.schedule.start_time, b: job.schedule.end_time }) : null;
+    job.schedule.start_time && job.schedule.end_time
+      ? t('من {a} إلى {b}', { a: hourLabel(job.schedule.start_time, loc), b: hourLabel(job.schedule.end_time, loc) })
+      : null;
   const shift = shiftLabel(job.schedule.shift, loc);
   const weekly = job.schedule.weekly_hours ? t('{n} ساعة في الأسبوع', { n: numberLabel(job.schedule.weekly_hours, loc) }) : null;
   return (

@@ -39,7 +39,7 @@ export default async function Reports({ searchParams }: { searchParams: Promise<
           </p>
         </div>
         <span className="px-3.5 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md self-start tabular-nums">
-          {openCount} {t('مفتوح')}
+          {t('{n} مفتوح', { n: openCount })}
         </span>
       </header>
       <section

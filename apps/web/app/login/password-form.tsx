@@ -27,7 +27,8 @@ export function PasswordForm({ next }: { next: string }) {
           defaultValue={state.typed}
           autoComplete="username"
           dir="ltr"
-          placeholder={t('name@example.com أو 01012345678')}
+          // The mark keeps the number after the word: the field runs left to right, the word does not.
+          placeholder={t('name@example.com أو 01012345678').replace('أو ', 'أو \u200e')}
           required
           aria-invalid={state.error ? true : undefined}
           aria-describedby={state.error ? 'pw-error' : undefined}

@@ -1,6 +1,7 @@
 'use client';
 
 import { startTransition, useActionState, useState, type FormEvent } from 'react';
+import { capital } from '../../../../../lib/labels';
 import type { Offer } from '../../../../../lib/post-hire';
 import { offerAction, type OfferState } from './actions';
 import { useT } from '../../../../../lib/i18n/client';
@@ -58,8 +59,8 @@ export function OfferForm({ applicationId, name, draft }: { applicationId: strin
           <div>
             <label htmlFor="salary_basis">{t('صافي ولا إجمالي')}</label>
             <select {...field('salary_basis')}>
-              <option value="net">{t('صافي')}</option>
-              <option value="gross">{t('إجمالي')}</option>
+              <option value="net">{capital(t('صافي'))}</option>
+              <option value="gross">{capital(t('إجمالي'))}</option>
             </select>
           </div>
           <div>
@@ -157,7 +158,7 @@ export function OfferForm({ applicationId, name, draft }: { applicationId: strin
         </section>
         <section className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
           <h2 className="font-title text-title-lg text-light-on-surface">{t('بعد القبول، أوتوماتيك')}</h2>
-          <ol className="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant list-disc pr-5">
+          <ol className="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant list-disc ps-5">
             <li>{t('ملف الموظف بيتعمل في «الموظفين الجداد».')}</li>
             <li>{t('قايمة الاستلام بتتجهز من قالب الشركة.')}</li>
             <li>{t('تقييمات يوم 30 و60 و90 بتتجدول.')}</li>

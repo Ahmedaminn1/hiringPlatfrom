@@ -38,8 +38,17 @@ export function PhotoBox({ has, initial, stamp }: { has: boolean; initial: strin
         <label className="relative flex-1 rounded-lg border border-dashed border-light-outline-variant bg-light-surface-container-low px-4 py-3 flex items-center justify-between gap-gutter-sm cursor-pointer hover:bg-light-surface-container transition-colors">
           <div className="flex items-center gap-gutter-sm min-w-0">
             <MIcon name="add_a_photo" size={22} className="text-light-primary shrink-0" />
-            <span className="font-body text-body-md text-light-on-surface-variant truncate">
-              {chosen || `${has ? t('غير الصورة') : t('ارفع صورة')} — ${t('اختر ملفا (PNG, JPG, WebP)')}`}
+            <span className="font-body text-body-md text-light-on-surface-variant min-w-0">
+              {chosen ? (
+                <bdi className="block truncate">{chosen}</bdi>
+              ) : (
+                <>
+                  {has ? t('غير الصورة') : t('ارفع صورة')}{' '}
+                  <bdi dir="ltr" className="whitespace-nowrap">
+                    (PNG, JPG, WebP)
+                  </bdi>
+                </>
+              )}
             </span>
           </div>
           <span className="px-3 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-primary shrink-0">

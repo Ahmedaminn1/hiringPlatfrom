@@ -7,6 +7,7 @@ import {
   JOB_RETURN_REASONS,
   dateTimeLabel,
   employmentLabel,
+  hourLabel,
   numberLabel,
   reviewFlagLabel,
   salaryLabel,
@@ -101,7 +102,12 @@ async function Job({ job: j }: { job: ReviewItem }) {
       salary.min !== null && salary.max !== null ? salaryLabel({ min: salary.min, max: salary.max, basis: salary.basis ?? '' }, loc) : null,
     ],
     [msg('أيام الشغل'), schedule.work_days?.length ? workDaysLabel(schedule.work_days, loc) : null],
-    [msg('المواعيد'), schedule.start_time ? `${schedule.start_time} – ${schedule.end_time}` : null],
+    [
+      msg('المواعيد'),
+      schedule.start_time && schedule.end_time
+        ? t('من {a} إلى {b}', { a: hourLabel(schedule.start_time, loc), b: hourLabel(schedule.end_time, loc) })
+        : null,
+    ],
     [msg('ساعات الأسبوع'), schedule.weekly_hours !== null ? numberLabel(schedule.weekly_hours, loc) : null],
     [msg('اتبعتت'), dateTimeLabel(j.submitted_at, loc)],
   ];

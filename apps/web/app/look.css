@@ -214,9 +214,224 @@ html body main:not(#look) form fieldset.choices > legend {
 }
 
 /* ---------- fields and buttons: one size, one corner ---------- */
-html body main:not(#look) form label:not(.sr-only):not(:has(> input)) {
+/* The name of a field: room between its own lines, and the same small step down to the field on every form. */
+html body main:not(#look) form label:not(.sr-only):not(:has(> :is(input, select, textarea))) {
+  display: block;
   font-size: 0.95rem;
   font-weight: 600;
+  line-height: 1.5;
+}
+html
+  body
+  main:not(#look)
+  form
+  div:has(> label + :is(input, select, textarea)):not([class*='flex'], .jf-grid > *, .plan-fields > *, .fields > *) {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+}
+html
+  body
+  main:not(#look)
+  form:not([role='search'])
+  :is(input:not([type='checkbox'], [type='radio'], [type='hidden'], [type='range']), select, textarea) {
+  border: 1px solid var(--field);
+  border-radius: 8px;
+  font-size: 1rem;
+}
+html
+  body
+  main:not(#look)
+  form:not([role='search'])
+  :is(input:not([type='checkbox'], [type='radio'], [type='hidden'], [type='range'], [type='file']), select) {
+  min-block-size: 3rem;
+  padding-block: 0.5rem;
+}
+html body main:not(#look) form :is(input, textarea):not([autocomplete='one-time-code']) {
+  letter-spacing: normal;
+}
+html body main:not(#look) form:not([role='search']) select {
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+/* A note under a field starts where the field starts, not in the middle. */
+html body main:not(#look) form .hint {
+  margin-block: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  text-align: start;
+}
+html body main:not(#look) form .wide-field > .q {
+  margin-block: 0 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+html body main:not(#look) form .map-actions > .button {
+  margin: 0;
+}
+html body main:not(#look) .pro-cc-button {
+  border-color: var(--field);
+}
+/* The arrow of a list: a thin chevron that turns over when the list opens. */
+@supports (appearance: base-select) {
+  html body select::picker-icon {
+    content: '';
+    flex: none;
+    align-self: center;
+    box-sizing: border-box;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    margin-inline: auto 0.1rem;
+    border: solid var(--muted);
+    border-width: 0 2px 2px 0;
+    rotate: 45deg;
+    translate: 0 -0.12rem;
+    transition:
+      rotate 0.2s var(--ease),
+      translate 0.2s var(--ease);
+  }
+  html body select:open::picker-icon {
+    rotate: 225deg;
+    translate: 0 0.12rem;
+  }
+}
+html body .stitch .ss > input {
+  display: block;
+}
+/* Three or four fields share a row only where each has room for what it says. */
+html body main:not(#look) form .jf-grid:is(.jf-grid-3, .jf-grid-4) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+}
+/* Fields in one row: the names end on one line and the fields stand on the next, also when one name takes two lines or
+   has a note under it. */
+@supports (grid-template-rows: subgrid) {
+  html body main:not(#look) form :is(.jf-grid, .plan-fields, .fields) {
+    row-gap: 0;
+  }
+  html body main:not(#look) form :is(.jf-grid, .plan-fields, .fields) > * {
+    grid-row: span 4;
+  }
+  html body main:not(#look) form :is(.jf-grid, .plan-fields, .fields) > div:has(> label) {
+    display: grid;
+    grid-template-rows: subgrid;
+    gap: 0;
+  }
+  html body main:not(#look) form :is(.jf-grid, .plan-fields, .fields) > div > label:not(.sr-only):not(:has(> input)) {
+    align-self: end;
+    margin-block: 0.75rem 0.35rem;
+  }
+  html body main:not(#look) form :is(.jf-grid, .plan-fields, .fields) > div > p {
+    margin-block: 0.3rem 0;
+  }
+  html body main:not(#look) form .jf-grid > label.check {
+    align-self: end;
+    min-block-size: 3rem;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+}
+html body main:not(#look) form fieldset.days {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.75rem, 1fr));
+  gap: 0.6rem;
+}
+html body main:not(#look) form fieldset.days > label:has(> input[type='checkbox']) {
+  gap: 0.5rem;
+  padding-inline: 0.6rem;
+  font-size: 0.95rem;
+}
+html[dir='ltr'] body main:not(#look) form fieldset.days {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.75rem), 1fr));
+}
+html body main:not(#look) form fieldset.days > .error {
+  grid-column: 1 / -1;
+}
+/* A number starts under its name, on the page's own side. */
+html[dir='rtl']
+  body
+  main:not(#look)
+  form
+  input:is([type='number'], [inputmode='numeric'], [inputmode='decimal']):not([autocomplete='one-time-code']) {
+  text-align: right;
+}
+/* The name written inside the label, above its field. */
+html
+  body
+  main:not(#look)
+  form
+  label:has(> :is(input:not([type='checkbox'], [type='radio'], [type='file']), select, textarea))
+  > span:first-child {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+/* A form in parts: air between the parts, and a frame round each group inside one. */
+html body main:not(#look) form:not([class]) > .panel + .panel {
+  margin-block-start: 1.25rem;
+}
+html body main:not(#look) form .panel.form > fieldset {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.4rem 1.1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+html body main:not(#look) form .panel.form > fieldset > legend {
+  padding-inline: 0.5rem;
+  border-radius: 8px;
+  background: var(--surface);
+  font-weight: 700;
+}
+/* A tick box under a field, and one choice under another: near, not touching. */
+html body main:not(#look) form :is(input, textarea, .error, .ss, .plan-fields, .jf-grid) + label.check:not(#look) {
+  margin-block-start: 0.45rem;
+}
+html body main:not(#look) form .panel.form > fieldset + fieldset {
+  margin-block-start: 0.6rem;
+}
+html body main:not(#look) form .choices.stacked {
+  display: grid;
+  gap: 0.6rem;
+}
+html body main:not(#look) form .choices.stacked > .choice {
+  margin: 0;
+}
+/* The one button of a row stands level with the field beside it. */
+html body main:not(#look) form.items-end > .button {
+  align-self: end;
+  margin: 0;
+}
+/* Buttons and links drawn as buttons are tall enough for a thumb. */
+html body main:not(#look) :is(:is(a, button, summary).rounded-md, .df-bar button) {
+  min-block-size: max(44px, 2.5rem);
+}
+html body .stitch:not(#look) .admin-actions :is(.button, summary.button) {
+  min-block-size: max(44px, 2.5rem) !important;
+}
+html body main:not(#look) form button[type='submit'].rounded-md {
+  min-block-size: max(44px, 2.75rem);
+}
+html body main:not(#look) a.rounded-md[class*='py-']:not([class*='flex']) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+/* A form that is only a button stands level with the buttons beside it. */
+html body .stitch form.form:not(#look):not(:has(> :not(input[type='hidden'], button, .error))) > button.button {
+  margin-block-start: 0;
+}
+html body .stitch header details.withdraw:not(#look) {
+  margin: 0;
+}
+html body .stitch header details.withdraw:not(#look) > summary {
+  display: flex;
 }
 html body main:not(#look) :is(.button, button.rounded-full, button.rounded-md, a.rounded-md, button[type='submit']):not(.pro-round) {
   border-radius: 8px;
@@ -237,6 +452,9 @@ html body .shell-main form[role='search'] {
   border: 1px solid var(--field);
   border-radius: 10px;
   background: var(--surface);
+}
+html body .shell-main form[role='search'] button:not(#look) {
+  align-self: center;
 }
 html body .shell-main form[role='search'] button {
   min-block-size: 44px;
@@ -357,6 +575,20 @@ html body .shell-main section > h2 {
   margin-block-end: 0.35rem;
   border-block-end: 2px solid var(--line);
   position: relative;
+}
+/* Two blocks beside each other start their first line at the same height. */
+html body .stitch .pair > .panel:not(#look) {
+  padding: 1.5rem;
+  border-radius: 12px;
+}
+@media (min-width: 52rem) {
+  html body .li-steps {
+    padding-block: calc(1.25rem + 1px);
+  }
+}
+html body .shell-main form.job-form .jf-card > h2:not(#look) {
+  padding-block-end: 0.6rem;
+  border-block-end: 2px solid var(--line);
 }
 html body .shell-main section > h2::after {
   content: '';
@@ -663,6 +895,26 @@ html body .stitch :is(.pro-joblist, #jobs-list .lg\:col-span-9) article:is(:hove
     animation-timeline: view();
     animation-range: entry 0% entry 60%;
   }
+}
+/* On a phone the button of an empty part always stands under its words, however short they are. */
+@media (max-width: 39.99rem) {
+  html body .stitch .pf-empty {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+/* On a phone the menu is one row of links; the company's own mark stays for the tall menu. */
+@media (max-width: 63.99rem) {
+  html body .side .side-company {
+    display: none;
+  }
+}
+/* A menu longer than the screen opens with the page you are on in view. */
+html body :is(.side, .edit-tabs) {
+  scroll-padding-inline: 2.75rem;
+}
+html body :is(.side, .edit-tabs) a[aria-current='page'] {
+  scroll-initial-target: nearest;
 }
 html body .side a .icon {
   transition: transform 0.22s var(--ease);

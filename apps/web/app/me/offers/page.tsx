@@ -96,7 +96,7 @@ export default async function MyInbox({ searchParams }: { searchParams: Promise<
         {t('عروض الشغل')}
         {openOffers.length > 0 ? (
           <span className="px-2.5 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
-            {openOffers.length}
+            {numberLabel(openOffers.length, loc)}
           </span>
         ) : null}
       </h2>

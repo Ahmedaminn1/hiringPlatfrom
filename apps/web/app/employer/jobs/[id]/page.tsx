@@ -11,7 +11,7 @@ import {
   appStatusLabel,
   dateLabel,
   employmentLabel,
-  numberLabel,
+  applicantsLabel,
   jobReturnReasonLabel,
   jobStatusLabel,
   genderLabel,
@@ -61,6 +61,16 @@ export default async function EmployerJob({
   const undo = typeof sp.undo === 'string' ? sp.undo : undefined;
   const problemKey = typeof sp.problem === 'string' ? EMPLOYER_PROBLEMS[sp.problem] : undefined;
   const problem = problemKey ? t(problemKey) : undefined;
+  // Everyone who applied: the list below is one page of them.
+  const applied = Math.max(
+    rows?.items.length ?? 0,
+    Object.values(job.counts ?? {}).reduce((n, v) => n + v, 0),
+  );
+  /** "3/4" from the API: nothing to say when the job asks nothing. */
+  const answersOf = (answered: string) => {
+    const [a = 0, b = 0] = answered.split('/').map(Number);
+    return b > 0 ? `${t('إجابات الأسئلة: {a} من {b}', { a, b })} · ` : '';
+  };
 
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
@@ -133,8 +143,8 @@ export default async function EmployerJob({
       {sp.bulk_moved !== undefined ? (
         <section className="notice" role="status">
           <p>
-            {t('اتنقل {n} طلب', { n: String(sp.bulk_moved) })}
-            {Number(sp.bulk_refused) > 0 ? ` ${t('ومقدرناش ننقل {n} (حالتهم مش بتسمح)', { n: String(sp.bulk_refused) })}` : ''}.
+            {t('طلبات اتنقلت: {n}.', { n: Number(sp.bulk_moved) })}
+            {Number(sp.bulk_refused) > 0 ? ` ${t('طلبات حالتها مش بتسمح بالنقل: {n}.', { n: Number(sp.bulk_refused) })}` : ''}
           </p>
           {undo ? (
             <form action={undoBulkAction}>
@@ -149,7 +159,7 @@ export default async function EmployerJob({
       ) : null}
       {sp.undone !== undefined ? (
         <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
-          {t('رجعنا {n} طلب لحالته.', { n: String(sp.undone) })}
+          {t('طلبات رجعت لحالتها: {n}.', { n: Number(sp.undone) })}
         </p>
       ) : null}
       {sp.submitted ? (
@@ -201,12 +211,12 @@ export default async function EmployerJob({
         <form action={bulkMoveAction} className="form split-form grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-start">
           <input type="hidden" name="job_id" value={job.id} />
           <section className="min-w-0 flex flex-col gap-gutter-md" aria-labelledby="applicants-h">
-            <div className="flex items-center justify-between gap-gutter-sm">
+            <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
               <div>
                 <h2 id="applicants-h" className="font-headline text-headline-md text-light-on-surface flex items-center gap-gutter-sm">
                   {t('المتقدمين')}
-                  <span className="px-2.5 py-0.5 rounded-full bg-light-surface-container-high text-light-on-surface-variant font-label text-label-sm tabular-nums">
-                    {t('{n} متقدمين', { n: numberLabel(rows.items.length, loc) })}
+                  <span className="px-2.5 py-0.5 rounded-full bg-light-surface-container-high text-light-on-surface-variant font-label text-label-sm tabular-nums whitespace-nowrap">
+                    {applicantsLabel(applied, loc)}
                   </span>
                 </h2>
                 <p className="font-body text-body-md text-light-on-surface-variant">{t('الدرجات لسه مش محسوبة، فالترتيب بالأحدث.')}</p>
@@ -230,7 +240,7 @@ export default async function EmployerJob({
                       <Chip tone={applicationTone(a.status)}>{t(appStatusLabel(a.status))}</Chip>
                     </div>
                     <p className="facts font-body text-body-md text-light-on-surface-variant">
-                      {a.city ?? t('مدينة غير محددة')} · {t('إجابات الأسئلة: {n}', { n: a.answered })} ·{' '}
+                      {a.city ?? t('مدينة غير محددة')} · {answersOf(a.answered)}
                       {t('قدم {date}', { date: dateLabel(a.applied_at, loc) ?? '' })}
                     </p>
                     <ApplicantCardInfo card={a.card} />

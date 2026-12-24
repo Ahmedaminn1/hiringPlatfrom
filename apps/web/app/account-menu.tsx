@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from './icons';
-import { useT } from '../lib/i18n/client';
+import { useLoc } from '../lib/i18n/client';
+import { numberLabel } from '../lib/labels';
 
 /** The signed-in candidate's menu in the header: the profile (CV and details) first, then the rest of their account. */
 export function AccountMenu({
@@ -18,7 +19,8 @@ export function AccountMenu({
   photo?: boolean;
   completeness?: number | null;
 }) {
-  const t = useT();
+  const loc = useLoc();
+  const { t } = loc;
   const total = offers + interviews;
   const ref = useRef<HTMLDetailsElement>(null);
   const path = usePathname();
@@ -54,7 +56,7 @@ export function AccountMenu({
         )}
         {total > 0 ? (
           <span className="acct-dot" aria-label={t('{n} مستنيين ردك', { n: total })}>
-            {total}
+            {numberLabel(total, loc)}
           </span>
         ) : null}
       </summary>
@@ -63,8 +65,8 @@ export function AccountMenu({
           <span className="acct-head-top">
             <span className="acct-head-title">{t('ملفي الشخصي')}</span>
             {completeness !== null ? (
-              <span className="acct-pct" aria-label={t('اكتمال الملف {n}%', { n: completeness })}>
-                {completeness}%
+              <span className="acct-pct" aria-label={t('اكتمال الملف {n}٪', { n: completeness })}>
+                {t('{n}٪', { n: completeness })}
               </span>
             ) : null}
           </span>
@@ -83,7 +85,7 @@ export function AccountMenu({
               <Icon name="clock" />
             </span>
             <span className="acct-label">{t('المقابلات')}</span>
-            {interviews > 0 ? <span className="acct-count">{interviews}</span> : null}
+            {interviews > 0 ? <span className="acct-count">{numberLabel(interviews, loc)}</span> : null}
           </Link>
           <Link href="/me/alerts" className="acct-row">
             <span className="acct-ico">

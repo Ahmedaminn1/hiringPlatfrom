@@ -1,5 +1,6 @@
 // Paid internships against the stand-in API (docs/phase-4/BATCH-13-INTERNSHIPS.md, E80-E81).
 import { expect, test, type Page } from '@playwright/test';
+import { numberLabel } from '../lib/labels';
 
 async function signIn(page: Page, next: string) {
   await page.goto(`/employer/login?new=1&next=${encodeURIComponent(next)}`);
@@ -21,10 +22,10 @@ test('E80 an internship needs its plan and the commitment, then it is published'
   await page.getByLabel('خبرته في التخصص').fill('خمس سنين إدارة محتوى لبراندات أكل');
   await page.getByLabel('المهمة', { exact: true }).fill('اكتب 3 أفكار بوست لمنتج');
   await page.getByRole('button', { name: 'انشر التدريب' }).click();
-  await expect(page.locator('p.error')).toContainText('3 مخرجات');
+  await expect(page.locator('p.error')).toContainText('٣ مخرجات');
   for (const n of [1, 2, 3]) {
-    await page.getByLabel(`هيتعلم إيه ${n}`).fill(`الجزء ${n}`);
-    await page.getByLabel(`هيسلم إيه ${n}`).fill('خطة مكتوبة ومعاها نماذج');
+    await page.getByLabel(`هيتعلم إيه ${numberLabel(n)}`).fill(`الجزء ${n}`);
+    await page.getByLabel(`هيسلم إيه ${numberLabel(n)}`).fill('خطة مكتوبة ومعاها نماذج');
   }
   await page.getByRole('button', { name: 'انشر التدريب' }).click();
   await expect(page.locator('p.error')).toContainText('التزام');
@@ -103,8 +104,8 @@ test('E82 a company opens its internship, sees the details, and changes a draft'
   await page.getByLabel('خبرته في التخصص').fill('خمس سنين إدارة محتوى لبراندات أكل');
   await page.getByLabel('المهمة', { exact: true }).fill('اكتب 3 أفكار بوست لمنتج');
   for (const n of [1, 2, 3]) {
-    await page.getByLabel(`هيتعلم إيه ${n}`).fill(`الجزء ${n}`);
-    await page.getByLabel(`هيسلم إيه ${n}`).fill('خطة مكتوبة ومعاها نماذج');
+    await page.getByLabel(`هيتعلم إيه ${numberLabel(n)}`).fill(`الجزء ${n}`);
+    await page.getByLabel(`هيسلم إيه ${numberLabel(n)}`).fill('خطة مكتوبة ومعاها نماذج');
   }
   await page.getByRole('button', { name: 'احفظ مسودة' }).click();
   await page.getByRole('link', { name: 'تدريب للتعديل', exact: true }).first().click();

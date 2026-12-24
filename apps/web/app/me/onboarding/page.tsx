@@ -41,7 +41,7 @@ export default async function MyOnboarding() {
         </div>
         {documents.length > 0 ? (
           <span className="px-3.5 py-1.5 rounded-full bg-light-surface-variant text-light-primary font-label text-label-md self-start sm:self-auto tabular-nums">
-            {documents.filter((d) => d.status === 'accepted').length} / {documents.length} {t('مستندات مقبولة')}
+            {t('اتقبل {a} من {b}', { a: documents.filter((d) => d.status === 'accepted').length, b: documents.length })}
           </span>
         ) : null}
       </header>

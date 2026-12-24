@@ -121,7 +121,7 @@ test.describe('E44-E52 admin screens', () => {
     await page.getByRole('navigation', { name: 'قايمة الإدارة' }).getByRole('link', { name: 'رسايل الواتساب' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'رسايل الواتساب' })).toBeVisible();
     const messages = page.getByRole('region', { name: 'الرسايل', exact: true });
-    await expect(messages.locator('.otp-totals')).toContainText(/اتبعت\s*٢٠.*وصل\s*١٦.*٨٠%.*اتقرا\s*١٠.*٥٠%.*ما وصلش\s*٣.*١٥%/s);
+    await expect(messages.locator('.otp-totals')).toContainText(/اتبعت\s*٢٠.*وصل\s*١٦.*٨٠٪.*اتقرا\s*١٠.*٥٠٪.*ما وصلش\s*٣.*١٥٪/s);
     await expect(messages.getByRole('row')).toHaveCount(3);
     await messages.getByRole('link', { name: 'النهارده' }).click();
     await expect(messages.getByText('مفيش أكواد اتبعتت في الفترة دي.')).toBeVisible();
