@@ -39,6 +39,16 @@ const AuditQuery = z
 
 const SettingsPatch = z.record(z.string().regex(/^[a-z_]{3,60}$/), z.unknown()).refine((v) => Object.keys(v).length > 0);
 
+const StatsQuery = z.object({ days: z.coerce.number().int().min(1).max(90).default(7) }).strict();
+
+interface OtpDay {
+  day: string;
+  sent: number;
+  delivered: number;
+  read: number;
+  failed: number;
+}
+
 interface AuditRow {
   id: string;
   at: Date | string;
@@ -83,6 +93,11 @@ class AdminRepository extends BaseRepository {
 
   async updateSettings(changes: Record<string, unknown>): Promise<void> {
     await this.exec('SELECT app.update_settings($1::jsonb)', [JSON.stringify(changes)]);
+  }
+
+  /** Sign-in codes per day, newest first: numbers only, no phone. */
+  otpStats(days: number): Promise<OtpDay[]> {
+    return this.many<OtpDay>('SELECT day, sent, delivered, read, failed FROM app.otp_stats($1)', [days]);
   }
 
   /**
@@ -147,6 +162,12 @@ export function registerAdminRoutes(app: Router, { db }: ModuleDeps): void {
         return repo.settings();
       }),
     );
+  });
+
+  app.get('/admin/whatsapp/stats', async (c) => {
+    const claims = requireActor(c, 'admin');
+    const { days } = readQuery(c, StatsQuery);
+    return c.json(await withSession(db, claims, (tx) => new AdminRepository(tx).otpStats(days)));
   });
 
   app.get('/admin/audit-log', async (c) => {

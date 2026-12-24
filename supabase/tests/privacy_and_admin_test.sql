@@ -231,6 +231,9 @@ DO $$ BEGIN
   IF (SELECT count(*) FROM app.audit_log WHERE action = 'setting.update') <> 2 THEN RAISE EXCEPTION 'R28 FAIL audit'; END IF;
   RAISE NOTICE 'PASS R28 a senior admin changes settings; each change is audited with before and after';
 END $$;
+SELECT app.expect_error($$SELECT app.update_settings('{"otp_requests_per_phone": 0}')$$, 'setting_out_of_range', 'R28b a sign-in limit cannot be 0');
+SELECT app.expect_error($$SELECT app.update_settings('{"login_max_failures": 0}')$$, 'setting_out_of_range', 'R28c nor the password attempts');
+SELECT app.expect_error($$SELECT app.update_settings('{"otp_request_window_minutes": 61}')$$, 'setting_out_of_range', 'R28d the period has a top');
 SELECT app.expect_error($$UPDATE app.platform_settings SET value = '1' WHERE key = 'coverage_threshold_pct'$$, 'permission denied', 'R29 nobody writes settings directly');
 COMMIT;
 RESET ROLE;

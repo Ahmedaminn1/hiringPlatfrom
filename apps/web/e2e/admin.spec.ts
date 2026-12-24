@@ -105,14 +105,43 @@ test.describe('E44-E52 admin screens', () => {
   test('E64-E66 settings are changed; the log and the scheduled jobs are read', async ({ page }, info) => {
     await signIn(page, adminOf(info.project.name));
     await page.goto('/admin/settings');
-    await page.getByLabel('أقصى تقديمات للمرشح في الأسبوع').fill('7');
-    await page.getByRole('button', { name: 'احفظ' }).click();
+    const weekly = page.getByRole('listitem').filter({ has: page.getByLabel('أقصى تقديمات للمرشح في الأسبوع') });
+    await weekly.getByRole('textbox').fill('7');
+    await weekly.getByRole('button', { name: 'احفظ' }).click();
     await expect(page.getByRole('status')).toContainText('اتحفظ');
     await expect(page.getByLabel('أقصى تقديمات للمرشح في الأسبوع')).toHaveValue('7');
     await page.goto('/admin/audit');
     await expect(page.getByText('تعديل إعدادات المنصة')).toBeVisible();
     await page.goto('/admin/runs');
     await expect(page.getByText('expire_jobs')).toBeVisible();
+  });
+  test('E66b the WhatsApp code limits have their own page in the menu', async ({ page }, info) => {
+    await signIn(page, adminOf(info.project.name));
+    await page.goto('/admin');
+    await page.getByRole('navigation', { name: 'قايمة الإدارة' }).getByRole('link', { name: 'رسايل الواتساب' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'رسايل الواتساب' })).toBeVisible();
+    const messages = page.getByRole('region', { name: 'الرسايل', exact: true });
+    await expect(messages.locator('.otp-totals')).toContainText(/اتبعت\s*٢٠.*وصل\s*١٦.*٨٠%.*اتقرا\s*١٠.*٥٠%.*ما وصلش\s*٣.*١٥%/s);
+    await expect(messages.getByRole('row')).toHaveCount(3);
+    await messages.getByRole('link', { name: 'النهارده' }).click();
+    await expect(messages.getByText('مفيش أكواد اتبعتت في الفترة دي.')).toBeVisible();
+    const codes = page.getByRole('region', { name: 'عدد الأكواد' });
+    await codes.getByLabel('أقصى أكواد للرقم في الفترة').fill('5');
+    await codes.getByLabel('طول الفترة (دقايق)').fill('15');
+    await codes.getByRole('button', { name: 'احفظ' }).click();
+    await expect(page.getByRole('status')).toContainText('اتحفظ');
+    await expect(codes.getByLabel('أقصى أكواد للرقم في الفترة')).toHaveValue('5');
+    await expect(codes.getByLabel('طول الفترة (دقايق)')).toHaveValue('15');
+    await expect(codes.getByLabel('أقصى أكواد للرقم في اليوم')).toHaveValue('10');
+    await codes.getByLabel('أقصى أكواد للرقم في الفترة').fill('0');
+    await codes.getByRole('button', { name: 'احفظ' }).click();
+    await expect(codes.getByLabel('أقصى أكواد للرقم في الفترة')).toHaveValue('0');
+    await expect(page.locator('#otp_requests_per_phone:invalid')).toHaveCount(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+    await expect(page.getByRole('region', { name: 'الكود نفسه' }).getByLabel('صلاحية كود الدخول (ثواني)')).toHaveValue('300');
+    await page.goto('/admin/settings');
+    await expect(page.getByLabel('محاولات الباسورد الغلط')).toHaveValue('5');
+    await expect(page.getByLabel('أقصى أكواد للرقم في الفترة')).toHaveCount(0);
   });
   test('E67-E69 a company is verified after a call, gets a trial, and its owner a new password link', async ({ page }, info) => {
     await signIn(page, adminOf(info.project.name));

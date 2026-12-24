@@ -1248,13 +1248,31 @@ createServer(async (req, res) => {
     }
     const settings = (settingsOf[who] ??= {
       weekly_application_limit: 10,
+      otp_requests_per_phone: 3,
+      otp_request_window_minutes: 10,
+      otp_requests_per_phone_day: 10,
+      otp_requests_per_ip_hour: 30,
+      otp_ttl_seconds: 300,
+      otp_max_attempts: 3,
+      otp_lock_minutes: 10,
+      login_max_failures: 5,
       open_internships_enabled: true,
       internships_public_enabled: false,
     });
+    if (path === '/v1/admin/whatsapp/stats') {
+      const rows = [
+        { day: '2026-12-24', sent: 12, delivered: 9, read: 6, failed: 2 },
+        { day: '2026-12-23', sent: 8, delivered: 7, read: 4, failed: 1 },
+      ];
+      return res.end(JSON.stringify(new URL(req.url, 'http://x').searchParams.get('days') === '1' ? [] : rows));
+    }
     if (path === '/v1/admin/settings') {
       if (req.method === 'PATCH') {
         const b = await readBody(req);
-        if (b.weekly_application_limit > 100000) return problem(res, 422, 'setting_out_of_range', 'برة الحدود.');
+        // The page sends only what changed; anything more would fill the log with changes nobody made.
+        if (Object.entries(b).some(([k, v]) => settings[k] === v)) return problem(res, 400, 'bad_request', 'مفيش تغيير.');
+        if (b.weekly_application_limit > 100000 || b.otp_requests_per_phone === 0)
+          return problem(res, 422, 'setting_out_of_range', 'برة الحدود.');
         Object.assign(settings, b);
       }
       return res.end(JSON.stringify(settings));

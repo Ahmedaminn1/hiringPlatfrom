@@ -4992,6 +4992,84 @@ html[data-theme='dark'] body .leaflet-tile-pane {
   width: 100%;
 }
 
+/* WhatsApp messages in the admin area: the totals of a period, then a line for each day. */
+.stitch .otp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.stitch .otp-periods {
+  display: flex;
+  gap: 1.25rem;
+}
+.stitch .otp-periods a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-block-end: 2px solid transparent;
+}
+.stitch .otp-periods a[aria-current] {
+  border-color: currentcolor;
+  font-weight: 700;
+}
+.stitch .otp-totals {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  border-block: 1px solid var(--line);
+}
+.stitch .otp-totals > div {
+  padding: 1rem;
+}
+.stitch .otp-totals > div + div {
+  border-inline-start: 1px solid var(--line);
+}
+.stitch .otp-totals dd {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.stitch .otp-totals dd.share {
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.stitch .otp-totals .bad dd:not(.share) {
+  color: var(--danger);
+}
+.stitch .otp-days {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.stitch .otp-days th,
+.stitch .otp-days td {
+  padding: 0.625rem 0.5rem;
+  border-block-end: 1px solid var(--line);
+  text-align: start;
+}
+.stitch .otp-days tbody th {
+  font-weight: 400;
+}
+@media (max-width: 40rem) {
+  .stitch .otp-totals {
+    grid-template-columns: 1fr 1fr;
+  }
+  .stitch .otp-totals > div:nth-child(3) {
+    border-inline-start: 0;
+  }
+  .stitch .otp-totals > div:nth-child(n + 3) {
+    border-block-start: 1px solid var(--line);
+  }
+  .stitch .otp-days th,
+  .stitch .otp-days td {
+    padding-inline: 0.25rem;
+    font-size: 0.875rem;
+  }
+}
+
 /* Footer: the company's Facebook and Instagram pages. */
 html body .foot .foot-social {
   display: flex;
