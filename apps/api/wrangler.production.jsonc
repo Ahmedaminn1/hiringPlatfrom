@@ -7,6 +7,8 @@
   "main": "src/worker.ts",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
+  // The database is in eu-west-1 and one request makes several queries: run the Worker next to it, not next to the visitor.
+  "placement": { "region": "aws:eu-west-1" },
   // No workers.dev address: the API is reached only through its own domain once DNS is pointed at it (api.wuzzafny.com).
   "workers_dev": false,
   // Custom domain: Cloudflare creates the DNS record and certificate on the first deploy (the zone must already be on this account).

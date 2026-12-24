@@ -30,7 +30,11 @@ function load(): Fbq {
   const script = document.createElement('script');
   script.async = true;
   script.src = 'https://connect.facebook.net/en_US/fbevents.js';
-  document.head.appendChild(script);
+  // Meta's files are over 200 KB: they wait until the page is up and the browser is free. Calls made meanwhile are queued.
+  const add = () => document.head.appendChild(script);
+  const whenIdle = () => (window.requestIdleCallback ? window.requestIdleCallback(add, { timeout: 3000 }) : window.setTimeout(add, 1500));
+  if (document.readyState === 'complete') whenIdle();
+  else window.addEventListener('load', whenIdle, { once: true });
   // No automatic reading of buttons and form fields.
   fbq('set', 'autoConfig', false, PIXEL_ID);
   fbq('init', PIXEL_ID);

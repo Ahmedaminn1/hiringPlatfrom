@@ -45,16 +45,19 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const savedTheme = (await cookies()).get('theme')?.value;
   const theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : undefined;
   const signedIn = await hasSession();
-  const inbox = signedIn ? await myInbox() : { offers: 0, interviews: 0, absences: 0, updates: 0, total: 0 };
   const photoToken = signedIn ? await accessTokenOrNull() : undefined;
-  const photo = photoToken ? await getMyPhoto(photoToken).catch(() => null) : null;
+  // Asked together, so a signed-in page does not wait for one call after another.
+  const [inbox, photo, completeness] = await Promise.all([
+    signedIn ? myInbox() : { offers: 0, interviews: 0, absences: 0, updates: 0, total: 0 },
+    photoToken ? getMyPhoto(photoToken).catch(() => null) : null,
+    photoToken
+      ? getProfile(photoToken).then(
+          (r) => (r.ok ? r.data.completeness_pct : null),
+          () => null,
+        )
+      : null,
+  ]);
   const hasPhoto = photo?.ok ? photo.data.has_photo : false;
-  const completeness = photoToken
-    ? await getProfile(photoToken).then(
-        (r) => (r.ok ? r.data.completeness_pct : null),
-        () => null,
-      )
-    : null;
   return (
     <html lang={lang} dir={dirOf(lang)} data-theme={theme} suppressHydrationWarning>
       <head>

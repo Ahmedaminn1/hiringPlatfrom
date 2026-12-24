@@ -57,10 +57,9 @@ async function sentApplications(): Promise<MyApplication[]> {
 export default async function Home() {
   const loc = await getLangAndT();
   const { t } = loc;
-  const { items: jobs, total } = await latestJobs();
-  const pay = await topPay();
+  // Asked together: one after the other, the page waits for the sum of them.
+  const [{ items: jobs, total }, pay, applications] = await Promise.all([latestJobs(), topPay(), sentApplications()]);
   const cities = [...new Set(jobs.map((j) => j.city).filter((c): c is string => Boolean(c)))];
-  const applications = await sentApplications();
   const rangeLabel = ([a, b]: [number, number]) => t('من {a} إلى {b}', { a: numberLabel(a, loc), b: numberLabel(b, loc) });
   return (
     <main id="top" className="stitch stitch-home flex-1">
