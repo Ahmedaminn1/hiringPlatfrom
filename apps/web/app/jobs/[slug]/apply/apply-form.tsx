@@ -1,6 +1,9 @@
 'use client';
 
 import { useActionState, useEffect } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { trackPixel } from '../../../meta-pixel';
 import type { ApplyForm } from '../../../../lib/candidate';
 import { keepFields } from '../../../../lib/keep-fields';
 import { numberLabel } from '../../../../lib/labels';
@@ -12,6 +15,12 @@ export function ApplyFormView({ slug, form, idempotencyKey }: { slug: string; fo
   const loc = useLoc();
   const { t } = loc;
   const [state, action, pending] = useActionState<ApplyState, FormData>(submitApplication, {});
+  const router = useRouter();
+  useEffect(() => {
+    if (!state.sent) return;
+    trackPixel('SubmitApplication');
+    router.push('/me/applications?applied=1');
+  }, [state.sent, router]);
   const bad = new Set(state.fieldIds ?? []);
   const invalid = (id: string) => (bad.has(id) ? true : undefined);
   // The first field to look at is brought into view, so the notice and the thing it names are on screen together.
@@ -22,6 +31,12 @@ export function ApplyFormView({ slug, form, idempotencyKey }: { slug: string; fo
     el?.scrollIntoView({ block: 'center', behavior: 'smooth' });
     if (el instanceof HTMLElement && ['INPUT', 'SELECT', 'TEXTAREA'].includes(el.tagName)) el.focus({ preventScroll: true });
   }, [state]);
+  if (state.sent)
+    return (
+      <p className="notice" role="status">
+        <Link href="/me/applications?applied=1">{t('طلباتي')}</Link>
+      </p>
+    );
   return (
     <form action={action} onSubmit={keepFields(action)} className="form" noValidate>
       <input type="hidden" name="slug" value={slug} />

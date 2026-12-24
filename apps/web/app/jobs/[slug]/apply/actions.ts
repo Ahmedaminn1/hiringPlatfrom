@@ -9,6 +9,7 @@ import { getT } from '../../../../lib/i18n/server';
 import { profileToast, refusalToast, type ToastData } from './reasons';
 
 export interface ApplyState {
+  sent?: boolean;
   error?: string;
   /** Ids of the questions or requirements to look at again (the API's problem_ids, or what is missing here). */
   fieldIds?: string[];
@@ -85,6 +86,6 @@ export async function submitApplication(_prev: ApplyState, form: FormData): Prom
     if (e instanceof ApiError) return { toast: say(t('مقدرناش نوصل للخدمة دلوقتي. اضغط «ابعت» تاني وهيتبعت مرة واحدة بس.')) };
     throw e;
   }
-  if (outcome === 'created') redirect('/me/applications?applied=1');
+  if (outcome === 'created') return { sent: true };
   return outcome;
 }

@@ -7,6 +7,7 @@ import { requireAccessToken } from '../../../../lib/session';
 import { getT } from '../../../../lib/i18n/server';
 
 export interface ApplyState {
+  sent?: boolean;
   error?: string;
 }
 
@@ -36,5 +37,5 @@ export async function applyAction(_prev: ApplyState, form: FormData): Promise<Ap
     if (e instanceof ApiError) return { error: t('مقدرناش نوصل للخدمة دلوقتي. جرب تاني.') };
     throw e;
   }
-  redirect('/me/internships?applied=1');
+  return { sent: true };
 }

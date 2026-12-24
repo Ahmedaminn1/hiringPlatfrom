@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type ComponentProps, type FormEvent } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { trackPixel } from '../../meta-pixel';
 
 /** The jobs search form that searches while the person types. Without scripts it is still a plain GET form. */
 export function LiveSearchForm(props: ComponentProps<'form'>) {
@@ -16,6 +17,12 @@ export function LiveSearchForm(props: ComponentProps<'form'>) {
     if (input instanceof HTMLInputElement && input !== document.activeElement) input.value = q;
   }, [q]);
   useEffect(() => () => clearTimeout(timer.current), []);
+  // The box searches on every letter, so a search counts once the words have stopped changing.
+  useEffect(() => {
+    if (!q) return;
+    const settled = setTimeout(() => trackPixel('Search', { search_string: q.slice(0, 100) }), 1500);
+    return () => clearTimeout(settled);
+  }, [q]);
 
   function search(event: FormEvent<HTMLFormElement>) {
     const typing = event.target instanceof HTMLInputElement;
