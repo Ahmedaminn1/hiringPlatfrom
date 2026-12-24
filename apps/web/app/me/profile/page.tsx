@@ -108,7 +108,9 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
                     </span>
                   )}
                   <div>
-                    <h2 className="font-headline text-headline-md text-light-on-surface">{profile.full_name}</h2>
+                    <h2 className="font-headline text-headline-md text-light-on-surface">
+                      <bdi>{profile.full_name}</bdi>
+                    </h2>
                     <p className="font-body text-body-md text-light-on-surface-variant">
                       {[profile.area, profile.city].filter(Boolean).join('، ') || t('لسه مضفتش مدينتك')}
                     </p>

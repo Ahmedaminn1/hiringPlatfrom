@@ -21,11 +21,11 @@ export async function ShortlistCard({ a }: { a: ShortlistEntry }) {
           <div>
             <h2 className="font-title text-title-lg text-light-on-surface">
               <Link className="hover:text-light-primary" href={`/employer/applications/${a.application_id}`}>
-                {a.candidate_display_name}
+                <bdi>{a.candidate_display_name}</bdi>
               </Link>
             </h2>
             <p className="font-body text-body-md text-light-on-surface-variant">
-              {a.city ?? t('مدينة غير محددة')} · قدم {dateLabel(a.applied_at, loc)}
+              {a.city ?? t('مدينة غير محددة')} · {t('قدم {date}', { date: dateLabel(a.applied_at, loc) ?? '' })}
             </p>
           </div>
         </div>

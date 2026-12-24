@@ -11,7 +11,7 @@ async function signIn(page: Page, email: string) {
   await page.waitForURL(/\/admin$/);
 }
 
-test.describe('E70-E72 admin: companies and applicants', () => {
+test.describe('E70-E73 admin: companies and applicants', () => {
   test('E70 the companies page filters by verification and shows jobs and applicants per company', async ({ page }, info) => {
     await signIn(page, adminOf(info.project.name));
     await page.goto('/admin/browse/companies');
@@ -51,6 +51,14 @@ test.describe('E70-E72 admin: companies and applicants', () => {
     await expect(page.getByRole('link', { name: 'كل المتقدمين' })).toBeVisible();
     await expect(page.getByText('إكسل')).toBeVisible();
     await expect(page.getByRole('link', { name: 'شركة مستنية توثيق' }).first()).toBeVisible();
+  });
+
+  test('E73 in English the tables start from the left', async ({ page, context }, info) => {
+    await signIn(page, adminOf(info.project.name));
+    await context.addCookies([{ name: 'lang', value: 'en', url: page.url() }]);
+    await page.goto('/admin');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.getByRole('columnheader').first()).toHaveCSS('text-align', 'left');
   });
 
   for (const lang of ['ar', 'en'])

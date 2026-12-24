@@ -77,7 +77,7 @@ export default async function Apply({ params }: { params: Promise<{ slug: string
     return (
       <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
         <p>
-          <Link href={`/jobs/${encodeURIComponent(slug)}`}>{t('← الوظيفة')}</Link>
+          <Link href={`/jobs/${encodeURIComponent(slug)}`}>{t('→ الوظيفة')}</Link>
         </p>
         <h1 className="pro-title-band font-headline text-headline-lg text-light-on-surface">{t('قبل ما تقدم: ارفع سيرتك الذاتية')}</h1>
         <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
@@ -125,7 +125,7 @@ export default async function Apply({ params }: { params: Promise<{ slug: string
     return (
       <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
         <p>
-          <Link href={`/jobs/${encodeURIComponent(slug)}`}>{t('← الوظيفة')}</Link>
+          <Link href={`/jobs/${encodeURIComponent(slug)}`}>{t('→ الوظيفة')}</Link>
         </p>
         <h1 className="pro-title-band font-headline text-headline-lg text-light-on-surface">{t('قبل ما تقدم: كمل ملفك')}</h1>
         <p>{t('الشركة بتشوف ملفك مع طلبك، فمحتاجين الأساسيات الأول.')}</p>
@@ -137,7 +137,7 @@ export default async function Apply({ params }: { params: Promise<{ slug: string
   return (
     <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
       <p>
-        <Link href={`/jobs/${encodeURIComponent(slug)}`}>{t('← الوظيفة')}</Link>
+        <Link href={`/jobs/${encodeURIComponent(slug)}`}>{t('→ الوظيفة')}</Link>
       </p>
       <h1 className="pro-title-band font-headline text-headline-lg text-light-on-surface">{t('التقديم على: {title}', { title })}</h1>
       <ApplyFormView slug={slug} form={form} idempotencyKey={crypto.randomUUID()} />

@@ -1,3 +1,4 @@
+import { Named } from '../../../../own-text';
 import { msg } from '../../../../../lib/i18n/lang';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -53,10 +54,10 @@ export default async function Onboarding({
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
       <p>
-        <Link href="/employer/employees">{t('← الموظفين الجداد')}</Link>
+        <Link href="/employer/employees">{t('→ الموظفين الجداد')}</Link>
       </p>
       <h1 className="area-band font-headline text-headline-lg text-light-on-surface">
-        {t('استلام {name}', { name: employee.full_name })} · {employee.job_title}
+        <Named text={t('استلام {name}', { name: employee.full_name })} name={employee.full_name} /> · {employee.job_title}
       </h1>
       <p>{t('أول يوم: {date}', { date: dateLabel(employee.start_date, loc) ?? '' })}</p>
       {items.length ? (
@@ -87,7 +88,7 @@ export default async function Onboarding({
                 <span className={`pill ${done(i) ? 'on' : 'off'}`}>{t(ITEM_STATUS[i.status])}</span>
                 {i.status === 'uploaded' || i.status === 'accepted' ? (
                   <form action={`/employer/employees/documents/${i.id}?employee=${id}`} method="post">
-                    <button className="button secondary" type="submit" aria-label={`نزل: ${i.title}`}>
+                    <button className="button secondary" type="submit" aria-label={t('نزل: {title}', { title: i.title })}>
                       {t('نزل')}
                     </button>
                   </form>
@@ -101,7 +102,7 @@ export default async function Onboarding({
                       <input type="hidden" name="status" value="rejected" />
                       <label htmlFor={`n-${i.id}`}>{t('سبب الرفض')}</label>
                       <input id={`n-${i.id}`} name="reject_note" type="text" maxLength={200} />
-                      <button className="button secondary" type="submit" aria-label={`ارفض: ${i.title}`}>
+                      <button className="button secondary" type="submit" aria-label={t('ارفض: {title}', { title: i.title })}>
                         {t('ارفض')}
                       </button>
                     </form>

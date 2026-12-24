@@ -235,7 +235,7 @@ test.describe('apply', () => {
     await expect(page.getByRole('button', { name: 'ابعت الطلب' })).toHaveCount(0);
     await toast.getByRole('link', { name: 'كمل ملفك' }).click();
     await expect(page).toHaveURL(/\/me\/profile\/edit\?tab=general&back=%2Fjobs%2Fsynthetic-1%2Fapply$/);
-    await page.getByRole('link', { name: '← كمل التقديم' }).click();
+    await page.getByRole('link', { name: '→ كمل التقديم' }).click();
     await expect(page).toHaveURL(/\/jobs\/synthetic-1\/apply$/);
   });
 

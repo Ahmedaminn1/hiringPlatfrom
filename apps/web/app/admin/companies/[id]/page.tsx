@@ -74,7 +74,7 @@ export default async function AdminCompany({
               </div>
               {company.owner_email ? (
                 <p className="font-body text-body-md text-light-on-surface-variant">
-                  {company.owner_name} <span dir="ltr">{company.owner_email}</span>
+                  <bdi>{company.owner_name}</bdi> <span dir="ltr">{company.owner_email}</span>
                 </p>
               ) : null}
             </div>

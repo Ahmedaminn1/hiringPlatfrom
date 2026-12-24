@@ -1,3 +1,4 @@
+import { Named } from '../../../../own-text';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { unwrapForCompanyPage } from '../../../../../lib/company';
@@ -49,10 +50,10 @@ export default async function ProbationPage({
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
       <p>
-        <Link href="/employer/employees">{t('← الموظفين الجداد')}</Link>
+        <Link href="/employer/employees">{t('→ الموظفين الجداد')}</Link>
       </p>
       <h1 className="area-band font-headline text-headline-lg text-light-on-surface">
-        {t('فترة تجربة {name}', { name: employee.full_name })} · {employee.job_title}
+        <Named text={t('فترة تجربة {name}', { name: employee.full_name })} name={employee.full_name} /> · {employee.job_title}
       </h1>
       {employee.probation_day ? <p>{t('يوم {n} من التجربة', { n: numberLabel(employee.probation_day, loc) })}</p> : null}
       <p>
@@ -112,8 +113,11 @@ export default async function ProbationPage({
             </h2>
             {p.decision ? (
               <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md">
-                {p.decision.outcome === 'confirm' ? t('اتثبت') : t('التجربة انتهت')} يوم {dateLabel(p.decision.decided_at, loc)}. الأهداف:{' '}
-                {t(TARGETS_MET[p.decision.targets_met] ?? '')}.
+                {t('{outcome} يوم {date}. الأهداف: {targets}.', {
+                  outcome: p.decision.outcome === 'confirm' ? t('اتثبت') : t('التجربة انتهت'),
+                  date: dateLabel(p.decision.decided_at, loc) ?? '',
+                  targets: t(TARGETS_MET[p.decision.targets_met] ?? ''),
+                })}
               </p>
             ) : (
               <>

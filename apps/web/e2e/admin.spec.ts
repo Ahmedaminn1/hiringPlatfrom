@@ -113,7 +113,7 @@ test.describe('E44-E52 admin screens', () => {
     await page.goto('/admin/audit');
     await expect(page.getByText('تعديل إعدادات المنصة')).toBeVisible();
     await page.goto('/admin/runs');
-    await expect(page.getByText('expire_jobs')).toBeVisible();
+    await expect(page.getByText('قفل الوظايف اللي مدتها خلصت')).toBeVisible();
   });
   test('E66b the WhatsApp code limits have their own page in the menu', async ({ page }, info) => {
     await signIn(page, adminOf(info.project.name));

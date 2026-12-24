@@ -71,7 +71,7 @@ export default async function EmployerJob({
               href="/employer"
               className="inline-flex items-center min-h-[44px] font-label text-label-md text-light-primary hover:underline"
             >
-              {t('← كل الوظايف')}
+              {t('→ كل الوظايف')}
             </Link>
             <Chip tone={jobTone(job.status)}>{t(jobStatusLabel(job.status))}</Chip>
           </div>
@@ -223,12 +223,15 @@ export default async function EmployerJob({
                   <div className="flex-1 min-w-0 flex flex-col gap-1">
                     <div className="flex flex-wrap items-center gap-gutter-sm">
                       <h3 className="font-title text-title-md text-light-on-surface">
-                        <Link href={`/employer/applications/${a.application_id}`}>{a.candidate_display_name}</Link>
+                        <Link href={`/employer/applications/${a.application_id}`}>
+                          <bdi>{a.candidate_display_name}</bdi>
+                        </Link>
                       </h3>
                       <Chip tone={applicationTone(a.status)}>{t(appStatusLabel(a.status))}</Chip>
                     </div>
                     <p className="facts font-body text-body-md text-light-on-surface-variant">
-                      {a.city ?? t('مدينة غير محددة')} · إجابات الأسئلة: {a.answered} · قدم {dateLabel(a.applied_at, loc)}
+                      {a.city ?? t('مدينة غير محددة')} · {t('إجابات الأسئلة: {n}', { n: a.answered })} ·{' '}
+                      {t('قدم {date}', { date: dateLabel(a.applied_at, loc) ?? '' })}
                     </p>
                     <ApplicantCardInfo card={a.card} />
                     {a.contact ? <ContactLines contact={a.contact} t={t} compact /> : null}

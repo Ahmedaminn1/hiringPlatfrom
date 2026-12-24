@@ -74,7 +74,7 @@ export default async function Salaries() {
                     </a>
                     <Link href={`/jobs?q=${encodeURIComponent(r.title.split(' ')[0] ?? r.title)}`}>
                       {t('شوف الوظايف')}
-                      <MIcon name="arrow_back" size={16} />
+                      <MIcon name="arrow_back" size={16} className="turns" />
                     </Link>
                   </footer>
                 </article>

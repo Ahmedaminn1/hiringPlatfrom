@@ -28,7 +28,7 @@ export default async function EditInternship({ params }: { params: Promise<{ id:
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
       <p>
-        <Link href={`/employer/internships/${id}`}>← {item.title}</Link>
+        <Link href={`/employer/internships/${id}`}>{t('→ {title}', { title: item.title })}</Link>
       </p>
       <h1 className="area-band font-headline text-headline-lg text-light-on-surface">{t('تعديل التدريب')}</h1>
       <p>{t('ده لسه مسودة، فتقدر تعدل أي حاجة. بعد النشر الشروط بتتثبت.')}</p>

@@ -87,7 +87,7 @@ export default async function MyInterviews({ searchParams }: { searchParams: Pro
           className="inline-flex items-center min-h-[44px] font-label text-label-md text-light-primary hover:underline"
           href="/me/profile"
         >
-          {t('← ملفي')}
+          {t('→ ملفي')}
         </Link>
       </p>
       {typeof sp.iv === 'string' ? (
@@ -136,7 +136,9 @@ export default async function MyInterviews({ searchParams }: { searchParams: Pro
                 <h2 id={`iv-${iv.id}`} className="font-headline text-headline-md text-light-on-surface">
                   {t('مقابلة: {title}', { title: iv.job_title })}
                 </h2>
-                <p className="font-body text-body-md text-light-on-surface-variant">{iv.company_name}</p>
+                <p className="font-body text-body-md text-light-on-surface-variant">
+                  <bdi>{iv.company_name}</bdi>
+                </p>
               </div>
             </div>
             <dl className="facts-list">
@@ -226,7 +228,7 @@ export default async function MyInterviews({ searchParams }: { searchParams: Pro
             {t('الشركة سجلت إنك ماحضرتش المقابلة')}
           </h2>
           <p className="font-body text-body-md text-light-on-surface-variant">
-            {a.job_title} — {a.company_name}
+            <bdi>{a.job_title}</bdi> — <bdi>{a.company_name}</bdi>
           </p>
           <p className="font-label text-label-sm text-light-on-surface-variant">
             {t('ردك مش هيأثر على حصة التقديم.')}
@@ -271,7 +273,9 @@ export default async function MyInterviews({ searchParams }: { searchParams: Pro
                 {pastInterviews.map((iv) => (
                   <li key={iv.id} className="py-3 flex flex-col gap-1">
                     <h4 className="font-title text-title-md text-light-on-surface">{iv.job_title}</h4>
-                    <p className="text-body-md text-light-on-surface-variant">{iv.company_name}</p>
+                    <p className="text-body-md text-light-on-surface-variant">
+                      <bdi>{iv.company_name}</bdi>
+                    </p>
                     <p className="font-label text-label-sm text-light-secondary">{t(candidateInterviewStatusLabel(iv.status))}</p>
                   </li>
                 ))}

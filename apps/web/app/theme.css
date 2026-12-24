@@ -904,7 +904,7 @@ html body .cv-side ul {
   overflow-wrap: break-word;
   word-break: normal;
 }
-html body .cv-contact li[dir='ltr'] {
+html body .cv-contact bdi {
   font-size: 0.82rem;
   overflow-wrap: anywhere;
 }

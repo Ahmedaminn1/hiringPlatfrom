@@ -50,13 +50,17 @@ export default async function ContactPage() {
                 {c.phone ? (
                   <div>
                     <dt>{t('موبايل الشركة')}</dt>
-                    <dd dir="ltr">{c.phone}</dd>
+                    <dd>
+                      <bdi dir="ltr">{c.phone}</bdi>
+                    </dd>
                   </div>
                 ) : null}
                 {c.email ? (
                   <div>
                     <dt>{t('إيميل الشركة')}</dt>
-                    <dd dir="ltr">{c.email}</dd>
+                    <dd>
+                      <bdi dir="ltr">{c.email}</bdi>
+                    </dd>
                   </div>
                 ) : null}
                 {c.address ? (

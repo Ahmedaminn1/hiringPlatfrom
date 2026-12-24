@@ -68,18 +68,20 @@ export default async function EmployerApplication({
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8 w-full max-w-6xl mx-auto">
       <p>
-        <Link href="/employer">{t('← كل الوظايف')}</Link>
+        <Link href="/employer">{t('→ كل الوظايف')}</Link>
       </p>
       <section className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-gutter-md">
         <div className="flex items-center gap-gutter-md">
           <ApplicantAvatar a={a} size={56} />
           <div className="flex flex-col gap-1">
             <div className="flex flex-wrap items-center gap-gutter-sm">
-              <h1 className="font-headline text-headline-md text-light-on-surface">{a.candidate_display_name}</h1>
+              <h1 className="font-headline text-headline-md text-light-on-surface">
+                <bdi>{a.candidate_display_name}</bdi>
+              </h1>
               <Chip tone={applicationTone(a.status)}>{t(appStatusLabel(a.status))}</Chip>
             </div>
             <p className="font-body text-body-md text-light-on-surface-variant">
-              {a.city ?? t('مدينة غير محددة')} · قدم {dateLabel(a.applied_at, loc)}
+              {a.city ?? t('مدينة غير محددة')} · {t('قدم {date}', { date: dateLabel(a.applied_at, loc) ?? '' })}
             </p>
           </div>
         </div>

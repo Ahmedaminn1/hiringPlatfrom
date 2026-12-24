@@ -36,7 +36,7 @@ export default async function InternApplicants({
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
       <p>
-        <Link href="/employer/internships">{t('← التدريب المدفوع')}</Link>
+        <Link href="/employer/internships">{t('→ التدريب المدفوع')}</Link>
       </p>
       <div className="row-head area-band">
         <h1 dir="auto" className="font-headline text-headline-lg text-light-on-surface">
@@ -108,7 +108,7 @@ export default async function InternApplicants({
             <li key={a.id} className="panel">
               <div className="row-head">
                 <h3 className="font-title text-title-md text-light-on-surface">
-                  {a.candidate_name ?? t('متقدم {n}', { n: numberLabel(n + 1, loc) })}
+                  <bdi>{a.candidate_name ?? t('متقدم {n}', { n: numberLabel(n + 1, loc) })}</bdi>
                 </h3>
                 <span className={`pill ${a.status === 'accepted' ? 'on' : 'off'}`}>{t(APPLICATION_STATUS[a.status])}</span>
               </div>

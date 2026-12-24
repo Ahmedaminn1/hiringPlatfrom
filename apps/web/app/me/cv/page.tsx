@@ -112,8 +112,14 @@ export default async function MyCv({ searchParams }: { searchParams: Promise<Rec
           <section>
             <h3>{t('التواصل')}</h3>
             <ul className="cv-contact">
-              <li dir="ltr">{profile.phone_e164}</li>
-              {profile.email ? <li dir="ltr">{profile.email}</li> : null}
+              <li>
+                <bdi dir="ltr">{profile.phone_e164}</bdi>
+              </li>
+              {profile.email ? (
+                <li>
+                  <bdi dir="ltr">{profile.email}</bdi>
+                </li>
+              ) : null}
               {place ? <li>{place}</li> : null}
             </ul>
           </section>
@@ -159,7 +165,9 @@ export default async function MyCv({ searchParams }: { searchParams: Promise<Rec
         </aside>
         <div className="cv-main">
           <header>
-            <h2>{profile.full_name}</h2>
+            <h2>
+              <bdi>{profile.full_name}</bdi>
+            </h2>
             {headline ? <p className="cv-headline">{headline}</p> : null}
             {profile.job_search_status && JOB_SEARCH[profile.job_search_status] ? (
               <p className="cv-status">{t(JOB_SEARCH[profile.job_search_status] as string)}</p>

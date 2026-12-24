@@ -70,7 +70,7 @@ export default async function Tracker({ searchParams }: { searchParams: Promise<
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
       <p>
-        <Link href="/employer/internships">{t('← التدريب المدفوع')}</Link>
+        <Link href="/employer/internships">{t('→ التدريب المدفوع')}</Link>
       </p>
       <div className="page-head area-band">
         <h1 className="font-headline text-headline-lg text-light-on-surface">{t('متابعة المتدربين')}</h1>

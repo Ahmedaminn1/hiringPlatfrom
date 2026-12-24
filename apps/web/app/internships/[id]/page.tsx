@@ -47,12 +47,14 @@ export default async function InternshipDetails({ params }: { params: Promise<{ 
   return (
     <main className="stitch flex-1 max-w-4xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-lg">
       <p>
-        <Link href="/internships">{t('← التدريب المدفوع')}</Link>
+        <Link href="/internships">{t('→ التدريب المدفوع')}</Link>
       </p>
       <header className="flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-md">
         <div className="flex flex-col gap-1">
           <h1 className="font-headline text-headline-lg text-light-on-surface">{item.title}</h1>
-          <p className="font-body text-body-md text-light-on-surface-variant">{item.company_name}</p>
+          <p className="font-body text-body-md text-light-on-surface-variant">
+            <bdi>{item.company_name}</bdi>
+          </p>
         </div>
         <div className="rounded-lg bg-light-surface-container-low border border-light-outline-variant px-gutter-lg py-gutter-md flex flex-col gap-1">
           <span className="font-headline text-headline-md text-light-primary tabular-nums">

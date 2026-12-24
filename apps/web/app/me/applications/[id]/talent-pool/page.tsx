@@ -33,7 +33,7 @@ export default async function JoinPool({
   return (
     <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
       <p>
-        <Link href="/me/applications">{t('← طلباتي')}</Link>
+        <Link href="/me/applications">{t('→ طلباتي')}</Link>
       </p>
       <h1 className="pro-title-band font-headline text-headline-lg text-light-on-surface">{t('بنك مواهب الشركة')}</h1>
       {sp.problem ? (

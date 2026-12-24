@@ -57,7 +57,7 @@ export default async function AbsencePage({ params, searchParams }: { params: Pr
     <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
       <h1 className="font-headline text-headline-lg text-light-on-surface">ردك على الغياب عن المقابلة</h1>
       <p className="company">
-        {view.job_title} — {view.company_name}
+        <bdi>{view.job_title}</bdi> — <bdi>{view.company_name}</bdi>
       </p>
       <dl className="facts-list">
         {view.interview_start ? (

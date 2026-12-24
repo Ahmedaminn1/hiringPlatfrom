@@ -1,4 +1,4 @@
-import { OwnText } from '../../../../own-text';
+import { Named, OwnText } from '../../../../own-text';
 import { msg } from '../../../../../lib/i18n/lang';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -58,10 +58,10 @@ export default async function OfferPage({
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
       <p>
-        <Link href={`/employer/applications/${id}`}>{t('← ملف المتقدم')}</Link>
+        <Link href={`/employer/applications/${id}`}>{t('→ ملف المتقدم')}</Link>
       </p>
       <h1 className="area-band font-headline text-headline-lg text-light-on-surface">
-        {t('خطاب عرض — {name}', { name: application.candidate_display_name })}
+        <Named text={t('خطاب عرض — {name}', { name: application.candidate_display_name })} name={application.candidate_display_name} />
       </h1>
       {sp.saved ? (
         <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">

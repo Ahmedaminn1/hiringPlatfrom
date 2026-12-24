@@ -288,7 +288,7 @@ export default async function AllCompanies({ searchParams }: { searchParams: Pro
                   </h2>
                   {c.owner_email ? (
                     <p className="font-body text-body-md text-light-on-surface-variant">
-                      {c.owner_name} — <span dir="ltr">{c.owner_email}</span>
+                      <bdi>{c.owner_name}</bdi> — <span dir="ltr">{c.owner_email}</span>
                     </p>
                   ) : null}
                 </div>

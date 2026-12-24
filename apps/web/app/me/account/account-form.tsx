@@ -43,7 +43,9 @@ export function AccountForm({
           </select>
         </>
       )}
-      <label htmlFor="new-password">{reset ? t('الباسورد الجديد') : t('الباسورد')} (8 حروف على الأقل)</label>
+      <label htmlFor="new-password">
+        {reset ? t('الباسورد الجديد') : t('الباسورد')} {t('(8 حروف على الأقل)')}
+      </label>
       <PasswordInput id="new-password" name="password" dir="ltr" autoComplete="new-password" minLength={8} required />
       <label htmlFor="again">{t('اكتب الباسورد تاني')}</label>
       <PasswordInput id="again" name="again" dir="ltr" autoComplete="new-password" minLength={8} required />

@@ -90,7 +90,7 @@ export default async function Team() {
                 <tbody>
                   {PERMISSIONS.map(([what, owner, recruiter, manager]) => (
                     <tr key={what}>
-                      <th scope="row">{what}</th>
+                      <th scope="row">{t(what)}</th>
                       <td>{mark(owner)}</td>
                       <td>{mark(recruiter)}</td>
                       <td>{mark(manager)}</td>

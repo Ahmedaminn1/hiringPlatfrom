@@ -20,7 +20,7 @@ export default async function NewInternship() {
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
       <p>
-        <Link href="/employer/internships">{t('← التدريب المدفوع')}</Link>
+        <Link href="/employer/internships">{t('→ التدريب المدفوع')}</Link>
       </p>
       <h1 className="area-band font-headline text-headline-lg text-light-on-surface">{t('تدريب جديد')}</h1>
       <p>{t('التدريب مش وظيفة: ليه مكافأة ومدرب وخطة تعلم. مايتنشرش غير لما كل البنود تكمل.')}</p>

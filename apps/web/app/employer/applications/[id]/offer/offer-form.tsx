@@ -145,7 +145,11 @@ export function OfferForm({ applicationId, name, draft }: { applicationId: strin
               {v.commission_text ? ` + ${v.commission_text}` : ''}
             </li>
             <li>{t('المواعيد: {text}', { text: v.schedule_text || '…' })}</li>
-            <li>فترة التجربة: {v.probation_months === '0' ? t('مفيش') : `${v.probation_months} شهور`}</li>
+            <li>
+              {t('فترة التجربة: {text}', {
+                text: v.probation_months === '0' ? t('مفيش') : t('{n} شهور', { n: v.probation_months }),
+              })}
+            </li>
           </ul>
           <p className="font-label text-label-sm text-light-on-surface-variant">
             {t('العرض سار {n} أيام من وقت الإرسال. تقدر تقبله أو تعتذر من اللينك.', { n: v.expiry_days })}

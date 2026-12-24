@@ -40,6 +40,15 @@ html body ul.own-points > li::before {
 html body ul.own-points > li::marker {
   color: var(--brand);
 }
+/* A name beside other words keeps the side of the page around it. */
+html[dir='ltr'] body :is(h1, h2, h3, p, strong, a, span, td, th)[dir='auto'],
+html[dir='ltr'] body .stitch .pro-pay-title {
+  text-align: left;
+}
+/* The tables were drawn for Arabic, where the right is where a line starts. */
+html[dir='ltr'] body .stitch .text-right:not(#look) {
+  text-align: left;
+}
 html body .rt :is(h3, p, ul, li) {
   text-align: start;
 }
@@ -47,6 +56,23 @@ html body .rt :is(h3, p, ul, li) {
 html body :is(textarea, input[type='text'], input:not([type]), input[type='search']):not([dir]) {
   unicode-bidi: plaintext;
   text-align: start;
+}
+/* A hint longer than its box ends in dots, not in half a letter. */
+html body input:placeholder-shown {
+  text-overflow: ellipsis;
+}
+
+/* Arrows are drawn for Arabic: back points right. */
+html[dir='ltr'] body .stitch svg.turns {
+  transform: scaleX(-1);
+}
+/* Words give way when a row is narrow; the icon beside them keeps its size. */
+html body .stitch svg[aria-hidden='true'] {
+  flex-shrink: 0;
+}
+html body .stitch .gender-badge {
+  flex: none;
+  white-space: nowrap;
 }
 
 /* ---------- a box or a circle beside its words ---------- */
@@ -114,6 +140,45 @@ html body main:not(#look) form label:has(> input:is([type='checkbox'], [type='ra
   text-align: start;
   cursor: pointer;
 }
+/* A box that has to be ticked: its star follows the last word, also when the words take two lines. */
+html body main:not(#look) form label:has(> input[type='checkbox']:is(:required, [aria-required='true'])):not(#look) {
+  --edge: 0px;
+  display: block;
+  position: relative;
+  padding-block: calc((44px - 1.5em) / 2);
+  padding-inline: calc(var(--edge) + 2.05rem) var(--edge);
+}
+html body main:not(#look) form :is(fieldset, .choices) label:has(> input[type='checkbox']:is(:required, [aria-required='true'])):not(#look),
+html body main:not(#look) form.form > label:has(> input[type='checkbox']:is(:required, [aria-required='true'])):not(#look) {
+  --edge: 0.9rem;
+}
+html body main:not(#look) form label > input[type='checkbox']:is(:required, [aria-required='true']):not(#look) {
+  position: absolute;
+  inset-block-start: calc((44px - 1.35rem) / 2);
+  inset-inline-start: var(--edge);
+}
+/* An applicant on a phone: who it is and the box that picks them share the first line, the details take the full width. */
+@media (max-width: 639.98px) {
+  html body .stitch li.applicant {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.4rem 0.9rem;
+  }
+  html body .stitch li.applicant > div {
+    display: contents;
+  }
+  html body .stitch li.applicant > a,
+  html body .stitch li.applicant > div > * {
+    grid-column: 1 / -1;
+  }
+  html body .stitch li.applicant > div > :first-child {
+    grid-area: 1 / 2;
+  }
+  html body .stitch li.applicant > label.check {
+    grid-area: 1 / 3;
+  }
+}
 /* A group of choices: one framed row each, the chosen one filled. */
 html body main:not(#look) form :is(fieldset, .choices) label:has(> input:is([type='checkbox'], [type='radio'])),
 html body main:not(#look) form.form > label:has(> input:is([type='checkbox'], [type='radio'])) {
@@ -156,7 +221,7 @@ html body main:not(#look) form label:not(.sr-only):not(:has(> input)) {
 html body main:not(#look) :is(.button, button.rounded-full, button.rounded-md, a.rounded-md, button[type='submit']):not(.pro-round) {
   border-radius: 8px;
 }
-html body main:not(#look) :is(form :is(.button, button[type='submit']):not(.adm-eye), :is(a, summary, button).rounded-md.border) {
+html body main:not(#look) :is(form :is(.button, button[type='submit']):not(.adm-eye), :is(a, summary, button).rounded-md, summary.button) {
   font-size: 0.95rem;
   font-weight: 600;
 }
@@ -273,6 +338,9 @@ html body .stitch div.area-band.area-band > a:not([class*='underline']) {
   border-color: var(--band-mint);
   background: var(--band-mint);
   color: #002114;
+}
+html body .stitch .area-band.area-band > a {
+  white-space: nowrap;
 }
 html body .stitch .area-band.area-band > a:hover {
   background: #fff;
@@ -453,7 +521,7 @@ html[data-theme='dark'] body .stitch .adm-chip-neutral {
 }
 
 /* People and companies without a photo get a colour of their own, by their place in the list. */
-html body .stitch :is(.avatar, .letter):not(:has(img)) {
+html body .stitch :is(.avatar, .letter):not(img, #look, :has(img)) {
   background: var(--who, var(--t-teal));
   color: #fff;
 }
@@ -529,22 +597,76 @@ html body .shell-main .area-band::after {
 html[dir='rtl'] body .shell-main .area-band::after {
   --from: -60%;
 }
+/* This one is not clipped, for the box that opens out of it; the slant would slide in from outside the screen. */
+html body .shell-main .area-band:has(details)::after {
+  animation: none;
+}
+/* The public pages: the slants slide into the coloured bands, the mint stroke under the headline is drawn, and the four
+   stages light up in order. The headline itself never waits. */
+html body .stitch :is(.pro-band, .pro-hero, .pro-title-band)::after {
+  --from: 45%;
+  animation: look-slant 1s var(--ease) backwards;
+}
+html[dir='rtl'] body .stitch :is(.pro-band, .pro-hero, .pro-title-band)::after {
+  --from: -45%;
+}
+html body .stitch .pro-hero h1::after {
+  transform-origin: right;
+  animation: look-mark 0.7s var(--ease) 0.25s backwards;
+}
+html[dir='ltr'] body .stitch .pro-hero h1::after {
+  transform-origin: left;
+}
+@keyframes look-lit {
+  40% {
+    background: var(--band-mint);
+    color: #002114;
+    transform: scale(1.18);
+  }
+}
+html body .stitch .pro-track ol li > span:first-child {
+  animation: look-lit 1.1s var(--ease) calc(0.6s + var(--n, 0) * 0.35s);
+}
+/* On a phone the heading stands at the start of the line, and a badge that no longer fits goes under the first one. */
+@media (max-width: 639.98px) {
+  html body .stitch #jobs > div:first-child {
+    align-items: stretch;
+  }
+  html body .posted-badge {
+    margin-inline-start: 0;
+  }
+}
+/* A job in a list: a bar in its company's colour grows along its foot. */
+html body .stitch :is(.pro-joblist, #jobs-list .lg\:col-span-9) article::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset-inline: 0;
+  inset-block-end: -1px;
+  block-size: 3px;
+  background: var(--who, var(--t-teal));
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s var(--ease);
+  pointer-events: none;
+}
+html[dir='ltr'] body .stitch :is(.pro-joblist, #jobs-list .lg\:col-span-9) article::before {
+  transform-origin: left;
+}
+html body .stitch :is(.pro-joblist, #jobs-list .lg\:col-span-9) article:is(:hover, :focus-within)::before {
+  transform: none;
+}
+/* Rows further down rise as they are scrolled to. A browser without scroll timelines shows them as they are. */
+@supports (animation-timeline: view()) {
+  html body .stitch :is(.pro-joblist article, #jobs-list article, .pro-pay li, .pro-table tbody tr, .pro-employer .pro-wrap > *) {
+    animation: look-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+}
 html body .side a .icon {
   transition: transform 0.22s var(--ease);
 }
 html body .side a:hover .icon {
   transform: scale(1.15);
-}
-@media (prefers-reduced-motion: reduce) {
-  html body .stitch :is(ul, ol, dl).grid > *,
-  html body .shell-main :is(ul, ol) > :is(li.applicant, .adm-row),
-  html body .shell-main tbody > tr,
-  html body .shell-main .area-band::after,
-  html body .shell-main section > h2::after {
-    animation: none;
-  }
-  html body .stitch .tile:is(:hover, :hover::after),
-  html body .side a:hover .icon {
-    transform: none;
-  }
 }

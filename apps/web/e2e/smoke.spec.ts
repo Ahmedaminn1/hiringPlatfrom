@@ -70,7 +70,9 @@ for (const path of PAGES) {
       for (let i = 0; i < count; i++) {
         // Controls hidden at this width (display: none) cannot be touched.
         if (!(await targets.nth(i).isVisible())) continue;
-        const box = await targets.nth(i).boundingBox();
+        // A box or a circle is pressed through the words beside it too, so its whole row is the target.
+        const row = targets.nth(i).locator('xpath=self::input[@type="checkbox" or @type="radio"]/ancestor::label');
+        const box = await ((await row.count()) ? row : targets.nth(i)).boundingBox();
         expect(box, `target ${i} has no box`).not.toBeNull();
         expect(box!.height, `target ${i} height`).toBeGreaterThanOrEqual(44);
         expect(box!.width, `target ${i} width`).toBeGreaterThanOrEqual(44);
@@ -187,4 +189,20 @@ test('a job card opens the job from anywhere on it, and its logo opens the compa
   await page.goto('/jobs');
   await page.locator('article').first().locator('.company-logo-link').click();
   await expect(page).toHaveURL(/\/jobs\/[^/]+\/company$/);
+});
+
+test('the heading over the jobs starts at the side its language starts from', async ({ page, context, baseURL }) => {
+  for (const lang of ['ar', 'en']) {
+    await context.addCookies([{ name: 'lang', value: lang, url: baseURL! }]);
+    await page.goto('/');
+    const gap = await page.locator('#jobs').evaluate((section) => {
+      const words = document.createRange();
+      words.selectNodeContents(section.querySelector('h2')!);
+      const text = words.getBoundingClientRect();
+      const box = section.getBoundingClientRect();
+      const { direction, paddingLeft, paddingRight } = getComputedStyle(section);
+      return direction === 'rtl' ? box.right - parseFloat(paddingRight) - text.right : text.left - box.left - parseFloat(paddingLeft);
+    });
+    expect(Math.abs(gap), lang).toBeLessThan(2);
+  }
 });

@@ -58,9 +58,13 @@ export default async function AdminCompanies({ searchParams }: { searchParams: P
                 {l.company_name}
               </h3>
               <p>
-                {l.contact_name} — <span dir="ltr">{l.phone}</span>
+                <bdi>{l.contact_name}</bdi> — <span dir="ltr">{l.phone}</span>
               </p>
-              {l.email ? <p dir="ltr">{l.email}</p> : null}
+              {l.email ? (
+                <p>
+                  <bdi dir="ltr">{l.email}</bdi>
+                </p>
+              ) : null}
               <p>{l.need}</p>
               {l.industry || l.city || l.founded_year ? (
                 <p className="font-body text-body-md text-light-on-surface-variant">
@@ -68,8 +72,8 @@ export default async function AdminCompanies({ searchParams }: { searchParams: P
                 </p>
               ) : null}
               {l.website ? (
-                <p dir="ltr" className="font-body text-body-md">
-                  {l.website}
+                <p className="font-body text-body-md">
+                  <bdi dir="ltr">{l.website}</bdi>
                 </p>
               ) : null}
               {l.about ? <OwnText text={l.about} className="font-body text-body-md text-light-on-surface-variant" /> : null}

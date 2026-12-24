@@ -58,12 +58,12 @@ export default async function EditProfile({ searchParams }: { searchParams: Prom
             href="/me/profile"
             className="inline-flex items-center gap-1 font-label text-label-md text-light-primary hover:underline self-start"
           >
-            <MIcon name="arrow_forward" size={20} />
+            <MIcon name="arrow_forward" size={20} className="turns" />
             {t('رجوع لملفي')}
           </Link>
           {back ? (
             <Link href={back} className="inline-flex items-center min-h-[44px] font-label text-label-md text-light-primary self-start">
-              {t('← كمل التقديم')}
+              {t('→ كمل التقديم')}
             </Link>
           ) : null}
           <h1 className="font-headline text-headline-lg text-light-on-surface text-balance">{t('عدل ملفك')}</h1>

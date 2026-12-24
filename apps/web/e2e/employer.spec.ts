@@ -97,6 +97,7 @@ test.describe('E4-E5 job page', () => {
     await expect(page.locator('body')).not.toContainText('%');
     // the card under the name: latest job, degree, skills and links; no photo before the shortlist
     const first = page.locator('li.applicant').first();
+    await expect(first.locator('h3 bdi')).toHaveText('أحمد م.'); // its full stop stays at its end on the English page too
     await expect(first.getByText('مندوب مبيعات')).toBeVisible();
     await expect(first.getByText('جامعة القاهرة')).toBeVisible();
     await expect(first.getByText('Excel')).toBeVisible();

@@ -61,7 +61,9 @@ export default async function OfferByLink({
         {offer.status === 'sent' ? <p className="kicker">عرض شغل · ينتهي {dateLabel(offer.expires_at)}</p> : null}
         <h1 className="font-headline text-headline-lg text-light-on-surface">{offer.title}</h1>
         <ul className="terms">
-          <li>{offer.company_name}</li>
+          <li>
+            <bdi>{offer.company_name}</bdi>
+          </li>
           <li>البداية: {dateLabel(offer.start_date)}</li>
           <li>
             المرتب: {numberLabel(offer.salary_amount)} جنيه ({BASIS[offer.salary_basis]})

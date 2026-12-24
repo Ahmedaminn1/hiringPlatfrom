@@ -95,7 +95,7 @@ export default async function PublicInternships() {
                     <div>
                       <h2 className="font-title text-title-lg text-light-on-surface">{i.title}</h2>
                       <p className="font-body text-body-md text-light-on-surface-variant">
-                        {i.company_name}
+                        <bdi>{i.company_name}</bdi>
                         {i.program_title ? ` • ${i.program_title}` : ''}
                       </p>
                     </div>
