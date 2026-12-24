@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import { cairoLocalToIso, candidateDateTimeLabel, dateLabel, slotLabel, workDaysLabel } from '../lib/labels';
 import { isLinkToken } from '../lib/link-token';
 import { parseJobForm, toAsciiDigits } from '../lib/job-form';
+import { newestFirst } from '../lib/experience-order';
 import { maskPhone, toE164, toOtpCode } from '../lib/phone';
 import { safeNext } from '../lib/safe-path';
 import { postedAgo } from '../lib/posted-ago';
@@ -191,4 +192,15 @@ test.describe('how long a job has been up', () => {
     expect(said(24 * 65)).toBe('اتنشرت من شهرين');
     expect(postedAgo(null, { t: (ar) => ar, lang: 'ar' })).toBeNull();
   });
+});
+
+test('work experience goes newest first: still going, then by the end, then by the start', () => {
+  const jobs = [
+    { name: 'reservation', from: '2025-12', to: '2025-12' },
+    { name: 'craft center', from: '2025-09', to: '2025-12' },
+    { name: 'data entry', from: '2024-12', to: '2025-12' },
+    { name: 'still going', from: '2020-01', to: '' },
+    { name: 'sales', from: '2023-12', to: '2026-05' },
+  ];
+  expect(jobs.sort(newestFirst).map((j) => j.name)).toEqual(['still going', 'sales', 'reservation', 'craft center', 'data entry']);
 });

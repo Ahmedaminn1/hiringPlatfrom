@@ -50,7 +50,11 @@ const str = (v: unknown): string => (typeof v === 'string' ? v : '');
  * stage where the full name shows (the same rule), so a masked name is never next to a face. Facts arrive newest first.
  */
 export function presentCard(status: string, facts: CardFactColumns[], hasPhoto: boolean): ApplicantCard {
-  const exp = facts.filter((f) => f.fact_type === 'experience').sort((a, b) => str(b.value.from).localeCompare(str(a.value.from)))[0];
+  // The same order as the profile page: a job still going, then the one that ended last.
+  const ended = (f: CardFactColumns) => str(f.value.to) || '9999';
+  const exp = facts
+    .filter((f) => f.fact_type === 'experience')
+    .sort((a, b) => ended(b).localeCompare(ended(a)) || str(b.value.from).localeCompare(str(a.value.from)))[0];
   const edu = facts.filter((f) => f.fact_type === 'education').sort((a, b) => str(b.value.year).localeCompare(str(a.value.year)))[0];
   return redactContacts({
     headline: exp ? { title: str(exp.value.title), company: str(exp.value.company) } : null,
