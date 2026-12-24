@@ -1,3 +1,4 @@
+import { OwnText } from '../../own-text';
 import { msg } from '../../../lib/i18n/lang';
 import { getReviewQueue, type ReviewItem } from '../../../lib/admin';
 import { requireAdminToken } from '../../../lib/admin-session';
@@ -6,6 +7,7 @@ import {
   JOB_RETURN_REASONS,
   dateTimeLabel,
   employmentLabel,
+  hourLabel,
   numberLabel,
   reviewFlagLabel,
   salaryLabel,
@@ -16,6 +18,7 @@ import {
 import { redirect } from 'next/navigation';
 import { reviewAction } from './actions';
 import { getLangAndT } from '../../../lib/i18n/server';
+import { Chip, verificationTone } from '../../status-chip';
 
 export const dynamic = 'force-dynamic';
 export async function generateMetadata() {
@@ -54,7 +57,7 @@ export default async function ReviewQueue({ searchParams }: { searchParams: Prom
 
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
-      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('مراجعة الوظايف')}</h1>
+      <h1 className="area-band font-headline text-headline-lg text-light-on-surface">{t('مراجعة الوظايف')}</h1>
       {done ? (
         <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">
           {done}
@@ -99,7 +102,12 @@ async function Job({ job: j }: { job: ReviewItem }) {
       salary.min !== null && salary.max !== null ? salaryLabel({ min: salary.min, max: salary.max, basis: salary.basis ?? '' }, loc) : null,
     ],
     [msg('أيام الشغل'), schedule.work_days?.length ? workDaysLabel(schedule.work_days, loc) : null],
-    [msg('المواعيد'), schedule.start_time ? `${schedule.start_time} – ${schedule.end_time}` : null],
+    [
+      msg('المواعيد'),
+      schedule.start_time && schedule.end_time
+        ? t('من {a} إلى {b}', { a: hourLabel(schedule.start_time, loc), b: hourLabel(schedule.end_time, loc) })
+        : null,
+    ],
     [msg('ساعات الأسبوع'), schedule.weekly_hours !== null ? numberLabel(schedule.weekly_hours, loc) : null],
     [msg('اتبعتت'), dateTimeLabel(j.submitted_at, loc)],
   ];
@@ -118,9 +126,7 @@ async function Job({ job: j }: { job: ReviewItem }) {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-gutter-xs">
-          <span className="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">
-            {t(verificationLabel(j.company_verification))}
-          </span>
+          <Chip tone={verificationTone(j.company_verification)}>{t(verificationLabel(j.company_verification))}</Chip>
           {j.times_returned > 0 ? (
             <span className="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">
               {t('رجعت للشركة قبل كده {n} مرة.', { n: numberLabel(j.times_returned, loc) })}
@@ -153,7 +159,7 @@ async function Job({ job: j }: { job: ReviewItem }) {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
         <section className="flex flex-col gap-gutter-xs">
           <h3 className="font-title text-title-md text-light-on-surface">{msg('الوصف')}</h3>
-          <p className="description font-body text-body-md text-light-on-surface-variant whitespace-pre-line">{j.description}</p>
+          <OwnText text={j.description} className="description font-body text-body-md text-light-on-surface-variant" />
         </section>
         {j.requirements.length > 0 ? (
           <section className="flex flex-col gap-gutter-xs">

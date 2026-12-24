@@ -16,7 +16,7 @@ export default function Forgot() {
       lead={msg('بنرجعلك حسابك بلينك جديد تعمل منه باسورد. اللينك بيشتغل مرة واحدة لمدة 72 ساعة.')}
       below={
         <Link className={authLink} href="/employer/login">
-          {msg('← رجوع للدخول')}
+          {msg('→ رجوع للدخول')}
         </Link>
       }
     >

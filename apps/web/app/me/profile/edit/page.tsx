@@ -52,25 +52,25 @@ export default async function EditProfile({ searchParams }: { searchParams: Prom
   const one = (k: string) => (typeof sp[k] === 'string' ? (sp[k] as string) : undefined);
   return (
     <main className="stitch edit-main flex-1 max-w-6xl w-full mx-auto px-4 sm:px-page-margin py-8 sm:py-10 flex flex-col gap-gutter-lg">
-      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
+      <header className="pro-title-band flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
         <div className="flex flex-col gap-1">
           <Link
             href="/me/profile"
             className="inline-flex items-center gap-1 font-label text-label-md text-light-primary hover:underline self-start"
           >
-            <MIcon name="arrow_forward" size={20} />
+            <MIcon name="arrow_forward" size={20} className="turns" />
             {t('رجوع لملفي')}
           </Link>
           {back ? (
             <Link href={back} className="inline-flex items-center min-h-[44px] font-label text-label-md text-light-primary self-start">
-              {t('← كمل التقديم')}
+              {t('→ كمل التقديم')}
             </Link>
           ) : null}
           <h1 className="font-headline text-headline-lg text-light-on-surface text-balance">{t('عدل ملفك')}</h1>
         </div>
         {profile ? (
           <span className="px-3.5 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm self-start sm:self-auto">
-            {t('اكتمال الملف {n}%', { n: profile.completeness_pct })}
+            {t('اكتمال الملف {n}٪', { n: profile.completeness_pct })}
           </span>
         ) : null}
       </header>
@@ -82,7 +82,7 @@ export default async function EditProfile({ searchParams }: { searchParams: Prom
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-gutter-lg items-start">
           <nav
             aria-label={t('أقسام الملف')}
-            className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm flex flex-row lg:flex-col gap-1 overflow-x-auto lg:sticky lg:top-20"
+            className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm flex flex-row lg:flex-col gap-1 overflow-x-auto lg:sticky lg:top-20 edit-tabs"
           >
             {TABS.map((x) => (
               <Link

@@ -93,7 +93,7 @@ export default async function Home() {
                   type="search"
                   maxLength={100}
                   autoComplete="off"
-                  placeholder={t('مثال: مبيعات، محاسبة، Frontend، محتوى...')}
+                  placeholder={t('مثال: مبيعات، محاسبة، تصميم')}
                   className="w-full border-0 bg-transparent text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:ring-0 py-2.5 min-h-[44px]"
                 />
               </div>
@@ -182,7 +182,7 @@ export default async function Home() {
             <Link href="/jobs" className="pro-count">
               <strong>{numberLabel(total, loc)}</strong>
               <span>{t('وظيفة متراجعة يدويا')}</span>
-              <MIcon name="arrow_back" size={20} />
+              <MIcon name="arrow_back" size={20} className="turns" />
             </Link>
           </aside>
         </div>
@@ -237,7 +237,7 @@ export default async function Home() {
               className="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-2.5 rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change self-start sm:self-auto"
             >
               <span>{t('شوف الوظايف')}</span>
-              <MIcon name="arrow_back" size={16} />
+              <MIcon name="arrow_back" size={16} className="turns" />
             </Link>
           </div>
           <div className="pro-joblist">
@@ -258,7 +258,7 @@ export default async function Home() {
                             className="w-12 h-12 rounded-md object-cover shrink-0"
                           />
                         ) : (
-                          <span className="w-12 h-12 rounded-md bg-light-surface-variant text-light-primary flex items-center justify-center font-headline text-title-lg shrink-0">
+                          <span className="letter w-12 h-12 rounded-md bg-light-surface-variant text-light-primary flex items-center justify-center font-headline text-title-lg shrink-0">
                             {(job.company_name ?? 'W').trim().charAt(0)}
                           </span>
                         );
@@ -328,7 +328,7 @@ export default async function Home() {
             </div>
             <Link href="/salaries" className="pro-more">
               <span>{t('رواتب السوق عموما')}</span>
-              <MIcon name="arrow_back" size={16} />
+              <MIcon name="arrow_back" size={16} className="turns" />
             </Link>
           </div>
           <ol className="pro-pay">
@@ -357,7 +357,7 @@ export default async function Home() {
           </div>
           <Link href="/companies/join" className="pro-cta">
             <span>{t('سجل شركتك دلوقتي')}</span>
-            <MIcon name="arrow_back" size={18} />
+            <MIcon name="arrow_back" size={18} className="turns" />
           </Link>
         </div>
       </section>

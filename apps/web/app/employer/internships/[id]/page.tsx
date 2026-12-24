@@ -1,3 +1,4 @@
+import { OwnText } from '../../../own-text';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { unwrapForCompanyPage } from '../../../../lib/company';
@@ -35,9 +36,9 @@ export default async function InternApplicants({
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
       <p>
-        <Link href="/employer/internships">{t('← التدريب المدفوع')}</Link>
+        <Link href="/employer/internships">{t('→ التدريب المدفوع')}</Link>
       </p>
-      <div className="row-head">
+      <div className="row-head area-band">
         <h1 dir="auto" className="font-headline text-headline-lg text-light-on-surface">
           {item.title}
         </h1>
@@ -58,7 +59,7 @@ export default async function InternApplicants({
         <h2 id="details" className="font-title text-title-lg text-light-on-surface">
           {t('تفاصيل التدريب')}
         </h2>
-        {item.description ? <p className="prose">{item.description}</p> : null}
+        {item.description ? <OwnText text={item.description} className="prose" /> : null}
         <p className="font-body text-body-md text-light-on-surface-variant">
           {t('يبدأ {date}', { date: dateLabel(item.starts_on, loc) ?? '' })} · {t('{n} أسابيع', { n: numberLabel(item.weeks, loc) })} ·{' '}
           {t('{n} أماكن', { n: numberLabel(item.seats, loc) })}
@@ -107,7 +108,7 @@ export default async function InternApplicants({
             <li key={a.id} className="panel">
               <div className="row-head">
                 <h3 className="font-title text-title-md text-light-on-surface">
-                  {a.candidate_name ?? t('متقدم {n}', { n: numberLabel(n + 1, loc) })}
+                  <bdi>{a.candidate_name ?? t('متقدم {n}', { n: numberLabel(n + 1, loc) })}</bdi>
                 </h3>
                 <span className={`pill ${a.status === 'accepted' ? 'on' : 'off'}`}>{t(APPLICATION_STATUS[a.status])}</span>
               </div>

@@ -24,7 +24,7 @@ export default async function AdminInternships({ searchParams }: { searchParams:
   const launched = settings?.internships_public_enabled === true;
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
-      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('دفعات التدريب')}</h1>
+      <h1 className="area-band font-headline text-headline-lg text-light-on-surface">{t('دفعات التدريب')}</h1>
       <p>{t('افتح دفعة جديدة، والشركات تضيف تدريباتها جواها. الصفحة العامة بتظهر بس لما الإطلاق يتفعل.')}</p>
       <Outcome sp={sp} done={t('تمام، اتسجل.')} />
       <section className="panel" aria-labelledby="launch">
@@ -65,8 +65,9 @@ export default async function AdminInternships({ searchParams }: { searchParams:
                     {i.title}
                   </h3>
                   <p className="font-body text-body-md text-light-on-surface-variant">
-                    {i.company_name} · {i.program_title ?? t('من غير دفعة')} · يبدأ {dateLabel(i.starts_on, loc)} ·{' '}
-                    {numberLabel(i.seats, loc)} أماكن · {t('{n} جنيه في الشهر', { n: numberLabel(i.stipend_monthly, loc) })}
+                    <bdi>{i.company_name}</bdi> · {i.program_title ?? t('من غير دفعة')} ·{' '}
+                    {t('يبدأ {date}', { date: dateLabel(i.starts_on, loc) ?? '' })} · {t('{n} أماكن', { n: numberLabel(i.seats, loc) })} ·{' '}
+                    {t('{n} جنيه في الشهر', { n: numberLabel(i.stipend_monthly, loc) })}
                   </p>
                 </div>
                 <span className={`pill ${i.status === 'published' ? 'on' : 'off'}`}>{t(INTERNSHIP_STATUS[i.status])}</span>

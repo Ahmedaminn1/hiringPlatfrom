@@ -3,7 +3,8 @@ import { getAdminCompanies } from '../../../../lib/admin';
 import { loadForAdmin } from '../../../../lib/admin-page';
 import { numberLabel, SUBSCRIPTION_LABELS, VERIFICATION_LABELS } from '../../../../lib/labels';
 import { getLangAndT } from '../../../../lib/i18n/server';
-import { Chip, Figure, HEAD, ROW, verificationTone } from '../ui';
+import { Figure, HEAD, ROW } from '../ui';
+import { Chip, verificationTone } from '../../../status-chip';
 
 export const dynamic = 'force-dynamic';
 export async function generateMetadata() {
@@ -33,7 +34,7 @@ export default async function BrowseCompanies({ searchParams }: { searchParams: 
   );
   return (
     <main className="stitch adm-page">
-      <header className="adm-stack">
+      <header className="adm-stack area-band">
         <h1 className="font-headline text-headline-lg text-light-on-surface">{t('الشركات')}</h1>
         {companies ? (
           <p className="font-body text-body-md text-light-on-surface-variant">{t('{n} شركة', { n: numberLabel(companies.length, loc) })}</p>

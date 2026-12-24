@@ -38,7 +38,7 @@ export function UploadForm({ docType, label }: { docType: string; label: string 
         </p>
       ) : null}
       <button className="button secondary" type="submit" disabled={pending || tooBig}>
-        {pending ? t('بنرفع…') : `ارفع ${label}`}
+        {pending ? t('بنرفع…') : t('ارفع {name}', { name: label })}
       </button>
     </form>
   );

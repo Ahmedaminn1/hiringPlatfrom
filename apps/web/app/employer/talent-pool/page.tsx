@@ -26,7 +26,7 @@ export default async function TalentPool({ searchParams }: { searchParams: Promi
 
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
-      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('بنك المواهب')}</h1>
+      <h1 className="area-band font-headline text-headline-lg text-light-on-surface">{t('بنك المواهب')}</h1>
       <p>{t('مرشحين وافقوا يتحفظوا في بنك شركتك، ومش متشاركين مع أي شركة تانية. اللي بياناته أقدم من 6 شهور بيتعلم «محتاج تحديث».')}</p>
       <EmployeeFlash sp={sp} done={t('اتسجل.')} />
       {!data ? (
@@ -68,7 +68,7 @@ export default async function TalentPool({ searchParams }: { searchParams: Promi
               {data.items.map((e) => (
                 <li key={e.id}>
                   <div className="pool-who">
-                    <span className="avatar round" aria-hidden="true">
+                    <span className="letter avatar round" aria-hidden="true">
                       {e.candidate_name.trim().charAt(0)}
                     </span>
                     <div>

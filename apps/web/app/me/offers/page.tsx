@@ -77,7 +77,7 @@ export default async function MyInbox({ searchParams }: { searchParams: Promise<
           className="inline-flex items-center min-h-[44px] font-label text-label-md text-light-primary hover:underline"
           href="/me/profile"
         >
-          {t('← ملفي')}
+          {t('→ ملفي')}
         </Link>
       </p>
       {typeof sp.offer === 'string' ? (
@@ -96,7 +96,7 @@ export default async function MyInbox({ searchParams }: { searchParams: Promise<
         {t('عروض الشغل')}
         {openOffers.length > 0 ? (
           <span className="px-2.5 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
-            {openOffers.length}
+            {numberLabel(openOffers.length, loc)}
           </span>
         ) : null}
       </h2>
@@ -122,7 +122,7 @@ export default async function MyInbox({ searchParams }: { searchParams: Promise<
                 aria-hidden="true"
                 className="w-12 h-12 rounded-full bg-light-surface-variant text-light-primary flex items-center justify-center font-headline text-title-md shrink-0"
               >
-                {o.company_name.trim().slice(0, 2).toUpperCase()}
+                {o.company_name.trim().charAt(0).toUpperCase()}
               </span>
               <div>
                 <div className="flex flex-wrap items-center gap-gutter-sm">
@@ -134,15 +134,15 @@ export default async function MyInbox({ searchParams }: { searchParams: Promise<
                   </span>
                 </div>
                 <p className="font-body text-body-md text-light-on-surface-variant">
+                  <bdi>{o.company_name}</bdi>
                   {[
-                    o.company_name,
                     o.city && o.workplace
                       ? `${o.city} (${t(workplaceLabel(o.workplace))})`
                       : (o.city ?? (o.workplace ? t(workplaceLabel(o.workplace)) : null)),
+                    t('البداية: {date}', { date: dateLabel(o.start_date, loc) ?? '' }),
                   ]
                     .filter(Boolean)
-                    .join(' • ')}{' '}
-                  • {t('البداية: {date}', { date: dateLabel(o.start_date, loc) ?? '' })}
+                    .map((x) => ` • ${x}`)}
                 </p>
               </div>
             </div>
@@ -239,7 +239,9 @@ export default async function MyInbox({ searchParams }: { searchParams: Promise<
             {pastOffers.map((o) => (
               <li key={o.id} className="py-3 flex flex-col gap-1">
                 <h3 className="font-title text-title-md text-light-on-surface">{o.title}</h3>
-                <p className="text-body-md text-light-on-surface-variant">{o.company_name}</p>
+                <p className="text-body-md text-light-on-surface-variant">
+                  <bdi>{o.company_name}</bdi>
+                </p>
                 <p className="font-label text-label-sm text-light-secondary">{t(OFFER_STATUS[o.status] ?? o.status)}</p>
               </li>
             ))}

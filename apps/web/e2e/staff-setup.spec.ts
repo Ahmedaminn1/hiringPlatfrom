@@ -22,7 +22,7 @@ test.describe('E41-E43 password setup link', () => {
   test('E42 a short or mistyped password is refused and nothing typed is lost', async ({ page }) => {
     await page.goto(`/staff/setup/${GOOD}`);
     await fill(page, 'short');
-    await expect(page.locator('#setup-error')).toContainText('10 حروف');
+    await expect(page.locator('#setup-error')).toContainText('١٠ حروف');
     await expect(page.getByLabel('الباسورد الجديد')).toHaveValue('short');
     await fill(page, 'long-enough-1', 'long-enough-2');
     await expect(page.locator('#setup-error')).toContainText('مش زي بعض');

@@ -23,6 +23,7 @@ interface JobRow {
 
 interface ApplicantRow {
   id: string;
+  candidate_id: string;
   candidate_name: string;
   candidate_city: string | null;
   status: string;
@@ -109,7 +110,7 @@ class AdminCompanyRepository extends BaseRepository {
 
   applicants(jobId: string): Promise<ApplicantRow[]> {
     return this.many<ApplicantRow>(
-      `SELECT a.id, cd.full_name AS candidate_name, cd.city AS candidate_city, a.status::text AS status, a.submitted_at
+      `SELECT a.id, a.candidate_id, cd.full_name AS candidate_name, cd.city AS candidate_city, a.status::text AS status, a.submitted_at
          FROM app.applications a JOIN app.candidates cd ON cd.id = a.candidate_id
         WHERE a.job_id = $1 AND a.status <> 'draft'
         ORDER BY a.submitted_at DESC, a.id

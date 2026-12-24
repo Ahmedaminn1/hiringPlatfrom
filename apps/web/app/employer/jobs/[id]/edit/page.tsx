@@ -30,10 +30,10 @@ export default async function EditJob({ params }: { params: Promise<{ id: string
           className="inline-flex items-center gap-1 min-h-[44px] font-label text-label-md text-light-primary hover:underline"
           href={`/employer/jobs/${id}`}
         >
-          {t('← الوظيفة')}
+          {t('→ الوظيفة')}
         </Link>
       </p>
-      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('تعديل: {title}', { title: job.title })}</h1>
+      <h1 className="area-band font-headline text-headline-lg text-light-on-surface">{t('تعديل: {title}', { title: job.title })}</h1>
       {editable ? (
         <>
           <JobForm id={job.id} initial={jobToValues(job)} />

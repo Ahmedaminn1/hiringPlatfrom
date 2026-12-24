@@ -12,6 +12,7 @@ import './design.css';
 import './theme.css';
 import './stitch.css';
 import './pro.css';
+import './look.css';
 import { accessTokenOrNull, hasSession } from '../lib/session';
 import { getMyPhoto } from '../lib/photo';
 import { getProfile } from '../lib/profile';
@@ -26,6 +27,7 @@ import { ThemeToggle } from './theme-toggle';
 import { AutoDir } from './auto-dir';
 import { SelectHoverClose } from './select-hover-close';
 import { EnterGuard } from './enter-guard';
+import { GoogleTag } from './google-tag';
 import { MetaPixel } from './meta-pixel';
 import { LogoMark, Wordmark } from './logo';
 import { SocialLinks } from './social-links';
@@ -69,6 +71,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <SelectHoverClose />
         <EnterGuard />
         <MetaPixel />
+        <GoogleTag />
         <LangProvider lang={lang}>
           <div className="masthead" aria-hidden="true">
             <span>{t('العدد الأول · القاهرة')}</span>

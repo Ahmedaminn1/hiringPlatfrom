@@ -11,7 +11,7 @@ async function signIn(page: Page, email: string) {
   await page.waitForURL(/\/admin$/);
 }
 
-test.describe('E70-E72 admin: companies and applicants', () => {
+test.describe('E70-E73 admin: companies and applicants', () => {
   test('E70 the companies page filters by verification and shows jobs and applicants per company', async ({ page }, info) => {
     await signIn(page, adminOf(info.project.name));
     await page.goto('/admin/browse/companies');
@@ -31,7 +31,14 @@ test.describe('E70-E72 admin: companies and applicants', () => {
     await expect(page.getByText('كاشير')).toBeVisible();
     await expect(page.locator('summary', { hasText: 'أوقف الشركة' })).toBeVisible();
     await page.getByRole('link', { name: 'مندوب مبيعات' }).click();
-    await expect(page.getByText('منى سامي')).toBeVisible();
+    const profile = '/admin/browse/applicants/74000000-0000-4000-8000-000000000001?job=72000000-0000-4000-8000-000000000001';
+    await expect(page.getByRole('link', { name: 'منى سامي', exact: true })).toHaveAttribute('href', profile);
+    await page.getByRole('link', { name: 'افتح بروفايل منى سامي' }).click();
+    await expect(page).toHaveURL(profile);
+    await expect(page.getByRole('heading', { name: 'منى سامي' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'الخبرات' })).toBeVisible();
+    await page.getByRole('link', { name: 'رجوع لمتقدمين مندوب مبيعات' }).click();
+    await expect(page).toHaveURL(/\/jobs\/72000000-0000-4000-8000-000000000001$/);
   });
   test('E72 the applicants page opens a profile with the jobs the person applied to', async ({ page }, info) => {
     await signIn(page, adminOf(info.project.name));
@@ -39,8 +46,56 @@ test.describe('E70-E72 admin: companies and applicants', () => {
     await expect(page.getByText(/^[2٢] وظيفة$/)).toBeVisible();
     await page.getByRole('link', { name: 'منى سامي' }).click();
     await expect(page.getByRole('heading', { name: 'الوظايف اللي قدم عليها' })).toBeVisible();
-    await expect(page.getByText('وظيفة قدم عليها')).toBeVisible();
+    await expect(page.getByText(/^قدم على [2٢]، ووصل للقايمة المختصرة أو أبعد في [1١]\.$/)).toBeVisible();
+    await expect(page.getByRole('listitem').filter({ hasText: 'مندوب مبيعات' }).first()).toContainText('مارس ٢٠٢٤ — لحد دلوقتي');
+    await expect(page.getByRole('link', { name: 'كل المتقدمين' })).toBeVisible();
     await expect(page.getByText('إكسل')).toBeVisible();
     await expect(page.getByRole('link', { name: 'شركة مستنية توثيق' }).first()).toBeVisible();
   });
+
+  test('E73 in English the tables start from the left', async ({ page, context }, info) => {
+    await signIn(page, adminOf(info.project.name));
+    await context.addCookies([{ name: 'lang', value: 'en', url: page.url() }]);
+    await page.goto('/admin');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.getByRole('columnheader').first()).toHaveCSS('text-align', 'left');
+  });
+
+  for (const lang of ['ar', 'en'])
+    test(`E72 the points of a job start under each other, English from the left and Arabic from the right (${lang})`, async ({
+      page,
+      context,
+    }, info) => {
+      await signIn(page, adminOf(info.project.name));
+      await context.addCookies([{ name: 'lang', value: lang, url: page.url() }]);
+      await page.goto('/admin/browse/applicants/74000000-0000-4000-8000-000000000001');
+      await expect(page.locator('html')).toHaveAttribute('lang', lang);
+      const lists = await page.locator('ul.own-points').evaluateAll((uls) =>
+        uls.map((ul) => {
+          const rtl = getComputedStyle(ul).direction === 'rtl';
+          const starts = [...ul.children].map((li) => {
+            const range = document.createRange();
+            range.selectNodeContents(li);
+            const boxes = [...range.getClientRects()];
+            return Math.round(rtl ? Math.max(...boxes.map((b) => b.right)) : Math.min(...boxes.map((b) => b.left)));
+          });
+          const own = ul.getBoundingClientRect();
+          return {
+            rtl,
+            points: starts.length,
+            spread: Math.max(...starts) - Math.min(...starts),
+            indent: rtl ? own.right - starts[0]! : starts[0]! - own.left,
+          };
+        }),
+      );
+      expect(lists.map((l) => [l.rtl, l.points])).toEqual([
+        [true, 3],
+        [false, 3],
+      ]);
+      for (const l of lists) {
+        expect(l.spread).toBeLessThanOrEqual(1);
+        expect(l.indent).toBeGreaterThan(12);
+        expect(l.indent).toBeLessThan(40);
+      }
+    });
 });

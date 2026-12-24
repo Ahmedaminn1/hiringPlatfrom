@@ -33,9 +33,9 @@ export default async function Shortlist({ params }: { params: Promise<{ id: stri
         className="inline-flex items-center min-h-[44px] self-start font-label text-label-md text-light-primary hover:underline"
         href={`/employer/jobs/${id}`}
       >
-        {t('← الوظيفة')}
+        {t('→ الوظيفة')}
       </Link>
-      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('القايمة المختصرة')}</h1>
+      <h1 className="area-band font-headline text-headline-lg text-light-on-surface">{t('القايمة المختصرة')}</h1>
       {!list ? (
         <section
           className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md items-start"

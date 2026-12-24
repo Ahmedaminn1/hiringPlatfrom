@@ -1,5 +1,7 @@
 import { SiteLogo } from '../../../site-logo';
 import { DescLines } from '../../../me/profile/desc-lines';
+import { monthLabel } from '../../../me/profile/experience-section';
+import { textDir } from '../../../../lib/text-dir';
 import { getLangAndT } from '../../../../lib/i18n/server';
 import { newestFirst } from '../../../../lib/experience-order';
 import { FACT_TYPES } from '../../../../lib/labels';
@@ -13,7 +15,7 @@ const joined = (v: Record<string, unknown>) => Object.values(v).map(str).filter(
 
 /** What the applicant wrote in their own profile: experience, education, skills and the rest, as the company needs to read them. */
 export async function ProfileFacts({ facts }: { facts: FactRow[] }) {
-  const { t } = await getLangAndT();
+  const { t, lang } = await getLangAndT();
   const of = (type: string) => facts.filter((f) => f.fact_type === type);
   const dates = (f: FactRow) => ({ from: str(f.value.from), to: str(f.value.to) });
   const experience = of('experience').sort((a, b) => newestFirst(dates(a), dates(b)));
@@ -36,14 +38,22 @@ export async function ProfileFacts({ facts }: { facts: FactRow[] }) {
           <ul className="flex flex-col divide-y divide-light-outline-variant">
             {experience.map((f) => {
               const v = f.value;
-              const period = [str(v.from), str(v.to) || t('الآن')].filter(Boolean).join(' – ');
+              const period = `${monthLabel(str(v.from), lang)} — ${str(v.to) ? monthLabel(str(v.to), lang) : t('لحد دلوقتي')}`;
               return (
-                <li key={f.id} className="py-3 first:pt-0 last:pb-0 flex flex-col gap-1">
+                <li
+                  key={f.id}
+                  className="own-entry py-3 first:pt-0 last:pb-0 flex flex-col gap-1"
+                  dir={textDir(str(v.description) || str(v.title))}
+                >
                   <p className="font-title text-title-md text-light-on-surface">
                     {str(v.title)}
                     {str(v.company) ? ` — ${str(v.company)}` : ''}
                   </p>
-                  {str(v.from) ? <p className="font-label text-label-sm text-light-on-surface-variant tabular-nums">{period}</p> : null}
+                  {str(v.from) ? (
+                    <p className="font-label text-label-sm text-light-on-surface-variant tabular-nums">
+                      <bdi>{period}</bdi>
+                    </p>
+                  ) : null}
                   {str(v.description) ? (
                     <DescLines text={str(v.description)} className="font-body text-body-md text-light-on-surface-variant" />
                   ) : null}
@@ -91,10 +101,8 @@ export async function ProfileFacts({ facts }: { facts: FactRow[] }) {
           <h3 className={h}>{t('المشاريع')}</h3>
           <ul className="flex flex-col divide-y divide-light-outline-variant">
             {projects.map((p) => (
-              <li key={p.id} className="py-3 first:pt-0 last:pb-0 flex flex-col gap-1">
-                <p dir="auto" className="font-title text-title-md text-light-on-surface">
-                  {p.name}
-                </p>
+              <li key={p.id} className="own-entry py-3 first:pt-0 last:pb-0 flex flex-col gap-1" dir={textDir(p.description || p.name)}>
+                <p className="font-title text-title-md text-light-on-surface">{p.name}</p>
                 {p.url ? (
                   <a
                     href={p.url}

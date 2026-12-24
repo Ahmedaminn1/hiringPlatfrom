@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { getApplicants } from '../../../../lib/admin';
 import { loadForAdmin } from '../../../../lib/admin-page';
-import { dateLabel, numberLabel } from '../../../../lib/labels';
+import { applicantsLabel, dateLabel, numberLabel } from '../../../../lib/labels';
 import { getLangAndT } from '../../../../lib/i18n/server';
 import { HEAD, ROW } from '../ui';
 
@@ -22,12 +22,10 @@ export default async function BrowseApplicants({ searchParams }: { searchParams:
   const people = await loadForAdmin(HERE, (tk) => getApplicants(q, tk));
   return (
     <main className="stitch adm-page">
-      <header className="adm-head">
+      <header className="adm-head area-band">
         <div className="adm-stack">
           <h1 className="font-headline text-headline-lg text-light-on-surface">{t('المتقدمين')}</h1>
-          <p className="font-body text-body-md text-light-on-surface-variant">
-            {people ? t('{n} متقدم', { n: numberLabel(people.length, loc) }) : ''}
-          </p>
+          <p className="font-body text-body-md text-light-on-surface-variant">{people ? applicantsLabel(people.length, loc) : ''}</p>
         </div>
         <form action={HERE} method="get" className="adm-search" role="search">
           <label htmlFor="q" className="sr-only">

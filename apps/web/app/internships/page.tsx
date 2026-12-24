@@ -89,13 +89,13 @@ export default async function PublicInternships() {
               >
                 <div className="flex items-start justify-between gap-gutter-md">
                   <div className="flex items-center gap-gutter-md">
-                    <span className="w-12 h-12 rounded-md bg-light-surface-variant text-light-primary flex items-center justify-center font-headline text-title-lg shrink-0">
+                    <span className="letter w-12 h-12 rounded-md bg-light-surface-variant text-light-primary flex items-center justify-center font-headline text-title-lg shrink-0">
                       {i.company_name.trim().charAt(0)}
                     </span>
                     <div>
                       <h2 className="font-title text-title-lg text-light-on-surface">{i.title}</h2>
                       <p className="font-body text-body-md text-light-on-surface-variant">
-                        {i.company_name}
+                        <bdi>{i.company_name}</bdi>
                         {i.program_title ? ` • ${i.program_title}` : ''}
                       </p>
                     </div>

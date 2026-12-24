@@ -24,11 +24,11 @@ export default async function WhatsAppSettings({ searchParams }: { searchParams:
   const total = (k: Exclude<keyof OtpDay, 'day'>) => (stats ?? []).reduce((sum, d) => sum + d[k], 0);
   const sent = total('sent');
   const reported = total('delivered') + total('failed');
-  const share = (n: number) => (sent ? t('{n}% من اللي اتبعت', { n: numberLabel(Math.round((n / sent) * 100), loc) }) : null);
+  const share = (n: number) => (sent ? t('{n}٪ من اللي اتبعت', { n: Math.round((n / sent) * 100) }) : null);
   const periodName = (d: number) => (d === 1 ? t('النهارده') : d === 7 ? t('آخر أسبوع') : t('آخر شهر'));
   return (
     <main className="stitch adm-page">
-      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('رسايل الواتساب')}</h1>
+      <h1 className="area-band font-headline text-headline-lg text-light-on-surface">{t('رسايل الواتساب')}</h1>
       <p className="font-body text-body-md text-light-on-surface-variant">
         {t('أكواد الدخول اللي بتتبعت للمتقدمين. التغيير بيسري على طول، ولمشرف أول بس.')}
       </p>

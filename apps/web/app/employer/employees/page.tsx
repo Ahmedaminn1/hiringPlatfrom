@@ -45,7 +45,7 @@ export default async function Employees({ searchParams }: { searchParams: Promis
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
       <p className="kicker">{t('من التعيين لأول 90 يوم')}</p>
-      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('الموظفين الجداد')}</h1>
+      <h1 className="area-band font-headline text-headline-lg text-light-on-surface">{t('الموظفين الجداد')}</h1>
       <p>{t('كل اللي اتعينوا من المنصة، من خطاب العرض لحد قرار التثبيت.')}</p>
       <p>
         <Link href="/employer/employees/template">{t('قالب الاستلام')}</Link>
@@ -59,11 +59,11 @@ export default async function Employees({ searchParams }: { searchParams: Promis
         <Unavailable here={HERE} forbidden={forbidden} what={t('الموظفين')} />
       ) : (
         <>
-          <dl className="metrics">
-            {TABS.map((tab) => (
-              <div key={tab} className="metric">
+          <dl className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            {TABS.map((tab, i) => (
+              <div key={tab} className="tile" data-tone={['teal', 'plum', 'copper'][i % 3]} data-empty={data.counts[tab] ? undefined : ''}>
                 <dt>{t(EMPLOYEE_STATUS[tab])}</dt>
-                <dd>{numberLabel(data.counts[tab] ?? 0, loc)}</dd>
+                <dd className="tile-n">{numberLabel(data.counts[tab] ?? 0, loc)}</dd>
               </div>
             ))}
           </dl>
@@ -85,7 +85,7 @@ export default async function Employees({ searchParams }: { searchParams: Promis
             <ul className="panel rows people" aria-label={t('الموظفين')}>
               {rows.map((e) => (
                 <li key={e.id}>
-                  <span className="avatar round" aria-hidden="true">
+                  <span className="letter avatar round" aria-hidden="true">
                     {e.full_name.trim().charAt(0)}
                   </span>
                   <div>

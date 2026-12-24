@@ -1,3 +1,4 @@
+import { OwnText } from '../../own-text';
 import { getAppeals } from '../../../lib/admin';
 import { loadForAdmin } from '../../../lib/admin-page';
 import { appealKindLabel, dateLabel } from '../../../lib/labels';
@@ -19,7 +20,7 @@ export default async function Appeals({ searchParams }: { searchParams: Promise<
   const open = all?.filter((a) => a.status === 'submitted' || a.status === 'in_review') ?? [];
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
-      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('الاعتراضات')}</h1>
+      <h1 className="area-band font-headline text-headline-lg text-light-on-surface">{t('الاعتراضات')}</h1>
       <Outcome sp={sp} done={t('الرد اتسجل.')} />
       {!all ? (
         <p className="error" role="alert">
@@ -41,7 +42,7 @@ export default async function Appeals({ searchParams }: { searchParams: Promise<
                 {a.overdue ? `${t('متأخر')} — ` : ''}
                 {t('آخر ميعاد للرد {date}', { date: dateLabel(a.due_at, loc) ?? '' })}
               </p>
-              <p>{a.body}</p>
+              <OwnText text={a.body} />
               <form action={resolveAppealAction} className="form">
                 <input type="hidden" name="id" value={a.id} />
                 <label htmlFor={`n-${a.id}`}>{t('الرد اللي هيتسجل')}</label>

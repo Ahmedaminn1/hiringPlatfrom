@@ -6,6 +6,7 @@ import { jobStatusLabel, numberLabel, type Loc } from '../../../lib/labels';
 import { Unavailable } from '../../../lib/page-state';
 import { requireStaffToken } from '../../../lib/staff-session';
 import { getLangAndT } from '../../../lib/i18n/server';
+import { Chip, jobTone } from '../../status-chip';
 
 export const dynamic = 'force-dynamic';
 export async function generateMetadata() {
@@ -34,7 +35,7 @@ export default async function DashboardPage() {
   return (
     <main id="overview" className="stitch">
       <div className="p-4 sm:p-gutter-xl max-w-6xl w-full mx-auto flex flex-col gap-gutter-xl">
-        <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <header className="area-band flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
           <div>
             <h1 className="font-headline text-headline-lg text-light-on-surface">{t('المؤشرات')}</h1>
             <p className="font-body text-body-md text-light-on-surface-variant">
@@ -54,30 +55,24 @@ export default async function DashboardPage() {
         ) : (
           <>
             <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md" aria-label={t('الأرقام')}>
-              <div className="relative overflow-hidden rounded-lg bg-light-primary text-light-on-primary p-gutter-lg flex flex-col gap-gutter-sm">
-                <dt className="font-label text-label-md text-light-on-primary">{t('الوقت لحد قايمة مختصرة مؤهلة')}</dt>
-                <dd className="font-headline text-headline-md tabular-nums text-light-on-primary">
-                  {n(d.time_to_qualified_shortlist_days, t('يوم'), loc)}
-                </dd>
+              <div className="tile" data-tone="teal">
+                <dt>{t('الوقت لحد قايمة مختصرة مؤهلة')}</dt>
+                <dd className="tile-words">{n(d.time_to_qualified_shortlist_days, t('يوم'), loc)}</dd>
                 {d.baseline_time_to_shortlist_days !== null ? (
-                  <dd className="font-label text-label-sm text-light-secondary-container">
-                    {t('قبل المنصة: {n} يوم', { n: decimal(loc).format(d.baseline_time_to_shortlist_days) })}
-                  </dd>
+                  <dd>{t('قبل المنصة: {n} يوم', { n: decimal(loc).format(d.baseline_time_to_shortlist_days) })}</dd>
                 ) : null}
               </div>
-              <div className="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
-                <dt className="font-label text-label-md text-light-on-surface-variant">{t('ساعات موارد بشرية اتوفرت')}</dt>
-                <dd className="font-headline text-headline-md tabular-nums text-light-on-surface">{n(d.hr_hours_saved, t('ساعة'), loc)}</dd>
+              <div className="tile" data-tone="plum">
+                <dt>{t('ساعات موارد بشرية اتوفرت')}</dt>
+                <dd className="tile-words">{n(d.hr_hours_saved, t('ساعة'), loc)}</dd>
               </div>
-              <div className="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
-                <dt className="font-label text-label-md text-light-on-surface-variant">{t('حضور المقابلات')}</dt>
-                <dd className="font-headline text-headline-md tabular-nums text-light-on-surface">
-                  {n(d.interview_attendance_pct, t('في المية'), loc)}
-                </dd>
+              <div className="tile" data-tone="copper">
+                <dt>{t('حضور المقابلات')}</dt>
+                <dd className="tile-words">{n(d.interview_attendance_pct, t('في المية'), loc)}</dd>
               </div>
-              <div className="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
-                <dt className="font-label text-label-md text-light-on-surface-variant">{t('استمرار المعينين بعد 90 يوم')}</dt>
-                <dd className="font-headline text-headline-md tabular-nums text-light-on-surface">
+              <div className="tile" data-tone="steel">
+                <dt>{t('استمرار المعينين بعد 90 يوم')}</dt>
+                <dd className="tile-words">
                   {d.retention_90d
                     ? t('{a} من {b}', { a: numberLabel(d.retention_90d.retained, loc), b: numberLabel(d.retention_90d.total, loc) })
                     : t('لسه مفيش قياس كفاية')}
@@ -137,9 +132,7 @@ export default async function DashboardPage() {
                             </Link>
                           </td>
                           <td className="px-gutter-lg py-4">
-                            <span className="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
-                              {t(jobStatusLabel(j.status))}
-                            </span>
+                            <Chip tone={jobTone(j.status)}>{t(jobStatusLabel(j.status))}</Chip>
                           </td>
                           <td className="px-gutter-lg py-4 font-body text-body-md tabular-nums">{numberLabel(j.applications, loc)}</td>
                           <td className="px-gutter-lg py-4 font-body text-body-md tabular-nums">{numberLabel(j.new_applications, loc)}</td>

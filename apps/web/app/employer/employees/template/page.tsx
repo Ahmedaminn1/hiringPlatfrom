@@ -27,9 +27,9 @@ export default async function Template({ searchParams }: { searchParams: Promise
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
       <p>
-        <Link href="/employer/employees">{t('← الموظفين الجداد')}</Link>
+        <Link href="/employer/employees">{t('→ الموظفين الجداد')}</Link>
       </p>
-      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('قالب الاستلام')}</h1>
+      <h1 className="area-band font-headline text-headline-lg text-light-on-surface">{t('قالب الاستلام')}</h1>
       <p>{t('القايمة دي بتتعمل لكل موظف جديد. التعديل ما بيغيرش قوايم الموظفين الحاليين.')}</p>
       <EmployeeFlash sp={sp} done={t('حفظنا القالب.')} />
       <form action={templateAction} className="form">

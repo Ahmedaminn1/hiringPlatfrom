@@ -113,7 +113,7 @@ test.describe('E44-E52 admin screens', () => {
     await page.goto('/admin/audit');
     await expect(page.getByText('تعديل إعدادات المنصة')).toBeVisible();
     await page.goto('/admin/runs');
-    await expect(page.getByText('expire_jobs')).toBeVisible();
+    await expect(page.getByText('قفل الوظايف اللي مدتها خلصت')).toBeVisible();
   });
   test('E66b the WhatsApp code limits have their own page in the menu', async ({ page }, info) => {
     await signIn(page, adminOf(info.project.name));
@@ -121,7 +121,7 @@ test.describe('E44-E52 admin screens', () => {
     await page.getByRole('navigation', { name: 'قايمة الإدارة' }).getByRole('link', { name: 'رسايل الواتساب' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'رسايل الواتساب' })).toBeVisible();
     const messages = page.getByRole('region', { name: 'الرسايل', exact: true });
-    await expect(messages.locator('.otp-totals')).toContainText(/اتبعت\s*٢٠.*وصل\s*١٦.*٨٠%.*اتقرا\s*١٠.*٥٠%.*ما وصلش\s*٣.*١٥%/s);
+    await expect(messages.locator('.otp-totals')).toContainText(/اتبعت\s*٢٠.*وصل\s*١٦.*٨٠٪.*اتقرا\s*١٠.*٥٠٪.*ما وصلش\s*٣.*١٥٪/s);
     await expect(messages.getByRole('row')).toHaveCount(3);
     await messages.getByRole('link', { name: 'النهارده' }).click();
     await expect(messages.getByText('مفيش أكواد اتبعتت في الفترة دي.')).toBeVisible();

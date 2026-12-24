@@ -14,22 +14,15 @@ export async function generateMetadata() {
 const HERE = '/admin';
 
 /** A number to act on. null: its list could not be loaded, which is not the same as zero. */
-async function Card({ href, label, count, urgent }: { href: string; label: string; count: number | null; urgent?: boolean }) {
+async function Card({ href, label, count, tone }: { href: string; label: string; count: number | null; tone: string }) {
   const loc = await getLangAndT();
   const { t } = loc;
   return (
     <li>
-      <Link
-        href={href}
-        className="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm min-h-[44px] hover:border-light-primary"
-      >
-        <span className="font-label text-label-md text-light-on-surface-variant">{label}</span>
-        <span
-          className={`font-headline text-display-lg-mobile leading-none tabular-nums ${urgent && count ? 'text-light-error' : 'text-light-primary'}`}
-        >
-          {count === null ? '—' : numberLabel(count, loc)}
-        </span>
-        {count === 0 ? <span className="font-label text-label-sm text-light-on-surface-variant">{t('مفيش حاجة مستنية')}</span> : null}
+      <Link href={href} className="tile" data-tone={tone} data-empty={count ? undefined : ''}>
+        <span>{label}</span>
+        <span className="tile-n">{count === null ? '—' : numberLabel(count, loc)}</span>
+        {count === 0 ? <span>{t('مفيش حاجة مستنية')}</span> : null}
       </Link>
     </li>
   );
@@ -53,7 +46,7 @@ export default async function AdminHome() {
   return (
     <main id="admin-overview" className="stitch">
       <div className="p-4 sm:p-gutter-xl max-w-6xl w-full mx-auto flex flex-col gap-gutter-xl">
-        <header>
+        <header className="area-band">
           <h1 className="font-headline text-headline-lg text-light-on-surface">{t('نظرة عامة')}</h1>
           <p className="font-body text-body-md text-light-on-surface-variant">{t('بلاغات الوظايف والشركات الجديدة اللي مستنية قرار')}</p>
         </header>
@@ -61,22 +54,26 @@ export default async function AdminHome() {
           <h2 className="font-headline text-headline-md text-light-on-surface">{t('مستني قرارك')}</h2>
           <ul className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md" aria-label={t('مستني قرارك')}>
             <Card
+              tone="steel"
               href="/admin/companies/all?show=pending"
               label={t('شركات مستنية توثيق')}
               count={count(companies, (c) => c.verification === 'pending')}
             />
             <Card
+              tone="teal"
               href="/admin/companies"
               label={t('طلبات شركات جديدة')}
               count={count(leads, (l) => l.status === 'new' || l.status === 'contacted')}
             />
-            <Card href="/admin/reports" label={t('بلاغات مفتوحة')} count={count(reports, (r) => r.status !== 'decided')} urgent />
+            <Card tone="red" href="/admin/reports" label={t('بلاغات مفتوحة')} count={count(reports, (r) => r.status !== 'decided')} />
             <Card
+              tone="copper"
               href="/admin/appeals"
               label={t('اعتراضات مفتوحة')}
               count={count(appeals, (a) => a.status === 'submitted' || a.status === 'in_review')}
             />
             <Card
+              tone="olive"
               href="/admin/deletions"
               label={t('طلبات مسح بيانات')}
               count={count(deletions, (d) => d.status === 'open' || d.status === 'in_progress')}
@@ -148,13 +145,14 @@ export default async function AdminHome() {
         <section className="flex flex-col gap-gutter-md">
           <h2 className="font-headline text-headline-md text-light-on-surface">{t('المنصة')}</h2>
           <ul className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md" aria-label={t('المنصة')}>
-            <Card href="/admin/companies/all" label={t('الشركات')} count={count(companies)} />
+            <Card tone="teal" href="/admin/companies/all" label={t('الشركات')} count={count(companies)} />
             <Card
+              tone="olive"
               href="/admin/companies/all?show=verified"
               label={t('شركات موثقة')}
               count={count(companies, (c) => c.verification === 'verified')}
             />
-            <Card href="/admin/runs" label={t('مهام فشلت (آخر 50)')} count={count(runs, (r) => r.ok === false)} urgent />
+            <Card tone="red" href="/admin/runs" label={t('مهام فشلت (آخر 50)')} count={count(runs, (r) => r.ok === false)} />
           </ul>
         </section>
       </div>

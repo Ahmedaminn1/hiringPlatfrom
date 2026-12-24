@@ -21,7 +21,7 @@ export default async function HiddenJobs({ searchParams }: { searchParams: Promi
   const sp = await searchParams;
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
-      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('وظايف اتخفت للمراجعة')}</h1>
+      <h1 className="area-band font-headline text-headline-lg text-light-on-surface">{t('وظايف اتخفت للمراجعة')}</h1>
       <p className="font-body text-body-md text-light-on-surface-variant">
         {t('الوظيفة بتتخفى لما توصل بلاغات. مش بنقولك مين بلغ، بس عددهم. عندك 3 أيام عمل (الجمعة والسبت إجازة) عشان ترد.')}
       </p>

@@ -1,3 +1,4 @@
+import { OwnText } from '../../own-text';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getCompanyLeads, type CompanyLead } from '../../../lib/admin';
@@ -34,7 +35,7 @@ export default async function AdminCompanies({ searchParams }: { searchParams: P
 
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
-      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('شركة جديدة')}</h1>
+      <h1 className="area-band font-headline text-headline-lg text-light-on-surface">{t('شركة جديدة')}</h1>
       <CompanyForm
         key={lead?.id ?? 'new'}
         prefill={lead ? { lead_id: lead.id, name: lead.company_name, owner_name: lead.contact_name, owner_email: lead.email ?? '' } : {}}
@@ -57,9 +58,13 @@ export default async function AdminCompanies({ searchParams }: { searchParams: P
                 {l.company_name}
               </h3>
               <p>
-                {l.contact_name} — <span dir="ltr">{l.phone}</span>
+                <bdi>{l.contact_name}</bdi> — <span dir="ltr">{l.phone}</span>
               </p>
-              {l.email ? <p dir="ltr">{l.email}</p> : null}
+              {l.email ? (
+                <p>
+                  <bdi dir="ltr">{l.email}</bdi>
+                </p>
+              ) : null}
               <p>{l.need}</p>
               {l.industry || l.city || l.founded_year ? (
                 <p className="font-body text-body-md text-light-on-surface-variant">
@@ -67,11 +72,11 @@ export default async function AdminCompanies({ searchParams }: { searchParams: P
                 </p>
               ) : null}
               {l.website ? (
-                <p dir="ltr" className="font-body text-body-md">
-                  {l.website}
+                <p className="font-body text-body-md">
+                  <bdi dir="ltr">{l.website}</bdi>
                 </p>
               ) : null}
-              {l.about ? <p className="font-body text-body-md text-light-on-surface-variant">{l.about}</p> : null}
+              {l.about ? <OwnText text={l.about} className="font-body text-body-md text-light-on-surface-variant" /> : null}
               <p className="font-body text-body-md text-light-on-surface-variant">{dateLabel(l.created_at, loc)}</p>
               <Link className="button secondary" href={`${HERE}?lead=${encodeURIComponent(l.id)}`}>
                 {t('املا النموذج من الطلب ده')}

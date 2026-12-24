@@ -150,7 +150,7 @@ const acct = (who) => {
             : [
                 {
                   doc_type: 'commercial_register',
-                  status: 'uploaded',
+                  status: 'pending',
                   reason_code: null,
                   note: null,
                   uploaded_at: '2026-12-01T00:00:00.000Z',
@@ -1404,6 +1404,7 @@ createServer(async (req, res) => {
           applicants: [
             {
               id: '73000000-0000-4000-8000-000000000001',
+              candidate_id: '74000000-0000-4000-8000-000000000001',
               candidate_name: 'منى سامي',
               candidate_city: 'القاهرة',
               status: 'shortlisted',
@@ -1429,7 +1430,38 @@ createServer(async (req, res) => {
         JSON.stringify({
           candidate: { id: '74000000-0000-4000-8000-000000000001', full_name: 'منى سامي', city: 'القاهرة', job_search_status: 'immediate' },
           contact: { phone_e164: '+201012340001', email: 'mona.sami@example.test' },
-          facts: [{ id: '75000000-0000-4000-8000-000000000001', fact_type: 'skill', value: { name: 'إكسل' } }],
+          facts: [
+            { id: '75000000-0000-4000-8000-000000000001', fact_type: 'skill', value: { name: 'إكسل' } },
+            { id: '75000000-0000-4000-8000-000000000002', fact_type: 'skill', value: { name: 'Customer service' } },
+            {
+              id: '75000000-0000-4000-8000-000000000003',
+              fact_type: 'experience',
+              value: {
+                title: 'كاشير',
+                company: 'سوبر ماركت تجريبي',
+                from: '2022-01',
+                to: '2024-02',
+                description:
+                  '• Handled the daily cash • Trained two new cashiers on the register, the returns desk and the closing count at night • 5 days a week',
+              },
+            },
+            {
+              id: '75000000-0000-4000-8000-000000000004',
+              fact_type: 'experience',
+              value: {
+                title: 'مندوب مبيعات',
+                company: 'Test Trading',
+                from: '2024-03',
+                to: null,
+                description: '- بيع للتجزئة\n- متابعة العملاء بعد البيع\n- CRM وتقارير المبيعات كل أسبوع',
+              },
+            },
+            {
+              id: '75000000-0000-4000-8000-000000000005',
+              fact_type: 'education',
+              value: { degree: 'بكالوريوس تجارة', school: 'جامعة القاهرة', year: '2022' },
+            },
+          ],
           applications: [
             {
               id: '73000000-0000-4000-8000-000000000001',

@@ -88,7 +88,7 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
           className="flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant"
         >
           <Link href="/jobs" className="inline-flex items-center gap-1 min-h-[44px] hover:text-light-primary">
-            <MIcon name="arrow_forward" size={16} />
+            <MIcon name="arrow_forward" size={16} className="turns" />
             {t('كل الوظايف')}
           </Link>
           <span>/</span>
@@ -198,7 +198,10 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
                           <span dir="auto" className="jd-v">
                             {j.title}
                           </span>
-                          <span className="jd-k">{[j.company_name ?? t('شركة غير معلنة'), j.city].filter(Boolean).join(' • ')}</span>
+                          <span className="jd-k">
+                            <bdi>{j.company_name ?? t('شركة غير معلنة')}</bdi>
+                            {j.city ? ` • ${j.city}` : ''}
+                          </span>
                           {pay ? <span className="jd-pay">{pay}</span> : null}
                         </span>
                       </Link>

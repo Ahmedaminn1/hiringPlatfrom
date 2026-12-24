@@ -75,7 +75,9 @@ export default async function InterviewPage({
   return (
     <main className="stitch flex-1 max-w-2xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-md">
       <h1 className="font-headline text-headline-lg text-light-on-surface">مقابلة: {view.job_title}</h1>
-      <p className="company">{view.company_name}</p>
+      <p className="company">
+        <bdi>{view.company_name}</bdi>
+      </p>
       <p className="status">{candidateInterviewStatusLabel(view.status)}</p>
       {done ? (
         <p className="notice rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md" role="status">

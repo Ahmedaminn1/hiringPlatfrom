@@ -19,7 +19,7 @@ export default async function Deletions({ searchParams }: { searchParams: Promis
   const open = all?.filter((d) => d.status === 'open' || d.status === 'in_progress') ?? [];
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
-      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('طلبات مسح البيانات')}</h1>
+      <h1 className="area-band font-headline text-headline-lg text-light-on-surface">{t('طلبات مسح البيانات')}</h1>
       <p className="font-body text-body-md text-light-on-surface-variant">
         {t('التنفيذ بيمسح بيانات المرشح وبيسحب طلباته المفتوحة، ومينفعش يترجع. لمشرف أول بس.')}
       </p>

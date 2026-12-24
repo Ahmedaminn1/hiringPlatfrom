@@ -142,8 +142,10 @@ export default async function Privacy({ searchParams }: { searchParams: Promise<
                   <tbody className="divide-y divide-light-outline-variant">
                     {data.access.map((a, i) => (
                       <tr key={i}>
-                        <td className="px-4 py-3 font-title text-title-md text-light-on-surface">{a.company_name}</td>
-                        <td className="px-4 py-3 font-body text-body-md text-light-on-surface-variant">{auditActionLabel(a.action)}</td>
+                        <td className="px-4 py-3 font-title text-title-md text-light-on-surface">
+                          <bdi>{a.company_name}</bdi>
+                        </td>
+                        <td className="px-4 py-3 font-body text-body-md text-light-on-surface-variant">{t(auditActionLabel(a.action))}</td>
                         <td className="px-4 py-3 font-label text-label-sm text-light-on-surface-variant">{dateTimeLabel(a.at, loc)}</td>
                       </tr>
                     ))}

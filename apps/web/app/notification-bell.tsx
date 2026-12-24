@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useT } from '../lib/i18n/client';
+import { useLoc } from '../lib/i18n/client';
+import { numberLabel } from '../lib/labels';
 
 interface Counts {
   offers: number;
@@ -40,7 +41,8 @@ function chime() {
 
 /** The bell in the header: a count of what waits for the candidate (job offers, interviews, answers), refreshed every minute, with a sound when something new arrives. */
 export function NotificationBell({ initial }: { initial: Counts }) {
-  const t = useT();
+  const loc = useLoc();
+  const { t } = loc;
   const [counts, setCounts] = useState<Counts>(initial);
   const [muted, setMuted] = useState(false);
   const seen = useRef(initial.total);
@@ -115,7 +117,7 @@ export function NotificationBell({ initial }: { initial: Counts }) {
           <path d="M6 9a6 6 0 1 1 12 0c0 6 2 8 2 8H4s2-2 2-8" />
           <path d="M10 21a2 2 0 0 0 4 0" />
         </svg>
-        {counts.total > 0 ? <span className="bell-count">{counts.total}</span> : null}
+        {counts.total > 0 ? <span className="bell-count">{numberLabel(counts.total, loc)}</span> : null}
       </summary>
       <div className="bell-panel" role="region" aria-live="polite" aria-label={t('الإشعارات')}>
         {items.length === 0 ? (
@@ -124,7 +126,7 @@ export function NotificationBell({ initial }: { initial: Counts }) {
           items.map((i) => (
             <Link key={i.text} href={i.href} className="bell-row">
               <span>{i.text}</span>
-              <span className="acct-count">{i.n}</span>
+              <span className="acct-count">{numberLabel(i.n, loc)}</span>
             </Link>
           ))
         )}

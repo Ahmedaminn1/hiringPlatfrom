@@ -10,6 +10,7 @@ import { myOfferAction } from '../profile/offer-actions';
 import { Progress } from './progress';
 import { msg } from '../../../lib/i18n/lang';
 import { getLangAndT } from '../../../lib/i18n/server';
+import { Chip, applicationTone } from '../../status-chip';
 
 export const dynamic = 'force-dynamic';
 export async function generateMetadata() {
@@ -180,9 +181,7 @@ export default async function MyApplications({ searchParams }: { searchParams: P
                     </div>
                     <span className="flex items-center gap-2 self-start sm:self-auto">
                       {a.has_news ? <span className="new-mark">{t('جديد')}</span> : null}
-                      <span className="px-3.5 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
-                        {t(a.status_label_ar)}
-                      </span>
+                      <Chip tone={applicationTone(a.status)}>{t(a.status_label_ar)}</Chip>
                     </span>
                   </div>
                   <Progress status={a.status} />

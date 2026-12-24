@@ -19,10 +19,10 @@ export default async function NewJob() {
           className="inline-flex items-center gap-1 min-h-[44px] font-label text-label-md text-light-primary hover:underline"
           href="/employer"
         >
-          {t('← كل الوظايف')}
+          {t('→ كل الوظايف')}
         </Link>
       </p>
-      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('وظيفة جديدة')}</h1>
+      <h1 className="area-band font-headline text-headline-lg text-light-on-surface">{t('وظيفة جديدة')}</h1>
       <p className="text-body-md text-light-on-surface-variant">
         {t('الوظيفة بتتحفظ مسودة. لما تخلصها دوس «انشر الوظيفة» وتظهر للمتقدمين.')}
       </p>

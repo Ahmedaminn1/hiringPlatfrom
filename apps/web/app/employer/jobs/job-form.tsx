@@ -9,7 +9,7 @@ import { CATEGORY_LABELS, MUST_ROWS, NICE_ROWS, QUESTION_ROWS, type FormValues }
 import { keepFields } from '../../../lib/keep-fields';
 import { saveJob, type JobFormState } from './actions';
 import { useLoc } from '../../../lib/i18n/client';
-import { salaryLabel } from '../../../lib/labels';
+import { capital, hourLabel, salaryLabel } from '../../../lib/labels';
 
 const EMPLOYMENT = [
   ['full_time', msg('دوام كامل')],
@@ -37,12 +37,6 @@ const DAYS = [msg('الأحد'), msg('الإثنين'), msg('التلات'), msg
 function timeSlots(current: string): string[] {
   const slots = Array.from({ length: 48 }, (_, i) => `${String(Math.floor(i / 2)).padStart(2, '0')}:${i % 2 ? '30' : '00'}`);
   return current && !slots.includes(current) ? [...slots, current].sort() : slots;
-}
-/** 09:00 → 9:00 ص (the value stays 24-hour). */
-function timeLabel(slot: string, lang: string): string {
-  const [h = 0, m = 0] = slot.split(':').map(Number);
-  const half = lang === 'ar' ? (h < 12 ? 'ص' : 'م') : h < 12 ? 'AM' : 'PM';
-  return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${half}`;
 }
 const range = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
 
@@ -97,7 +91,7 @@ function JobPreview({ formRef, initial }: { formRef: RefObject<HTMLFormElement |
             className="w-11 h-11 rounded-md bg-light-surface-variant text-light-primary flex items-center justify-center font-headline text-title-md shrink-0"
             aria-hidden="true"
           >
-            {d.title.trim().charAt(0) || '؟'}
+            {d.title.trim().charAt(0) || t('؟')}
           </span>
           <div className="flex flex-col gap-1 min-w-0">
             <h3 className="font-title text-title-md text-light-on-surface">{d.title.trim() || t('مسمى الوظيفة')}</h3>
@@ -284,7 +278,7 @@ export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
                   <option value="">{t('من غير ميعاد ثابت')}</option>
                   {timeSlots(str(name)).map((slot) => (
                     <option key={slot} value={slot}>
-                      {timeLabel(slot, loc.lang)}
+                      {hourLabel(slot, loc)}
                     </option>
                   ))}
                 </select>
@@ -344,8 +338,8 @@ export function JobForm({ id, initial }: { id?: string; initial: FormValues }) {
             </Field>
             <Field k="salary_basis" label={t('صافي ولا إجمالي')}>
               <select id="salary_basis" name="salary_basis" aria-required="true" defaultValue={str('salary_basis') || 'net'}>
-                <option value="net">{t('صافي')}</option>
-                <option value="gross">{t('إجمالي')}</option>
+                <option value="net">{capital(t('صافي'))}</option>
+                <option value="gross">{capital(t('إجمالي'))}</option>
               </select>
             </Field>
             <Field k="salary_structure" label={t('شكل المرتب')}>

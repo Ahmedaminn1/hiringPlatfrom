@@ -1,3 +1,4 @@
+import { textDir } from '../../../../lib/text-dir';
 import { ApplicantAvatar } from '../../applicant-card';
 import { ContactLines } from '../../../contact-lines';
 import { msg } from '../../../../lib/i18n/lang';
@@ -27,6 +28,7 @@ import { addToPoolAction } from '../../talent-pool/actions';
 import { decisionAction, interviewAction, moveAction, proposeInterviewAction } from '../../actions';
 import { getLangAndT } from '../../../../lib/i18n/server';
 import { ProfileFacts } from './profile-facts';
+import { Chip, applicationTone } from '../../../status-chip';
 
 export const dynamic = 'force-dynamic';
 export async function generateMetadata() {
@@ -66,20 +68,20 @@ export default async function EmployerApplication({
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8 w-full max-w-6xl mx-auto">
       <p>
-        <Link href="/employer">{t('← كل الوظايف')}</Link>
+        <Link href="/employer">{t('→ كل الوظايف')}</Link>
       </p>
       <section className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-gutter-md">
         <div className="flex items-center gap-gutter-md">
           <ApplicantAvatar a={a} size={56} />
           <div className="flex flex-col gap-1">
             <div className="flex flex-wrap items-center gap-gutter-sm">
-              <h1 className="font-headline text-headline-md text-light-on-surface">{a.candidate_display_name}</h1>
-              <span className="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
-                {t(appStatusLabel(a.status))}
-              </span>
+              <h1 className="font-headline text-headline-md text-light-on-surface">
+                <bdi>{a.candidate_display_name}</bdi>
+              </h1>
+              <Chip tone={applicationTone(a.status)}>{t(appStatusLabel(a.status))}</Chip>
             </div>
             <p className="font-body text-body-md text-light-on-surface-variant">
-              {a.city ?? t('مدينة غير محددة')} · قدم {dateLabel(a.applied_at, loc)}
+              {a.city ?? t('مدينة غير محددة')} · {t('قدم {date}', { date: dateLabel(a.applied_at, loc) ?? '' })}
             </p>
           </div>
         </div>
@@ -390,7 +392,9 @@ export default async function EmployerApplication({
                     {a.answers.map((x) => (
                       <div key={x.question_id}>
                         <dt>{x.prompt}</dt>
-                        <dd>{typeof x.answer === 'boolean' ? (x.answer ? t('أيوه') : t('لأ')) : String(x.answer ?? '')}</dd>
+                        <dd dir={typeof x.answer === 'string' ? textDir(x.answer) : undefined}>
+                          {typeof x.answer === 'boolean' ? (x.answer ? t('أيوه') : t('لأ')) : String(x.answer ?? '')}
+                        </dd>
                       </div>
                     ))}
                   </dl>

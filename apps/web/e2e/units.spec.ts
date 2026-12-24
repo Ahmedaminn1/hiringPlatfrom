@@ -1,13 +1,30 @@
 // Pure logic with no browser: phone numbers, the "after sign-in" path, the label helpers.
 import { expect, test } from '@playwright/test';
-import { cairoLocalToIso, candidateDateTimeLabel, dateLabel, slotLabel, workDaysLabel } from '../lib/labels';
+import { translator } from '../lib/i18n/lang';
+import { applicantsLabel, cairoLocalToIso, candidateDateTimeLabel, dateLabel, hourLabel, slotLabel, workDaysLabel } from '../lib/labels';
 import { isLinkToken } from '../lib/link-token';
 import { parseJobForm, toAsciiDigits } from '../lib/job-form';
+import { lengthLabel, monthsWorked } from '../lib/experience-length';
 import { newestFirst } from '../lib/experience-order';
 import { maskPhone, toE164, toOtpCode } from '../lib/phone';
+import { pointsOf, textDir } from '../lib/text-dir';
 import { safeNext } from '../lib/safe-path';
 import { postedAgo } from '../lib/posted-ago';
 import { refusalToast } from '../app/jobs/[slug]/apply/reasons';
+
+test.describe('text a person typed', () => {
+  test('its side comes from most of its letters, not from the first one', () => {
+    expect(textDir('React وتصميم صفحات للشركات')).toBe('rtl');
+    expect(textDir('Managed the sales team in القاهرة')).toBe('ltr');
+    expect(textDir('مدير مبيعات')).toBe('rtl');
+    expect(textDir('2024 - 50%', null)).toBeUndefined();
+  });
+  test('a list is one point per line, also when it was pasted in one line', () => {
+    expect(pointsOf('- one\n\n• two\nthree')).toEqual(['one', 'two', 'three']);
+    expect(pointsOf('• one • two')).toEqual(['one', 'two']);
+    expect(pointsOf('part-time • remote')).toEqual(['part-time • remote']);
+  });
+});
 
 test.describe('phone numbers', () => {
   test('a number from another listed country', () => {
@@ -91,6 +108,44 @@ test.describe('labels', () => {
   test('dates use the Cairo calendar day', () => {
     expect(dateLabel('2026-12-05T22:30:00.000Z')).toContain('٦'); // already 6 December in Cairo (UTC+2)
     expect(dateLabel(null)).toBeNull();
+  });
+  test('a number in a sentence is written in the digits of its language', () => {
+    expect(translator('ar', {})('سؤال {n} من {all}', { n: 3, all: 12 })).toBe('سؤال ٣ من ١٢');
+    expect(translator('en', { 'سؤال {n}': 'Question {n}' })('سؤال {n}', { n: 3 })).toBe('Question 3');
+    // a code, a year or a phone number comes as text and stays as it was written
+    expect(translator('ar', {})('رقم {id}', { id: 'A-12' })).toBe('رقم A-12');
+  });
+  test('a number written inside an Arabic sentence is in Arabic digits, and what is typed in Latin stays', () => {
+    const ar = translator('ar', {});
+    expect(ar('خطة التعلم (3 مخرجات على الأقل)')).toBe('خطة التعلم (٣ مخرجات على الأقل)');
+    expect(ar('تقييمات يوم 30 و60 و90 بتتجدول.')).toBe('تقييمات يوم ٣٠ و٦٠ و٩٠ بتتجدول.');
+    expect(ar('ساعات الأسبوع لازم تكون من 1 لـ 84.')).toBe('ساعات الأسبوع لازم تكون من ١ لـ ٨٤.');
+    for (const same of [
+      'اكتب رقم موبايل مصري صح، زي 01012345678.',
+      'اكتب سنة تأسيس صح، زي 2015.',
+      'اكتب تاريخ بداية الشغل بالشكل ده: 2026-12-20.',
+      'name@example.com أو 01012345678',
+    ])
+      expect(ar(same)).toBe(same);
+    expect(ar('شركة {name}', { name: 'فرع 2' })).toBe('شركة فرع 2');
+  });
+  test('an hour of the day reads the way people say it', () => {
+    const en = { lang: 'en' as const, t: translator('en', {}) };
+    expect(hourLabel('09:00')).toMatch(/^٩:٠٠\s*ص$/);
+    expect(hourLabel('17:30')).toMatch(/^٥:٣٠\s*م$/);
+    expect(hourLabel('17:30', en)).toMatch(/^5:30\s*pm$/i);
+    expect(hourLabel('late', en)).toBe('late');
+  });
+  test('one and two applicants have words of their own, and the plural stops at ten', () => {
+    expect([0, 1, 2, 3, 10, 11, 20].map((n) => applicantsLabel(n))).toEqual([
+      '٠ متقدم',
+      'متقدم واحد',
+      'متقدمين اتنين',
+      '٣ متقدمين',
+      '١٠ متقدمين',
+      '١١ متقدم',
+      '٢٠ متقدم',
+    ]);
   });
 });
 
@@ -203,4 +258,23 @@ test('work experience goes newest first: still going, then by the end, then by t
     { name: 'sales', from: '2023-12', to: '2026-05' },
   ];
   expect(jobs.sort(newestFirst).map((j) => j.name)).toEqual(['still going', 'sales', 'reservation', 'craft center', 'data entry']);
+});
+
+test('time worked counts both end months, and jobs held at once count once', () => {
+  const now = new Date('2026-12-24T00:00:00Z');
+  expect(monthsWorked([{ from: '2025-12', to: '2025-12' }], now)).toBe(1);
+  expect(monthsWorked([{ from: '2026-10', to: '' }], now)).toBe(3);
+  expect(
+    monthsWorked(
+      [
+        { from: '2023-12', to: '2026-05' },
+        { from: '2024-12', to: '2025-12' },
+      ],
+      now,
+    ),
+  ).toBe(30);
+  expect(monthsWorked([{ from: '2027-03' }, { from: 'قريب' }, { from: '2025-05', to: '2025-01' }], now)).toBe(0);
+  const said = (months: number) =>
+    lengthLabel(months, { t: (ar, v) => ar.replace(/\{(\w+)\}/g, (_all, key: string) => String(v?.[key])), lang: 'ar' });
+  expect([0, 1, 12, 26, 30, 47, 132].map(said)).toEqual([null, 'شهر', 'سنة', 'سنتين وشهرين', 'سنتين و٦ شهور', '٣ سنين و١١ شهر', '١١ سنة']);
 });

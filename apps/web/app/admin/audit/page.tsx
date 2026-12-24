@@ -20,7 +20,7 @@ export default async function Audit({ searchParams }: { searchParams: Promise<Re
   const last = rows?.at(-1);
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
-      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('سجل العمليات')}</h1>
+      <h1 className="area-band font-headline text-headline-lg text-light-on-surface">{t('سجل العمليات')}</h1>
       {!rows ? (
         <p className="error" role="alert">
           {t('مقدرناش نحمل السجل دلوقتي. جرب تاني.')}

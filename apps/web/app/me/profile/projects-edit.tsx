@@ -3,6 +3,7 @@ import { projectsOf } from '../../../lib/profile-projects';
 import { getLangAndT } from '../../../lib/i18n/server';
 import { factAction, saveProjectAction } from './actions';
 import { MIcon } from '../../material-icons';
+import { textDir } from '../../../lib/text-dir';
 import { DescLines } from './desc-lines';
 import { BTN, BTN_SMALL_DANGER, CARD_LG, ERROR, FIELD, GRID2, H2, H3, INPUT, ITEM, LABEL, NOTICE, SUB } from './edit-ui';
 
@@ -36,7 +37,9 @@ export async function ProjectsEdit({ facts, result }: { facts: Fact[]; result?: 
           {projects.map((p) => (
             <li key={p.id}>
               <article className={ITEM}>
-                <h3 className={H3}>{p.name}</h3>
+                <h3 className={`own-entry ${H3}`} dir={textDir(p.description || p.name)}>
+                  {p.name}
+                </h3>
                 {p.url ? (
                   <a
                     className="font-label text-label-md text-light-primary hover:underline self-start"

@@ -4,7 +4,9 @@ import { getJobApplicants } from '../../../../../../lib/admin';
 import { loadForAdmin } from '../../../../../../lib/admin-page';
 import { appStatusLabel, dateLabel, jobStatusLabel, numberLabel } from '../../../../../../lib/labels';
 import { getLangAndT } from '../../../../../../lib/i18n/server';
-import { Chip, Figures, HEAD, ROW, applicationTone, jobTone } from '../../../../browse/ui';
+import { Icon } from '../../../../../icons';
+import { Figures, HEAD, ROW } from '../../../../browse/ui';
+import { Chip, applicationTone, jobTone } from '../../../../../status-chip';
 
 export const dynamic = 'force-dynamic';
 export async function generateMetadata() {
@@ -12,7 +14,7 @@ export async function generateMetadata() {
   return { title: t('متقدمين الوظيفة — وظفني'), robots: { index: false, follow: false } };
 }
 
-const COLS = 'adm-c-apps';
+const COLS = 'adm-c-applied';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export default async function AdminJobApplicants({ params }: { params: Promise<{ id: string; jobId: string }> }) {
@@ -24,7 +26,7 @@ export default async function AdminJobApplicants({ params }: { params: Promise<{
   if (data && data.job.company_id !== id) notFound();
 
   return (
-    <main className="stitch adm-page">
+    <main data-tone="plum" className="stitch adm-page">
       <p>
         <Link href={`/admin/companies/${id}`} className="font-label text-label-lg adm-link">
           {t('رجوع للشركة')}
@@ -36,7 +38,7 @@ export default async function AdminJobApplicants({ params }: { params: Promise<{
         </p>
       ) : (
         <>
-          <header className="adm-stack" style={{ gap: '1rem' }}>
+          <header className="adm-stack area-band" style={{ gap: '1rem' }}>
             <div className="adm-stack">
               <h1 className="font-headline text-headline-lg text-light-on-surface">{data.job.title}</h1>
               <span>
@@ -53,14 +55,24 @@ export default async function AdminJobApplicants({ params }: { params: Promise<{
                 <span>{t('الاسم')}</span>
                 <span>{t('الحالة')}</span>
                 <span>{t('تاريخ التقديم')}</span>
+                <span />
               </div>
               <ul>
                 {data.applicants.map((a) => (
                   <li key={a.id} className={`${ROW} ${COLS}`}>
                     <span className="adm-stack">
-                      <strong dir="auto" className="font-label text-label-lg text-light-on-surface">
-                        {a.candidate_name}
-                      </strong>
+                      {a.candidate_id ? (
+                        <Link
+                          href={`/admin/browse/applicants/${a.candidate_id}?job=${jobId}`}
+                          className="font-title text-title-md adm-link"
+                        >
+                          <bdi>{a.candidate_name}</bdi>
+                        </Link>
+                      ) : (
+                        <strong dir="auto" className="font-label text-label-lg text-light-on-surface">
+                          {a.candidate_name}
+                        </strong>
+                      )}
                       {a.candidate_city ? (
                         <span className="font-body text-body-sm text-light-on-surface-variant">{a.candidate_city}</span>
                       ) : null}
@@ -69,6 +81,16 @@ export default async function AdminJobApplicants({ params }: { params: Promise<{
                       <Chip tone={applicationTone(a.status)}>{t(appStatusLabel(a.status))}</Chip>
                     </span>
                     <span className="font-body text-body-md text-light-on-surface-variant">{dateLabel(a.submitted_at, loc)}</span>
+                    {a.candidate_id ? (
+                      <Link
+                        href={`/admin/browse/applicants/${a.candidate_id}?job=${jobId}`}
+                        className="adm-eye"
+                        aria-label={t('افتح بروفايل {name}', { name: a.candidate_name })}
+                        title={t('افتح البروفايل')}
+                      >
+                        <Icon name="eye" />
+                      </Link>
+                    ) : null}
                   </li>
                 ))}
               </ul>

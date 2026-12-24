@@ -32,7 +32,7 @@ export default async function MyOnboarding() {
   return (
     <main className="stitch flex-1 max-w-4xl w-full mx-auto px-4 sm:px-page-margin py-10 flex flex-col gap-gutter-lg">
       <p>
-        <Link href="/me/applications">{t('← طلباتي')}</Link>
+        <Link href="/me/applications">{t('→ طلباتي')}</Link>
       </p>
       <header className="pro-title-band flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
         <div>
@@ -41,7 +41,7 @@ export default async function MyOnboarding() {
         </div>
         {documents.length > 0 ? (
           <span className="px-3.5 py-1.5 rounded-full bg-light-surface-variant text-light-primary font-label text-label-md self-start sm:self-auto tabular-nums">
-            {documents.filter((d) => d.status === 'accepted').length} / {documents.length} {t('مستندات مقبولة')}
+            {t('اتقبل {a} من {b}', { a: documents.filter((d) => d.status === 'accepted').length, b: documents.length })}
           </span>
         ) : null}
       </header>
@@ -66,7 +66,9 @@ export default async function MyOnboarding() {
                     </span>
                     <div>
                       <h2 className="font-title text-title-lg text-light-on-surface">{i.title}</h2>
-                      <p className="font-body text-body-md text-light-on-surface-variant">{i.company_name}</p>
+                      <p className="font-body text-body-md text-light-on-surface-variant">
+                        <bdi>{i.company_name}</bdi>
+                      </p>
                     </div>
                   </div>
                   <span className={`pill ${i.status === 'accepted' ? 'on' : 'off'}`}>

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { getLangAndT } from '../lib/i18n/server';
+import { numberLabel } from '../lib/labels';
 import { Icon, type IconName } from './icons';
 import { Wordmark } from './logo';
 import { NavLink } from './nav-link';
@@ -9,6 +10,9 @@ export interface MenuGroup {
   title: string;
   links: { href: string; label: string; exact?: boolean; icon?: IconName; badge?: number }[];
 }
+
+/** One colour per part of the menu; the pages under it take the same one (look.css). */
+const TONES = { admin: ['teal', 'plum', 'steel'], company: ['teal', 'plum'] };
 
 /**
  * The signed-in menu of the company and the admin: a dark column beside the page on a wide screen, one row that scrolls
@@ -29,7 +33,8 @@ export async function SideMenu({
   footer?: ReactNode;
   children: ReactNode;
 }) {
-  const { t } = await getLangAndT();
+  const loc = await getLangAndT();
+  const { t } = loc;
   return (
     <div className="shell">
       <div className="side-col">
@@ -40,16 +45,16 @@ export async function SideMenu({
             <small>{t(tone === 'admin' ? 'لوحة الإدارة' : 'حساب الشركات')}</small>
           </p>
           {header}
-          {groups.map((g) => (
-            <div key={g.title} className="side-group">
+          {groups.map((g, i) => (
+            <div key={g.title} className="side-group" data-tone={TONES[tone][i]}>
               <p aria-hidden="true">{t(g.title)}</p>
               {g.links.map((l) => (
                 <NavLink key={l.href} href={l.href} exact={l.exact}>
                   {l.icon ? <Icon name={l.icon} /> : null}
                   <span>{t(l.label)}</span>
                   {l.badge ? (
-                    <b className="side-badge" aria-label={t('{n} جديد', { n: String(l.badge) })}>
-                      {l.badge}
+                    <b className="side-badge" aria-label={t('{n} جديد', { n: l.badge })}>
+                      {numberLabel(l.badge, loc)}
                     </b>
                   ) : null}
                 </NavLink>

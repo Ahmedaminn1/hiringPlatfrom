@@ -1,3 +1,5 @@
+import { Fragment } from 'react';
+import { OwnText } from '../../../own-text';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CompanyContact } from '../../../company-contact';
@@ -67,7 +69,7 @@ export default async function CompanyPublicPage({
   const founded = page.contact?.founded_year ?? null;
   const foundedText =
     founded === null ? null : loc.lang === 'en' ? String(founded) : founded.toLocaleString('ar-EG', { useGrouping: false });
-  const line = [page.industry, city, size].filter(Boolean).join(' • ');
+  const line = [page.industry, city, size].filter(Boolean);
   const facts = [
     [t('الموقع'), city],
     [t('المجال'), page.industry],
@@ -81,7 +83,7 @@ export default async function CompanyPublicPage({
           href={`/jobs/${encodeURIComponent(slug)}`}
           className="inline-flex items-center gap-1 min-h-[44px] self-start font-label text-label-md text-light-primary hover:underline"
         >
-          {t('← رجوع للوظيفة')}
+          {t('→ رجوع للوظيفة')}
         </Link>
         <section className="cp-head" aria-labelledby="company-name">
           <div className="cp-band" aria-hidden="true">
@@ -92,7 +94,7 @@ export default async function CompanyPublicPage({
               <img src={`/logo/${jobId}`} alt="" width={88} height={88} className="cp-logo" />
             ) : (
               <span className="cp-logo cp-logo-letter" aria-hidden="true">
-                {page.name.trim().slice(0, 2).toUpperCase()}
+                {page.name.trim().charAt(0).toUpperCase()}
               </span>
             )}
             <div className="cp-main">
@@ -106,9 +108,14 @@ export default async function CompanyPublicPage({
                   </span>
                 ) : null}
               </div>
-              {line ? (
-                <p className="font-body text-body-md text-light-on-surface-variant" dir="auto">
-                  {line}
+              {line.length > 0 ? (
+                <p className="font-body text-body-md text-light-on-surface-variant">
+                  {line.map((x, i) => (
+                    <Fragment key={i}>
+                      {i > 0 ? ' • ' : null}
+                      <bdi>{x}</bdi>
+                    </Fragment>
+                  ))}
                 </p>
               ) : null}
               {website ? (
@@ -155,9 +162,7 @@ export default async function CompanyPublicPage({
                   </dl>
                 ) : null}
                 {about ? (
-                  <p className="font-body text-body-lg text-light-on-surface-variant whitespace-pre-line" dir="auto">
-                    {about}
-                  </p>
+                  <OwnText text={about} className="font-body text-body-lg text-light-on-surface-variant" />
                 ) : facts.length === 0 ? (
                   <p className="font-body text-body-md text-light-on-surface-variant">{t('الشركة لسه مكتبتش بيانات عن نفسها.')}</p>
                 ) : null}

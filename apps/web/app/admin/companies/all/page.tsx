@@ -16,6 +16,7 @@ import { callAction, paymentAction, trialAction, verificationAction } from './ac
 import { SetupLinkForm } from './setup-link';
 import { getLangAndT } from '../../../../lib/i18n/server';
 import { PhoneInput } from '../../../phone-input';
+import { Chip, verificationTone } from '../../../status-chip';
 
 export const dynamic = 'force-dynamic';
 export async function generateMetadata() {
@@ -170,13 +171,6 @@ async function Subscription({ c, plans }: { c: AdminCompany; plans: Plan[] }) {
   );
 }
 
-const VERIFY_CHIP: Record<string, string> = {
-  verified: 'bg-light-secondary-container text-light-on-secondary-container',
-  pending: 'bg-light-secondary-container text-light-on-secondary-container',
-  needs_correction: 'bg-light-tertiary-container text-light-on-tertiary-container',
-  rejected: 'bg-light-error-container text-light-on-error-container',
-  not_submitted: 'bg-light-surface-container text-light-on-surface-variant',
-};
 const SUB_TONE: Record<string, string> = {
   active: 'text-light-secondary',
   trial: 'text-light-tertiary',
@@ -212,8 +206,8 @@ export default async function AllCompanies({ searchParams }: { searchParams: Pro
   const documents = companies ? await documentsOf(companies) : new Map<string, CompanyDocument[]>();
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
-      <header className="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
-        <div className="flex flex-wrap items-start justify-between gap-gutter-md">
+      <header className="flex flex-col gap-gutter-lg">
+        <div className="area-band flex flex-wrap items-start justify-between gap-gutter-md">
           <div className="flex flex-col gap-1">
             <h1 className="font-headline text-headline-lg text-light-on-surface">{t('التوثيق والاشتراكات')}</h1>
             <p className="font-body text-body-md text-light-on-surface-variant">
@@ -294,15 +288,11 @@ export default async function AllCompanies({ searchParams }: { searchParams: Pro
                   </h2>
                   {c.owner_email ? (
                     <p className="font-body text-body-md text-light-on-surface-variant">
-                      {c.owner_name} — <span dir="ltr">{c.owner_email}</span>
+                      <bdi>{c.owner_name}</bdi> — <span dir="ltr">{c.owner_email}</span>
                     </p>
                   ) : null}
                 </div>
-                <span
-                  className={`status px-3 py-1 rounded-full font-label text-label-sm ${VERIFY_CHIP[c.verification] ?? VERIFY_CHIP.not_submitted}`}
-                >
-                  {t(VERIFICATION_LABELS[c.verification] ?? c.verification)}
-                </span>
+                <Chip tone={verificationTone(c.verification)}>{t(VERIFICATION_LABELS[c.verification] ?? c.verification)}</Chip>
               </div>
               <p className="font-body text-body-md text-light-on-surface-variant">
                 {c.subscription_status ? (

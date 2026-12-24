@@ -1,4 +1,4 @@
-import { fill, type Lang, type Translate } from './i18n/lang';
+import { translator, type Lang, type Translate } from './i18n/lang';
 
 // Arabic labels for the codes the API sends. A code we do not know is shown as it is rather than hidden.
 const EMPLOYMENT: Record<string, string> = { full_time: 'دوام كامل', part_time: 'دوام جزئي', freelance: 'عمل حر', internship: 'تدريب' };
@@ -34,7 +34,7 @@ export interface Loc {
   lang: Lang;
   t: Translate;
 }
-const ARABIC: Loc = { lang: 'ar', t: (s, v) => fill(s, v) };
+const ARABIC: Loc = { lang: 'ar', t: translator('ar', {}) };
 const localeOf = (l: Loc): string => (l.lang === 'en' ? 'en-GB' : 'ar-EG');
 const formats = new Map<string, Intl.DateTimeFormat | Intl.NumberFormat>();
 /** One formatter per language and shape, made once. */
@@ -92,6 +92,13 @@ export const dateLabel = (iso: string | null | undefined, l: Loc = ARABIC): stri
 /** A whole number in the digits the rest of the page uses (٣ in Arabic, 3 in English). */
 export const numberLabel = (n: number, l: Loc = ARABIC): string => moneyFmt(l).format(n);
 
+/** "١٢ متقدم": one and two have words of their own, and from three to ten the word is plural. */
+export function applicantsLabel(n: number, l: Loc = ARABIC): string {
+  if (n === 1) return l.t('متقدم واحد');
+  if (n === 2) return l.t('متقدمين اتنين');
+  return n >= 3 && n <= 10 ? l.t('{n} متقدمين', { n }) : l.t('{n} متقدم', { n });
+}
+
 const JOB_STATUS: Record<string, string> = {
   draft: 'مسودة',
   pending_review: 'في المراجعة',
@@ -137,6 +144,9 @@ const comma = commaSep;
 /** "الأحد ١٣ ديسمبر ٢٠٢٦، ٥:٠٠ م". */
 export const candidateDateTimeLabel = (iso: string | null | undefined, l: Loc = ARABIC): string | null =>
   iso ? `${dayFormat(l).format(new Date(iso))}${comma(l)}${clockFormat(l).format(new Date(iso))}` : null;
+/** An hour of the day as a job keeps it, "17:00", the way people say it: "٥:٠٠ م", "5:00 pm". */
+export const hourLabel = (time: string, l: Loc = ARABIC): string =>
+  /^\d{2}:\d{2}$/.test(time) ? clockFormat(l).format(new Date(`2026-01-01T${time}:00+02:00`)) : time;
 /** A proposed time: the day, then from and to. */
 export const slotLabel = (s: { start: string; end: string }, l: Loc = ARABIC): string =>
   `${dayFormat(l).format(new Date(s.start))}${comma(l)}${l.t('من {a} إلى {b}', {
@@ -375,6 +385,9 @@ export function daysSince(iso: string | null | undefined, now: number = Date.now
   const ms = now - new Date(iso).getTime();
   return Number.isFinite(ms) ? Math.max(0, Math.floor(ms / 86_400_000)) : null;
 }
+
+/** A word that stands alone in a list starts with a capital in English. */
+export const capital = (word: string): string => word.charAt(0).toUpperCase() + word.slice(1);
 
 const INTERVIEW_PLATFORM: Record<string, string> = {
   zoom: 'Zoom',

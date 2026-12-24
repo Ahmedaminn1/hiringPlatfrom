@@ -23,7 +23,7 @@ export default async function LogoPage({ searchParams }: { searchParams: Promise
   const shown = Date.now();
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
-      <h1 className="font-headline text-headline-lg text-light-on-surface">{t('الشعار والغلاف')}</h1>
+      <h1 className="area-band font-headline text-headline-lg text-light-on-surface">{t('الشعار والغلاف')}</h1>
       <Flash sp={sp} done={{ removed: t('شلنا الشعار.'), cover_removed: t('شلنا الغلاف.') }} />
       {!logo ? (
         <Unavailable here={here} forbidden={forbidden} what={t('الشعار')} />

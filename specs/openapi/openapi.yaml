@@ -2126,9 +2126,10 @@ paths:
                     type: array
                     items:
                       type: object
-                      required: [id, candidate_name, candidate_city, status, submitted_at]
+                      required: [id, candidate_id, candidate_name, candidate_city, status, submitted_at]
                       properties:
                         id: { type: string, format: uuid }
+                        candidate_id: { type: string, format: uuid }
                         candidate_name: { type: string }
                         candidate_city: { type: [string, 'null'] }
                         status: { type: string }
