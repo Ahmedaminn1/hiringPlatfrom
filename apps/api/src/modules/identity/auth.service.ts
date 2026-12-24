@@ -6,9 +6,11 @@ import { hashToken } from '../../shared/random-token.js';
 import { decryptTotpSecret, verifyTotp } from '../../auth/totp.js';
 import { withSession, type Db } from '../../db/session.js';
 import { fail } from '../../http/errors/index.js';
+import { serializeError } from '../../logging.js';
 import type { Logger } from '../../types.js';
 import { AuthRepository, type AdminLoginRow, type StaffLoginRow } from './auth.repository.js';
 import type { CandidateLoginBody, PasswordSetupBody, StaffLoginBody } from './schemas.js';
+import type { DeliveryReport } from './whatsapp-webhook.js';
 
 export interface TokenPair {
   access_token: string;
@@ -53,15 +55,36 @@ export class AuthService {
   async requestOtp(phone: string, purpose: string, clientIp: string): Promise<void> {
     const code = newCode();
     const { otpPepper } = this.cfg;
-    await this.repo((r) => r.otpIssue(phone, purpose, hashCode(otpPepper, phone, code), hashIp(otpPepper, clientIp)));
+    const id = await this.repo((r) => r.otpIssue(phone, purpose, hashCode(otpPepper, phone, code), hashIp(otpPepper, clientIp)));
+    let messageId: string | void;
     try {
-      await this.sms.sendOtp(phone, code);
+      messageId = await this.sms.sendOtp(phone, code);
     } catch (e) {
       // A provider error is only a code (never the phone or the OTP), so it is safe to log.
       const reason = e instanceof SmsProviderError ? e.code : undefined;
       this.log.error('sms_send_failed', { error: e instanceof Error ? e.name : 'unknown', reason });
       throw fail('otp_not_sent');
     }
+    if (!messageId) return;
+    const accepted = messageId;
+    try {
+      await this.repo((r) => r.otpSent(id, accepted));
+    } catch (e) {
+      // The code is on its way; only its delivery report is lost.
+      this.log.error('otp_sent_not_recorded', { error: serializeError(e) });
+    }
+  }
+
+  /** What Meta says became of a code: kept with the request, and a failure is logged with Meta's reason. */
+  async deliveryReport(report: DeliveryReport): Promise<void> {
+    const record = () => this.repo((r) => r.otpDelivery(report.messageId, report.status, report.error));
+    let known = await record();
+    if (!known && report.status === 'failed') {
+      // The report can overtake our own note of the message id.
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      known = await record();
+    }
+    if (known && report.status === 'failed') this.log.warn('otp_not_delivered', { reason: report.error });
   }
 
   async verifyOtp(phone: string, code: string): Promise<TokenPair> {

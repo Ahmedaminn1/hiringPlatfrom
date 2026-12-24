@@ -24,6 +24,9 @@ const EnvSchema = z
     // 'console' prints codes to the log (local only). 'disabled' sends nothing: used by Preview, which has no SMS contract.
     // More providers are added here when one is chosen.
     SMS_PROVIDER: z.enum(['console', 'disabled', 'twilio', 'whatsapp']).default('console'),
+    // Delivery reports from Meta: the app secret that signs them, and the word typed when the webhook is registered.
+    WHATSAPP_APP_SECRET: z.string().min(16, 'must be at least 16 characters').optional(),
+    WHATSAPP_VERIFY_TOKEN: z.string().min(16, 'must be at least 16 characters').optional(),
     // WhatsApp Business Platform (SMS_PROVIDER=whatsapp). The template names and language have defaults (auth/sms.ts).
     WHATSAPP_TOKEN: z.string().min(16, 'must be at least 16 characters').optional(),
     WHATSAPP_PHONE_NUMBER_ID: z
@@ -98,6 +101,10 @@ const EnvSchema = z
       for (const name of ['WHATSAPP_TOKEN', 'WHATSAPP_PHONE_NUMBER_ID'] as const) {
         if (!env[name]) ctx.addIssue({ code: 'custom', path: [name], message: 'is required when SMS_PROVIDER=whatsapp' });
       }
+    }
+    if (Boolean(env.WHATSAPP_APP_SECRET) !== Boolean(env.WHATSAPP_VERIFY_TOKEN)) {
+      const name = env.WHATSAPP_APP_SECRET ? 'WHATSAPP_VERIFY_TOKEN' : 'WHATSAPP_APP_SECRET';
+      ctx.addIssue({ code: 'custom', path: [name], message: 'WHATSAPP_APP_SECRET and WHATSAPP_VERIFY_TOKEN go together' });
     }
     if (env.SMS_PROVIDER === 'twilio') {
       if (!env.TWILIO_ACCOUNT_SID)

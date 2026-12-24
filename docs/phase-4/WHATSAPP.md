@@ -31,8 +31,22 @@ After both secrets exist, set `"SMS_PROVIDER": "whatsapp"` in `apps/api/wrangler
 
 It does not need the other templates. A notice whose template does not exist or is not approved yet fails softly: the interview or the offer is still saved and the response says `sms: failed`. So sign-in codes can go live first.
 
-A failed sign-in code is not shown to the caller (the answer is the same whether the number is registered or not). Look for `sms_send_failed` and its `reason` in Workers Logs (`npx wrangler tail hiring-api-preview`). The reason ends with Meta's error code: `132001` means the template name or language does not match `WHATSAPP_OTP_TEMPLATE` and `WHATSAPP_LANGUAGE`; `190` means the token is wrong or expired.
+When Meta refuses a sign-in code the page says it could not be sent (the same for every number, registered or not). Look for `sms_send_failed` and its `reason` in Workers Logs (`npx wrangler tail hiring-api-preview`). The reason ends with Meta's error code: `132001` means the template name or language does not match `WHATSAPP_OTP_TEMPLATE` and `WHATSAPP_LANGUAGE`; `190` means the token is wrong or expired.
 
-## Not covered
+## 4. Delivery reports
 
-Delivery receipts (webhooks) are not read: a message Meta accepts is recorded as sent.
+Meta accepts a message first and says later whether it arrived. Without the reports a code that never arrives leaves no trace. Migration 076 keeps the result with the request for a day, and a failure is logged as `otp_not_delivered` with Meta's code (`131026`: the number has no WhatsApp, an old version, or has not accepted the new terms).
+
+1. Choose a long random word and keep it at hand for step 3. From `apps/api`, typed by the owner (production: add `-c wrangler.production.jsonc`):
+
+   ```
+   npx wrangler secret put WHATSAPP_VERIFY_TOKEN  # the word you chose
+   npx wrangler secret put WHATSAPP_APP_SECRET    # developers.facebook.com > the app > App settings > Basic > App secret
+   ```
+
+   They go together: with only one of them the API does not start. Set both before anything else is deployed.
+
+2. Deploy the code and apply migration 076.
+3. developers.facebook.com > the app > WhatsApp > Configuration > Webhook: callback URL `https://api.wuzzafny.com/v1/webhooks/whatsapp`, the same word as verify token, then subscribe to the field `messages`.
+
+An app has one callback URL. Preview and Production send from the same number, so the reports go to Production only; it ignores the messages it did not send.

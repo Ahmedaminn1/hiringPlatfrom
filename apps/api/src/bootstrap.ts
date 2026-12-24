@@ -16,6 +16,10 @@ export function appOptionsFromEnv(env: Env, runtime: Pick<AppOptions, 'db' | 'cl
     alertsSecret: env.JWT_SECRET,
     // loadEnv refuses the console sender outside APP_ENV=local and needs a real provider in production
     sms: createSmsSender(env),
+    whatsappWebhook:
+      env.WHATSAPP_APP_SECRET && env.WHATSAPP_VERIFY_TOKEN
+        ? { appSecret: env.WHATSAPP_APP_SECRET, verifyToken: env.WHATSAPP_VERIFY_TOKEN }
+        : undefined,
     totpKey: env.TOTP_ENC_KEY ? parseTotpKey(env.TOTP_ENC_KEY) : undefined,
     expectedEnv: env.APP_ENV,
     // Only a real provider: the screens say "we emailed it" when the mailer accepts.

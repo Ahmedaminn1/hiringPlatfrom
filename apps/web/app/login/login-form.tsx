@@ -49,7 +49,7 @@ export function LoginForm({ next, reset }: { next: string; reset?: boolean }) {
             aria-invalid={state.error ? true : undefined}
             aria-describedby={state.error ? 'login-error' : undefined}
           />
-          <p className="hint">{t('هنبعتلك كود على الرقم ده عشان نتأكد إنه رقمك.')}</p>
+          <p className="hint">{t('هنبعتلك كود على واتساب الرقم ده عشان نتأكد إنه رقمك.')}</p>
           {state.error ? (
             <p id="login-error" className="error" role="alert">
               {state.error}
@@ -77,8 +77,9 @@ export function LoginForm({ next, reset }: { next: string; reset?: boolean }) {
             aria-describedby="code-hint"
           />
           <p id="code-hint" className="hint">
-            {t('بعتنا كود من 6 أرقام على {phone}.', { phone: '\u2066' + maskPhone(state.phone ?? '') + '\u2069' })}
+            {t('بعتنا كود من 6 أرقام على واتساب {phone}.', { phone: '\u2066' + maskPhone(state.phone ?? '') + '\u2069' })}
           </p>
+          <p className="hint">{t('ما وصلش؟ اتأكد إن الرقم ده عليه واتساب شغال، وآخر تحديث.')}</p>
           {state.error ? (
             <p className="error" role="alert">
               {state.error}
