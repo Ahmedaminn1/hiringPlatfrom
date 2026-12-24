@@ -72,7 +72,9 @@ test('AC2 an admin sees who applied to a job, by name, with no contact details; 
   assert.equal(r.json().job.id, JOB);
   assert.equal(r.json().applicants.length, 2);
   for (const a of r.json().applicants)
-    assert.deepEqual(Object.keys(a).sort(), ['candidate_city', 'candidate_name', 'id', 'status', 'submitted_at']);
+    assert.deepEqual(Object.keys(a).sort(), ['candidate_city', 'candidate_id', 'candidate_name', 'id', 'status', 'submitted_at']);
+  const first = r.json().applicants[0];
+  assert.equal((await call('GET', `/admin/applicants/${first.candidate_id}`, 'plain')).json().candidate.full_name, first.candidate_name);
   assert.equal((await call('GET', '/admin/jobs/a2000000-0000-0000-0000-00000000ffff/applicants', 'plain')).statusCode, 404);
 });
 

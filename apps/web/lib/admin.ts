@@ -185,6 +185,8 @@ export interface CompanyJob {
 }
 export interface JobApplicant {
   id: string;
+  /** Missing while the API is older than the website. */
+  candidate_id?: string;
   candidate_name: string;
   candidate_city: string | null;
   status: string;

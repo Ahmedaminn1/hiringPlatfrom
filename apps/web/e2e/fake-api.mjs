@@ -1404,6 +1404,7 @@ createServer(async (req, res) => {
           applicants: [
             {
               id: '73000000-0000-4000-8000-000000000001',
+              candidate_id: '74000000-0000-4000-8000-000000000001',
               candidate_name: 'منى سامي',
               candidate_city: 'القاهرة',
               status: 'shortlisted',

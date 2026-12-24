@@ -58,9 +58,15 @@ export default async function AdminJobApplicants({ params }: { params: Promise<{
                 {data.applicants.map((a) => (
                   <li key={a.id} className={`${ROW} ${COLS}`}>
                     <span className="adm-stack">
-                      <strong dir="auto" className="font-label text-label-lg text-light-on-surface">
-                        {a.candidate_name}
-                      </strong>
+                      {a.candidate_id ? (
+                        <Link href={`/admin/browse/applicants/${a.candidate_id}`} className="font-title text-title-md adm-link">
+                          <bdi>{a.candidate_name}</bdi>
+                        </Link>
+                      ) : (
+                        <strong dir="auto" className="font-label text-label-lg text-light-on-surface">
+                          {a.candidate_name}
+                        </strong>
+                      )}
                       {a.candidate_city ? (
                         <span className="font-body text-body-sm text-light-on-surface-variant">{a.candidate_city}</span>
                       ) : null}
