@@ -822,6 +822,8 @@ export const EN: Record<string, string> = {
   'مزايا العمل': 'Work benefits',
   'روح لوظايف الشركة': 'Go to the jobs of the company',
   'افتح قايمة الوظيفة': 'Open the list of this job',
+  'افتح البروفايل': 'Open the profile',
+  'افتح بروفايل {name}': 'Open the profile of {name}',
   '{n} مرشح في القوايم': '{n} shortlisted',
   'المرشحين اللي ضميتهم لكل وظيفة، مجمعين في مكان واحد.': 'The candidates you shortlisted for every job, in one place.',
   'عرض الملف': 'View profile',

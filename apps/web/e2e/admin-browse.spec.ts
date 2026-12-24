@@ -31,7 +31,9 @@ test.describe('E70-E72 admin: companies and applicants', () => {
     await expect(page.getByText('كاشير')).toBeVisible();
     await expect(page.locator('summary', { hasText: 'أوقف الشركة' })).toBeVisible();
     await page.getByRole('link', { name: 'مندوب مبيعات' }).click();
-    await page.getByRole('link', { name: 'منى سامي' }).click();
+    const profile = '/admin/browse/applicants/74000000-0000-4000-8000-000000000001';
+    await expect(page.getByRole('link', { name: 'منى سامي', exact: true })).toHaveAttribute('href', profile);
+    await page.getByRole('link', { name: 'افتح بروفايل منى سامي' }).click();
     await expect(page).toHaveURL(/\/admin\/browse\/applicants\/74000000-0000-4000-8000-000000000001$/);
     await expect(page.getByRole('heading', { name: 'منى سامي' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'البروفايل' })).toBeVisible();

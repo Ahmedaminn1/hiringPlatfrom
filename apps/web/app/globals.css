@@ -4310,6 +4310,27 @@ html body .stitch .rt li {
 .stitch .adm-link:hover {
   text-decoration: underline;
 }
+.stitch .adm-eye {
+  display: grid;
+  place-items: center;
+  justify-self: end;
+  inline-size: 44px;
+  block-size: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--brand);
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+.stitch .adm-eye:hover {
+  border-color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 10%, transparent);
+}
+.stitch .adm-eye svg {
+  inline-size: 20px;
+  block-size: 20px;
+}
 @media (min-width: 768px) {
   .stitch .adm-th {
     display: grid;
@@ -4337,6 +4358,9 @@ html body .stitch .rt li {
   }
   .stitch .adm-c-apps {
     --cols: minmax(0, 1fr) 11rem 9rem;
+  }
+  .stitch .adm-c-applied {
+    --cols: minmax(0, 1fr) 11rem 9rem 44px;
   }
 }
 

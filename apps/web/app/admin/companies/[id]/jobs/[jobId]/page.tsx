@@ -4,6 +4,7 @@ import { getJobApplicants } from '../../../../../../lib/admin';
 import { loadForAdmin } from '../../../../../../lib/admin-page';
 import { appStatusLabel, dateLabel, jobStatusLabel, numberLabel } from '../../../../../../lib/labels';
 import { getLangAndT } from '../../../../../../lib/i18n/server';
+import { Icon } from '../../../../../icons';
 import { Chip, Figures, HEAD, ROW, applicationTone, jobTone } from '../../../../browse/ui';
 
 export const dynamic = 'force-dynamic';
@@ -12,7 +13,7 @@ export async function generateMetadata() {
   return { title: t('متقدمين الوظيفة — وظفني'), robots: { index: false, follow: false } };
 }
 
-const COLS = 'adm-c-apps';
+const COLS = 'adm-c-applied';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export default async function AdminJobApplicants({ params }: { params: Promise<{ id: string; jobId: string }> }) {
@@ -53,6 +54,7 @@ export default async function AdminJobApplicants({ params }: { params: Promise<{
                 <span>{t('الاسم')}</span>
                 <span>{t('الحالة')}</span>
                 <span>{t('تاريخ التقديم')}</span>
+                <span />
               </div>
               <ul>
                 {data.applicants.map((a) => (
@@ -75,6 +77,16 @@ export default async function AdminJobApplicants({ params }: { params: Promise<{
                       <Chip tone={applicationTone(a.status)}>{t(appStatusLabel(a.status))}</Chip>
                     </span>
                     <span className="font-body text-body-md text-light-on-surface-variant">{dateLabel(a.submitted_at, loc)}</span>
+                    {a.candidate_id ? (
+                      <Link
+                        href={`/admin/browse/applicants/${a.candidate_id}`}
+                        className="adm-eye"
+                        aria-label={t('افتح بروفايل {name}', { name: a.candidate_name })}
+                        title={t('افتح البروفايل')}
+                      >
+                        <Icon name="eye" />
+                      </Link>
+                    ) : null}
                   </li>
                 ))}
               </ul>
