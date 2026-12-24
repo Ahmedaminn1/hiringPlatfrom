@@ -1,0 +1,10 @@
+# Build files carry a hash in their name, so a new release is a new address: the browser may keep them for good.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# The brand pictures keep their names, so they are only kept for a day.
+/wuzzafny-*
+  Cache-Control: public, max-age=86400
+
+/flags/*
+  Cache-Control: public, max-age=86400

@@ -4,6 +4,8 @@
   "main": "src/worker.ts",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
+  // The database is in eu-west-1 and one request makes several queries: run the Worker next to it, not next to the visitor.
+  "placement": { "region": "aws:eu-west-1" },
   "workers_dev": true,
   // Workers Logs: keeps the JSON lines the API writes (see src/logging.ts, which redacts before anything is written).
   "observability": { "enabled": true, "head_sampling_rate": 1 },
