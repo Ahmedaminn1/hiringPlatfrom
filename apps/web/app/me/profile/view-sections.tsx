@@ -1,3 +1,4 @@
+import { newestFirst } from '../../../lib/experience-order';
 import { SiteLogo } from '../../site-logo';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
@@ -72,7 +73,7 @@ export async function ProfileSections({ facts }: { facts: Fact[] }) {
   const experiences = facts
     .filter((f) => f.fact_type === 'experience' && ['candidate_confirmed', 'candidate_corrected', 'verified'].includes(f.status))
     .map(read)
-    .sort((a, b) => (b.from > a.from ? 1 : b.from < a.from ? -1 : 0));
+    .sort(newestFirst);
   const edit = t('عدل');
   return (
     <div className="pf-sheet">

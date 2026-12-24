@@ -1,3 +1,4 @@
+import { newestFirst } from '../../../lib/experience-order';
 import { LinkedInSoon } from './linkedin-soon';
 import { DescLines } from '../profile/desc-lines';
 import Link from 'next/link';
@@ -63,7 +64,7 @@ export default async function MyCv({ searchParams }: { searchParams: Promise<Rec
       to: str(f.value, 'to') || null,
       description: str(f.value, 'description'),
     }))
-    .sort((a, b) => (b.from > a.from ? 1 : b.from < a.from ? -1 : 0));
+    .sort(newestFirst);
   const of = (type: string) => profile.facts.filter((f) => f.fact_type === type && usable(f));
   const education = of('education').sort((a, b) => (str(b.value, 'year') > str(a.value, 'year') ? 1 : -1));
   const skills = of('skill');

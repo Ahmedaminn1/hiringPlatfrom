@@ -1,6 +1,7 @@
 import { SiteLogo } from '../../../site-logo';
 import { DescLines } from '../../../me/profile/desc-lines';
 import { getLangAndT } from '../../../../lib/i18n/server';
+import { newestFirst } from '../../../../lib/experience-order';
 import { FACT_TYPES } from '../../../../lib/labels';
 import { isProject, projectsOf } from '../../../../lib/profile-projects';
 import { LINK_SITES, linksOf } from '../../../../lib/profile-links';
@@ -14,7 +15,8 @@ const joined = (v: Record<string, unknown>) => Object.values(v).map(str).filter(
 export async function ProfileFacts({ facts }: { facts: FactRow[] }) {
   const { t } = await getLangAndT();
   const of = (type: string) => facts.filter((f) => f.fact_type === type);
-  const experience = of('experience');
+  const dates = (f: FactRow) => ({ from: str(f.value.from), to: str(f.value.to) });
+  const experience = of('experience').sort((a, b) => newestFirst(dates(a), dates(b)));
   const education = of('education');
   const skills = of('skill');
   const links = linksOf(facts);

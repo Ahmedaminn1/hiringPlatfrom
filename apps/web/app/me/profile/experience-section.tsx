@@ -1,3 +1,4 @@
+import { newestFirst } from '../../../lib/experience-order';
 import type { Fact } from '../../../lib/profile';
 import { getLangAndT } from '../../../lib/i18n/server';
 import { factAction, saveExperienceAction } from './actions';
@@ -128,7 +129,7 @@ export async function ExperienceSection({ facts, result }: { facts: Fact[]; resu
   const items = facts
     .filter((f) => f.fact_type === 'experience')
     .map(read)
-    .sort((a, b) => (b.from > a.from ? 1 : b.from < a.from ? -1 : 0));
+    .sort(newestFirst);
   const msg = result && RESULT[result] ? t(RESULT[result] as string) : null;
   return (
     <section className={`${CARD_LG} experience-card`} id="experience" aria-labelledby="experience-h">
