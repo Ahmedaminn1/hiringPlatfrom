@@ -36,6 +36,7 @@ const GROUPS: MenuGroup[] = [
     title: msg('المنصة'),
     links: [
       { href: '/admin/settings', label: msg('الإعدادات'), icon: 'sliders' },
+      { href: '/admin/whatsapp', label: msg('رسايل الواتساب'), icon: 'phone' },
       { href: '/admin/audit', label: msg('سجل العمليات'), icon: 'clipboard' },
       { href: '/admin/runs', label: msg('المهام المجدولة'), icon: 'clock' },
     ],

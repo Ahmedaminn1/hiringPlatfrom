@@ -49,4 +49,9 @@ Meta accepts a message first and says later whether it arrived. Without the repo
 2. Deploy the code and apply migration 076.
 3. developers.facebook.com > the app > WhatsApp > Configuration > Webhook: callback URL `https://api.wuzzafny.com/v1/webhooks/whatsapp`, the same word as verify token, then subscribe to the field `messages`.
 
+4. Publish the app (it asks for a privacy policy address). Meta sends an unpublished app test reports only.
+5. The WhatsApp account must also be linked to the app: `POST /{WhatsApp account id}/subscribed_apps` with a token of the same app. A `GET` on the same address lists the linked apps.
+
+The limits on codes and the number of messages per day are on the admin page `/admin/whatsapp` (migrations 077 and 078).
+
 An app has one callback URL. Preview and Production send from the same number, so the reports go to Production only; it ignores the messages it did not send.

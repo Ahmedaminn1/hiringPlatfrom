@@ -249,3 +249,31 @@ test("PA10 audit logs: a company owner sees the company's own, with the platform
     (await call('GET', '/admin/audit-log?limit=200', 'admin')).json().some((x: { actor_name: string }) => x.actor_name === 'Senior'),
   );
 });
+
+test('PA11 WhatsApp numbers: each code counts once per status, on its day; admins only', async () => {
+  const add = async (p: string) =>
+    (
+      await raw.query<{ id: string }>(
+        `INSERT INTO app.otp_challenges(phone_e164, purpose, code_hash, expires_at) VALUES ($1, 'login', 'x', now()) RETURNING id`,
+        [p],
+      )
+    ).rows[0]!.id;
+  const report = (m: string, s: string, e: number | null = null) => raw.query('SELECT app.otp_delivery($1, $2, $3)', [m, s, e]);
+  for (const [i, m] of ['m1', 'm2', 'm3'].entries()) await raw.query('SELECT app.otp_sent($1, $2)', [await add(`+20109900000${i}`), m]);
+  await add('+201099000009'); // refused by Meta: never sent
+  await report('m1', 'sent');
+  await report('m1', 'delivered');
+  await report('m1', 'delivered');
+  await report('m1', 'read');
+  await report('m2', 'read'); // read with no "delivered" before it
+  await report('m2', 'delivered');
+  await report('m3', 'failed', 131026);
+  await report('m3', 'failed', 131026);
+  const r = await call('GET', '/admin/whatsapp/stats?days=1', 'admin', undefined, 'getOtpStats');
+  assert.equal(r.statusCode, 200);
+  const [today, ...older] = r.json();
+  assert.equal(older.length, 0);
+  assert.deepEqual(today, { day: today.day, sent: 3, delivered: 2, read: 2, failed: 1 });
+  assert.equal((await call('GET', '/admin/whatsapp/stats', 'ownerA')).statusCode, 403);
+  assert.equal((await call('GET', '/admin/whatsapp/stats?days=500', 'admin')).statusCode, 400);
+});

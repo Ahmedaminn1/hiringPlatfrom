@@ -118,8 +118,8 @@ export interface JobRun {
   error: string | null;
 }
 export const getSettings = (token: string) => call<Record<string, unknown>>('/v1/admin/settings', { token });
-export const saveSetting = (key: string, value: unknown, token: string) =>
-  call<unknown>('/v1/admin/settings', { method: 'PATCH', token, body: { [key]: value } });
+export const saveSettings = (changes: Record<string, number | boolean>, token: string) =>
+  call<unknown>('/v1/admin/settings', { method: 'PATCH', token, body: changes });
 export const getAdminAudit = (token: string, cursor?: string) =>
   call<AuditEntry[]>(`/v1/admin/audit-log${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ''}`, { token });
 export const getJobRuns = (token: string) => call<JobRun[]>('/v1/admin/job-runs?limit=50', { token });
@@ -268,3 +268,13 @@ export const updatePlan = (code: string, body: PlanInput, token: string) =>
 export const getCompanyPlan = (id: string, token: string) => call<CompanyPlanUsage>(companyPath(id, 'plan'), { token });
 export const assignPlan = (id: string, plan: string, token: string) =>
   call<unknown>(companyPath(id, 'plan'), { method: 'PUT', token, body: { plan } });
+
+export interface OtpDay {
+  /** YYYY-MM-DD, Cairo. */
+  day: string;
+  sent: number;
+  delivered: number;
+  read: number;
+  failed: number;
+}
+export const getOtpStats = (days: number, token: string) => call<OtpDay[]>(`/v1/admin/whatsapp/stats?days=${days}`, { token });

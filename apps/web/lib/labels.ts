@@ -308,12 +308,36 @@ export const SETTING_LABELS: Record<string, string> = {
   default_trial_days: 'الفترة التجريبية (أيام)',
   founding_trial_days: 'الفترة التجريبية للمؤسسين (أيام)',
   otp_ttl_seconds: 'صلاحية كود الدخول (ثواني)',
-  otp_max_attempts: 'محاولات كود الدخول',
-  otp_lock_minutes: 'قفل الكود (دقايق)',
-  login_max_failures: 'محاولات دخول الموظف',
+  otp_max_attempts: 'محاولات كتابة الكود غلط',
+  otp_lock_minutes: 'قفل الرقم بعد المحاولات الغلط (دقايق)',
+  otp_requests_per_phone: 'أقصى أكواد للرقم في الفترة',
+  otp_request_window_minutes: 'طول الفترة (دقايق)',
+  otp_requests_per_phone_day: 'أقصى أكواد للرقم في اليوم',
+  otp_requests_per_ip_hour: 'أقصى أكواد من نفس الشبكة في الساعة',
+  login_max_failures: 'محاولات الباسورد الغلط',
+  login_failure_minutes: 'تتحسب المحاولات خلال (دقايق)',
   login_lock_minutes: 'قفل الدخول (دقايق)',
   admin_totp_required: 'كود تطبيق التحقق عند دخول الأدمن',
 };
+
+/** Settings that are saved together, with the range the database accepts for each (migration 077). */
+export type SettingField = [key: string, min: number, max: number];
+export const OTP_LIMIT_SETTINGS: SettingField[] = [
+  ['otp_requests_per_phone', 1, 20],
+  ['otp_request_window_minutes', 1, 60],
+  ['otp_requests_per_phone_day', 1, 100],
+  ['otp_requests_per_ip_hour', 1, 1000],
+];
+export const OTP_CODE_SETTINGS: SettingField[] = [
+  ['otp_ttl_seconds', 60, 900],
+  ['otp_max_attempts', 1, 10],
+  ['otp_lock_minutes', 1, 720],
+];
+export const LOGIN_SETTINGS: SettingField[] = [
+  ['login_max_failures', 3, 20],
+  ['login_failure_minutes', 1, 720],
+  ['login_lock_minutes', 1, 720],
+];
 
 export const VERIFICATION_LABELS: Record<string, string> = {
   not_submitted: 'لسه ما طلبتش التوثيق',

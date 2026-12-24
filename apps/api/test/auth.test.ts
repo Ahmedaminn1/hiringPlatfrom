@@ -101,6 +101,17 @@ test('B9b a number gets 10 codes a day, however they are spread', async () => {
   await raw.query("UPDATE app.otp_challenges SET created_at = created_at - interval '1 day' WHERE phone_e164 = $1", [p]);
   assert.equal((await post('/v1/auth/otp/request', { phone_e164: p })).statusCode, 202);
 });
+test('B9d the limit per number and its period are settings', async () => {
+  const set = (k: string, v: string) => raw.query('UPDATE app.platform_settings SET value = $2::jsonb WHERE key = $1', [k, v]);
+  const p = phone();
+  const ask = async () => (await post('/v1/auth/otp/request', { phone_e164: p })).statusCode;
+  await set('otp_requests_per_phone', '1'); await set('otp_request_window_minutes', '2');
+  try {
+    assert.equal(await ask(), 202); assert.equal(await ask(), 429);
+    await raw.query("UPDATE app.otp_challenges SET created_at = created_at - interval '3 minutes' WHERE phone_e164 = $1", [p]);
+    assert.equal(await ask(), 202);
+  } finally { await set('otp_requests_per_phone', '3'); await set('otp_request_window_minutes', '10'); }
+});
 test('B9c a message the provider refused is said, the same for a known and an unknown number, and still counts', async () => {
   const known = (await login()).p, unknown = phone();
   const refusing = buildApp({ db, jwt: JWT_CFG, clientIp: testClientIp, otpPepper: PEPPER, sms: { async sendOtp() { throw new Error('refused'); }, async sendText() {} } });
