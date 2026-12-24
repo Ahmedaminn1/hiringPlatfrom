@@ -90,3 +90,7 @@ test('E11 WEB_BASE_URL (SMS links) is https outside local, with no trailing slas
   assert.ok(message({ ...valid, WEB_BASE_URL: 'https://x.test/' })?.includes('WEB_BASE_URL'));
   assert.equal(message({ ...valid, APP_ENV: 'preview', SMS_PROVIDER: 'disabled' }), null);
 });
+test('E12 the two webhook values go together', () => {
+  assert.ok(message({ ...valid, WHATSAPP_APP_SECRET: 's'.repeat(32) })?.includes('WHATSAPP_VERIFY_TOKEN'));
+  assert.equal(message({ ...valid, WHATSAPP_APP_SECRET: 's'.repeat(32), WHATSAPP_VERIFY_TOKEN: 'v'.repeat(32) }), null);
+});

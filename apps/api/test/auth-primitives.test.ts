@@ -129,3 +129,7 @@ test('M6 WhatsApp: a refusal carries the status and Meta\u2019s code only', asyn
   assert.ok(e instanceof SmsProviderError);
   assert.equal(e.message, 'sms_provider_status_404_code_132001');
 });
+test('M7 WhatsApp answers the id of the message, for the delivery report', async () => {
+  assert.equal(await whatsapp([]).sendOtp('+201100000001', '482913'), 'wamid.x');
+  assert.equal(await whatsapp([], () => new Response('', { status: 200 })).sendOtp('+201100000001', '482913'), undefined);
+});

@@ -10,7 +10,8 @@ export interface Notice {
 }
 
 export interface SmsSender {
-  sendOtp(phone: string, code: string): Promise<void>;
+  /** Answers the provider's id of the message when it reports on delivery later (WhatsApp). */
+  sendOtp(phone: string, code: string): Promise<string | void>;
   /** Any other message (interview links, absence replies). The body never goes to a log. */
   sendText(phone: string, body: string, notice?: Notice): Promise<void>;
 }

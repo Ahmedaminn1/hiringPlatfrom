@@ -19,7 +19,7 @@ import { registerOrganizationRoutes } from './organizations/index.js';
 import { registerEmployeeDocumentRoutes, registerPostHireRoutes, registerProbationRoutes } from './post-hire/index.js';
 import { registerInternshipRoutes, registerPlacementRoutes } from './internships/index.js';
 
-export { registerAuthRoutes, type AuthDeps } from './identity/index.js';
+export { registerAuthRoutes, type AuthDeps, type WhatsAppWebhookConfig } from './identity/index.js';
 export { MAX_DOCUMENT_BYTES } from './trust-safety/index.js';
 export { registerHealthRoutes } from './platform/index.js';
 

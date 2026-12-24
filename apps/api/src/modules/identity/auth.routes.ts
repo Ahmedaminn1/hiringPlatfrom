@@ -1,12 +1,15 @@
 import type { AuthConfig, SmsSender } from '../../auth/otp.js';
+import { fail } from '../../http/errors/index.js';
 import { readBody, type ModuleDeps } from '../../http/route-kit.js';
 import type { Ctx, Router } from '../../types.js';
 import { AuthService } from './auth.service.js';
 import { CandidateLoginBody, OtpRequestBody, OtpVerifyBody, PasswordSetupBody, RefreshBody, StaffLoginBody } from './schemas.js';
+import { deliveryReports, signatureMatches, tokenMatches, type WhatsAppWebhookConfig } from './whatsapp-webhook.js';
 
 export interface AuthDeps extends ModuleDeps {
   auth: AuthConfig;
   sms: SmsSender;
+  whatsappWebhook?: WhatsAppWebhookConfig;
   clientIp: (c: Ctx) => string;
 }
 
@@ -18,6 +21,28 @@ export function registerAuthRoutes(app: Router, deps: AuthDeps): void {
     const body = await readBody(c, OtpRequestBody);
     await service.requestOtp(body.phone_e164, body.purpose, deps.clientIp(c));
     return c.json({ ok: true }, 202);
+  });
+
+  // Meta checks the address once, when it is registered.
+  app.get('/webhooks/whatsapp', (c) => {
+    if (!deps.whatsappWebhook) throw fail('not_found');
+    if (c.req.query('hub.mode') !== 'subscribe' || !tokenMatches(deps.whatsappWebhook, c.req.query('hub.verify_token')))
+      throw fail('forbidden');
+    return c.text(c.req.query('hub.challenge') ?? '');
+  });
+
+  app.post('/webhooks/whatsapp', async (c) => {
+    if (!deps.whatsappWebhook) throw fail('not_found');
+    const raw = await c.req.text();
+    if (!signatureMatches(deps.whatsappWebhook, raw, c.req.header('x-hub-signature-256'))) throw fail('forbidden');
+    let body: unknown;
+    try {
+      body = JSON.parse(raw);
+    } catch {
+      throw fail('bad_request');
+    }
+    for (const report of deliveryReports(body)) await service.deliveryReport(report);
+    return c.json({ ok: true });
   });
 
   app.post('/auth/otp/verify', async (c) => {

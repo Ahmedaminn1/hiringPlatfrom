@@ -31,11 +31,21 @@ export interface StaffAdminRotation {
 
 /**
  * Sign-in state: one-time codes, refresh tokens and login attempts. Every rule (rate limits, lockout, rotation, reuse
- * detection) lives in the SECURITY DEFINER functions of migrations 005 and 016; this class only calls them.
+ * detection) lives in the SECURITY DEFINER functions of migrations 005, 016, 075 and 076; this class only calls them.
  */
 export class AuthRepository extends BaseRepository {
-  otpIssue(phone: string, purpose: string, codeHash: string, ipHash: string): Promise<void> {
-    return this.exec('SELECT app.otp_issue($1, $2, $3, $4)', [phone, purpose, codeHash, ipHash]);
+  /** Answers the id of the request, to tie the message to it. */
+  otpIssue(phone: string, purpose: string, codeHash: string, ipHash: string): Promise<string> {
+    return this.scalar<string>('SELECT app.otp_issue($1, $2, $3, $4) AS v', [phone, purpose, codeHash, ipHash]);
+  }
+
+  otpSent(challenge: string, messageId: string): Promise<void> {
+    return this.exec('SELECT app.otp_sent($1, $2)', [challenge, messageId]);
+  }
+
+  /** False when no request has this message. */
+  otpDelivery(messageId: string, status: string, error: number | null): Promise<boolean> {
+    return this.scalar<boolean>('SELECT app.otp_delivery($1, $2, $3) AS v', [messageId, status, error]);
   }
 
   otpVerify(phone: string, codeHash: string): Promise<CandidateRotation> {

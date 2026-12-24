@@ -87,6 +87,14 @@ test.describe('sign-in', () => {
     await expect(page.getByLabel('كود التحقق')).toBeVisible();
   });
 
+  test('the page says the code is on WhatsApp', async ({ page }) => {
+    await page.goto('/login?new=1');
+    await expect(page.getByText('هنبعتلك كود على واتساب الرقم ده')).toBeVisible();
+    await page.getByLabel('رقم الموبايل').fill(phone());
+    await page.getByRole('button', { name: 'ابعتلي الكود' }).click();
+    await expect(page.locator('#code-hint')).toContainText('على واتساب');
+  });
+
   test('"after sign-in" never leaves the site', async ({ page }) => {
     await signIn(page, phone(), '//evil.test/x');
     await expect(page).toHaveURL(/\/me\/applications$/);

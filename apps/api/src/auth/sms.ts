@@ -84,7 +84,7 @@ export class WhatsAppSender implements SmsSender {
   ) {}
 
   /** An Authentication template with a copy-code button: the code goes in the body and again in the button. */
-  sendOtp(phone: string, code: string): Promise<void> {
+  sendOtp(phone: string, code: string): Promise<string | undefined> {
     return this.send(phone, this.cfg.templates.otp, [
       { type: 'body', parameters: [text(code)] },
       { type: 'button', sub_type: 'url', index: '0', parameters: [text(code)] },
@@ -96,7 +96,7 @@ export class WhatsAppSender implements SmsSender {
     await this.send(phone, this.cfg.templates[notice.kind], notice.url ? [{ type: 'body', parameters: [text(notice.url)] }] : []);
   }
 
-  private async send(to: string, name: string, components: unknown[]): Promise<void> {
+  private async send(to: string, name: string, components: unknown[]): Promise<string | undefined> {
     let res: Response;
     try {
       res = await this.fetchFn(`${GRAPH}/${this.cfg.phoneNumberId}/messages`, {
@@ -114,7 +114,11 @@ export class WhatsAppSender implements SmsSender {
     } catch {
       throw new SmsProviderError('sms_provider_unreachable');
     }
-    if (res.ok) return;
+    if (res.ok) {
+      const accepted = (await res.json().catch(() => null)) as { messages?: { id?: unknown }[] } | null;
+      const id = accepted?.messages?.[0]?.id;
+      return typeof id === 'string' ? id : undefined;
+    }
     // Meta's numeric code says what is wrong (template name, token, number) and holds no personal data.
     const meta = (await res.json().catch(() => null)) as { error?: { code?: unknown } } | null;
     const detail = typeof meta?.error?.code === 'number' ? `_code_${meta.error.code}` : '';

@@ -2,6 +2,7 @@ import { Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { verifyToken, type JwtConfig } from './auth/jwt.js';
 import type { SmsSender } from './auth/otp.js';
+import type { WhatsAppWebhookConfig } from './modules/index.js';
 import type { Db } from './db/session.js';
 import { forbidden, problemFor, sendError, unauthorized } from './http/errors/index.js';
 import { serializeError } from './logging.js';
@@ -15,6 +16,8 @@ export interface AppOptions {
   jwt: JwtConfig;
   otpPepper: string;
   sms: SmsSender;
+  /** Without it the webhook answers 404. */
+  whatsappWebhook?: WhatsAppWebhookConfig;
   /** The caller's IP for rate limits. Each runtime supplies its own (socket, proxy header, CF-Connecting-IP). */
   clientIp: (c: Ctx) => string;
   accessTtlSeconds?: number;
@@ -46,6 +49,9 @@ export const PUBLIC_ROUTES: ReadonlySet<string> = new Set([
   'POST /v1/public/job-alerts/unsubscribe',
   'POST /v1/auth/otp/request',
   'POST /v1/auth/otp/verify',
+  // Meta calls these: the signature of the body is the credential
+  'GET /v1/webhooks/whatsapp',
+  'POST /v1/webhooks/whatsapp',
   'POST /v1/auth/candidate/login',
   'POST /v1/auth/staff/login',
   'POST /v1/auth/staff/password-setup',
@@ -174,6 +180,7 @@ export function buildApp(opts: AppOptions): Hono<AppEnv> {
     ...deps,
     auth: { jwt: opts.jwt, otpPepper: opts.otpPepper, accessTtlSeconds: opts.accessTtlSeconds ?? 900, totpKey: opts.totpKey },
     sms: opts.sms,
+    whatsappWebhook: opts.whatsappWebhook,
     clientIp: opts.clientIp,
   });
   app.route('/v1', v1);

@@ -267,6 +267,35 @@ paths:
         '503':
           description: الكود ما اتبعتش (مزود الرسايل رفض أو مش متاح)
           content: { application/problem+json: { schema: { $ref: '#/components/schemas/Error' } } }
+  /webhooks/whatsapp:
+    get:
+      tags: [auth]
+      operationId: verifyWhatsappWebhook
+      summary: Meta بتتأكد من العنوان وقت تسجيله
+      security: []
+      x-roles: [anonymous]
+      parameters:
+        - { name: hub.mode, in: query, schema: { type: string } }
+        - { name: hub.verify_token, in: query, schema: { type: string } }
+        - { name: hub.challenge, in: query, schema: { type: string } }
+      responses:
+        '200': { description: نفس قيمة hub.challenge, content: { text/plain: { schema: { type: string } } } }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      tags: [auth]
+      operationId: receiveWhatsappStatuses
+      summary: حالة رسايل الكود من Meta (وصلت أو ما وصلتش)
+      description: الاعتماد على توقيع X-Hub-Signature-256.
+      security: []
+      x-roles: [anonymous]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object } } }
+      responses:
+        '200':
+          description: اتسجلت
+          content: { application/json: { schema: { type: object, properties: { ok: { type: boolean } } } } }
+        '403': { $ref: '#/components/responses/Forbidden' }
   /auth/otp/verify:
     post:
       tags: [auth]
