@@ -21,7 +21,8 @@ export const EXPERIENCE_BANDS: Record<string, string> = {
 export const CV_ACCEPT =
   '.pdf,.doc,.docx,.jpg,.jpeg,.png,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg,image/png';
 
-export type CvField = 'file' | 'full_name' | 'phone' | 'email' | 'category' | 'governorate' | 'expected_salary' | 'consent';
+export type CvField =
+  'file' | 'full_name' | 'phone' | 'email' | 'category' | 'category_other' | 'governorate' | 'expected_salary' | 'consent';
 /** The seven that have to be filled in. The progress bar counts them. */
 export const CV_NEEDED: CvField[] = ['file', 'full_name', 'phone', 'email', 'category', 'governorate', 'consent'];
 
@@ -58,6 +59,8 @@ export function readCvForm(form: FormData): CvReading {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) problems.email = email ? 'الإيميل مش مظبوط.' : 'اكتب إيميلك.';
   const category = text('category');
   if (category !== OTHER_CATEGORY && !CATEGORIES.includes(category)) problems.category = 'اختار المجال.';
+  const category_other = category === OTHER_CATEGORY ? text('category_other').slice(0, 80) : '';
+  if (category === OTHER_CATEGORY && category_other.length < 2) problems.category_other = 'اكتب تخصصك.';
   const governorate = text('governorate');
   if (!GOVERNORATES.includes(governorate)) problems.governorate = 'اختار المحافظة.';
   const experience = text('experience');
@@ -71,6 +74,7 @@ export function readCvForm(form: FormData): CvReading {
     phone: phone ?? '',
     email,
     category,
+    category_other,
     governorate,
     experience: Object.hasOwn(EXPERIENCE_BANDS, experience) ? experience : '',
     expected_salary: Number(salary) > 0 ? String(Number(salary)) : '',

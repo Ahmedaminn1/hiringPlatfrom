@@ -74,7 +74,7 @@ const ask = (method: string, path: string, bearer: string = admin, body?: unknow
     body: body ? JSON.stringify(body) : undefined,
   });
 interface Page {
-  items: { id: string; full_name: string; category: string | null; has_cv: boolean; status: string; file_name: string | null; link: string | null }[];
+  items: { id: string; full_name: string; category: string | null; category_other: string | null; has_cv: boolean; status: string; file_name: string | null; link: string | null }[];
   next_cursor: string | null;
   total: number;
   new_total: number;
@@ -109,6 +109,7 @@ test('L1 a CV with no account is stored, and the admin sees who sent it but neve
     experience: '0-2',
     expected_salary: 9000,
     message: 'متاحة فورًا',
+    category_other: null,
     link: null,
     file_name: 'سيرة منى.pdf',
     has_cv: true,
@@ -173,6 +174,22 @@ test('L3 a link can stand for the file; with neither, or with a wrong value, not
   assert.equal((await send({ category: 'other', link: 'https://www.linkedin.com/in/mona' }, { file: null })).status, 202);
   const { items } = await list();
   assert.deepEqual([items[0]!.has_cv, items[0]!.category, items[0]!.link], [false, null, 'https://www.linkedin.com/in/mona']);
+});
+
+test('L3b a field that is not in the list is kept in their words, and only then', async () => {
+  const link = { link: 'https://www.linkedin.com/in/mona' };
+  const kept = async () => {
+    const [row] = (await list()).items;
+    return [row!.category, row!.category_other];
+  };
+  for (const category_other of ['م', 'x'.repeat(81)]) assert.equal((await send({ category: 'other', category_other })).status, 400);
+  assert.equal((await send({ ...link, category: 'other', category_other: ' مصمم ديكور ' }, { file: null })).status, 202);
+  assert.deepEqual(await kept(), [null, 'مصمم ديكور']);
+  assert.equal((await send({ ...link, category: 'sales', category_other: 'مصمم ديكور' }, { file: null })).status, 202);
+  assert.deepEqual(await kept(), ['sales', null], 'a listed field clears the words');
+  // A page opened before it asked for them.
+  assert.equal((await send({ ...link, category: 'other' }, { file: null })).status, 202);
+  assert.deepEqual(await kept(), [null, null]);
 });
 
 test('L4 a program that fills the hidden field is told yes and leaves nothing', async () => {

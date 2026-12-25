@@ -12,6 +12,8 @@ export interface CvLead {
   email: string;
   /** null: a field that is not in the list. */
   category: string | null;
+  /** That field in their words; null too on CVs sent before the page asked. */
+  category_other: string | null;
   governorate: string;
   experience: string | null;
   expected_salary: number | null;

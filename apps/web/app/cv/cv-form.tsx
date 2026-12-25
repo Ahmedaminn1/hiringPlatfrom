@@ -62,8 +62,10 @@ export function CvForm({ siteKey }: { siteKey?: string }) {
       </div>
     );
 
-  const missing = CV_NEEDED.filter((f) => reading.problems[f] !== undefined).length;
-  const percent = Math.round(((CV_NEEDED.length - missing) / CV_NEEDED.length) * 100);
+  const other = reading.values.category === OTHER_CATEGORY;
+  const needed: CvField[] = other ? [...CV_NEEDED, 'category_other'] : CV_NEEDED;
+  const missing = needed.filter((f) => reading.problems[f] !== undefined).length;
+  const percent = Math.round(((needed.length - missing) / needed.length) * 100);
   const said = (f: CvField): string | undefined => {
     if (state.field === f && state.error) return state.error;
     const own = reading.problems[f];
@@ -270,6 +272,21 @@ export function CvForm({ siteKey }: { siteKey?: string }) {
             </select>
             <Problem of="category" text={said('category')} />
           </Field>
+          {/* Always in the page and shown by cv.css, so it can be filled in before the script loads. */}
+          <div className="wide cvp-other">
+            <label htmlFor="cv-category_other">{t('اكتب تخصصك')}</label>
+            <input
+              id="cv-category_other"
+              name="category_other"
+              type="text"
+              maxLength={80}
+              required={other}
+              autoComplete="organization-title"
+              placeholder={t('مثال: مصمم ديكور')}
+              {...marks('category_other')}
+            />
+            <Problem of="category_other" text={said('category_other')} />
+          </div>
           <Field wide>
             <label htmlFor="cv-governorate">{t('المحافظة')}</label>
             <select id="cv-governorate" name="governorate" required defaultValue="" {...marks('governorate')}>

@@ -188,6 +188,8 @@ test('LC7 the form works before the page has finished loading its script', async
   await page.goto('/cv');
   await page.locator('#cv-file').setInputFiles(pdf());
   await fill(page, 'منى', number('0644'));
+  await page.getByLabel('المجال اللي عايز تشتغل فيه').selectOption({ label: 'تخصص تاني' });
+  await page.getByLabel('اكتب تخصصك').fill('مصمم ديكور');
   await send(page).click();
   await expect(page.locator('.cvp-done').getByRole('heading')).toHaveText('وصلنا الـ CV يا منى');
   await context.close();
@@ -242,4 +244,43 @@ test('LC10 the limit for one network counts the visitor, and the form stays fill
   await page.setExtraHTTPHeaders({ 'cf-connecting-ip': '203.0.113.41' });
   await send(page).click();
   await expect(page.locator('.cvp-done')).toBeVisible();
+});
+
+test('LC11 a field that is not in the list is asked for in words, and the team reads them', async ({ page }) => {
+  const name = mine('هدى');
+  await page.goto('/cv');
+  const words = page.getByLabel('اكتب تخصصك');
+  await page.locator('#cv-file').setInputFiles(pdf());
+  await fill(page, name, number('0655'));
+  await expect(words).toBeHidden();
+  await page.getByLabel('المجال اللي عايز تشتغل فيه').selectOption({ label: 'تخصص تاني' });
+  await expect(words).toBeVisible();
+  await expect(filled(page)).not.toHaveText('جاهز للإرسال');
+  await send(page).click();
+  await expect(page.getByText('اكتب تخصصك.')).toBeVisible();
+  await expect(words).toBeFocused();
+  // The longest it can be, with nowhere to break: the team's card has to hold it.
+  const long = `مصمم ديكور ${'x'.repeat(69)}`;
+  await words.fill(long);
+  await expect(filled(page)).toHaveText('جاهز للإرسال');
+  await send(page).click();
+  await expect(page.locator('.cvp-done')).toBeVisible();
+
+  await asAdmin(page);
+  await page.goto(`/admin/cvs?q=${encodeURIComponent(name)}`);
+  await expect(page.locator('.cvs-lead')).toContainText(long);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+});
+
+test('LC12 before the script has loaded, a field left unwritten is still said', async ({ browser, baseURL }) => {
+  const { viewport } = test.info().project.use;
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL, viewport, locale: 'ar-EG' });
+  const page = await context.newPage();
+  await page.goto('/cv');
+  await page.locator('#cv-file').setInputFiles(pdf());
+  await fill(page, 'منى', number('0666'));
+  await page.getByLabel('المجال اللي عايز تشتغل فيه').selectOption({ label: 'تخصص تاني' });
+  await send(page).click();
+  await expect(page.getByText('اكتب تخصصك.')).toBeVisible();
+  await context.close();
 });

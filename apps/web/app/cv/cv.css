@@ -418,6 +418,15 @@ html body main.cvp:not(#look) form .cvp-fields {
     grid-column: 1 / -1;
   }
 }
+/* Asked only when the field is not in the list, and kept while it has something to say. */
+html
+  body
+  main.cvp:not(#look)
+  form
+  .cvp-fields:not(:has(#cv-category > option[value='other']:checked))
+  > .cvp-other:not(:has(.cvp-problem)) {
+  display: none;
+}
 html body main.cvp:not(#look) form .cvp-fields :is(input, select, textarea) {
   inline-size: 100%;
   margin-block: 0;

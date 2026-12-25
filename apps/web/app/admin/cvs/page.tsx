@@ -146,8 +146,9 @@ function Choice({
 async function Lead({ lead, back }: { lead: CvLead; back: string }) {
   const loc = await getLangAndT();
   const { t } = loc;
+  const field = lead.category ? t(CATEGORY_LABELS[lead.category] ?? lead.category) : lead.category_other;
   const facts: [string, string | null][] = [
-    [t('المجال'), lead.category ? t(CATEGORY_LABELS[lead.category] ?? lead.category) : t('تخصص تاني')],
+    [t('المجال'), field ?? t('تخصص تاني')],
     [t('المحافظة'), t(lead.governorate)],
     [t('الخبرة'), lead.experience ? t(EXPERIENCE_BANDS[lead.experience] ?? lead.experience) : null],
     [t('المرتب المتوقع'), lead.expected_salary ? t('{n} جنيه', { n: numberLabel(lead.expected_salary, loc) }) : null],
@@ -186,7 +187,9 @@ async function Lead({ lead, back }: { lead: CvLead; back: string }) {
         {facts.map(([k, v]) => (
           <div key={k}>
             <dt>{k}</dt>
-            <dd>{v ?? '—'}</dd>
+            <dd>
+              <bdi>{v ?? '—'}</bdi>
+            </dd>
           </div>
         ))}
       </dl>

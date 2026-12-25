@@ -169,6 +169,7 @@ html body .stitch.cvs .cvs-facts dt {
 }
 html body .stitch.cvs .cvs-facts dd {
   margin: 0;
+  overflow-wrap: anywhere;
   font-weight: 600;
 }
 html body .stitch.cvs .cvs-do {
