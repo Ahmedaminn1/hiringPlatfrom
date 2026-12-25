@@ -263,6 +263,7 @@ paths:
                 category:
                   description: مجال الشغل، أو other لو مش في القايمة
                   oneOf: [{ $ref: '#/components/schemas/JobCategory' }, { type: string, enum: [other] }]
+                category_other: { type: string, minLength: 2, maxLength: 80, description: 'التخصص بكلامه لما category تكون other. الصفحة بتطلبه، وبيتساب لو المجال من القايمة' }
                 governorate: { $ref: '#/components/schemas/Governorate' }
                 experience: { $ref: '#/components/schemas/CvLeadExperience' }
                 expected_salary: { type: integer, minimum: 1, maximum: 1000000, description: جنيه في الشهر }
@@ -3370,6 +3371,7 @@ components:
           phone,
           email,
           category,
+          category_other,
           governorate,
           experience,
           expected_salary,
@@ -3390,6 +3392,7 @@ components:
         category:
           description: null معناها مجال مش في القايمة
           oneOf: [{ $ref: '#/components/schemas/JobCategory' }, { type: 'null' }]
+        category_other: { type: [string, 'null'], description: التخصص ده بكلامه }
         governorate: { $ref: '#/components/schemas/Governorate' }
         experience: { oneOf: [{ $ref: '#/components/schemas/CvLeadExperience' }, { type: 'null' }] }
         expected_salary: { type: [integer, 'null'] }

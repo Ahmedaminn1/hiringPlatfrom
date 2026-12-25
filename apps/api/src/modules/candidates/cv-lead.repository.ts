@@ -9,6 +9,7 @@ export interface CvLeadRow {
   phone: string;
   email: string;
   category: string | null;
+  category_other: string | null;
   governorate: string;
   experience: string | null;
   expected_salary: number | null;
@@ -51,7 +52,7 @@ export class CvLeadRepository extends BaseRepository {
   }
 
   async save(i: CvLeadInput, file: { key: string; name: string | null } | null): Promise<void> {
-    await this.exec('SELECT app.cv_lead_save($1, $2, $3, $4::app.job_category, $5, $6, $7, $8, $9, $10, $11, $12)', [
+    await this.exec('SELECT app.cv_lead_save($1, $2, $3, $4::app.job_category, $5, $6, $7, $8, $9, $10, $11, $12, $13)', [
       i.full_name,
       i.phone,
       i.email,
@@ -64,13 +65,14 @@ export class CvLeadRepository extends BaseRepository {
       file?.key ?? null,
       file?.name ?? null,
       i.consent_version,
+      i.category_other ?? null,
     ]);
   }
 
   /** The last sent first. The last row of a page is where the next one starts. */
   page(filters: CvLeadFilters, after: Cursor | null, limit: number): Promise<CvLeadRow[]> {
     return this.many<CvLeadRow>(
-      `SELECT id, full_name, phone, email::text AS email, category::text AS category, governorate, experience, expected_salary,
+      `SELECT id, full_name, phone, email::text AS email, category::text AS category, category_other, governorate, experience, expected_salary,
               message, link, file_name, has_cv, status, consent_version, created_at, sent_at, sent_at::text AS cursor_ts
          FROM app.cv_leads
         WHERE ($1::text IS NULL OR strpos(translate(lower(full_name), $10, $11), translate(lower($1), $10, $11)) > 0

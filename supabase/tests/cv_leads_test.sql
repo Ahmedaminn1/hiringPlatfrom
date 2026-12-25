@@ -148,3 +148,27 @@ DO $$ BEGIN
     RAISE EXCEPTION 'V13 FAIL the file of a deleted row stays in the bucket'; END IF;
   RAISE NOTICE 'PASS V13 the file of a deleted row is queued for deletion';
 END $$;
+
+-- ---------- a field that is not in the list (migration 080) ----------
+SET ROLE tester;
+BEGIN;
+SELECT app.cv_lead_save('هدى التجريبية', '+201000000005', 'hoda@cv.test', NULL, 'قنا', NULL, NULL, NULL, 'https://c.test', NULL, NULL, 'cv-form-v1', ' مصمم ديكور ');
+SELECT app.cv_lead_save('سيف التجريبي', '+201000000006', 'seif@cv.test', 'sales', 'قنا', NULL, NULL, NULL, 'https://d.test', NULL, NULL, 'cv-form-v1', 'مصمم ديكور');
+COMMIT;
+BEGIN;
+SET LOCAL app.actor_kind='admin'; SET LOCAL app.user_id='ad000000-0000-0000-0000-000000000001';
+DO $$ BEGIN
+  IF (SELECT category_other FROM app.cv_leads WHERE email = 'hoda@cv.test') IS DISTINCT FROM 'مصمم ديكور' THEN RAISE EXCEPTION 'V14 FAIL words'; END IF;
+  IF (SELECT category_other FROM app.cv_leads WHERE email = 'seif@cv.test') IS NOT NULL THEN RAISE EXCEPTION 'V14 FAIL words beside a listed field'; END IF;
+  RAISE NOTICE 'PASS V14 the words are kept only for a field that is not in the list';
+END $$;
+COMMIT;
+SET ROLE tester;
+BEGIN;
+SELECT app.cv_lead_save('هدى التجريبية', '+201000000005', 'hoda@cv.test', 'design', 'قنا', NULL, NULL, NULL, 'https://c.test', NULL, NULL, 'cv-form-v1');
+COMMIT;
+RESET ROLE;
+DO $$ BEGIN
+  IF (SELECT category_other FROM app.cv_leads WHERE email = 'hoda@cv.test') IS NOT NULL THEN RAISE EXCEPTION 'V15 FAIL the old words stayed'; END IF;
+  RAISE NOTICE 'PASS V15 the API of 079 still saves, and a listed field clears the words';
+END $$;
