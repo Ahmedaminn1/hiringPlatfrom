@@ -374,6 +374,12 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Par
               >
                 {filtered ? t('شوف كل الوظايف') : t('الرئيسية')}
               </Link>
+              <p className="font-body text-body-md text-light-on-surface-variant">
+                {t('ملقتش اللي يناسبك؟')}{' '}
+                <Link className="inline-flex items-center min-h-[44px] font-label text-label-lg text-light-primary underline" href="/cv">
+                  {t('سيب الـ CV عندنا')}
+                </Link>
+              </p>
             </section>
           )}
         </div>

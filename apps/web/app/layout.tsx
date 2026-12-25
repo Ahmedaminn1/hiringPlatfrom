@@ -60,6 +60,12 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       : null,
   ]);
   const hasPhoto = photo?.ok ? photo.data.has_photo : false;
+  const sections: [string, string][] = [
+    ['/jobs', t('الوظايف')],
+    ['/cv', t('سيب الـ CV')],
+    ['/internships', t('التدريب')],
+    ['/salaries', t('رواتب السوق')],
+  ];
   return (
     <html lang={lang} dir={dirOf(lang)} data-theme={theme} suppressHydrationWarning>
       <head>
@@ -86,26 +92,16 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                   <Wordmark />
                 </Link>
                 <nav aria-label={t('التنقل')} className="site-main-nav hidden md:flex items-center gap-gutter-lg">
-                  <NavLink stitch href="/jobs">
-                    {t('الوظايف')}
-                  </NavLink>
-                  <NavLink stitch href="/internships">
-                    {t('التدريب')}
-                  </NavLink>
-                  <NavLink stitch href="/salaries">
-                    {t('رواتب السوق')}
-                  </NavLink>
+                  {sections.map(([href, label]) => (
+                    <NavLink key={href} stitch href={href}>
+                      {label}
+                    </NavLink>
+                  ))}
                   <NavLink stitch href="/me/applications">
                     {t('طلباتي')}
                   </NavLink>
                 </nav>
                 <div className="flex items-center gap-gutter-xs sm:gap-gutter-sm shrink-0">
-                  <Link
-                    href="/jobs"
-                    className="site-main-nav md:hidden inline-flex items-center min-h-[44px] px-2 font-label text-label-lg text-light-on-surface-variant"
-                  >
-                    {t('الوظايف')}
-                  </Link>
                   <span className="inline-flex">
                     <ThemeToggle />
                   </span>
@@ -137,6 +133,14 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                 </div>
               </div>
             </header>
+            {/* A phone has no room for these in the bar, so they get a line of their own that scrolls away with the page. */}
+            <nav aria-label={t('أقسام الموقع')} className="site-main-nav phone-nav">
+              {sections.map(([href, label]) => (
+                <NavLink key={href} href={href}>
+                  {label}
+                </NavLink>
+              ))}
+            </nav>
           </div>
           {children}
           <footer className="foot">
@@ -154,6 +158,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                   <Link href="/jobs">{t('كل الوظايف')}</Link>
                   <Link href="/internships">{t('التدريب المدفوع')}</Link>
                   <Link href="/salaries">{t('رواتب السوق')}</Link>
+                  <Link href="/cv">{t('سيب الـ CV عندنا')}</Link>
                   <Link href="/me/applications">{t('طلباتي')}</Link>
                 </div>
                 <div>

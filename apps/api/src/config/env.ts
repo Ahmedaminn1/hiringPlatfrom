@@ -75,6 +75,9 @@ const EnvSchema = z
     EMAIL_PROVIDER: z.enum(['console', 'disabled', 'resend']).default('disabled'),
     RESEND_API_KEY: z.string().min(16, 'must be at least 16 characters').optional(),
     EMAIL_FROM: z.string().min(3).max(200).optional(),
+    // Turnstile on the CV page. Set it only once the web app has the site key (TURNSTILE_SITE_KEY): from then on a form without an
+    // answer is refused.
+    TURNSTILE_SECRET: z.string().min(16, 'must be at least 16 characters').optional(),
     // Encrypts admin TOTP secrets at rest: 32 random bytes, base64url. Needed for admin login; required in production.
     TOTP_ENC_KEY: z
       .string()

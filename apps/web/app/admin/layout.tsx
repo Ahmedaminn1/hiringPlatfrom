@@ -26,6 +26,7 @@ const GROUPS: MenuGroup[] = [
     links: [
       { href: '/admin/browse/companies', label: msg('الشركات'), icon: 'building' },
       { href: '/admin/browse/applicants', label: msg('المتقدمين'), icon: 'users' },
+      { href: '/admin/cvs', label: msg('السير الذاتية'), icon: 'card' },
       { href: '/admin/companies', label: msg('شركة جديدة'), exact: true, icon: 'building' },
       { href: '/admin/companies/all', label: msg('التوثيق والاشتراكات'), icon: 'shield' },
       { href: '/admin/packages', label: msg('الباقات'), icon: 'wallet' },

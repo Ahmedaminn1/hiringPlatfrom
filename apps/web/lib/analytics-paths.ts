@@ -8,7 +8,7 @@ export const TAG_ID = 'G-20BJJPGQ3E';
  * These are the pages where nothing is about a person, so there it may work as it comes. The rest are only counted.
  */
 export const isOpenPage = (url: URL): boolean =>
-  pixelAllowed(url.pathname) && !/\/(login|join|apply)$/.test(url.pathname) && !holdsContact(url.search);
+  pixelAllowed(url.pathname) && !/\/(login|join|apply|cv)$/.test(url.pathname) && !holdsContact(url.search);
 
 const CAMPAIGN = /^(utm_[a-z_]+|gclid|gbraid|wbraid|dclid)$/;
 const WORD = /^[a-z-]{1,20}$/;

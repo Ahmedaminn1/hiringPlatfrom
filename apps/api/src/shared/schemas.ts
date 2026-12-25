@@ -43,6 +43,36 @@ export const CATEGORIES = [
   'beauty_fitness',
   'public_relations',
 ] as const;
+/** The 27 governorates of Egypt, by the name the database keeps (the CHECK of migration 079). */
+export const GOVERNORATES = [
+  'القاهرة',
+  'الجيزة',
+  'الإسكندرية',
+  'القليوبية',
+  'الشرقية',
+  'الدقهلية',
+  'الغربية',
+  'المنوفية',
+  'البحيرة',
+  'كفر الشيخ',
+  'دمياط',
+  'بورسعيد',
+  'الإسماعيلية',
+  'السويس',
+  'شمال سيناء',
+  'جنوب سيناء',
+  'الفيوم',
+  'بني سويف',
+  'المنيا',
+  'أسيوط',
+  'سوهاج',
+  'قنا',
+  'الأقصر',
+  'أسوان',
+  'البحر الأحمر',
+  'الوادي الجديد',
+  'مطروح',
+] as const;
 export const EMPLOYMENT_TYPES = ['full_time', 'part_time', 'freelance', 'internship'] as const;
 export const WORKPLACES = ['onsite', 'remote', 'hybrid'] as const;
 

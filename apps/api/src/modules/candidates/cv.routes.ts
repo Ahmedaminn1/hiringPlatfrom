@@ -2,7 +2,7 @@ import { BaseRepository } from '../../db/base-repository.js';
 import { withSession } from '../../db/session.js';
 import { fail } from '../../http/errors/index.js';
 import { requireActor, type ModuleDeps } from '../../http/route-kit.js';
-import { MAX_DOCUMENT_BYTES, MAX_PHOTO_BYTES, sniffDocument, sniffLogo, type FileStore } from '../../shared/file-store.js';
+import { cleanName, MAX_DOCUMENT_BYTES, MAX_PHOTO_BYTES, sniffDocument, sniffLogo, type FileStore } from '../../shared/file-store.js';
 import type { Router } from '../../types.js';
 
 interface CvRow {
@@ -11,18 +11,6 @@ interface CvRow {
   created_at: Date | string;
   file_name: string | null;
 }
-
-/** What the candidate named the file, without any folder part or control characters. */
-const cleanName = (raw: unknown): string | null => {
-  if (typeof raw !== 'string') return null;
-  const base = raw.split(/[\\/]/).pop() ?? '';
-  const name = [...base]
-    .filter((ch) => ch.charCodeAt(0) > 0x1f && ch.charCodeAt(0) !== 0x7f)
-    .join('')
-    .trim()
-    .slice(0, 120);
-  return name || null;
-};
 
 /** The candidate's own file rows, and the company's one door to them (migration 032). */
 class CvRepository extends BaseRepository {

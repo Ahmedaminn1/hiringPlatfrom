@@ -18,6 +18,8 @@ const PROBLEMS: Record<string, string> = {
   invalid_plan: msg('راجع بيانات الباقة: الاسم والسعر والمدة لازم، والأعداد أرقام صحيحة.'),
   plan_name_taken: msg('فيه باقة بنفس الاسم.'),
   plan_not_found: msg('الباقة دي مش متاحة. اختار غيرها.'),
+  document_not_found: msg('الملف مش موجود.'),
+  cv_lead_not_found: msg('بياناته اتمسحت قبل كده.'),
   failed: msg('حصل خطأ ومقدرناش نكمل. جرب تاني.'),
 };
 

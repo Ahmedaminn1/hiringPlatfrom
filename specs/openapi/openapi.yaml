@@ -241,6 +241,46 @@ paths:
                 about: { type: string, maxLength: 1500 }
       responses:
         '202': { description: اتستلم — فريقنا هيتواصل }
+  /public/cv-leads:
+    post:
+      tags: [public]
+      operationId: createCvLead
+      summary: حد يسيب الـ CV بتاعه من غير حساب. نفس الموبايل والإيميل مرة تانية بيحدّث بياناته، والملف الجديد بيمسح القديم
+      security: []
+      x-roles: [anonymous]
+      x-rate-limit: 5 per day per phone, 40 per hour per IP
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [full_name, phone, email, category, governorate, consent_version]
+              properties:
+                full_name: { type: string, minLength: 2, maxLength: 120 }
+                phone: { type: string, pattern: '^\+[1-9][0-9]{7,14}$' }
+                email: { type: string, format: email, maxLength: 254 }
+                category:
+                  description: مجال الشغل، أو other لو مش في القايمة
+                  oneOf: [{ $ref: '#/components/schemas/JobCategory' }, { type: string, enum: [other] }]
+                governorate: { $ref: '#/components/schemas/Governorate' }
+                experience: { $ref: '#/components/schemas/CvLeadExperience' }
+                expected_salary: { type: integer, minimum: 1, maximum: 1000000, description: جنيه في الشهر }
+                message: { type: string, maxLength: 2000 }
+                file:
+                  type: string
+                  contentMediaType: application/octet-stream
+                  description: 'الـ CV: PDF أو DOC أو DOCX أو JPG أو PNG، حد أقصى 5MB. لازم هو أو link'
+                link: { type: string, format: uri, maxLength: 300, description: لينك LinkedIn أو أعمال بدل الملف }
+                consent_version: { type: string, enum: [cv-form-v1], description: نسخة نص الموافقة اللي اتعلّم عليه }
+                cf-turnstile-response: { type: string, description: رد Turnstile، لازم لما يكون متفعّل }
+                website: { type: string, description: 'خانة مخفية للبرامج الآلية: لو اتملت الرد 202 ومفيش حاجة بتتسجل' }
+      responses:
+        '202': { description: اتستلم }
+        '400': { $ref: '#/components/responses/Unprocessable' }
+        '413': { description: الملف كبير }
+        '422': { description: cv_or_link_required / cv_type_not_allowed / bot_check_failed }
+        '429': { $ref: '#/components/responses/TooMany' }
 
   # ------------------------------------------------------------------ auth
   /auth/otp/request:
@@ -2038,6 +2078,81 @@ paths:
             description: OK,
             content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/CompanyLead' } } } },
           }
+  /admin/cv-leads:
+    get:
+      tags: [admin]
+      operationId: listCvLeads
+      x-roles: [admin, senior_admin]
+      summary: الناس اللي سابت الـ CV من غير حساب، آخر واحد بعت الأول
+      parameters:
+        - { name: q, in: query, schema: { type: string, maxLength: 100 }, description: 'جزء من الاسم أو الإيميل أو الموبايل' }
+        - name: category
+          in: query
+          schema: { oneOf: [{ $ref: '#/components/schemas/JobCategory' }, { type: string, enum: [other] }] }
+        - { name: governorate, in: query, schema: { $ref: '#/components/schemas/Governorate' } }
+        - { name: experience, in: query, schema: { $ref: '#/components/schemas/CvLeadExperience' } }
+        - { name: status, in: query, schema: { $ref: '#/components/schemas/CvLeadStatus' } }
+        - { name: cursor, in: query, schema: { type: string, maxLength: 300 } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 30 } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, next_cursor, total, new_total]
+                properties:
+                  items: { type: array, items: { $ref: '#/components/schemas/CvLead' } }
+                  next_cursor: { type: [string, 'null'] }
+                  total: { type: integer, minimum: 0, description: عدد اللي بيطابق الفلاتر كلها (مش الصفحة بس) }
+                  new_total: { type: integer, minimum: 0, description: عدد الجديد من غير أي فلتر }
+  /admin/cv-leads/{id}:
+    patch:
+      tags: [admin]
+      operationId: updateCvLead
+      x-roles: [admin, senior_admin]
+      summary: تغيير حالة المتابعة بس
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              additionalProperties: false
+              properties:
+                status: { $ref: '#/components/schemas/CvLeadStatus' }
+      responses:
+        '204': { description: اتغيّرت }
+        '404': { $ref: '#/components/responses/NotFound' }
+    delete:
+      tags: [admin]
+      operationId: deleteCvLead
+      x-roles: [admin, senior_admin]
+      summary: مسح بيانات شخص وملفه لما يطلب ده (بيتسجل في audit_log)
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '204': { description: اتمسح }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /admin/cv-leads/{id}/open:
+    post:
+      tags: [admin]
+      operationId: openCvLeadFile
+      x-roles: [admin, senior_admin]
+      summary: تنزيل الـ CV (كل مرة بتتسجل في audit_log). بيرجع كمرفق، من غير رابط عام
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: الملف
+          content:
+            application/pdf: { schema: { type: string, format: binary } }
+            application/msword: { schema: { type: string, format: binary } }
+            application/vnd.openxmlformats-officedocument.wordprocessingml.document: { schema: { type: string, format: binary } }
+            image/jpeg: { schema: { type: string, format: binary } }
+            image/png: { schema: { type: string, format: binary } }
+        '404': { $ref: '#/components/responses/NotFound' }
   /admin/companies:
     get:
       tags: [admin]
@@ -3205,6 +3320,87 @@ components:
         status: { type: string, enum: [new, contacted, converted, rejected] }
         company_id: { type: [string, 'null'], format: uuid }
         created_at: { type: string, format: date-time }
+
+    Governorate:
+      type: string
+      description: محافظات مصر الـ 27
+      enum:
+        [
+          القاهرة,
+          الجيزة,
+          الإسكندرية,
+          القليوبية,
+          الشرقية,
+          الدقهلية,
+          الغربية,
+          المنوفية,
+          البحيرة,
+          كفر الشيخ,
+          دمياط,
+          بورسعيد,
+          الإسماعيلية,
+          السويس,
+          شمال سيناء,
+          جنوب سيناء,
+          الفيوم,
+          بني سويف,
+          المنيا,
+          أسيوط,
+          سوهاج,
+          قنا,
+          الأقصر,
+          أسوان,
+          البحر الأحمر,
+          الوادي الجديد,
+          مطروح,
+        ]
+    CvLeadExperience:
+      type: string
+      enum: [student, '0-2', '3-5', '6+']
+      description: طالب أو خريج جديد، أو سنين الخبرة
+    CvLeadStatus:
+      type: string
+      enum: [new, contacted, unsuitable]
+    CvLead:
+      type: object
+      required:
+        [
+          id,
+          full_name,
+          phone,
+          email,
+          category,
+          governorate,
+          experience,
+          expected_salary,
+          message,
+          link,
+          file_name,
+          has_cv,
+          status,
+          consent_version,
+          created_at,
+          sent_at,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        full_name: { type: string }
+        phone: { type: string, description: 'زي ما اتكتب، من غير كود تأكيد' }
+        email: { type: string }
+        category:
+          description: null معناها مجال مش في القايمة
+          oneOf: [{ $ref: '#/components/schemas/JobCategory' }, { type: 'null' }]
+        governorate: { $ref: '#/components/schemas/Governorate' }
+        experience: { oneOf: [{ $ref: '#/components/schemas/CvLeadExperience' }, { type: 'null' }] }
+        expected_salary: { type: [integer, 'null'] }
+        message: { type: [string, 'null'] }
+        link: { type: [string, 'null'] }
+        file_name: { type: [string, 'null'], description: اسم الملف زي ما اترفع }
+        has_cv: { type: boolean }
+        status: { $ref: '#/components/schemas/CvLeadStatus' }
+        consent_version: { type: string }
+        created_at: { type: string, format: date-time }
+        sent_at: { type: string, format: date-time, description: آخر مرة بعت فيها بياناته }
 
     SetupLink:
       type: object

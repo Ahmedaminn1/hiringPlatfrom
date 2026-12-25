@@ -1,7 +1,7 @@
 import type { AuthConfig, SmsSender } from '../../auth/otp.js';
 import { fail } from '../../http/errors/index.js';
 import { readBody, type ModuleDeps } from '../../http/route-kit.js';
-import type { Ctx, Router } from '../../types.js';
+import type { Router } from '../../types.js';
 import { AuthService } from './auth.service.js';
 import { CandidateLoginBody, OtpRequestBody, OtpVerifyBody, PasswordSetupBody, RefreshBody, StaffLoginBody } from './schemas.js';
 import { deliveryReports, signatureMatches, tokenMatches, type WhatsAppWebhookConfig } from './whatsapp-webhook.js';
@@ -10,7 +10,6 @@ export interface AuthDeps extends ModuleDeps {
   auth: AuthConfig;
   sms: SmsSender;
   whatsappWebhook?: WhatsAppWebhookConfig;
-  clientIp: (c: Ctx) => string;
 }
 
 /** /v1/auth/*: every route here is public (listed in PUBLIC_ROUTES). */

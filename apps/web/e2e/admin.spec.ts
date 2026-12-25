@@ -180,7 +180,7 @@ test.describe('E44-E52 admin screens', () => {
     await page.getByRole('button', { name: 'دخول' }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('نظرة عامة');
     const waiting = page.getByRole('list', { name: 'مستني قرارك' });
-    await expect(waiting.getByRole('link')).toHaveCount(5);
+    await expect(waiting.getByRole('link')).toHaveCount(6);
     const menu = page.getByRole('navigation', { name: 'قايمة الإدارة' });
     await expect(menu.getByRole('link', { name: 'نظرة عامة' })).toHaveAttribute('aria-current', 'page');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);

@@ -1,6 +1,6 @@
 // What the published jobs actually pay, by job title. Only salaries a company chose to show are in the public list, so
 // hidden ones never reach this. Net and gross are kept apart: they are not the same money.
-import { listPublicJobs, type JobsPage, type PublicJob } from './api';
+import { publishedJobs } from './published-jobs';
 
 export interface JobSalary {
   title: string;
@@ -15,21 +15,7 @@ export interface JobSalary {
 
 // The home page asks on every visit, so the figures are kept for a few minutes.
 const KEEP_MS = 5 * 60_000;
-// A hundred jobs a request; the cap keeps a page inside what a Worker may send for one visit.
-const MAX_PAGES = 10;
 let kept: { at: number; rows: JobSalary[] } | null = null;
-
-async function publishedJobs(): Promise<PublicJob[]> {
-  const items: PublicJob[] = [];
-  let cursor: string | undefined;
-  for (let i = 0; i < MAX_PAGES; i++) {
-    const page: JobsPage = await listPublicJobs({ limit: '100', cursor });
-    items.push(...page.items);
-    if (!page.next_cursor) break;
-    cursor = page.next_cursor;
-  }
-  return items;
-}
 
 /** Highest paying first. */
 export async function jobSalaries(): Promise<JobSalary[]> {

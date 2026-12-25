@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getAdminAudit, getAdminCompanies, getAppeals, getCompanyLeads, getDeletions, getJobRuns, getReports } from '../../lib/admin';
 import { loadForAdmin } from '../../lib/admin-page';
+import { getCvLeads } from '../../lib/cv-leads';
 import { auditActionLabel } from '../../lib/audit-labels';
 import { dateTimeLabel, numberLabel } from '../../lib/labels';
 import { getLangAndT } from '../../lib/i18n/server';
@@ -31,7 +32,7 @@ async function Card({ href, label, count, tone }: { href: string; label: string;
 export default async function AdminHome() {
   const loc = await getLangAndT();
   const { t } = loc;
-  const [reports, appeals, deletions, leads, companies, runs, audit] = await Promise.all([
+  const [reports, appeals, deletions, leads, companies, runs, audit, cvs] = await Promise.all([
     loadForAdmin(HERE, getReports),
     loadForAdmin(HERE, getAppeals),
     loadForAdmin(HERE, getDeletions),
@@ -39,6 +40,7 @@ export default async function AdminHome() {
     loadForAdmin(HERE, getAdminCompanies),
     loadForAdmin(HERE, getJobRuns),
     loadForAdmin(HERE, (t) => getAdminAudit(t)),
+    loadForAdmin(HERE, (t) => getCvLeads({ limit: '1' }, t)),
   ]);
   const waiting = companies?.filter((c) => c.verification === 'pending').slice(0, 5) ?? [];
   const count = <T,>(list: T[] | null, keep: (x: T) => boolean = () => true) => (list ? list.filter(keep).length : null);
@@ -65,6 +67,7 @@ export default async function AdminHome() {
               label={t('طلبات شركات جديدة')}
               count={count(leads, (l) => l.status === 'new' || l.status === 'contacted')}
             />
+            <Card tone="plum" href="/admin/cvs?status=new" label={t('CV جديد')} count={cvs ? cvs.new_total : null} />
             <Card tone="red" href="/admin/reports" label={t('بلاغات مفتوحة')} count={count(reports, (r) => r.status !== 'decided')} />
             <Card
               tone="copper"

@@ -210,6 +210,14 @@ export default async function Home() {
           </span>
           <span className="pro-intern-go">{t('شوف التدريبات')}</span>
         </Link>
+        <Link href="/cv" className="pro-intern-link pro-cv-link">
+          <MIcon name="upload_file" size={24} />
+          <span>
+            <strong>{t('سيب الـ CV عندنا')}</strong>
+            <span>{t('دقيقتين ومن غير حساب، ونكلمك لما تيجي وظيفة تناسبك.')}</span>
+          </span>
+          <span className="pro-intern-go">{t('ارفع الـ CV')}</span>
+        </Link>
       </section>
       <nav className="pro-wrap pro-cats" aria-label={t('التخصصات')}>
         <CategoryRow>

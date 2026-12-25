@@ -1,7 +1,7 @@
 import { Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { verifyToken, type JwtConfig } from './auth/jwt.js';
-import type { SmsSender } from './auth/otp.js';
+import { hashFor, type SmsSender } from './auth/otp.js';
 import type { WhatsAppWebhookConfig } from './modules/index.js';
 import type { Db } from './db/session.js';
 import { forbidden, problemFor, sendError, unauthorized } from './http/errors/index.js';
@@ -9,6 +9,7 @@ import { serializeError } from './logging.js';
 import { MAX_DOCUMENT_BYTES, registerAuthRoutes, registerHealthRoutes, registerModuleRoutes } from './modules/index.js';
 import type { Mailer } from './shared/mailer.js';
 import type { FileStore } from './shared/file-store.js';
+import type { BotCheck } from './shared/turnstile.js';
 import { noopLogger, type AppEnv, type Ctx, type Logger } from './types.js';
 
 export interface AppOptions {
@@ -37,6 +38,8 @@ export interface AppOptions {
   files?: FileStore;
   /** Sends staff password links. Without it the link is only answered to whoever asked for it. */
   mailer?: Mailer;
+  /** Turnstile on the CV page. Without it that form is held back by its limits only. */
+  botCheck?: BotCheck;
 }
 
 /**
@@ -65,6 +68,7 @@ export const PUBLIC_ROUTES: ReadonlySet<string> = new Set([
   'GET /v1/public/jobs/:id/cover',
   'GET /v1/public/jobs/:id/company',
   'POST /v1/public/company-leads',
+  'POST /v1/public/cv-leads',
   'POST /v1/auth/refresh',
   'POST /v1/auth/logout',
   // SMS links: the random token in the path is the only credential (docs/phase-3/BATCH-4-INTERVIEWS.md)
@@ -92,8 +96,13 @@ function areaOwner(path: string): 'candidate' | 'staff' | 'admin' | null {
 }
 
 const MAX_BODY_BYTES = 1024 * 1024;
-/** The one route that takes a file: the file, plus room for the multipart wrapping. */
-const UPLOAD_PATH = '/v1/employer/verification/documents';
+/** Routes that take a file: the file, plus room for the multipart wrapping. */
+const UPLOAD_PATHS: ReadonlySet<string> = new Set([
+  '/v1/employer/verification/documents',
+  '/v1/me/cv',
+  '/v1/employer/company/cover',
+  '/v1/public/cv-leads',
+]);
 
 export function buildApp(opts: AppOptions): Hono<AppEnv> {
   const app = new Hono<AppEnv>();
@@ -123,11 +132,7 @@ export function buildApp(opts: AppOptions): Hono<AppEnv> {
   const onError = (c: Ctx) => problemFor(c, 'payload_too_large');
   const jsonLimit = bodyLimit({ maxSize: MAX_BODY_BYTES, onError });
   const uploadLimit = bodyLimit({ maxSize: MAX_DOCUMENT_BYTES + 64 * 1024, onError });
-  const isUpload = (path: string) =>
-    path === UPLOAD_PATH ||
-    path === '/v1/me/cv' ||
-    path === '/v1/employer/company/cover' ||
-    /^\/v1\/me\/onboarding\/[^/]+\/upload$/.test(path);
+  const isUpload = (path: string) => UPLOAD_PATHS.has(path) || /^\/v1\/me\/onboarding\/[^/]+\/upload$/.test(path);
   app.use('*', (c, next) => (isUpload(c.req.path) ? uploadLimit(c, next) : jsonLimit(c, next)));
 
   // Registered before any /v1 route so that it runs first.
@@ -174,6 +179,9 @@ export function buildApp(opts: AppOptions): Hono<AppEnv> {
     files: opts.files,
     alertsSecret: opts.alertsSecret,
     mailer: opts.mailer,
+    clientIp: opts.clientIp,
+    countKey: (kind: 'ip' | 'phone', value: string) => hashFor(opts.otpPepper, kind, value),
+    botCheck: opts.botCheck,
   };
   registerModuleRoutes(v1, deps);
   registerAuthRoutes(v1, {
@@ -181,7 +189,6 @@ export function buildApp(opts: AppOptions): Hono<AppEnv> {
     auth: { jwt: opts.jwt, otpPepper: opts.otpPepper, accessTtlSeconds: opts.accessTtlSeconds ?? 900, totpKey: opts.totpKey },
     sms: opts.sms,
     whatsappWebhook: opts.whatsappWebhook,
-    clientIp: opts.clientIp,
   });
   app.route('/v1', v1);
   return app;
