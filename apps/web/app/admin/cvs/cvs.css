@@ -221,10 +221,14 @@ html body .stitch.cvs .cvs-pages {
   }
   html body .stitch.cvs .cvs-facts {
     grid-row: 2;
-    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
   }
   html body .stitch.cvs .cvs-do {
     grid-area: 1 / 2 / span 2;
+  }
+}
+@media (min-width: 78rem) {
+  html body .stitch.cvs .cvs-facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 @media (min-width: 85rem) {

@@ -1,6 +1,7 @@
 import { BaseRepository } from '../../db/base-repository.js';
 import type { Cursor } from '../../shared/cursor.js';
 import type { PublicJobColumns } from '../../shared/presenters.js';
+import { SPELLING } from '../../shared/spelling.js';
 
 export interface PublicJobRow extends PublicJobColumns {
   id: string;
@@ -19,8 +20,6 @@ export type PublicJobFilters = [
   string | null,
 ];
 
-// translate() drops the characters of "from" that have no partner in "to": the diacritics and the stretching stroke.
-const SPELLING = { from: 'أإآىة\u0640\u064B\u064C\u064D\u064E\u064F\u0650\u0651\u0652', to: 'ااايه' };
 const SEPARATORS = '[[:space:]!"&\'()*,./:;<=>?@\\[\\]^`{|}~\\\\$-]+|[،؛؟«»“”…–—]+';
 const PREFIXES = ['', 'ال', 'وال', 'بال', 'لل', 'و'];
 

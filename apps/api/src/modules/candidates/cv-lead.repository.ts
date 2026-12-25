@@ -1,5 +1,6 @@
 import { BaseRepository } from '../../db/base-repository.js';
 import type { Cursor } from '../../shared/cursor.js';
+import { SPELLING } from '../../shared/spelling.js';
 import type { CvLeadInput, CvLeadsQuery } from './cv-lead.schemas.js';
 
 export interface CvLeadRow {
@@ -72,8 +73,8 @@ export class CvLeadRepository extends BaseRepository {
       `SELECT id, full_name, phone, email::text AS email, category::text AS category, governorate, experience, expected_salary,
               message, link, file_name, has_cv, status, consent_version, created_at, sent_at, sent_at::text AS cursor_ts
          FROM app.cv_leads
-        WHERE ($1::text IS NULL OR strpos(lower(full_name), lower($1)) > 0 OR strpos(email::text, lower($1)) > 0
-               OR strpos(phone, $2::text) > 0)
+        WHERE ($1::text IS NULL OR strpos(translate(lower(full_name), $10, $11), translate(lower($1), $10, $11)) > 0
+               OR strpos(email::text, lower($1)) > 0 OR strpos(phone, $2::text) > 0)
           AND ($3::text IS NULL OR coalesce(category::text, 'other') = $3)
           AND ($4::text IS NULL OR governorate = $4)
           AND ($5::text IS NULL OR experience = $5)
@@ -81,22 +82,22 @@ export class CvLeadRepository extends BaseRepository {
           AND ($7::text IS NULL OR (sent_at, id) < ($7::timestamptz, $8::uuid))
         ORDER BY sent_at DESC, id DESC
         LIMIT $9`,
-      [...filters, after?.ts ?? null, after?.id ?? null, limit],
+      [...filters, after?.ts ?? null, after?.id ?? null, limit, SPELLING.from, SPELLING.to],
     );
   }
 
   /** How many the filters match, and how many of all are still new. */
   async totals(filters: CvLeadFilters): Promise<{ total: number; new_total: number }> {
     return this.one<{ total: number; new_total: number }>(
-      `SELECT count(*) FILTER (WHERE ($1::text IS NULL OR strpos(lower(full_name), lower($1)) > 0 OR strpos(email::text, lower($1)) > 0
-                                      OR strpos(phone, $2::text) > 0)
+      `SELECT count(*) FILTER (WHERE ($1::text IS NULL OR strpos(translate(lower(full_name), $7, $8), translate(lower($1), $7, $8)) > 0
+                                      OR strpos(email::text, lower($1)) > 0 OR strpos(phone, $2::text) > 0)
                                  AND ($3::text IS NULL OR coalesce(category::text, 'other') = $3)
                                  AND ($4::text IS NULL OR governorate = $4)
                                  AND ($5::text IS NULL OR experience = $5)
                                  AND ($6::text IS NULL OR status = $6))::int AS total,
               count(*) FILTER (WHERE status = 'new')::int AS new_total
          FROM app.cv_leads`,
-      filters,
+      [...filters, SPELLING.from, SPELLING.to],
       'internal_error',
     );
   }

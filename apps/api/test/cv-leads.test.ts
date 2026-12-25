@@ -265,6 +265,12 @@ test('L9 the admin searches, filters and pages; the totals count everything that
   assert.deepEqual(await names(''), all);
   assert.deepEqual(await names(`?q=${encodeURIComponent('سالم')}`), ['أحمد سالم', 'عمر سالم']);
   assert.deepEqual(await names('?q=SARA'), ['سارة علي']);
+  for (const [q, name] of [
+    ['احمد', 'أحمد سالم'],
+    ['ساره', 'سارة علي'],
+    ['على', 'سارة علي'],
+  ] as const)
+    assert.deepEqual(await names(`?q=${encodeURIComponent(q)}`), [name], `${q} is how some people type it`);
   for (const q of ['01100000012', '+20 110 000 0012', '٠١١٠٠٠٠٠٠١٢', '00201100000012', '0000012'])
     assert.deepEqual(await names(`?q=${encodeURIComponent(q)}`), ['سارة علي'], q);
   assert.deepEqual(await names('?q=%25'), [], '% is an ordinary character');
