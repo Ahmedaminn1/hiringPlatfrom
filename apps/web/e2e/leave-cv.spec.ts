@@ -1,5 +1,6 @@
 // The CV page (/cv): someone with no account leaves a CV, and the platform's team finds it in the admin.
 import { expect, test, type Page } from '@playwright/test';
+import { statSync } from 'node:fs';
 import { holdPixel, pixelEvents } from './pixel-events';
 
 test.skip(Boolean(process.env.E2E_BASE_URL), 'uses the stand-in API');
@@ -90,10 +91,12 @@ test('LC3 a file that cannot be taken is named at once, and can be taken off aga
 });
 
 test('LC4 a CV goes from the page to the admin: found, downloaded, marked and deleted', async ({ page }) => {
+  test.slow(); // the largest file the page takes, sent and downloaded
   const name = mine('منى');
+  const bytes = 5 * 1024 * 1024;
   await holdPixel(page);
   await page.goto('/cv');
-  await page.locator('#cv-file').setInputFiles(pdf('منى.pdf'));
+  await page.locator('#cv-file').setInputFiles(pdf('منى.pdf', bytes));
   await fill(page, name, number('0611'));
   await page.getByLabel('الخبرة (اختياري)').selectOption({ label: 'لحد سنتين' });
   await page.getByLabel('المرتب المتوقع في الشهر (اختياري)').fill('٩٬٠٠٠');
@@ -124,6 +127,7 @@ test('LC4 a CV goes from the page to the admin: found, downloaded, marked and de
     row.getByRole('button', { name: `نزل الـ CV بتاع ${name}` }).click(),
   ]);
   expect(download.suggestedFilename()).toBe(`${name} - CV.pdf`);
+  expect(statSync(await download.path()).size).toBe(bytes);
 
   await row.getByRole('button', { name: 'اتكلمنا معاه' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'الحالة اتغيرت.' })).toBeVisible();
@@ -163,7 +167,7 @@ test('LC6 a refusal is said in words and what was filled in stays, ready to send
   const phone = page.getByLabel('الموبايل / واتساب');
   const refusal = form(page).getByRole('alert');
   await send(page).click();
-  await expect(refusal).toHaveText('اتبعت أكتر من مرة النهارده من الرقم ده أو من نفس النت. جرب تاني بكرة.');
+  await expect(refusal).toHaveText('اتبعت كتير من الرقم ده أو من نفس النت. جرب من نت تاني، أو بعد شوية.');
   await phone.fill(number('5030'));
   await send(page).click();
   await expect(refusal).toHaveText('مقدرناش نوصل للخدمة دلوقتي. جرب تاني.');
@@ -226,4 +230,16 @@ test('LC8 the admin narrows the list, turns its pages and cannot delete by one p
 test('LC9 the list is for the admin only', async ({ page }) => {
   await page.goto('/admin/cvs');
   await expect(page).toHaveURL(/\/admin\/login/);
+});
+
+test('LC10 the limit for one network counts the visitor, and the form stays filled for another network', async ({ page }) => {
+  await page.setExtraHTTPHeaders({ 'cf-connecting-ip': '203.0.113.40' });
+  await page.goto('/cv');
+  await page.locator('#cv-file').setInputFiles(pdf());
+  await fill(page, 'منى', number('0655'));
+  await send(page).click();
+  await expect(form(page).getByRole('alert')).toHaveText('اتبعت كتير من الرقم ده أو من نفس النت. جرب من نت تاني، أو بعد شوية.');
+  await page.setExtraHTTPHeaders({ 'cf-connecting-ip': '203.0.113.41' });
+  await send(page).click();
+  await expect(page.locator('.cvp-done')).toBeVisible();
 });

@@ -145,6 +145,8 @@ test('L2 the file is told from its content: PDF, Word and pictures pass, anythin
   assert.equal((await send({}, { file: { bytes: big } })).status, 413);
   assert.equal(stored.size, 0);
   assert.equal(await rows(), 0);
+  assert.equal((await send({}, { file: { bytes: big.slice(0, -1) } })).status, 202, 'exactly 5 MB');
+  assert.equal([...stored.values()][0]?.bytes.byteLength, 5 * 1024 * 1024);
 });
 
 test('L3 a link can stand for the file; with neither, or with a wrong value, nothing is kept', async () => {

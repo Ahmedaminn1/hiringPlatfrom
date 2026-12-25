@@ -34,8 +34,8 @@ const job = (n, extra) => ({
 });
 const jobAlerts = {};
 const savedJobs = {}; // phone -> [job id], newest first
-// CVs left on /cv, the last one first. A mobile ending in 7777 has sent too many, one in 5030 finds the service down, and one
-// in 4220 sends a file the API does not take.
+// CVs left on /cv, the last one first. A mobile ending in 7777 and the address 203.0.113.40 have sent too many, a mobile in 5030
+// finds the service down, and one in 4220 sends a file the API does not take.
 const cvLead = (n, extra) => ({
   id: `c5000000-0000-4000-8000-00000000000${n}`,
   phone: `+20100000050${n}`,
@@ -72,6 +72,7 @@ const cvLeads = [
     status: 'contacted',
   }),
 ];
+const cvFiles = new Map(); // id -> what was uploaded
 const OLDER_CV = cvLead(3, { full_name: 'نهى الأقدم', governorate: 'سوهاج', has_cv: true, sent_at: '2026-12-01T10:00:00.000Z' });
 const JOBS = {
   'synthetic-1': job(1, {
@@ -588,13 +589,16 @@ createServer(async (req, res) => {
     const { file, website, ...sent } = Object.fromEntries(form);
     if (website) return res.writeHead(202).end();
     if (sent.phone?.endsWith('5030')) return problem(res, 503, 'files_unavailable', 'رفع الملفات مش متاح دلوقتي.');
-    if (sent.phone?.endsWith('7777')) return problem(res, 429, 'too_many_requests', 'طلبات كتير. استنى شوية وحاول تاني.');
+    if (sent.phone?.endsWith('7777') || req.headers['x-visitor-ip'] === '203.0.113.40')
+      return problem(res, 429, 'too_many_requests', 'طلبات كتير. استنى شوية وحاول تاني.');
     if (sent.phone?.endsWith('4220')) return problem(res, 422, 'cv_type_not_allowed', 'الملف لازم يكون PDF أو Word أو صورة (JPG أو PNG).');
     if (!file && !sent.link) return problem(res, 422, 'cv_or_link_required', 'ارفع الـ CV أو ضيف لينك بدله.');
+    const id = randomUUID();
+    if (file) cvFiles.set(id, Buffer.from(await file.arrayBuffer()));
     cvLeads.unshift(
       cvLead(0, {
         ...sent,
-        id: randomUUID(),
+        id,
         category: sent.category === 'other' ? null : sent.category,
         expected_salary: sent.expected_salary ? Number(sent.expected_salary) : null,
         file_name: file ? file.name : null,
@@ -1401,7 +1405,7 @@ createServer(async (req, res) => {
           'content-disposition',
           `attachment; filename="cv.pdf"; filename*=UTF-8''${encodeURIComponent(`${cvLeads[at].full_name} - CV.pdf`)}`,
         );
-        return res.end('%PDF-1.4 synthetic');
+        return res.end(cvFiles.get(cv[1]) ?? '%PDF-1.4 synthetic');
       }
       if (req.method === 'DELETE') cvLeads.splice(at, 1);
       else cvLeads[at].status = (await readBody(req)).status;

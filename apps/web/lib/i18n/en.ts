@@ -2529,8 +2529,8 @@ export const EN: Record<string, string> = {
   'اختار المحافظة.': 'Choose the governorate.',
   'اكتب المرتب رقم بس، زي 9000.': 'Enter the salary as a number only, like 9000.',
   'محتاجين موافقتك عشان نحتفظ بالـ CV.': 'We need your permission to keep your CV.',
-  'اتبعت أكتر من مرة النهارده من الرقم ده أو من نفس النت. جرب تاني بكرة.':
-    'This number or this connection has sent too many times today. Try again tomorrow.',
+  'اتبعت كتير من الرقم ده أو من نفس النت. جرب من نت تاني، أو بعد شوية.':
+    'Too many were sent from this number or this network. Try another network, or try again later.',
   'فحص الأمان ما كملش. استنى ثانية وابعت تاني.': 'The security check did not finish. Wait a second and send again.',
   'النت قطع وإحنا بنبعت. جرب تاني.': 'The connection dropped while sending. Try again.',
   'وصلنا الـ CV يا {name}': 'We have your CV, {name}',

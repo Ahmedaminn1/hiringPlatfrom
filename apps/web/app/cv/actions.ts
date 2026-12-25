@@ -20,7 +20,7 @@ const REFUSED: Record<string, { text: string; field?: CvField }> = {
   cv_type_not_allowed: { field: 'file', text: msg('الملف لازم يكون PDF أو Word أو صورة (JPG أو PNG).') },
   payload_too_large: { field: 'file', text: msg('الملف أكبر من 5 ميجا. صغره، أو ابعت لينك بداله.') },
   cv_or_link_required: { field: 'file', text: msg('ارفع الـ CV، أو ضيف لينك بداله.') },
-  too_many_requests: { text: msg('اتبعت أكتر من مرة النهارده من الرقم ده أو من نفس النت. جرب تاني بكرة.') },
+  too_many_requests: { text: msg('اتبعت كتير من الرقم ده أو من نفس النت. جرب من نت تاني، أو بعد شوية.') },
   bot_check_failed: { text: msg('فحص الأمان ما كملش. استنى ثانية وابعت تاني.') },
 };
 
