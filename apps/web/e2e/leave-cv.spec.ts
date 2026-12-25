@@ -259,12 +259,28 @@ test('LC11 a field that is not in the list is asked for in words, and the team r
   await send(page).click();
   await expect(page.getByText('اكتب تخصصك.')).toBeVisible();
   await expect(words).toBeFocused();
-  await words.fill('مصمم ديكور');
+  // The longest it can be, with nowhere to break: the team's card has to hold it.
+  const long = `مصمم ديكور ${'x'.repeat(69)}`;
+  await words.fill(long);
   await expect(filled(page)).toHaveText('جاهز للإرسال');
   await send(page).click();
   await expect(page.locator('.cvp-done')).toBeVisible();
 
   await asAdmin(page);
   await page.goto(`/admin/cvs?q=${encodeURIComponent(name)}`);
-  await expect(page.locator('.cvs-lead')).toContainText('مصمم ديكور');
+  await expect(page.locator('.cvs-lead')).toContainText(long);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+});
+
+test('LC12 before the script has loaded, a field left unwritten is still said', async ({ browser, baseURL }) => {
+  const { viewport } = test.info().project.use;
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL, viewport, locale: 'ar-EG' });
+  const page = await context.newPage();
+  await page.goto('/cv');
+  await page.locator('#cv-file').setInputFiles(pdf());
+  await fill(page, 'منى', number('0666'));
+  await page.getByLabel('المجال اللي عايز تشتغل فيه').selectOption({ label: 'تخصص تاني' });
+  await send(page).click();
+  await expect(page.getByText('اكتب تخصصك.')).toBeVisible();
+  await context.close();
 });

@@ -187,7 +187,9 @@ async function Lead({ lead, back }: { lead: CvLead; back: string }) {
         {facts.map(([k, v]) => (
           <div key={k}>
             <dt>{k}</dt>
-            <dd>{v ?? '—'}</dd>
+            <dd>
+              <bdi>{v ?? '—'}</bdi>
+            </dd>
           </div>
         ))}
       </dl>
