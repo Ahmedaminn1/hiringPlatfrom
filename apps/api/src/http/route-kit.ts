@@ -4,6 +4,7 @@ import type { ActorKind, Claims } from '../auth/jwt.js';
 import type { SmsSender } from '../auth/otp.js';
 import type { Db } from '../db/session.js';
 import type { FileStore } from '../shared/file-store.js';
+import type { BotCheck } from '../shared/turnstile.js';
 import type { Ctx, Logger } from '../types.js';
 import { fail, forbidden, notFound, unauthorized } from './errors/index.js';
 
@@ -21,6 +22,12 @@ export interface ModuleDeps {
   files?: FileStore;
   /** Email; absent where no provider is set up. */
   mailer?: Mailer;
+  /** The caller's IP, for limits on routes with no login. */
+  clientIp: (c: Ctx) => string;
+  /** A keyed hash (64 hex digits), to count one phone or one address without keeping it. */
+  countKey: (kind: 'ip' | 'phone', value: string) => string;
+  /** Checks that a form came from a person's browser; absent where Turnstile is not set up. */
+  botCheck?: BotCheck;
 }
 
 export type ClaimsOf<K extends ActorKind> = Extract<Claims, { actor_kind: K }>;

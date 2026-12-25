@@ -152,6 +152,11 @@ html body main:not(#look) form :is(fieldset, .choices) label:has(> input[type='c
 html body main:not(#look) form.form > label:has(> input[type='checkbox']:is(:required, [aria-required='true'])):not(#look) {
   --edge: 0.9rem;
 }
+/* The space before the star does not break, so the star never stands on a line of its own. */
+html body main:not(#look) form label:has(> input[type='checkbox']:is(:required, [aria-required='true'])):not(#look)::after {
+  content: '\a0*';
+  content: '\a0*' / '';
+}
 html body main:not(#look) form label > input[type='checkbox']:is(:required, [aria-required='true']):not(#look) {
   position: absolute;
   inset-block-start: calc((44px - 1.35rem) / 2);

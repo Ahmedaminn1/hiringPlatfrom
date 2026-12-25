@@ -7,7 +7,7 @@ const PUBLIC_PATHS = [
   /^\/$/,
   /^\/jobs(\/[^/]+(\/(apply|company))?)?$/,
   /^\/internships(\/[^/]+(\/apply)?)?$/,
-  /^\/(companies\/join|salaries|privacy|terms|login)$/,
+  /^\/(companies\/join|salaries|privacy|terms|login|cv)$/,
 ];
 
 export function pixelAllowed(pathname: string): boolean {

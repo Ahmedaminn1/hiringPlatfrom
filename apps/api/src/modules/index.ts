@@ -6,6 +6,7 @@ import {
   registerConsentRoutes,
   registerJobAlertRoutes,
   registerSavedJobRoutes,
+  registerCvLeadRoutes,
   registerCvRoutes,
   registerPrivacyRoutes,
   registerProfileRoutes,
@@ -33,6 +34,7 @@ export function registerModuleRoutes(app: Router, deps: ModuleDeps): void {
   registerSavedJobRoutes(app, deps);
   registerProfileRoutes(app, deps);
   registerCvRoutes(app, deps);
+  registerCvLeadRoutes(app, deps);
   registerAccountRoutes(app, deps);
   registerPrivacyRoutes(app, deps);
   registerSubscriptionRoutes(app, deps);

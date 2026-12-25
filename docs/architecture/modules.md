@@ -11,7 +11,7 @@ A module is the only code that writes its tables.
 | `platform` | `audit_log`, `platform_settings`, `notifications` | settings, audit logs, SMS status webhook | 1 |
 | `identity` | `staff_users`, `staff_job_access`, `admin_users`, `otp_challenges`, `auth_refresh_tokens` | OTP, staff login, refresh, logout, team | 1 |
 | `organizations` | `companies` | company leads, create company | 1 |
-| `candidates` | `candidates`, `candidate_files`, `profile_facts`, `consents`, `consent_texts`, `deletion_requests`, `candidate_preferred_categories`, `talent_pool_entries`, `interest_checks` | profile, files, facts, consents, data access, export, deletion, preferred categories, talent pool | 1 |
+| `candidates` | `candidates`, `candidate_files`, `profile_facts`, `consents`, `consent_texts`, `deletion_requests`, `candidate_preferred_categories`, `talent_pool_entries`, `interest_checks`, `cv_leads`, `cv_lead_tries` | profile, files, facts, consents, data access, export, deletion, preferred categories, talent pool, CVs left without an account | 1 |
 | `subscriptions` | `plans`, `company_subscriptions`, `subscription_payments` | plans, my subscription, trial, manual payment, payment webhook | 1 |
 | `jobs` | `jobs`, `job_requirements`, `screening_questions`, `category_settings`, `job_titles`, `skills`, `campaigns`, `referral_codes` | public jobs, company jobs, review queue, catalog, sector stats, share links | 1 |
 | `matching` | `match_results`, `requirement_checks` | none public; computes and answers queries | 1 |

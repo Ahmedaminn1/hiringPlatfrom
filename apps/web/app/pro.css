@@ -46,6 +46,61 @@ html body .stitch-wrap header nav.site-main-nav a[aria-current='page']::after {
 html body .stitch-wrap header nav.site-main-nav a[aria-current='page'] {
   border-block-end-color: transparent;
 }
+/* Between a phone and a wide screen the two links that are also in the footer give way, so the name keeps its size. */
+@media (min-width: 48rem) {
+  html body .stitch-wrap header > div > a:first-child {
+    flex: none;
+  }
+}
+@media (max-width: 59.99rem) {
+  html body .stitch-wrap header nav.site-main-nav {
+    gap: 1rem;
+  }
+  html body .stitch-wrap header nav.site-main-nav a:is([href='/salaries'], [href='/me/applications']) {
+    display: none;
+  }
+}
+@media (max-width: 79.99rem) {
+  html[lang='en'] body .stitch-wrap header nav.site-main-nav a:is([href='/salaries'], [href='/me/applications']) {
+    display: none;
+  }
+}
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  html[lang='en'] body .stitch-wrap header a.visitor-cta[href='/companies/join'] {
+    display: none;
+  }
+}
+html body .phone-nav {
+  display: flex;
+  gap: 1.4rem;
+  padding-inline: 1rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-block-end: 1px solid var(--line);
+  background: var(--surface);
+}
+html body .phone-nav a {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  border-block: 3px solid transparent;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+html body .phone-nav a[aria-current='page'] {
+  border-block-end-color: var(--brand);
+  color: var(--brand);
+}
+@media (min-width: 48rem) {
+  html body .phone-nav {
+    display: none;
+  }
+}
 
 /* ---------- movement, shared by every page ---------- */
 html body :is(.button, button, [type='submit'], .pro-cta, .pro-more, .pro-cat, .filters a, summary) {
@@ -530,6 +585,9 @@ html body .stitch .pro-trust li {
 
 /* ---------- categories: a circle in its own colour, the name under it ---------- */
 html body .stitch .pro-intern {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr));
+  gap: 1rem;
   padding-block: 2.5rem 0;
 }
 html body .stitch .pro-intern-link {
@@ -565,6 +623,13 @@ html body .stitch .pro-intern-go {
   background: #002114;
   color: #fff;
   font-weight: 700;
+}
+html body .stitch .pro-cv-link {
+  background: #ffdcc2;
+  color: #2f1400;
+}
+html body .stitch .pro-cv-link .pro-intern-go {
+  background: #2f1400;
 }
 
 /* Every category in one row, moved by the arrows at its ends. */

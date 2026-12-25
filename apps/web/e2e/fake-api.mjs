@@ -34,6 +34,46 @@ const job = (n, extra) => ({
 });
 const jobAlerts = {};
 const savedJobs = {}; // phone -> [job id], newest first
+// CVs left on /cv, the last one first. A mobile ending in 7777 and the address 203.0.113.40 have sent too many, a mobile in 5030
+// finds the service down, and one in 4220 sends a file the API does not take.
+const cvLead = (n, extra) => ({
+  id: `c5000000-0000-4000-8000-00000000000${n}`,
+  phone: `+20100000050${n}`,
+  email: `cv${n}@example.test`,
+  category: 'sales',
+  governorate: 'القاهرة',
+  experience: null,
+  expected_salary: null,
+  message: null,
+  link: null,
+  file_name: null,
+  has_cv: false,
+  status: 'new',
+  consent_version: 'cv-form-v1',
+  created_at: '2026-12-20T10:00:00.000Z',
+  sent_at: '2026-12-20T10:00:00.000Z',
+  ...extra,
+});
+const cvLeads = [
+  cvLead(1, {
+    full_name: 'سلمى التجريبية',
+    experience: '3-5',
+    expected_salary: 12000,
+    message: 'متاحة من أول الشهر.\nأفضل شغل في المعادي.',
+    file_name: 'سلمى.pdf',
+    has_cv: true,
+  }),
+  cvLead(2, {
+    full_name: 'عمر التجريبي',
+    category: null,
+    governorate: 'أسوان',
+    experience: 'student',
+    link: 'https://example.test/omar',
+    status: 'contacted',
+  }),
+];
+const cvFiles = new Map(); // id -> what was uploaded
+const OLDER_CV = cvLead(3, { full_name: 'نهى الأقدم', governorate: 'سوهاج', has_cv: true, sent_at: '2026-12-01T10:00:00.000Z' });
 const JOBS = {
   'synthetic-1': job(1, {
     company_contact: {
@@ -539,6 +579,34 @@ createServer(async (req, res) => {
   if (path === '/v1/public/company-leads' && req.method === 'POST') {
     res.statusCode = 202;
     return res.end('{}');
+  }
+  if (path === '/v1/public/cv-leads' && req.method === 'POST') {
+    const chunks = [];
+    for await (const chunk of req) chunks.push(chunk);
+    const form = await new globalThis.Response(Buffer.concat(chunks), {
+      headers: { 'content-type': req.headers['content-type'] ?? '' },
+    }).formData();
+    const { file, website, ...sent } = Object.fromEntries(form);
+    if (website) return res.writeHead(202).end();
+    if (sent.phone?.endsWith('5030')) return problem(res, 503, 'files_unavailable', 'رفع الملفات مش متاح دلوقتي.');
+    if (sent.phone?.endsWith('7777') || req.headers['x-visitor-ip'] === '203.0.113.40')
+      return problem(res, 429, 'too_many_requests', 'طلبات كتير. استنى شوية وحاول تاني.');
+    if (sent.phone?.endsWith('4220')) return problem(res, 422, 'cv_type_not_allowed', 'الملف لازم يكون PDF أو Word أو صورة (JPG أو PNG).');
+    if (!file && !sent.link) return problem(res, 422, 'cv_or_link_required', 'ارفع الـ CV أو ضيف لينك بدله.');
+    const id = randomUUID();
+    if (file) cvFiles.set(id, Buffer.from(await file.arrayBuffer()));
+    cvLeads.unshift(
+      cvLead(0, {
+        ...sent,
+        id,
+        category: sent.category === 'other' ? null : sent.category,
+        expected_salary: sent.expected_salary ? Number(sent.expected_salary) : null,
+        file_name: file ? file.name : null,
+        has_cv: Boolean(file),
+        sent_at: new Date().toISOString(),
+      }),
+    );
+    return res.writeHead(202).end();
   }
   if (/^\/v1\/public\/jobs\/[^/]+\/reports$/.test(path) && req.method === 'POST') {
     res.statusCode = 201;
@@ -1308,6 +1376,41 @@ createServer(async (req, res) => {
       );
     if (path === '/v1/admin/job-runs')
       return res.end(JSON.stringify([{ id: '1', task: 'expire_jobs', started_at: '2026-12-08T10:00:00.000Z', ok: true, error: null }]));
+    if (path === '/v1/admin/cv-leads') {
+      const q = Object.fromEntries(new URL(req.url, 'http://api.test').searchParams);
+      const items = cvLeads.filter(
+        (l) =>
+          (!q.q || [l.full_name, l.email, l.phone].some((v) => v.includes(q.q))) &&
+          (!q.category || (l.category ?? 'other') === q.category) &&
+          ['governorate', 'experience', 'status'].every((k) => !q[k] || l[k] === q[k]),
+      );
+      const last = q.cursor === 'older';
+      const more = !last && !['q', 'category', 'governorate', 'experience', 'status'].some((k) => q[k]);
+      return res.end(
+        JSON.stringify({
+          items: last ? [OLDER_CV] : items,
+          next_cursor: more ? 'older' : null,
+          total: items.length + (more || last ? 1 : 0),
+          new_total: cvLeads.filter((l) => l.status === 'new').length,
+        }),
+      );
+    }
+    const cv = /^\/v1\/admin\/cv-leads\/([^/]+)(\/open)?$/.exec(path);
+    if (cv) {
+      const at = cvLeads.findIndex((l) => l.id === cv[1]);
+      if (at === -1) return problem(res, 404, 'cv_lead_not_found', 'مش موجود.');
+      if (cv[2]) {
+        res.setHeader('content-type', 'application/pdf');
+        res.setHeader(
+          'content-disposition',
+          `attachment; filename="cv.pdf"; filename*=UTF-8''${encodeURIComponent(`${cvLeads[at].full_name} - CV.pdf`)}`,
+        );
+        return res.end(cvFiles.get(cv[1]) ?? '%PDF-1.4 synthetic');
+      }
+      if (req.method === 'DELETE') cvLeads.splice(at, 1);
+      else cvLeads[at].status = (await readBody(req)).status;
+      return res.writeHead(204).end();
+    }
     if (path === '/v1/admin/company-leads')
       return res.end(
         JSON.stringify([

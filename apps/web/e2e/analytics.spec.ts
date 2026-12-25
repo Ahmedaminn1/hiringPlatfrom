@@ -67,7 +67,7 @@ test('GA1 an address leaves out link secrets, record numbers and searches, and k
 test('GA2 the tag is left alone only where nothing is about a person', () => {
   for (const p of ['/', '/jobs', '/jobs?q=مبيعات', '/jobs/synthetic-1', '/internships', '/salaries', '/privacy'])
     expect(open(p), p).toBe(true);
-  for (const p of ['/jobs?q=01012345678', '/jobs/synthetic-1/apply', '/internships/n1/apply', '/login', '/companies/join'])
+  for (const p of ['/jobs?q=01012345678', '/jobs/synthetic-1/apply', '/internships/n1/apply', '/login', '/companies/join', '/cv'])
     expect(open(p), p).toBe(false);
   for (const p of ['/me/profile', '/employer', '/employer/login', '/admin', '/i/x', '/staff/setup/x']) expect(open(p), p).toBe(false);
 });
@@ -103,7 +103,10 @@ test('GA5 a personal link is counted without its secret, and so is the page open
   const secret = 'prop_count'.padEnd(43, 'A');
   await page.goto(`${LIVE}/i/${secret}`);
   await expect.poll(async () => short(await sent(page))).toEqual([['site', '/i/id', '']]);
-  await page.getByRole('banner').getByRole('link', { name: 'الوظايف', exact: true }).click();
+  await page
+    .getByRole('navigation', { name: /^(التنقل|أقسام الموقع)$/ })
+    .getByRole('link', { name: 'الوظايف', exact: true })
+    .click();
   await page.waitForURL(/\/jobs$/);
   await page.waitForTimeout(2500);
   const all = await sent(page);

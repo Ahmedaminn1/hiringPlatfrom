@@ -5,7 +5,16 @@ import { expect, test, type Page } from '@playwright/test';
 
 // The SMS-link pages are read-only here, so the two browser projects can share their stand-in links (e2e/fake-api.mjs).
 const link = (scenario: string) => `${scenario}_smoke`.padEnd(43, 'A');
-const PAGES = ['/', '/jobs', '/jobs/synthetic-1', '/login', `/i/${link('prop')}`, `/i/${link('conf')}`, `/a/${link('abs')}`] as const;
+const PAGES = [
+  '/',
+  '/jobs',
+  '/jobs/synthetic-1',
+  '/cv',
+  '/login',
+  `/i/${link('prop')}`,
+  `/i/${link('conf')}`,
+  `/a/${link('abs')}`,
+] as const;
 
 async function open(page: Page, path: string) {
   const foreign: string[] = [];
@@ -81,6 +90,8 @@ for (const path of PAGES) {
 
     test('shows no match percentage (rule G4)', async ({ page }) => {
       await open(page, path);
+      // The one on the CV page says how much of the form is filled in.
+      await page.locator('.cvp-progress').evaluateAll((all) => all.forEach((e) => e.remove()));
       const text = await page.locator('body').innerText();
       expect(text).not.toMatch(/\d\s*[%٪]|[%٪]\s*\d|[٠-٩]\s*[%٪]/);
     });
