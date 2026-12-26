@@ -2338,6 +2338,33 @@ paths:
       responses:
         '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/SetupLink' } } } }
         '404': { $ref: '#/components/responses/NotFound' }
+  /admin/jobs:
+    get:
+      tags: [admin]
+      operationId: listAdminJobs
+      x-roles: [admin, senior_admin]
+      summary: كل الوظايف باسم شركتها وعدد المتقدمين، الأحدث الأول (بحث باسم الوظيفة أو الشركة)
+      parameters:
+        - { name: q, in: query, required: false, schema: { type: string, maxLength: 100 } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required: [id, company_id, company_name, title, city, status, created_at, applicants]
+                  properties:
+                    id: { type: string, format: uuid }
+                    company_id: { type: string, format: uuid }
+                    company_name: { type: string }
+                    title: { type: string }
+                    city: { type: string }
+                    status: { type: string }
+                    created_at: { type: string, format: date-time }
+                    applicants: { type: integer }
   /admin/jobs/review-queue:
     get:
       tags: [admin]

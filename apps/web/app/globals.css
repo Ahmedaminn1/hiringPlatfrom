@@ -4353,6 +4353,9 @@ html body .stitch .rt li {
   .stitch .adm-c-jobs {
     --cols: minmax(0, 1fr) 9rem 6rem 9rem;
   }
+  .stitch .adm-c-alljobs {
+    --cols: minmax(0, 1fr) 9rem 8rem 9rem;
+  }
   .stitch .adm-c-people {
     --cols: minmax(0, 1fr) 9rem 9rem;
   }

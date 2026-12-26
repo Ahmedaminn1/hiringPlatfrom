@@ -99,6 +99,12 @@ export function applicantsLabel(n: number, l: Loc = ARABIC): string {
   return n >= 3 && n <= 10 ? l.t('{n} متقدمين', { n }) : l.t('{n} متقدم', { n });
 }
 
+export function jobsLabel(n: number, l: Loc = ARABIC): string {
+  if (n === 1) return l.t('وظيفة واحدة');
+  if (n === 2) return l.t('وظيفتين');
+  return n >= 3 && n <= 10 ? l.t('{n} وظايف', { n }) : l.t('{n} وظيفة', { n });
+}
+
 const JOB_STATUS: Record<string, string> = {
   draft: 'مسودة',
   pending_review: 'في المراجعة',

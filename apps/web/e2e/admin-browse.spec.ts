@@ -53,6 +53,18 @@ test.describe('E70-E73 admin: companies and applicants', () => {
     await expect(page.getByRole('link', { name: 'شركة مستنية توثيق' }).first()).toBeVisible();
   });
 
+  test('E72b the menu opens every job with its company, then who applied and their profile, and back', async ({ page }, info) => {
+    await signIn(page, adminOf(info.project.name));
+    await page.getByRole('navigation').getByRole('link', { name: 'الوظايف', exact: true }).click();
+    const row = page.getByRole('listitem').filter({ hasText: 'مندوب مبيعات' });
+    await expect(row.getByRole('link', { name: 'شركة مستنية توثيق' })).toBeVisible();
+    await row.getByRole('link', { name: 'متقدم واحد' }).click();
+    await page.getByRole('link', { name: 'منى سامي', exact: true }).click();
+    await page.getByRole('link', { name: 'رجوع لمتقدمين مندوب مبيعات' }).click();
+    await page.getByRole('link', { name: 'كل الوظايف' }).click();
+    await expect(page).toHaveURL(/\/admin\/browse\/jobs$/);
+  });
+
   test('E73 in English the tables start from the left', async ({ page, context }, info) => {
     await signIn(page, adminOf(info.project.name));
     await context.addCookies([{ name: 'lang', value: 'en', url: page.url() }]);

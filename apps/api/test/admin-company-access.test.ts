@@ -78,6 +78,24 @@ test('AC2 an admin sees who applied to a job, by name, with no contact details; 
   assert.equal((await call('GET', '/admin/jobs/a2000000-0000-0000-0000-00000000ffff/applicants', 'plain')).statusCode, 404);
 });
 
+test('AC2b an admin lists every job with its company and applicant count, and finds one by either name', async () => {
+  assert.equal((await call('GET', '/admin/jobs', 'ownerA')).statusCode, 403);
+  const r = await call('GET', '/admin/jobs', 'plain', undefined, 'listAdminJobs');
+  assert.equal(r.statusCode, 200, r.body);
+  const job = r.json().find((j: { id: string }) => j.id === JOB);
+  assert.equal(job.company_id, A);
+  assert.equal(job.applicants, 2);
+  assert.ok(job.company_name);
+  for (const q of [job.title, job.company_name]) {
+    const found = await call('GET', `/admin/jobs?q=${encodeURIComponent(q)}`, 'plain');
+    assert.ok(
+      found.json().some((j: { id: string }) => j.id === JOB),
+      q,
+    );
+  }
+  assert.equal((await call('GET', '/admin/jobs?q=zzzz', 'plain')).json().length, 0);
+});
+
 test('AC3 a plain admin cannot suspend a company alone; a senior admin can, and the company stops taking new activity', async () => {
   const body = { action: 'suspend_company', target_type: 'company', target_id: A, reason_code: 'fraud', note: 'checked by hand' };
   const refused = await call('POST', '/admin/actions', 'plain', body);

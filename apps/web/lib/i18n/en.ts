@@ -2659,4 +2659,12 @@ export const EN: Record<string, string> = {
   'البحر الأحمر': 'Red Sea',
   'الوادي الجديد': 'New Valley',
   مطروح: 'Matrouh',
+  'دور باسم الوظيفة أو الشركة': 'Search by job or company',
+  'مفيش وظايف بالبحث ده.': 'No jobs match this search.',
+  'لسه مفيش وظايف.': 'No jobs yet.',
+  اتضافت: 'Added',
+  'مفيش متقدمين': 'No applicants',
+  'وظيفة واحدة': '1 job',
+  وظيفتين: '2 jobs',
+  '{n} وظايف': '{n} jobs',
 };

@@ -83,7 +83,11 @@ export default async function ApplicantProfilePage({
     <main className="stitch adm-page ap">
       <p>
         <Link
-          href={cameFrom ? `/admin/companies/${cameFrom.company_id}/jobs/${cameFrom.job_id}` : '/admin/browse/applicants'}
+          href={
+            cameFrom
+              ? `/admin/companies/${cameFrom.company_id}/jobs/${cameFrom.job_id}${sp.from === 'jobs' ? '?from=jobs' : ''}`
+              : '/admin/browse/applicants'
+          }
           className="font-label text-label-lg adm-link"
         >
           {cameFrom ? t('رجوع لمتقدمين {job}', { job: cameFrom.job_title }) : t('كل المتقدمين')}

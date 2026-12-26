@@ -1497,6 +1497,31 @@ createServer(async (req, res) => {
           },
         ]),
       );
+    if (path === '/v1/admin/jobs')
+      return res.end(
+        JSON.stringify([
+          {
+            id: '72000000-0000-4000-8000-000000000001',
+            company_id: '71000000-0000-4000-8000-000000000001',
+            company_name: 'شركة مستنية توثيق',
+            title: 'مندوب مبيعات',
+            city: 'القاهرة',
+            status: 'published',
+            created_at: '2026-12-10T10:00:00.000Z',
+            applicants: 1,
+          },
+          {
+            id: '72000000-0000-4000-8000-000000000003',
+            company_id: '71000000-0000-4000-8000-000000000001',
+            company_name: 'الشركة المصرية للتوريدات والمقاولات العمومية',
+            title: 'مشرف خدمة عملاء لفرع مدينة نصر ومصر الجديدة (شيفت مسائي)',
+            city: 'القاهرة',
+            status: 'pending_review',
+            created_at: '2026-12-08T10:00:00.000Z',
+            applicants: 0,
+          },
+        ]),
+      );
     if (/^\/v1\/admin\/jobs\/72000000-0000-4000-8000-000000000001\/applicants$/.test(path))
       return res.end(
         JSON.stringify({
