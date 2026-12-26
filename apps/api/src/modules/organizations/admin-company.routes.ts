@@ -2,10 +2,13 @@ import { z } from 'zod';
 import { BaseRepository } from '../../db/base-repository.js';
 import { withSession } from '../../db/session.js';
 import { fail } from '../../http/errors/index.js';
-import { idParam, readQuery, requireActor, type ModuleDeps } from '../../http/route-kit.js';
+import { idParam, readBody, readQuery, requireActor, type ModuleDeps } from '../../http/route-kit.js';
+import { SPELLING } from '../../shared/spelling.js';
 import type { Router } from '../../types.js';
 
-const ApplicantsQuery = z.object({ q: z.string().trim().max(100).optional() }).strict();
+const SearchQuery = z.object({ q: z.string().trim().max(100).optional() }).strict();
+
+const DeleteCompanyBody = z.object({ name: z.string().max(200) }).strict();
 
 const iso = (v: Date | string): string => new Date(v).toISOString();
 
@@ -19,6 +22,17 @@ interface JobRow {
   created_at: Date | string;
   applicants: number;
   shortlisted: number;
+}
+
+interface ListedJobRow {
+  id: string;
+  company_id: string;
+  company_name: string;
+  title: string;
+  city: string;
+  status: string;
+  created_at: Date | string;
+  applicants: number;
 }
 
 interface ApplicantRow {
@@ -61,6 +75,22 @@ class AdminCompanyRepository extends BaseRepository {
         ORDER BY j.created_at DESC, j.id
         LIMIT 200`,
       [companyId],
+    );
+  }
+
+  /** Every company's jobs, newest first. The search runs here so that it reaches past the rows the list shows. */
+  allJobs(q: string | null): Promise<ListedJobRow[]> {
+    return this.many<ListedJobRow>(
+      `SELECT j.id, j.company_id, co.name AS company_name, j.title, j.city, j.status::text AS status, j.created_at,
+              count(a.id) FILTER (WHERE a.status <> 'draft')::int AS applicants
+         FROM app.jobs j JOIN app.companies co ON co.id = j.company_id
+         LEFT JOIN app.applications a ON a.job_id = j.id
+        WHERE $1::text IS NULL OR strpos(translate(lower(j.title), $2, $3), translate(lower($1), $2, $3)) > 0
+           OR strpos(translate(lower(co.name), $2, $3), translate(lower($1), $2, $3)) > 0
+        GROUP BY j.id, co.name
+        ORDER BY j.created_at DESC, j.id
+        LIMIT 200`,
+      [q, SPELLING.from, SPELLING.to],
     );
   }
 
@@ -108,6 +138,15 @@ class AdminCompanyRepository extends BaseRepository {
     return this.maybeOne('SELECT phone_e164, email FROM app.admin_candidate_contact($1)', [id]);
   }
 
+  /** Both deletions are definer functions (migration 081): they refuse anyone below senior admin and write the audit line. */
+  async deleteCompany(id: string, name: string): Promise<void> {
+    await this.many('SELECT app.admin_delete_company($1, $2)', [id, name]);
+  }
+
+  async deleteApplicant(id: string): Promise<void> {
+    await this.many('SELECT app.admin_delete_candidate($1)', [id]);
+  }
+
   applicants(jobId: string): Promise<ApplicantRow[]> {
     return this.many<ApplicantRow>(
       `SELECT a.id, a.candidate_id, cd.full_name AS candidate_name, cd.city AS candidate_city, a.status::text AS status, a.submitted_at
@@ -130,6 +169,13 @@ export function registerAdminCompanyRoutes(app: Router, { db }: ModuleDeps): voi
     );
   });
 
+  app.get('/admin/jobs', async (c) => {
+    const claims = requireActor(c, 'admin');
+    const q = readQuery(c, SearchQuery);
+    const rows = await withSession(db, claims, (tx) => new AdminCompanyRepository(tx).allJobs(q.q || null));
+    return c.json(rows.map((r) => ({ ...r, created_at: iso(r.created_at) })));
+  });
+
   app.get('/admin/jobs/:id/applicants', async (c) => {
     const claims = requireActor(c, 'admin');
     const id = idParam(c);
@@ -142,9 +188,24 @@ export function registerAdminCompanyRoutes(app: Router, { db }: ModuleDeps): voi
     return c.json({ job: out.job, applicants: out.applicants.map((r) => ({ ...r, submitted_at: iso(r.submitted_at) })) });
   });
 
+  app.delete('/admin/companies/:id', async (c) => {
+    const claims = requireActor(c, 'admin');
+    const id = idParam(c);
+    const body = await readBody(c, DeleteCompanyBody);
+    await withSession(db, claims, (tx) => new AdminCompanyRepository(tx).deleteCompany(id, body.name));
+    return c.body(null, 204);
+  });
+
+  app.delete('/admin/applicants/:id', async (c) => {
+    const claims = requireActor(c, 'admin');
+    const id = idParam(c);
+    await withSession(db, claims, (tx) => new AdminCompanyRepository(tx).deleteApplicant(id));
+    return c.body(null, 204);
+  });
+
   app.get('/admin/applicants', async (c) => {
     const claims = requireActor(c, 'admin');
-    const q = readQuery(c, ApplicantsQuery);
+    const q = readQuery(c, SearchQuery);
     const rows = await withSession(db, claims, (tx) => new AdminCompanyRepository(tx).people(q.q || null));
     return c.json(rows.map((r) => ({ ...r, last_applied_at: iso(r.last_applied_at) })));
   });

@@ -32,6 +32,7 @@ const ACTIONS: Record<string, string> = {
   'auth.refresh_reuse': 'إنهاء جلسة لأسباب أمنية',
   'auth.staff_locked': 'قفل حساب موظف',
   'auth.staff_login': 'دخول',
+  'company.delete': 'مسح شركة',
   'candidate.delete': 'حذف بيانات مرشح',
   'candidate.view': 'فتح ملف مرشح',
   'catalog.approval': 'مراجعة إضافة في القوايم',

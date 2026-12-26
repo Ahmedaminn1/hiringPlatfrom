@@ -146,6 +146,10 @@ export interface Plan {
 
 const companyPath = (id: string, rest: string) => `/v1/admin/companies/${encodeURIComponent(id)}/${rest}`;
 export const getAdminCompanies = (token: string) => call<AdminCompany[]>('/v1/admin/companies', { token });
+export const deleteCompany = (id: string, name: string, token: string) =>
+  call<null>(`/v1/admin/companies/${encodeURIComponent(id)}`, { method: 'DELETE', token, body: { name } });
+export const deleteApplicant = (id: string, token: string) =>
+  call<null>(`/v1/admin/applicants/${encodeURIComponent(id)}`, { method: 'DELETE', token });
 export const getPlans = () => call<Plan[]>('/v1/plans');
 export const startTrial = (id: string, body: { plan: string; founding_partner: boolean }, token: string) =>
   call<unknown>(companyPath(id, 'subscription/trial'), { method: 'POST', token, body });
@@ -196,6 +200,18 @@ export interface JobApplicants {
   job: { id: string; company_id: string; title: string; status: string };
   applicants: JobApplicant[];
 }
+export interface ListedJob {
+  id: string;
+  company_id: string;
+  company_name: string;
+  title: string;
+  city: string;
+  status: string;
+  created_at: string;
+  applicants: number;
+}
+export const getAdminJobs = (q: string, token: string) =>
+  call<ListedJob[]>(`/v1/admin/jobs${q ? `?q=${encodeURIComponent(q)}` : ''}`, { token });
 export const getCompanyJobs = (id: string, token: string) => call<CompanyJob[]>(companyPath(id, 'jobs'), { token });
 export const getJobApplicants = (jobId: string, token: string) =>
   call<JobApplicants>(`/v1/admin/jobs/${encodeURIComponent(jobId)}/applicants`, { token });

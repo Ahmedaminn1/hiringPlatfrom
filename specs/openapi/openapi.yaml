@@ -2187,6 +2187,28 @@ paths:
       responses:
         '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/CompanyCreated' } } } }
         '409': { description: الإيميل مستخدم }
+  /admin/companies/{id}:
+    delete:
+      tags: [admin]
+      operationId: deleteAdminCompany
+      x-roles: [senior_admin]
+      summary: مسح الشركة نهائي بوظايفها وحسابات موظفيها وطلبات التقديم واشتراكها. اسم الشركة لازم يتكتب
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              additionalProperties: false
+              properties:
+                name: { type: string, maxLength: 200 }
+      responses:
+        '204': { description: اتمسحت }
+        '403': { description: محتاجة مسؤول أعلى }
+        '404': { description: الشركة مش موجودة }
+        '422': { description: الاسم مش مطابق }
   /admin/companies/{id}/jobs:
     get:
       tags: [admin]
@@ -2328,6 +2350,16 @@ paths:
                         status: { type: string }
                         submitted_at: { type: string, format: date-time }
         '404': { description: المرشح مش موجود }
+    delete:
+      tags: [admin]
+      operationId: deleteAdminApplicant
+      x-roles: [senior_admin]
+      summary: مسح المتقدم نهائي بحسابه وملفه وطلبات تقديمه
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '204': { description: اتمسح }
+        '403': { description: محتاجة مسؤول أعلى }
+        '404': { description: المرشح مش موجود }
   /admin/staff/{id}/setup-link:
     post:
       tags: [admin]
@@ -2338,6 +2370,33 @@ paths:
       responses:
         '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/SetupLink' } } } }
         '404': { $ref: '#/components/responses/NotFound' }
+  /admin/jobs:
+    get:
+      tags: [admin]
+      operationId: listAdminJobs
+      x-roles: [admin, senior_admin]
+      summary: كل الوظايف باسم شركتها وعدد المتقدمين، الأحدث الأول (بحث باسم الوظيفة أو الشركة)
+      parameters:
+        - { name: q, in: query, required: false, schema: { type: string, maxLength: 100 } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required: [id, company_id, company_name, title, city, status, created_at, applicants]
+                  properties:
+                    id: { type: string, format: uuid }
+                    company_id: { type: string, format: uuid }
+                    company_name: { type: string }
+                    title: { type: string }
+                    city: { type: string }
+                    status: { type: string }
+                    created_at: { type: string, format: date-time }
+                    applicants: { type: integer }
   /admin/jobs/review-queue:
     get:
       tags: [admin]

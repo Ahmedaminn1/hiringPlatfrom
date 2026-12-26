@@ -5,6 +5,8 @@ import { numberLabel, SUBSCRIPTION_LABELS, VERIFICATION_LABELS } from '../../../
 import { getLangAndT } from '../../../../lib/i18n/server';
 import { Figure, HEAD, ROW } from '../ui';
 import { Chip, verificationTone } from '../../../status-chip';
+import { Outcome } from '../../outcome';
+import { TrashLink } from '../trash-link';
 
 export const dynamic = 'force-dynamic';
 export async function generateMetadata() {
@@ -40,6 +42,7 @@ export default async function BrowseCompanies({ searchParams }: { searchParams: 
           <p className="font-body text-body-md text-light-on-surface-variant">{t('{n} شركة', { n: numberLabel(companies.length, loc) })}</p>
         ) : null}
       </header>
+      <Outcome sp={sp} done={t('الشركة اتمسحت.')} />
       <div className="adm-toolbar">
         <nav className="filters" aria-label={t('حالة التوثيق')}>
           {tab(HERE, t('الكل'), !show)}
@@ -81,6 +84,7 @@ export default async function BrowseCompanies({ searchParams }: { searchParams: 
             <span>{t('الوظايف')}</span>
             <span>{t('المتقدمين')}</span>
             <span>{t('الاشتراك')}</span>
+            <span />
           </div>
           <ul>
             {companies.map((c) => (
@@ -104,6 +108,7 @@ export default async function BrowseCompanies({ searchParams }: { searchParams: 
                 <span className="font-body text-body-md text-light-on-surface-variant">
                   {c.subscription_status ? t(SUBSCRIPTION_LABELS[c.subscription_status] ?? c.subscription_status) : t('مفيش اشتراك')}
                 </span>
+                <TrashLink href={`${HERE}/${c.id}/delete`} label={t('امسح {name}', { name: c.name })} />
               </li>
             ))}
           </ul>
