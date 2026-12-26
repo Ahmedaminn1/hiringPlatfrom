@@ -1497,6 +1497,18 @@ createServer(async (req, res) => {
           },
         ]),
       );
+    if (req.method === 'DELETE' && /^\/v1\/admin\/(companies|applicants)\/[0-9a-f-]{36}$/.test(path)) {
+      let raw = '';
+      req.on('data', (c) => (raw += c));
+      return req.on('end', () => {
+        if (path.includes('/companies/') && JSON.parse(raw || '{}').name !== 'شركة مستنية توثيق') {
+          res.statusCode = 422;
+          return res.end(JSON.stringify({ code: 'company_name_mismatch' }));
+        }
+        res.statusCode = 204;
+        res.end();
+      });
+    }
     if (path === '/v1/admin/jobs')
       return res.end(
         JSON.stringify([

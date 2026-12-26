@@ -4,6 +4,8 @@ import { loadForAdmin } from '../../../../lib/admin-page';
 import { applicantsLabel, dateLabel, numberLabel } from '../../../../lib/labels';
 import { getLangAndT } from '../../../../lib/i18n/server';
 import { HEAD, ROW } from '../ui';
+import { Outcome } from '../../outcome';
+import { TrashLink } from '../trash-link';
 
 export const dynamic = 'force-dynamic';
 export async function generateMetadata() {
@@ -37,6 +39,7 @@ export default async function BrowseApplicants({ searchParams }: { searchParams:
           </button>
         </form>
       </header>
+      <Outcome sp={sp} done={t('المتقدم اتمسح.')} />
       {!people ? (
         <p className="error" role="alert">
           {t('مقدرناش نحمل المتقدمين دلوقتي. جرب تاني.')}
@@ -51,6 +54,7 @@ export default async function BrowseApplicants({ searchParams }: { searchParams:
             <span>{t('الاسم')}</span>
             <span>{t('قدم على')}</span>
             <span>{t('آخر تقديم')}</span>
+            <span />
           </div>
           <ul>
             {people.map((p) => (
@@ -63,6 +67,7 @@ export default async function BrowseApplicants({ searchParams }: { searchParams:
                 </div>
                 <span className="font-body text-body-md adm-num">{t('{n} وظيفة', { n: numberLabel(p.applications_count ?? 0, loc) })}</span>
                 <span className="font-body text-body-md text-light-on-surface-variant">{dateLabel(p.last_applied_at, loc)}</span>
+                <TrashLink href={`${HERE}/${p.id}/delete`} label={t('امسح {name}', { name: p.full_name })} />
               </li>
             ))}
           </ul>

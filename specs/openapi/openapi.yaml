@@ -2187,6 +2187,28 @@ paths:
       responses:
         '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/CompanyCreated' } } } }
         '409': { description: الإيميل مستخدم }
+  /admin/companies/{id}:
+    delete:
+      tags: [admin]
+      operationId: deleteAdminCompany
+      x-roles: [senior_admin]
+      summary: مسح الشركة نهائي بوظايفها وحسابات موظفيها وطلبات التقديم واشتراكها. اسم الشركة لازم يتكتب
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              additionalProperties: false
+              properties:
+                name: { type: string, maxLength: 200 }
+      responses:
+        '204': { description: اتمسحت }
+        '403': { description: محتاجة مسؤول أعلى }
+        '404': { description: الشركة مش موجودة }
+        '422': { description: الاسم مش مطابق }
   /admin/companies/{id}/jobs:
     get:
       tags: [admin]
@@ -2327,6 +2349,16 @@ paths:
                         company_name: { type: string }
                         status: { type: string }
                         submitted_at: { type: string, format: date-time }
+        '404': { description: المرشح مش موجود }
+    delete:
+      tags: [admin]
+      operationId: deleteAdminApplicant
+      x-roles: [senior_admin]
+      summary: مسح المتقدم نهائي بحسابه وملفه وطلبات تقديمه
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '204': { description: اتمسح }
+        '403': { description: محتاجة مسؤول أعلى }
         '404': { description: المرشح مش موجود }
   /admin/staff/{id}/setup-link:
     post:

@@ -2,11 +2,13 @@ import { z } from 'zod';
 import { BaseRepository } from '../../db/base-repository.js';
 import { withSession } from '../../db/session.js';
 import { fail } from '../../http/errors/index.js';
-import { idParam, readQuery, requireActor, type ModuleDeps } from '../../http/route-kit.js';
+import { idParam, readBody, readQuery, requireActor, type ModuleDeps } from '../../http/route-kit.js';
 import { SPELLING } from '../../shared/spelling.js';
 import type { Router } from '../../types.js';
 
 const SearchQuery = z.object({ q: z.string().trim().max(100).optional() }).strict();
+
+const DeleteCompanyBody = z.object({ name: z.string().max(200) }).strict();
 
 const iso = (v: Date | string): string => new Date(v).toISOString();
 
@@ -136,6 +138,15 @@ class AdminCompanyRepository extends BaseRepository {
     return this.maybeOne('SELECT phone_e164, email FROM app.admin_candidate_contact($1)', [id]);
   }
 
+  /** Both deletions are definer functions (migration 081): they refuse anyone below senior admin and write the audit line. */
+  async deleteCompany(id: string, name: string): Promise<void> {
+    await this.many('SELECT app.admin_delete_company($1, $2)', [id, name]);
+  }
+
+  async deleteApplicant(id: string): Promise<void> {
+    await this.many('SELECT app.admin_delete_candidate($1)', [id]);
+  }
+
   applicants(jobId: string): Promise<ApplicantRow[]> {
     return this.many<ApplicantRow>(
       `SELECT a.id, a.candidate_id, cd.full_name AS candidate_name, cd.city AS candidate_city, a.status::text AS status, a.submitted_at
@@ -175,6 +186,21 @@ export function registerAdminCompanyRoutes(app: Router, { db }: ModuleDeps): voi
     });
     if (!out) throw fail('job_not_found');
     return c.json({ job: out.job, applicants: out.applicants.map((r) => ({ ...r, submitted_at: iso(r.submitted_at) })) });
+  });
+
+  app.delete('/admin/companies/:id', async (c) => {
+    const claims = requireActor(c, 'admin');
+    const id = idParam(c);
+    const body = await readBody(c, DeleteCompanyBody);
+    await withSession(db, claims, (tx) => new AdminCompanyRepository(tx).deleteCompany(id, body.name));
+    return c.body(null, 204);
+  });
+
+  app.delete('/admin/applicants/:id', async (c) => {
+    const claims = requireActor(c, 'admin');
+    const id = idParam(c);
+    await withSession(db, claims, (tx) => new AdminCompanyRepository(tx).deleteApplicant(id));
+    return c.body(null, 204);
   });
 
   app.get('/admin/applicants', async (c) => {

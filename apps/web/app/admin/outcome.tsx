@@ -20,6 +20,9 @@ const PROBLEMS: Record<string, string> = {
   plan_not_found: msg('الباقة دي مش متاحة. اختار غيرها.'),
   document_not_found: msg('الملف مش موجود.'),
   cv_lead_not_found: msg('بياناته اتمسحت قبل كده.'),
+  company_name_mismatch: msg('اسم الشركة اللي كتبته مش مطابق.'),
+  company_not_found: msg('الشركة دي اتمسحت قبل كده.'),
+  candidate_not_found: msg('المتقدم ده اتمسح قبل كده.'),
   failed: msg('حصل خطأ ومقدرناش نكمل. جرب تاني.'),
 };
 

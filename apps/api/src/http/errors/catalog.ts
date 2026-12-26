@@ -51,6 +51,7 @@ export const ERRORS = {
   plan_team_limit: { status: 409, message_ar: 'وصلت للحد الأقصى لأعضاء الفريق في باقتك.' },
   company_not_verified: { status: 403, message_ar: 'الشركة لسه مش موثقة.' },
   company_not_found: { status: 404, message_ar: NOT_FOUND },
+  company_name_mismatch: { status: 422, message_ar: 'اسم الشركة اللي كتبته مش مطابق.' },
   documents_incomplete: { status: 409, message_ar: 'ارفع السجل التجاري والبطاقة الضريبية الأول.' },
   verification_not_requestable: { status: 409, message_ar: 'مينفعش تطلب التوثيق في الحالة دي.' },
   verification_not_pending: { status: 409, message_ar: 'الطلب مش في انتظار المراجعة.' },
