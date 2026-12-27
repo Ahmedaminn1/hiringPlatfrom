@@ -1,3 +1,4 @@
+import { cookies } from 'next/headers';
 import Link from 'next/link';
 import { loadForAdmin } from '../../../lib/admin-page';
 import { EXPERIENCE_BANDS, OTHER_CATEGORY } from '../../../lib/cv-form';
@@ -6,7 +7,7 @@ import { GOVERNORATES } from '../../../lib/governorates';
 import { msg } from '../../../lib/i18n/lang';
 import { getLangAndT } from '../../../lib/i18n/server';
 import { CATEGORIES, CATEGORY_LABELS } from '../../../lib/job-form';
-import { dateTimeLabel, numberLabel } from '../../../lib/labels';
+import { dateTimeLabel, dayAndClock, isoToCairoLocal, numberLabel } from '../../../lib/labels';
 import { Icon } from '../../icons';
 import { MIcon } from '../../material-icons';
 import { OwnText } from '../../own-text';
@@ -22,9 +23,25 @@ export async function generateMetadata() {
 }
 
 const HERE = '/admin/cvs';
-const TONE = { new: 'new', contacted: 'good', unsuitable: 'neutral' } as const;
+const TONE = {
+  new: 'new',
+  contacted: 'warn',
+  suitable: 'good',
+  interview: 'good',
+  no_show: 'bad',
+  no_answer: 'warn',
+  hired: 'good',
+  unsuitable: 'neutral',
+  custom: 'neutral',
+} as const;
+/** The stages that need nothing but a press, in the order they are offered. */
+const QUICK: CvLeadStatus[] = ['suitable', 'unsuitable', 'no_answer', 'no_show', 'hired', 'contacted', 'new'];
 const STATUSES = Object.keys(CV_LEAD_STATUS) as CvLeadStatus[];
-const DONE: Record<string, string> = { marked: msg('الحالة اتغيرت.'), deleted: msg('بياناته وملفه اتمسحوا.') };
+const DONE: Record<string, string> = {
+  marked: msg('الحالة اتغيرت.'),
+  deleted: msg('بياناته وملفه اتمسحوا.'),
+  noted: msg('الملاحظة اتحفظت.'),
+};
 
 export default async function CvLeads({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const loc = await getLangAndT();
@@ -35,6 +52,7 @@ export default async function CvLeads({ searchParams }: { searchParams: Promise<
   const filtered = Object.keys(filters).length > 0;
   const cursor = one('cursor');
   const page = await loadForAdmin(HERE, (tk) => getCvLeads({ ...filters, cursor }, tk));
+  const doneBy = (await cookies()).get('cv_done_by')?.value ?? '';
   const address = (extra: Record<string, string>) => {
     const qs = new URLSearchParams({ ...(filters as Record<string, string>), ...extra });
     return qs.size ? `${HERE}?${qs}` : HERE;
@@ -94,9 +112,14 @@ export default async function CvLeads({ searchParams }: { searchParams: Promise<
               : t('{n} في القايمة، منهم {new} جديد', { n: numberLabel(page.total, loc), new: numberLabel(page.new_total, loc) })}
             {filtered ? <Link href={HERE}>{t('شيل الفلاتر')}</Link> : null}
           </p>
+          <datalist id="cvs-stages">
+            {(page.stage_labels ?? []).map((s) => (
+              <option key={s} value={s} />
+            ))}
+          </datalist>
           <ul className="cvs-list">
             {page.items.map((lead) => (
-              <Lead key={lead.id} lead={lead} back={back} />
+              <Lead key={lead.id} lead={lead} back={back} doneBy={doneBy} />
             ))}
           </ul>
           {cursor || page.next_cursor ? (
@@ -143,7 +166,7 @@ function Choice({
   );
 }
 
-async function Lead({ lead, back }: { lead: CvLead; back: string }) {
+async function Lead({ lead, back, doneBy }: { lead: CvLead; back: string; doneBy: string }) {
   const loc = await getLangAndT();
   const { t } = loc;
   const field = lead.category ? t(CATEGORY_LABELS[lead.category] ?? lead.category) : lead.category_other;
@@ -153,12 +176,58 @@ async function Lead({ lead, back }: { lead: CvLead; back: string }) {
     [t('الخبرة'), lead.experience ? t(EXPERIENCE_BANDS[lead.experience] ?? lead.experience) : null],
     [t('المرتب المتوقع'), lead.expected_salary ? t('{n} جنيه', { n: numberLabel(lead.expected_salary, loc) }) : null],
   ];
+  const interview = lead.interview_at ? dayAndClock(lead.interview_at, loc) : null;
+  const stage = lead.status === 'custom' && lead.stage_label ? lead.stage_label : t(CV_LEAD_STATUS[lead.status]);
+  // Written to the person, so in Arabic whichever language the admin reads.
+  const arabic = lead.interview_at ? dayAndClock(lead.interview_at) : null;
+  const confirm = arabic ? `أهلا ${lead.full_name}، بنأكد معاك معاد المقابلة يوم ${arabic.day} الساعة ${arabic.clock}. فريق وظفني` : '';
+  const steps = (lead.history ?? []).map((s) => {
+    const at = dayAndClock(s.at, loc);
+    const meeting = s.status === 'interview' && s.interview_at ? dayAndClock(s.interview_at, loc) : null;
+    const what = !s.status ? t('عدّل الملاحظة') : s.status === 'custom' && s.stage_label ? s.stage_label : t(CV_LEAD_STATUS[s.status]);
+    return { key: `${s.at}-${s.status}`, at: s.at, when: `${at.day} · ${at.clock}`, by: s.by, what, meeting };
+  });
+  const step = (s: (typeof steps)[number]) => (
+    <>
+      <b>
+        <bdi>{s.what}</bdi>
+        {s.meeting ? ` (${s.meeting.day} · ${s.meeting.clock})` : ''}
+      </b>
+      <span>
+        <bdi>{t('بواسطة {name}', { name: s.by })}</bdi> · <time dateTime={s.at}>{s.when}</time>
+      </span>
+    </>
+  );
+  const who = (of: string) => (
+    <>
+      <label htmlFor={`by-${of}-${lead.id}`}>{t('اتعمل بواسطة')}</label>
+      <input
+        id={`by-${of}-${lead.id}`}
+        name="done_by"
+        type="text"
+        required
+        minLength={2}
+        maxLength={60}
+        autoComplete="off"
+        placeholder={t('اكتب اسمك')}
+        defaultValue={doneBy}
+      />
+    </>
+  );
+  const kept = (
+    <>
+      <input type="hidden" name="id" value={lead.id} />
+      <input type="hidden" name="back" value={back} />
+    </>
+  );
   return (
     <li className="cvs-lead">
       <div className="cvs-who">
         <h2>
           <bdi>{lead.full_name}</bdi>
-          <Chip tone={TONE[lead.status]}>{t(CV_LEAD_STATUS[lead.status])}</Chip>
+          <Chip tone={TONE[lead.status]}>
+            <bdi>{stage}</bdi>
+          </Chip>
         </h2>
         <p className="cvs-when">{dateTimeLabel(lead.sent_at, loc)}</p>
         <ul className="cvs-contact">
@@ -182,6 +251,43 @@ async function Lead({ lead, back }: { lead: CvLead; back: string }) {
           </li>
         </ul>
         {lead.message ? <OwnText text={lead.message} className="cvs-said" /> : null}
+        {interview ? (
+          <p className="cvs-interview">
+            <span>{t('المقابلة')}</span>
+            <time dateTime={lead.interview_at!}>
+              {interview.day} · {interview.clock}
+            </time>
+            {lead.status === 'interview' ? (
+              <a
+                href={`https://wa.me/${lead.phone.slice(1)}?text=${encodeURIComponent(confirm)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t('أكد المعاد على واتساب')}
+              </a>
+            ) : null}
+          </p>
+        ) : null}
+        {lead.note ? (
+          <p className="cvs-note">
+            <bdi>{lead.note}</bdi>
+          </p>
+        ) : null}
+        {steps[0] ? (
+          <div className="cvs-history">
+            <p>{step(steps[0])}</p>
+            {steps.length > 1 ? (
+              <details>
+                <summary>{t('اللي قبل كده ({n})', { n: numberLabel(steps.length - 1, loc) })}</summary>
+                <ol>
+                  {steps.slice(1).map((s) => (
+                    <li key={s.key}>{step(s)}</li>
+                  ))}
+                </ol>
+              </details>
+            ) : null}
+          </div>
+        ) : null}
       </div>
       <dl className="cvs-facts">
         {facts.map(([k, v]) => (
@@ -208,15 +314,67 @@ async function Lead({ lead, back }: { lead: CvLead; back: string }) {
             <span>{t('افتح اللينك')}</span>
           </a>
         ) : null}
-        <form action={markAction} className="cvs-mark">
-          <input type="hidden" name="id" value={lead.id} />
-          <input type="hidden" name="back" value={back} />
-          {STATUSES.filter((s) => s !== lead.status).map((s) => (
-            <button key={s} className="button secondary" type="submit" name="status" value={s}>
-              {t(CV_LEAD_STATUS[s])}
-            </button>
-          ))}
-        </form>
+        <details className="cvs-stage">
+          <summary>{lead.status === 'new' ? t('اتكلمنا معاه') : t('غيّر المرحلة')}</summary>
+          <div>
+            <form action={markAction}>
+              {/* Enter in a text box would press the first button of the form; a disabled one first stops that. */}
+              <button type="submit" disabled hidden />
+              {kept}
+              {who('stage')}
+              <div className="cvs-mark">
+                {QUICK.filter((s) => s !== lead.status).map((s) => (
+                  <button key={s} className="button secondary" type="submit" name="status" value={s}>
+                    {s === 'contacted' ? t('لسه بنفكر') : s === 'new' ? t('رجّعه جديد') : t(CV_LEAD_STATUS[s])}
+                  </button>
+                ))}
+              </div>
+              <div className="cvs-step">
+                <label htmlFor={`at-${lead.id}`}>{t('معاد انترفيو اتحدد (بتوقيت القاهرة)')}</label>
+                <input
+                  id={`at-${lead.id}`}
+                  name="interview_at"
+                  type="datetime-local"
+                  dir="ltr"
+                  defaultValue={lead.interview_at ? isoToCairoLocal(lead.interview_at) : ''}
+                />
+                <button className="button" type="submit" name="status" value="interview">
+                  {t('حدد المعاد')}
+                </button>
+              </div>
+              <div className="cvs-step">
+                <label htmlFor={`stage-${lead.id}`}>{t('مرحلة تانية')}</label>
+                <input
+                  id={`stage-${lead.id}`}
+                  name="stage_label"
+                  type="text"
+                  list="cvs-stages"
+                  maxLength={60}
+                  autoComplete="off"
+                  placeholder={t('مثلا: مستنيين ورقه')}
+                  defaultValue={lead.stage_label ?? ''}
+                />
+                <button className="button secondary" type="submit" name="status" value="custom">
+                  {t('احفظ المرحلة')}
+                </button>
+              </div>
+            </form>
+          </div>
+        </details>
+        <details className="cvs-stage">
+          <summary>{lead.note ? t('عدّل الملاحظة') : t('ضيف ملاحظة')}</summary>
+          <div>
+            <form action={markAction}>
+              {kept}
+              {who('note')}
+              <label htmlFor={`note-${lead.id}`}>{t('ملاحظة للإدارة بس')}</label>
+              <textarea id={`note-${lead.id}`} name="note" rows={3} maxLength={500} defaultValue={lead.note ?? ''} />
+              <button className="button secondary" type="submit">
+                {t('احفظ الملاحظة')}
+              </button>
+            </form>
+          </div>
+        </details>
         <details className="cvs-delete">
           <summary>{t('امسح بياناته')}</summary>
           <form action={deleteAction}>

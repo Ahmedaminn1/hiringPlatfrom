@@ -40,8 +40,37 @@ export const CvLeadInput = z
   .transform((v) => (v.category === null ? v : { ...v, category_other: undefined }));
 export type CvLeadInput = z.infer<typeof CvLeadInput>;
 
-export const CV_LEAD_STATUSES = ['new', 'contacted', 'unsuitable'] as const;
-export const CvLeadUpdate = z.object({ status: z.enum(CV_LEAD_STATUSES) }).strict();
+export const CV_LEAD_STATUSES = [
+  'new',
+  'contacted',
+  'suitable',
+  'interview',
+  'no_show',
+  'no_answer',
+  'hired',
+  'unsuitable',
+  'custom',
+] as const;
+/** A new stage, a new note, or both. An interview comes with its time and a stage in the admin's words with those words. */
+export const CvLeadUpdate = z
+  .object({
+    status: z.enum(CV_LEAD_STATUSES).optional(),
+    interview_at: z.string().datetime().optional(),
+    stage_label: line(60)
+      .refine((v) => v.length >= 2)
+      .optional(),
+    /** Empty takes the note away. */
+    note: z.string().trim().max(500).optional(),
+    /** Who on the team did it, as typed. Without it the history names the signed-in account. */
+    done_by: line(60)
+      .refine((v) => v.length >= 2)
+      .optional(),
+  })
+  .strict()
+  .refine((v) => v.status !== undefined || v.note !== undefined)
+  .refine((v) => v.status !== 'interview' || v.interview_at !== undefined, { path: ['interview_at'] })
+  .refine((v) => v.status !== 'custom' || v.stage_label !== undefined, { path: ['stage_label'] });
+export type CvLeadUpdate = z.infer<typeof CvLeadUpdate>;
 
 export const CvLeadsQuery = z
   .object({

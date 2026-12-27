@@ -203,6 +203,12 @@ export const dateTimeLabel = (iso: string | null | undefined, l: Loc = ARABIC): 
       ).format(new Date(iso))
     : null;
 
+/** The other way round, to fill a datetime-local box with the time it holds. */
+export const isoToCairoLocal = (iso: string): string =>
+  new Intl.DateTimeFormat('sv-SE', { timeZone: 'Africa/Cairo', dateStyle: 'short', timeStyle: 'short' })
+    .format(new Date(iso))
+    .replace(' ', 'T');
+
 /** "2026-12-20T14:30" typed as Cairo time (datetime-local has no zone) as an exact moment. null when it is not a date. */
 export function cairoLocalToIso(local: string): string | null {
   const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(local.trim());

@@ -43,6 +43,8 @@ const ACTIONS: Record<string, string> = {
   'company.create': 'تسجيل الشركة',
   'company_document.upload': 'رفع مستند توثيق',
   'company_document.open': 'فتح مستند من مستندات الشركة',
+  'cv_lead.stage': 'تغيير مرحلة حد ساب الـ CV',
+  'cv_lead.note': 'ملاحظة على حد ساب الـ CV',
   'cv_lead.open': 'تنزيل CV من صفحة «سيب الـ CV»',
   'cv_lead.delete': 'مسح بيانات حد ساب الـ CV',
   'contact.unlock': 'فتح بيانات التواصل مع مرشح',
