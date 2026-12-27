@@ -1445,7 +1445,10 @@ createServer(async (req, res) => {
         called: false,
       },
     ]);
-    if (path === '/v1/admin/companies' && req.method === 'GET') return res.end(JSON.stringify(companies));
+    if (path === '/v1/admin/companies' && req.method === 'GET') {
+      const removed = { ...companies[0], id: '71000000-0000-4000-8000-000000000009', name: 'شركة متشالة', hidden: true };
+      return res.end(JSON.stringify([...companies, removed]));
+    }
     if (path === '/v1/admin/plans' && req.method === 'GET') return res.end(JSON.stringify(adminPlans));
     if (path === '/v1/admin/plans' && req.method === 'POST') {
       const b = await readBody(req);
@@ -1497,42 +1500,44 @@ createServer(async (req, res) => {
           },
         ]),
       );
-    if (req.method === 'DELETE' && /^\/v1\/admin\/(companies|applicants)\/[0-9a-f-]{36}$/.test(path)) {
-      let raw = '';
-      req.on('data', (c) => (raw += c));
-      return req.on('end', () => {
-        if (path.includes('/companies/') && JSON.parse(raw || '{}').name !== 'شركة مستنية توثيق') {
-          res.statusCode = 422;
-          return res.end(JSON.stringify({ code: 'company_name_mismatch' }));
-        }
-        res.statusCode = 204;
-        res.end();
-      });
+    if (req.method === 'POST' && /^\/v1\/admin\/(companies|applicants)\/[0-9a-f-]{36}\/listed$/.test(path)) {
+      res.statusCode = 204;
+      return res.end();
+    }
+    if (path === '/v1/admin/companies/71000000-0000-4000-8000-000000000001/logo') {
+      res.setHeader('content-type', 'image/png');
+      return res.end(
+        Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64'),
+      );
     }
     if (path === '/v1/admin/jobs')
       return res.end(
-        JSON.stringify([
-          {
-            id: '72000000-0000-4000-8000-000000000001',
-            company_id: '71000000-0000-4000-8000-000000000001',
-            company_name: 'شركة مستنية توثيق',
-            title: 'مندوب مبيعات',
-            city: 'القاهرة',
-            status: 'published',
-            created_at: '2026-12-10T10:00:00.000Z',
-            applicants: 1,
-          },
-          {
-            id: '72000000-0000-4000-8000-000000000003',
-            company_id: '71000000-0000-4000-8000-000000000001',
-            company_name: 'الشركة المصرية للتوريدات والمقاولات العمومية',
-            title: 'مشرف خدمة عملاء لفرع مدينة نصر ومصر الجديدة (شيفت مسائي)',
-            city: 'القاهرة',
-            status: 'pending_review',
-            created_at: '2026-12-08T10:00:00.000Z',
-            applicants: 0,
-          },
-        ]),
+        JSON.stringify(
+          [
+            {
+              id: '72000000-0000-4000-8000-000000000001',
+              company_id: '71000000-0000-4000-8000-000000000001',
+              company_name: 'شركة مستنية توثيق',
+              title: 'مندوب مبيعات',
+              city: 'القاهرة',
+              status: 'published',
+              created_at: '2026-12-10T10:00:00.000Z',
+              applicants: 1,
+              has_logo: true,
+            },
+            {
+              id: '72000000-0000-4000-8000-000000000003',
+              company_id: '71000000-0000-4000-8000-000000000002',
+              company_name: 'الشركة المصرية للتوريدات والمقاولات العمومية',
+              title: 'مشرف خدمة عملاء لفرع مدينة نصر ومصر الجديدة (شيفت مسائي)',
+              city: 'القاهرة',
+              status: 'pending_review',
+              created_at: '2026-12-08T10:00:00.000Z',
+              applicants: 0,
+              has_logo: false,
+            },
+          ].filter((j) => [null, j.company_id].includes(url.searchParams.get('company'))),
+        ),
       );
     if (/^\/v1\/admin\/jobs\/72000000-0000-4000-8000-000000000001\/applicants$/.test(path))
       return res.end(
@@ -1554,6 +1559,19 @@ createServer(async (req, res) => {
             },
           ],
         }),
+      );
+    // One applicant was taken off the list earlier.
+    if (path === '/v1/admin/applicants' && url.searchParams.get('hidden') === '1')
+      return res.end(
+        JSON.stringify([
+          {
+            id: '74000000-0000-4000-8000-000000000009',
+            full_name: 'سارة متشالة',
+            city: 'الجيزة',
+            applications_count: 1,
+            last_applied_at: '2026-12-11T10:00:00.000Z',
+          },
+        ]),
       );
     if (path === '/v1/admin/applicants')
       return res.end(

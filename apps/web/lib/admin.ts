@@ -125,6 +125,8 @@ export const getAdminAudit = (token: string, cursor?: string) =>
 export const getJobRuns = (token: string) => call<JobRun[]>('/v1/admin/job-runs?limit=50', { token });
 
 export interface AdminCompany {
+  /** Taken off the admin's companies list. Missing while the API is older than the website. */
+  hidden?: boolean;
   id: string;
   name: string;
   status: string;
@@ -146,10 +148,8 @@ export interface Plan {
 
 const companyPath = (id: string, rest: string) => `/v1/admin/companies/${encodeURIComponent(id)}/${rest}`;
 export const getAdminCompanies = (token: string) => call<AdminCompany[]>('/v1/admin/companies', { token });
-export const deleteCompany = (id: string, name: string, token: string) =>
-  call<null>(`/v1/admin/companies/${encodeURIComponent(id)}`, { method: 'DELETE', token, body: { name } });
-export const deleteApplicant = (id: string, token: string) =>
-  call<null>(`/v1/admin/applicants/${encodeURIComponent(id)}`, { method: 'DELETE', token });
+export const setListed = (kind: 'companies' | 'applicants', id: string, hidden: boolean, token: string) =>
+  call<null>(`/v1/admin/${kind}/${encodeURIComponent(id)}/listed`, { method: 'POST', token, body: { hidden } });
 export const getPlans = () => call<Plan[]>('/v1/plans');
 export const startTrial = (id: string, body: { plan: string; founding_partner: boolean }, token: string) =>
   call<unknown>(companyPath(id, 'subscription/trial'), { method: 'POST', token, body });
@@ -209,9 +209,12 @@ export interface ListedJob {
   status: string;
   created_at: string;
   applicants: number;
+  has_logo?: boolean;
 }
-export const getAdminJobs = (q: string, token: string) =>
-  call<ListedJob[]>(`/v1/admin/jobs${q ? `?q=${encodeURIComponent(q)}` : ''}`, { token });
+export const getAdminJobs = (q: string, company: string, token: string) => {
+  const query = new URLSearchParams({ ...(q ? { q } : {}), ...(company ? { company } : {}) }).toString();
+  return call<ListedJob[]>(`/v1/admin/jobs${query ? `?${query}` : ''}`, { token });
+};
 export const getCompanyJobs = (id: string, token: string) => call<CompanyJob[]>(companyPath(id, 'jobs'), { token });
 export const getJobApplicants = (jobId: string, token: string) =>
   call<JobApplicants>(`/v1/admin/jobs/${encodeURIComponent(jobId)}/applicants`, { token });
@@ -245,8 +248,10 @@ export interface ApplicantProfile {
     submitted_at: string;
   }[];
 }
-export const getApplicants = (q: string, token: string) =>
-  call<Applicant[]>(`/v1/admin/applicants${q ? `?q=${encodeURIComponent(q)}` : ''}`, { token });
+export const getApplicants = (q: string, hidden: boolean, token: string) => {
+  const query = new URLSearchParams({ ...(q ? { q } : {}), ...(hidden ? { hidden: '1' } : {}) }).toString();
+  return call<Applicant[]>(`/v1/admin/applicants${query ? `?${query}` : ''}`, { token });
+};
 export const getApplicantProfile = (id: string, token: string) =>
   call<ApplicantProfile>(`/v1/admin/applicants/${encodeURIComponent(id)}`, { token });
 

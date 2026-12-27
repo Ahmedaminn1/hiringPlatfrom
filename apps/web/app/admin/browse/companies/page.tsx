@@ -6,7 +6,7 @@ import { getLangAndT } from '../../../../lib/i18n/server';
 import { Figure, HEAD, ROW } from '../ui';
 import { Chip, verificationTone } from '../../../status-chip';
 import { Outcome } from '../../outcome';
-import { TrashLink } from '../trash-link';
+import { ListedButton } from '../listed-button';
 
 export const dynamic = 'force-dynamic';
 export async function generateMetadata() {
@@ -23,10 +23,12 @@ export default async function BrowseCompanies({ searchParams }: { searchParams: 
   const sp = await searchParams;
   const all = await loadForAdmin(HERE, getAdminCompanies);
   const q = typeof sp.q === 'string' ? sp.q.trim().toLowerCase() : '';
-  const show = sp.show === 'verified' || sp.show === 'unverified' ? sp.show : undefined;
+  const show = sp.show === 'verified' || sp.show === 'unverified' || sp.show === 'hidden' ? sp.show : undefined;
+  const hidden = show === 'hidden';
   const companies = all?.filter(
     (c) =>
-      (!show || (show === 'verified') === (c.verification === 'verified')) &&
+      Boolean(c.hidden) === hidden &&
+      (!show || hidden || (show === 'verified') === (c.verification === 'verified')) &&
       (!q || `${c.name} ${c.owner_email ?? ''} ${c.owner_name ?? ''}`.toLowerCase().includes(q)),
   );
   const tab = (href: string, label: string, on: boolean) => (
@@ -42,12 +44,13 @@ export default async function BrowseCompanies({ searchParams }: { searchParams: 
           <p className="font-body text-body-md text-light-on-surface-variant">{t('{n} شركة', { n: numberLabel(companies.length, loc) })}</p>
         ) : null}
       </header>
-      <Outcome sp={sp} done={t('الشركة اتمسحت.')} />
+      <Outcome sp={sp} done={sp.done === 'back' ? t('الشركة رجعت للقايمة.') : t('الشركة اتشالت من القايمة، ومفيش حاجة اتمسحت.')} />
       <div className="adm-toolbar">
         <nav className="filters" aria-label={t('حالة التوثيق')}>
           {tab(HERE, t('الكل'), !show)}
           {tab(`${HERE}?show=verified`, t('موثقة'), show === 'verified')}
           {tab(`${HERE}?show=unverified`, t('غير موثقة'), show === 'unverified')}
+          {tab(`${HERE}?show=hidden`, t('المحذوفة'), hidden)}
         </nav>
         <form action={HERE} method="get" className="adm-search" role="search">
           <label htmlFor="q" className="sr-only">
@@ -74,7 +77,7 @@ export default async function BrowseCompanies({ searchParams }: { searchParams: 
         </p>
       ) : companies.length === 0 ? (
         <p className="font-body text-body-md text-light-on-surface-variant">
-          {q || show ? t('مفيش شركات بالبحث ده.') : t('لسه مفيش شركات.')}
+          {hidden && !q ? t('مفيش شركات محذوفة.') : q || show ? t('مفيش شركات بالبحث ده.') : t('لسه مفيش شركات.')}
         </p>
       ) : (
         <div>
@@ -108,7 +111,12 @@ export default async function BrowseCompanies({ searchParams }: { searchParams: 
                 <span className="font-body text-body-md text-light-on-surface-variant">
                   {c.subscription_status ? t(SUBSCRIPTION_LABELS[c.subscription_status] ?? c.subscription_status) : t('مفيش اشتراك')}
                 </span>
-                <TrashLink href={`${HERE}/${c.id}/delete`} label={t('امسح {name}', { name: c.name })} />
+                <ListedButton
+                  kind="companies"
+                  id={c.id}
+                  hidden={hidden}
+                  label={t(hidden ? 'رجّع {name}' : 'امسح {name}', { name: c.name })}
+                />
               </li>
             ))}
           </ul>

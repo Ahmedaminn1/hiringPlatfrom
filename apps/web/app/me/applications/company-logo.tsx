@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 /** The company logo of a listed job; the company's first letter when the job has none or the picture does not load. */
-export function CompanyLogo({ jobId, name, hasLogo }: { jobId: string; name: string; hasLogo?: boolean }) {
+export function CompanyLogo({ jobId, src, name, hasLogo }: { jobId?: string; src?: string; name: string; hasLogo?: boolean }) {
   const [failed, setFailed] = useState(false);
   const img = useRef<HTMLImageElement>(null);
   useEffect(() => {
@@ -23,7 +23,7 @@ export function CompanyLogo({ jobId, name, hasLogo }: { jobId: string; name: str
   return (
     <img
       ref={img}
-      src={`/logo/${jobId}`}
+      src={src ?? `/logo/${jobId}`}
       alt=""
       width={48}
       height={48}

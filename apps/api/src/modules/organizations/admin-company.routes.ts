@@ -8,7 +8,9 @@ import type { Router } from '../../types.js';
 
 const SearchQuery = z.object({ q: z.string().trim().max(100).optional() }).strict();
 
-const DeleteCompanyBody = z.object({ name: z.string().max(200) }).strict();
+const ListedBody = z.object({ hidden: z.boolean() }).strict();
+const JobsQuery = SearchQuery.extend({ company: z.string().uuid().optional() });
+const ApplicantsQuery = SearchQuery.extend({ hidden: z.enum(['1']).optional() });
 
 const iso = (v: Date | string): string => new Date(v).toISOString();
 
@@ -33,6 +35,7 @@ interface ListedJobRow {
   status: string;
   created_at: Date | string;
   applicants: number;
+  has_logo: boolean;
 }
 
 interface ApplicantRow {
@@ -79,34 +82,42 @@ class AdminCompanyRepository extends BaseRepository {
   }
 
   /** Every company's jobs, newest first. The search runs here so that it reaches past the rows the list shows. */
-  allJobs(q: string | null): Promise<ListedJobRow[]> {
+  allJobs(q: string | null, company: string | null): Promise<ListedJobRow[]> {
     return this.many<ListedJobRow>(
       `SELECT j.id, j.company_id, co.name AS company_name, j.title, j.city, j.status::text AS status, j.created_at,
-              count(a.id) FILTER (WHERE a.status <> 'draft')::int AS applicants
+              count(a.id) FILTER (WHERE a.status <> 'draft')::int AS applicants,
+              EXISTS (SELECT 1 FROM app.admin_company_logo(co.id)) AS has_logo
          FROM app.jobs j JOIN app.companies co ON co.id = j.company_id
          LEFT JOIN app.applications a ON a.job_id = j.id
-        WHERE $1::text IS NULL OR strpos(translate(lower(j.title), $2, $3), translate(lower($1), $2, $3)) > 0
-           OR strpos(translate(lower(co.name), $2, $3), translate(lower($1), $2, $3)) > 0
-        GROUP BY j.id, co.name
+        WHERE NOT EXISTS (SELECT 1 FROM app.admin_hidden h WHERE h.kind = 'company' AND h.target_id = co.id)
+          AND ($4::uuid IS NULL OR co.id = $4)
+          AND ($1::text IS NULL OR strpos(translate(lower(j.title), $2, $3), translate(lower($1), $2, $3)) > 0
+           OR strpos(translate(lower(co.name), $2, $3), translate(lower($1), $2, $3)) > 0)
+        GROUP BY j.id, co.id
         ORDER BY j.created_at DESC, j.id
         LIMIT 200`,
-      [q, SPELLING.from, SPELLING.to],
+      [q, SPELLING.from, SPELLING.to, company],
     );
+  }
+
+  logo(companyId: string): Promise<{ storage_key: string } | null> {
+    return this.maybeOne('SELECT storage_key FROM app.admin_company_logo($1)', [companyId]);
   }
 
   job(jobId: string): Promise<{ id: string; company_id: string; title: string; status: string } | null> {
     return this.maybeOne('SELECT id, company_id, title, status::text AS status FROM app.jobs WHERE id = $1', [jobId]);
   }
 
-  people(q: string | null): Promise<PersonRow[]> {
+  people(q: string | null, hidden: boolean): Promise<PersonRow[]> {
     return this.many<PersonRow>(
       `SELECT cd.id, cd.full_name, cd.city, count(a.id)::int AS applications_count, max(a.submitted_at) AS last_applied_at
          FROM app.candidates cd JOIN app.applications a ON a.candidate_id = cd.id AND a.status <> 'draft'
         WHERE cd.anonymized_at IS NULL AND ($1::text IS NULL OR cd.full_name ILIKE '%' || $1 || '%')
+          AND EXISTS (SELECT 1 FROM app.admin_hidden h WHERE h.kind = 'candidate' AND h.target_id = cd.id) = $2
         GROUP BY cd.id
         ORDER BY max(a.submitted_at) DESC, cd.id
         LIMIT 200`,
-      [q],
+      [q, hidden],
     );
   }
 
@@ -138,13 +149,24 @@ class AdminCompanyRepository extends BaseRepository {
     return this.maybeOne('SELECT phone_e164, email FROM app.admin_candidate_contact($1)', [id]);
   }
 
-  /** Both deletions are definer functions (migration 081): they refuse anyone below senior admin and write the audit line. */
-  async deleteCompany(id: string, name: string): Promise<void> {
-    await this.many('SELECT app.admin_delete_company($1, $2)', [id, name]);
-  }
-
-  async deleteApplicant(id: string): Promise<void> {
-    await this.many('SELECT app.admin_delete_candidate($1)', [id]);
+  /** Takes a company or an applicant off the admin's list, or puts it back. Nothing else reads this, and no row is removed. */
+  async setHidden(kind: 'company' | 'candidate', id: string, hidden: boolean, adminId: string): Promise<boolean> {
+    const table = kind === 'company' ? 'app.companies' : 'app.candidates';
+    if (!(await this.maybeOne(`SELECT id FROM ${table} WHERE id = $1`, [id]))) return false;
+    const changed = hidden
+      ? await this.many(
+          `INSERT INTO app.admin_hidden(kind, target_id, hidden_by) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING RETURNING target_id`,
+          [kind, id, adminId],
+        )
+      : await this.many('DELETE FROM app.admin_hidden WHERE kind = $1 AND target_id = $2 RETURNING target_id', [kind, id]);
+    if (changed.length > 0)
+      await this.many(`INSERT INTO app.audit_log(actor_kind, actor_id, action, entity_type, entity_id) VALUES ('admin', $1, $2, $3, $4)`, [
+        adminId,
+        `${kind}.${hidden ? 'hide' : 'restore'}`,
+        kind,
+        id,
+      ]);
+    return true;
   }
 
   applicants(jobId: string): Promise<ApplicantRow[]> {
@@ -159,7 +181,7 @@ class AdminCompanyRepository extends BaseRepository {
   }
 }
 
-export function registerAdminCompanyRoutes(app: Router, { db }: ModuleDeps): void {
+export function registerAdminCompanyRoutes(app: Router, { db, files }: ModuleDeps): void {
   app.get('/admin/companies/:id/jobs', async (c) => {
     const claims = requireActor(c, 'admin');
     const id = idParam(c);
@@ -169,10 +191,26 @@ export function registerAdminCompanyRoutes(app: Router, { db }: ModuleDeps): voi
     );
   });
 
+  app.get('/admin/companies/:id/logo', async (c) => {
+    const claims = requireActor(c, 'admin');
+    const id = idParam(c);
+    const row = await withSession(db, claims, (tx) => new AdminCompanyRepository(tx).logo(id));
+    if (!row) throw fail('not_found');
+    if (!files) throw fail('files_unavailable');
+    const file = await files.get(row.storage_key);
+    if (!file) throw fail('not_found');
+    return c.body(file.bytes, 200, {
+      'content-type': file.contentType,
+      'x-content-type-options': 'nosniff',
+      'content-security-policy': "default-src 'none'; sandbox",
+      'cache-control': 'private, no-cache',
+    });
+  });
+
   app.get('/admin/jobs', async (c) => {
     const claims = requireActor(c, 'admin');
-    const q = readQuery(c, SearchQuery);
-    const rows = await withSession(db, claims, (tx) => new AdminCompanyRepository(tx).allJobs(q.q || null));
+    const q = readQuery(c, JobsQuery);
+    const rows = await withSession(db, claims, (tx) => new AdminCompanyRepository(tx).allJobs(q.q || null, q.company ?? null));
     return c.json(rows.map((r) => ({ ...r, created_at: iso(r.created_at) })));
   });
 
@@ -188,25 +226,23 @@ export function registerAdminCompanyRoutes(app: Router, { db }: ModuleDeps): voi
     return c.json({ job: out.job, applicants: out.applicants.map((r) => ({ ...r, submitted_at: iso(r.submitted_at) })) });
   });
 
-  app.delete('/admin/companies/:id', async (c) => {
-    const claims = requireActor(c, 'admin');
-    const id = idParam(c);
-    const body = await readBody(c, DeleteCompanyBody);
-    await withSession(db, claims, (tx) => new AdminCompanyRepository(tx).deleteCompany(id, body.name));
-    return c.body(null, 204);
-  });
-
-  app.delete('/admin/applicants/:id', async (c) => {
-    const claims = requireActor(c, 'admin');
-    const id = idParam(c);
-    await withSession(db, claims, (tx) => new AdminCompanyRepository(tx).deleteApplicant(id));
-    return c.body(null, 204);
-  });
+  for (const [path, kind, missing] of [
+    ['companies', 'company', 'company_not_found'],
+    ['applicants', 'candidate', 'candidate_not_found'],
+  ] as const)
+    app.post(`/admin/${path}/:id/listed`, async (c) => {
+      const claims = requireActor(c, 'admin');
+      const id = idParam(c);
+      const { hidden } = await readBody(c, ListedBody);
+      const found = await withSession(db, claims, (tx) => new AdminCompanyRepository(tx).setHidden(kind, id, hidden, claims.sub));
+      if (!found) throw fail(missing);
+      return c.body(null, 204);
+    });
 
   app.get('/admin/applicants', async (c) => {
     const claims = requireActor(c, 'admin');
-    const q = readQuery(c, SearchQuery);
-    const rows = await withSession(db, claims, (tx) => new AdminCompanyRepository(tx).people(q.q || null));
+    const q = readQuery(c, ApplicantsQuery);
+    const rows = await withSession(db, claims, (tx) => new AdminCompanyRepository(tx).people(q.q || null, q.hidden === '1'));
     return c.json(rows.map((r) => ({ ...r, last_applied_at: iso(r.last_applied_at) })));
   });
 

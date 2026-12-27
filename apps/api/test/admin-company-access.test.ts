@@ -34,6 +34,13 @@ before(async () => {
   raw = t.raw;
   app = buildApp({
     db: t.db,
+    files: {
+      async put() {},
+      async get() {
+        return { bytes: new Uint8Array([137, 80, 78, 71]).buffer, contentType: 'image/png' };
+      },
+      async delete() {},
+    },
     jwt: JWT_CFG,
     clientIp: testClientIp,
     otpPepper: PEPPER,
@@ -94,6 +101,9 @@ test('AC2b an admin lists every job with its company and applicant count, and fi
     );
   }
   assert.equal((await call('GET', '/admin/jobs?q=zzzz', 'plain')).json().length, 0);
+  const own = (await call('GET', `/admin/jobs?company=${A}`, 'plain')).json();
+  assert.ok(own.length > 0 && own.every((j: { company_id: string }) => j.company_id === A));
+  assert.equal((await call('GET', '/admin/jobs?company=f0000000-0000-0000-0000-00000000ffff', 'plain')).json().length, 0);
 });
 
 test('AC3 a plain admin cannot suspend a company alone; a senior admin can, and the company stops taking new activity', async () => {
@@ -148,4 +158,17 @@ test('AC6 an admin lists applicants with how many jobs each applied to, and open
   assert.match(r.json().contact.phone_e164, /^\+/);
   assert.ok('email' in r.json().contact);
   assert.equal((await call('GET', '/admin/applicants/c0000000-0000-0000-0000-00000000ffff', 'plain')).statusCode, 404);
+});
+
+test("AC9 an admin sees a company's logo even before it is verified; a company with none is 404", async () => {
+  const listed = async () => (await call('GET', `/admin/jobs?company=${A}`, 'plain', undefined, 'listAdminJobs')).json()[0].has_logo;
+  assert.equal(await listed(), false);
+  assert.equal((await call('GET', `/admin/companies/${A}/logo`, 'plain')).statusCode, 404);
+  await raw.exec(`INSERT INTO app.company_logos(company_id, storage_key, content_type) VALUES ('${A}','logo/a.png','image/png');
+    UPDATE app.companies SET verification = 'pending' WHERE id = '${A}';`);
+  assert.equal(await listed(), true);
+  assert.equal((await call('GET', `/admin/companies/${A}/logo`, 'ownerA')).statusCode, 403);
+  const r = await call('GET', `/admin/companies/${A}/logo`, 'plain');
+  assert.equal(r.statusCode, 200, r.body);
+  assert.equal(r.headers['content-type'], 'image/png');
 });

@@ -44,6 +44,9 @@ test.describe('E70-E73 admin: companies and applicants', () => {
     await signIn(page, adminOf(info.project.name));
     await page.goto('/admin/browse/applicants');
     await expect(page.getByText(/^[2٢] وظيفة$/)).toBeVisible();
+    // 10:00 UTC is noon in Cairo: the list says the weekday, the date and the Cairo hour.
+    await expect(page.locator('time')).toContainText('السبت، ١٢ ديسمبر ٢٠٢٦');
+    await expect(page.locator('time small')).toHaveText('١٢:٠٠ م');
     await page.getByRole('link', { name: 'منى سامي', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'الوظايف اللي قدم عليها' })).toBeVisible();
     await expect(page.getByText(/^قدم على [2٢]، ووصل للقايمة المختصرة أو أبعد في [1١]\.$/)).toBeVisible();
@@ -58,6 +61,14 @@ test.describe('E70-E73 admin: companies and applicants', () => {
     await page.getByRole('navigation').getByRole('link', { name: 'الوظايف', exact: true }).click();
     const row = page.getByRole('listitem').filter({ hasText: 'مندوب مبيعات' });
     await expect(row.getByRole('link', { name: 'شركة مستنية توثيق', exact: true })).toBeVisible();
+    // Picking a company by name reloads the list with only its jobs.
+    const pick = page.getByRole('combobox', { name: 'الشركة' });
+    await pick.selectOption('71000000-0000-4000-8000-000000000002');
+    await expect(page).toHaveURL(/\?company=71000000-0000-4000-8000-000000000002$/);
+    await expect(page.getByRole('main').getByRole('listitem')).toHaveCount(1);
+    await pick.selectOption('');
+    await expect(row).toBeVisible();
+    await expect(row.locator('img')).toHaveAttribute('src', '/admin/browse/logo/71000000-0000-4000-8000-000000000001');
     await row.getByRole('link', { name: 'متقدم واحد' }).click();
     await page.getByRole('link', { name: 'منى سامي', exact: true }).click();
     await page.getByRole('link', { name: 'رجوع لمتقدمين مندوب مبيعات' }).click();
@@ -65,30 +76,28 @@ test.describe('E70-E73 admin: companies and applicants', () => {
     await expect(page).toHaveURL(/\/admin\/browse\/jobs$/);
   });
 
-  test('E74 the trash on a company asks for its name before deleting; cancel and a wrong name delete nothing', async ({ page }, info) => {
-    await signIn(page, adminOf(info.project.name));
-    await page.goto('/admin/browse/companies');
-    const trash = page.getByRole('link', { name: 'امسح شركة مستنية توثيق' });
-    await trash.click();
-    await expect(page.getByRole('heading', { name: 'مسح شركة مستنية توثيق' })).toBeVisible();
-    await page.getByRole('link', { name: 'إلغاء' }).click();
-    await expect(page).toHaveURL(/\/admin\/browse\/companies$/);
-    await trash.click();
-    await page.getByLabel('اكتب اسم الشركة للتأكيد:').fill('اسم تاني');
-    await page.getByRole('button', { name: 'امسح الشركة نهائي' }).click();
-    await expect(page.locator('p.error')).toHaveText('اسم الشركة اللي كتبته مش مطابق.');
-    await page.getByLabel('اكتب اسم الشركة للتأكيد:').fill('شركة مستنية توثيق');
-    await page.getByRole('button', { name: 'امسح الشركة نهائي' }).click();
-    await expect(page.getByRole('status')).toHaveText('الشركة اتمسحت.');
-  });
-
-  test('E75 the trash on an applicant asks before deleting', async ({ page }, info) => {
-    await signIn(page, adminOf(info.project.name));
-    await page.goto('/admin/browse/applicants');
-    await page.getByRole('link', { name: 'امسح منى سامي' }).click();
-    await page.getByRole('button', { name: 'امسح المتقدم نهائي' }).click();
-    await expect(page.getByRole('status')).toHaveText('المتقدم اتمسح.');
-  });
+  for (const [n, list, name, done, tab, removed, back] of [
+    [
+      'E74',
+      'companies',
+      'شركة مستنية توثيق',
+      'الشركة اتشالت من القايمة، ومفيش حاجة اتمسحت.',
+      'المحذوفة',
+      'شركة متشالة',
+      'الشركة رجعت للقايمة.',
+    ],
+    ['E75', 'applicants', 'منى سامي', 'المتقدم اتشال من القايمة، ومفيش حاجة اتمسحت.', 'المحذوفين', 'سارة متشالة', 'المتقدم رجع للقايمة.'],
+  ] as const)
+    test(`${n} the trash takes a row off the list without deleting it (${list})`, async ({ page }, info) => {
+      await signIn(page, adminOf(info.project.name));
+      await page.goto(`/admin/browse/${list}`);
+      await page.getByRole('button', { name: `امسح ${name}` }).click();
+      await expect(page.getByRole('status')).toHaveText(done);
+      await page.getByRole('link', { name: tab, exact: true }).click();
+      await expect(page).toHaveURL(new RegExp(`/admin/browse/${list}\\?show=hidden$`));
+      await page.getByRole('button', { name: `رجّع ${removed}` }).click();
+      await expect(page.getByRole('status')).toHaveText(back);
+    });
 
   test('E73 in English the tables start from the left', async ({ page, context }, info) => {
     await signIn(page, adminOf(info.project.name));
