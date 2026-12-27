@@ -150,6 +150,11 @@ const comma = commaSep;
 /** "الأحد ١٣ ديسمبر ٢٠٢٦، ٥:٠٠ م". */
 export const candidateDateTimeLabel = (iso: string | null | undefined, l: Loc = ARABIC): string | null =>
   iso ? `${dayFormat(l).format(new Date(iso))}${comma(l)}${clockFormat(l).format(new Date(iso))}` : null;
+/** The same moment in its two parts, for a list that sets the hour under the day: "الأحد ١٣ ديسمبر ٢٠٢٦" and "٥:٠٠ م". */
+export const dayAndClock = (iso: string, l: Loc = ARABIC): { day: string; clock: string } => ({
+  day: dayFormat(l).format(new Date(iso)),
+  clock: clockFormat(l).format(new Date(iso)),
+});
 /** An hour of the day as a job keeps it, "17:00", the way people say it: "٥:٠٠ م", "5:00 pm". */
 export const hourLabel = (time: string, l: Loc = ARABIC): string =>
   /^\d{2}:\d{2}$/.test(time) ? clockFormat(l).format(new Date(`2026-01-01T${time}:00+02:00`)) : time;

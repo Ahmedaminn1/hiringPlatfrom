@@ -4252,6 +4252,86 @@ html body .stitch .rt li {
 .stitch .adm-row > * {
   min-inline-size: 0;
 }
+/* The company picker above the jobs list. */
+.stitch .adm-company-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.stitch .adm-company-filter label {
+  font-weight: 700;
+}
+.stitch .adm-company-filter select {
+  inline-size: min(100%, 26rem);
+  min-block-size: 48px;
+  padding-inline: 0.9rem 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background-color: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.stitch .adm-company-filter select:hover {
+  border-color: var(--brand);
+}
+.stitch .adm-job {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-inline-size: 0;
+}
+.stitch .adm-job :is(img, .letter) {
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.stitch .adm-job {
+  align-items: flex-start;
+}
+@media (width < 40rem) {
+  .stitch .adm-job :is(img, .letter) {
+    inline-size: 36px;
+    block-size: 36px;
+    font-size: 1rem;
+  }
+}
+.stitch .adm-job > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-inline-size: 0;
+}
+.stitch .adm-job-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.stitch .adm-job-title:hover {
+  color: var(--brand);
+  text-decoration: underline;
+}
+.stitch .adm-job-meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.stitch .adm-job-meta a:hover {
+  color: var(--brand);
+  text-decoration: underline;
+}
+.stitch .adm-when {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+.stitch .adm-when small {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
 .stitch .adm-num {
   font-variant-numeric: tabular-nums;
 }
@@ -4327,49 +4407,41 @@ html body .stitch .rt li {
   border-color: var(--brand);
   background: color-mix(in srgb, var(--brand) 10%, transparent);
 }
+.stitch .adm-listed {
+  justify-self: end;
+}
+/* look.css and the form rules size every submit button with the weight of an id, so these have to match it. */
+html body main:not(#look) .adm-listed button[type='submit'].adm-trash {
+  inline-size: 44px;
+  min-inline-size: 0;
+  block-size: 44px;
+  min-block-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: none;
+  box-shadow: none;
+  color: var(--danger);
+}
+html body main:not(#look) .adm-listed button[type='submit'].adm-restore {
+  inline-size: auto;
+  padding-inline: 0.6rem;
+  white-space: nowrap;
+  color: var(--brand);
+}
+html body main:not(#look) .adm-listed button[type='submit'].adm-trash:hover {
+  border-color: currentcolor;
+  background: color-mix(in srgb, currentcolor 10%, transparent);
+}
 .stitch .adm-trash {
   display: grid;
   place-items: center;
-  justify-self: end;
-  inline-size: 44px;
-  block-size: 44px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  color: var(--danger);
-}
-.stitch .adm-trash:hover {
-  border-color: var(--danger);
-  background: var(--danger-soft);
+  cursor: pointer;
 }
 .stitch .adm-trash svg {
   inline-size: 20px;
   block-size: 20px;
-}
-.stitch .adm-delete ul {
-  padding-inline-start: 1.25rem;
-  list-style: disc;
-}
-.stitch .adm-delete .form {
-  max-inline-size: 28rem;
-}
-.stitch .adm-delete-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-/* look.css colours every button in main with the weight of an id, so this has to match it. */
-html body main.adm-delete:not(#look) form button.button.adm-delete-button {
-  border-color: var(--danger);
-  background: var(--danger);
-  color: var(--surface);
-}
-.stitch .adm-delete-actions > * {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0;
-  min-block-size: 48px;
-  block-size: 48px;
 }
 /* A long verification state wraps in its column instead of covering the figure beside it. */
 .stitch .adm-c-companies .adm-chips * {
@@ -4396,7 +4468,7 @@ html body main.adm-delete:not(#look) form button.button.adm-delete-button {
     display: none;
   }
   .stitch .adm-c-companies {
-    --cols: minmax(0, 1fr) 10.5rem 3.5rem 5rem 6rem 44px;
+    --cols: minmax(0, 1fr) 10.5rem 3.5rem 5rem 6rem 5.5rem;
     column-gap: 0.5rem;
   }
   .stitch .adm-c-jobs {
@@ -4406,7 +4478,7 @@ html body main.adm-delete:not(#look) form button.button.adm-delete-button {
     --cols: minmax(0, 1fr) 9rem 8rem 9rem;
   }
   .stitch .adm-c-people {
-    --cols: minmax(0, 1fr) 9rem 9rem 44px;
+    --cols: minmax(0, 1fr) 7rem 13.5rem 5.5rem;
   }
   .stitch .adm-c-apps {
     --cols: minmax(0, 1fr) 11rem 9rem;
@@ -4418,7 +4490,7 @@ html body main.adm-delete:not(#look) form button.button.adm-delete-button {
 
 @media (min-width: 1200px) {
   .stitch .adm-c-companies {
-    --cols: minmax(0, 1fr) 11rem 5rem 6rem 9rem 44px;
+    --cols: minmax(0, 1fr) 11rem 5rem 6rem 9rem 5.5rem;
     column-gap: 1rem;
   }
 }

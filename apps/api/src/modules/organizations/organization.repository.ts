@@ -19,6 +19,7 @@ export interface LeadRow {
 }
 
 export interface CompanyRow {
+  hidden: boolean;
   id: string;
   name: string;
   industry: string | null;
@@ -82,7 +83,7 @@ export class OrganizationRepository extends BaseRepository {
 
   companies(): Promise<CompanyRow[]> {
     return this.many<CompanyRow>(
-      `SELECT c.id, c.name, c.industry, c.status::text AS status, c.verification::text AS verification, c.created_at,
+      `SELECT c.id, c.name, EXISTS (SELECT 1 FROM app.admin_hidden h WHERE h.kind = 'company' AND h.target_id = c.id) AS hidden, c.industry, c.status::text AS status, c.verification::text AS verification, c.created_at,
               o.id AS owner_staff_id, o.full_name AS owner_name, o.email::text AS owner_email,
               s.plan_code, s.current_period_end,
               (SELECT count(*) FROM app.jobs j WHERE j.company_id = c.id AND j.status <> 'draft')::int AS jobs_count,

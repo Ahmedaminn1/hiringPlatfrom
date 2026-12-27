@@ -2187,12 +2187,12 @@ paths:
       responses:
         '201': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/CompanyCreated' } } } }
         '409': { description: الإيميل مستخدم }
-  /admin/companies/{id}:
-    delete:
+  /admin/companies/{id}/listed:
+    post:
       tags: [admin]
-      operationId: deleteAdminCompany
-      x-roles: [senior_admin]
-      summary: مسح الشركة نهائي بوظايفها وحسابات موظفيها وطلبات التقديم واشتراكها. اسم الشركة لازم يتكتب
+      operationId: setAdminCompanyListed
+      x-roles: [admin, senior_admin]
+      summary: شيل الشركة من قايمة الإدارة أو رجّعه. مفيش حاجة بتتمسح
       parameters: [{ $ref: '#/components/parameters/Id' }]
       requestBody:
         required: true
@@ -2200,15 +2200,27 @@ paths:
           application/json:
             schema:
               type: object
-              required: [name]
+              required: [hidden]
               additionalProperties: false
               properties:
-                name: { type: string, maxLength: 200 }
+                hidden: { type: boolean }
       responses:
-        '204': { description: اتمسحت }
-        '403': { description: محتاجة مسؤول أعلى }
-        '404': { description: الشركة مش موجودة }
-        '422': { description: الاسم مش مطابق }
+        '204': { description: تم }
+        '404': { description: مش موجود }
+  /admin/companies/{id}/logo:
+    get:
+      tags: [admin]
+      operationId: getAdminCompanyLogo
+      x-roles: [admin, senior_admin]
+      summary: لوجو الشركة للإدارة، موثقة أو لأ
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: الصورة
+          content:
+            image/*:
+              schema: { type: string, format: binary }
+        '404': { description: مفيش لوجو }
   /admin/companies/{id}/jobs:
     get:
       tags: [admin]
@@ -2281,6 +2293,7 @@ paths:
       summary: المرشحين اللي قدّموا على وظيفة واحدة على الأقل، مع عدد الوظايف اللي قدّموا عليها (بحث بالاسم)
       parameters:
         - { name: q, in: query, required: false, schema: { type: string, maxLength: 100 } }
+        - { name: hidden, in: query, required: false, schema: { type: string, enum: ['1'] } }
       responses:
         '200':
           description: OK
@@ -2350,16 +2363,26 @@ paths:
                         status: { type: string }
                         submitted_at: { type: string, format: date-time }
         '404': { description: المرشح مش موجود }
-    delete:
+  /admin/applicants/{id}/listed:
+    post:
       tags: [admin]
-      operationId: deleteAdminApplicant
-      x-roles: [senior_admin]
-      summary: مسح المتقدم نهائي بحسابه وملفه وطلبات تقديمه
+      operationId: setAdminApplicantListed
+      x-roles: [admin, senior_admin]
+      summary: شيل المتقدم من قايمة الإدارة أو رجّعه. مفيش حاجة بتتمسح
       parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [hidden]
+              additionalProperties: false
+              properties:
+                hidden: { type: boolean }
       responses:
-        '204': { description: اتمسح }
-        '403': { description: محتاجة مسؤول أعلى }
-        '404': { description: المرشح مش موجود }
+        '204': { description: تم }
+        '404': { description: مش موجود }
   /admin/staff/{id}/setup-link:
     post:
       tags: [admin]
@@ -2378,6 +2401,7 @@ paths:
       summary: كل الوظايف باسم شركتها وعدد المتقدمين، الأحدث الأول (بحث باسم الوظيفة أو الشركة)
       parameters:
         - { name: q, in: query, required: false, schema: { type: string, maxLength: 100 } }
+        - { name: company, in: query, required: false, schema: { type: string, format: uuid } }
       responses:
         '200':
           description: OK
@@ -2387,7 +2411,7 @@ paths:
                 type: array
                 items:
                   type: object
-                  required: [id, company_id, company_name, title, city, status, created_at, applicants]
+                  required: [id, company_id, company_name, title, city, status, created_at, applicants, has_logo]
                   properties:
                     id: { type: string, format: uuid }
                     company_id: { type: string, format: uuid }
@@ -2397,6 +2421,7 @@ paths:
                     status: { type: string }
                     created_at: { type: string, format: date-time }
                     applicants: { type: integer }
+                    has_logo: { type: boolean }
   /admin/jobs/review-queue:
     get:
       tags: [admin]
@@ -3478,6 +3503,7 @@ components:
       properties:
         id: { type: string, format: uuid }
         name: { type: string }
+        hidden: { type: boolean, description: متشالة من قايمة الإدارة }
         industry: { type: [string, 'null'] }
         status: { type: string, enum: [pending_verification, active, suspended, closed] }
         verification: { type: string, enum: [not_submitted, pending, verified, rejected, needs_correction] }
