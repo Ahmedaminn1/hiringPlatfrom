@@ -114,6 +114,10 @@ test('L1 a CV with no account is stored, and the admin sees who sent it but neve
     file_name: 'سيرة منى.pdf',
     has_cv: true,
     status: 'new',
+    interview_at: null,
+    stage_label: null,
+    note: null,
+    history: [],
   });
 });
 
@@ -308,7 +312,7 @@ test('L10 the admin marks, opens and deletes; opening and deleting are written d
   await send({ full_name: 'منى / "محمد"\r\nX: 1' }, { file: { bytes: DOC, name: 'cv.doc' } });
   const id = (await list()).items[0]!.id;
   assert.equal((await ask('PATCH', `/${id}`, admin, { status: 'contacted' })).status, 204);
-  assert.equal((await ask('PATCH', `/${id}`, admin, { status: 'hired' })).status, 400);
+  assert.equal((await ask('PATCH', `/${id}`, admin, { status: 'blocked' })).status, 400);
   assert.equal((await ask('PATCH', `/${id}`, admin, { status: 'new', phone: '+201' })).status, 400);
   const marked = await list('?status=contacted');
   assert.deepEqual([marked.total, marked.new_total], [1, 0]);
@@ -327,6 +331,7 @@ test('L10 the admin marks, opens and deletes; opening and deleting are written d
   assert.deepEqual((await raw.query('SELECT storage_key FROM app.storage_deletions')).rows, [{ storage_key: key }]);
   const log = await raw.query("SELECT action, actor_id::text FROM app.audit_log WHERE entity_type = 'cv_lead' AND entity_id = $1 ORDER BY id", [id]);
   assert.deepEqual(log.rows, [
+    { action: 'cv_lead.stage', actor_id: ADMIN },
     { action: 'cv_lead.open', actor_id: ADMIN },
     { action: 'cv_lead.delete', actor_id: ADMIN },
   ]);
@@ -352,4 +357,51 @@ test('L11 a company and a candidate are refused, and a row with only a link has 
   }
   assert.equal((await ask('POST', `/${id}/open`)).status, 404);
   assert.equal(await rows(), 1);
+});
+
+test('L12 stages: an interview needs its time, another stage its words, and a note stands alone', async () => {
+  await send({});
+  const id = (await list()).items[0]!.id;
+  const patch = async (body: unknown) => (await ask('PATCH', `/${id}`, admin, body)).status;
+  const now = async () =>
+    (await raw.query<{ status: string; at: Date | null; stage_label: string | null; note: string | null }>(
+      'SELECT status, interview_at AS at, stage_label, note FROM app.cv_leads',
+    )).rows[0]!;
+  for (const wrong of [{}, { status: 'interview' }, { status: 'custom' }, { status: 'custom', stage_label: ' ' }, { interview_at: 'soon' }])
+    assert.equal(await patch(wrong), 400, JSON.stringify(wrong));
+
+  const ahead = new Date(Date.now() + 5 * 86400_000).toISOString();
+  assert.equal(await patch({ status: 'interview', interview_at: ahead }), 204);
+  assert.equal(await patch({ note: 'هيجيب ورقه' }), 204);
+  assert.deepEqual([(await now()).status, (await now()).note], ['interview', 'هيجيب ورقه']);
+  // Sending the CV again does not drop an interview that is still ahead.
+  await send({});
+  assert.equal((await now()).status, 'interview');
+  // The outcome keeps the time of the interview that was held.
+  assert.equal(await patch({ status: 'suitable' }), 204);
+  assert.equal((await now()).at?.toISOString(), ahead);
+  assert.equal(await patch({ status: 'custom', stage_label: 'مستني ورقه' }), 204);
+  const page = await list('?status=custom');
+  assert.equal(page.total, 1);
+  assert.deepEqual((page as unknown as { stage_labels: string[] }).stage_labels, ['مستني ورقه']);
+  // Sending again otherwise brings them back as new, and the note stays.
+  await send({});
+  assert.deepEqual(await now(), { status: 'new', at: null, stage_label: null, note: 'هيجيب ورقه' });
+  assert.equal(await patch({ note: '', done_by: 'سارة' }), 204);
+  assert.equal(await patch({ status: 'contacted', done_by: 'س' }), 400);
+  assert.equal((await now()).note, null);
+  // Each change is signed and dated, newest first; a resend by the person is not an admin's step.
+  const steps = (
+    (await list()).items[0] as unknown as { history: { by: string; at: string; status: string | null }[] }
+  ).history;
+  assert.deepEqual(
+    steps.map((s) => s.status),
+    [null, 'custom', 'suitable', null, 'interview'],
+  );
+  // A typed name is kept for that step only; the others name the account.
+  assert.deepEqual(
+    steps.map((s) => s.by),
+    ['سارة', 'Admin', 'Admin', 'Admin', 'Admin'],
+  );
+  assert.ok(steps.every((s) => !Number.isNaN(Date.parse(s.at))));
 });

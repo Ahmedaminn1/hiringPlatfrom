@@ -50,6 +50,10 @@ const cvLead = (n, extra) => ({
   file_name: null,
   has_cv: false,
   status: 'new',
+  interview_at: null,
+  stage_label: null,
+  note: null,
+  history: [],
   consent_version: 'cv-form-v1',
   created_at: '2026-12-20T10:00:00.000Z',
   sent_at: '2026-12-20T10:00:00.000Z',
@@ -1394,6 +1398,7 @@ createServer(async (req, res) => {
           next_cursor: more ? 'older' : null,
           total: items.length + (more || last ? 1 : 0),
           new_total: cvLeads.filter((l) => l.status === 'new').length,
+          stage_labels: [...new Set(cvLeads.map((l) => l.stage_label).filter(Boolean))],
         }),
       );
     }
@@ -1410,7 +1415,19 @@ createServer(async (req, res) => {
         return res.end(cvFiles.get(cv[1]) ?? '%PDF-1.4 synthetic');
       }
       if (req.method === 'DELETE') cvLeads.splice(at, 1);
-      else cvLeads[at].status = (await readBody(req)).status;
+      else {
+        const u = await readBody(req);
+        (cvLeads[at].history ??= []).unshift({
+          at: new Date().toISOString(),
+          by: u.done_by ?? 'أدمن تجريبي',
+          status: u.status ?? null,
+          stage_label: u.stage_label ?? null,
+          interview_at: u.interview_at ?? null,
+        });
+        if (u.note !== undefined) cvLeads[at].note = u.note || null;
+        if (u.status) Object.assign(cvLeads[at], { status: u.status, stage_label: u.stage_label ?? null });
+        if (u.interview_at) cvLeads[at].interview_at = u.interview_at;
+      }
       return res.writeHead(204).end();
     }
     if (path === '/v1/admin/company-leads')

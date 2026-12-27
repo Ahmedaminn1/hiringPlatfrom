@@ -1,7 +1,7 @@
 import { BaseRepository } from '../../db/base-repository.js';
 import type { Cursor } from '../../shared/cursor.js';
 import { SPELLING } from '../../shared/spelling.js';
-import type { CvLeadInput, CvLeadsQuery } from './cv-lead.schemas.js';
+import type { CvLeadInput, CvLeadsQuery, CvLeadUpdate } from './cv-lead.schemas.js';
 
 export interface CvLeadRow {
   id: string;
@@ -18,10 +18,23 @@ export interface CvLeadRow {
   file_name: string | null;
   has_cv: boolean;
   status: string;
+  interview_at: Date | string | null;
+  stage_label: string | null;
+  note: string | null;
   consent_version: string;
   created_at: Date | string;
   sent_at: Date | string;
   cursor_ts: string;
+}
+
+export interface CvLeadStep {
+  lead_id: string;
+  at: Date | string;
+  by: string;
+  /** null: the note was changed. */
+  status: string | null;
+  stage_label: string | null;
+  interview_at: string | null;
 }
 
 /** name or email as typed, phone, category, governorate, experience, status: $1 to $6 in every query below. */
@@ -73,7 +86,7 @@ export class CvLeadRepository extends BaseRepository {
   page(filters: CvLeadFilters, after: Cursor | null, limit: number): Promise<CvLeadRow[]> {
     return this.many<CvLeadRow>(
       `SELECT id, full_name, phone, email::text AS email, category::text AS category, category_other, governorate, experience, expected_salary,
-              message, link, file_name, has_cv, status, consent_version, created_at, sent_at, sent_at::text AS cursor_ts
+              message, link, file_name, has_cv, status, interview_at, stage_label, note, consent_version, created_at, sent_at, sent_at::text AS cursor_ts
          FROM app.cv_leads
         WHERE ($1::text IS NULL OR strpos(translate(lower(full_name), $10, $11), translate(lower($1), $10, $11)) > 0
                OR strpos(email::text, lower($1)) > 0 OR strpos(phone, $2::text) > 0)
@@ -104,8 +117,42 @@ export class CvLeadRepository extends BaseRepository {
     );
   }
 
-  async mark(id: string, status: string): Promise<void> {
-    await this.one('UPDATE app.cv_leads SET status = $2 WHERE id = $1 RETURNING id', [id, status], 'cv_lead_not_found');
+  /** The interview time stays on the card after the interview's outcome, until the person goes back to new. */
+  async mark(id: string, u: CvLeadUpdate): Promise<void> {
+    // Read by the trigger that writes the history; gone when the transaction ends.
+    await this.exec("SELECT set_config('app.done_by', $1, true)", [u.done_by ?? '']);
+    await this.one(
+      `UPDATE app.cv_leads SET
+         status = coalesce($2::text, status),
+         interview_at = CASE $2::text WHEN 'interview' THEN $3::timestamptz WHEN 'new' THEN NULL ELSE interview_at END,
+         stage_label = CASE WHEN $2::text IS NULL THEN stage_label WHEN $2::text = 'custom' THEN $4::text END,
+         note = CASE WHEN $5::boolean THEN nullif($6::text, '') ELSE note END
+       WHERE id = $1 RETURNING id`,
+      [id, u.status ?? null, u.interview_at ?? null, u.stage_label ?? null, u.note !== undefined, u.note ?? null],
+      'cv_lead_not_found',
+    );
+  }
+
+  /** What admins did to these people, newest first, with who and when (the audit log rows of migration 083). */
+  history(ids: string[]): Promise<CvLeadStep[]> {
+    return this.many<CvLeadStep>(
+      `SELECT l.entity_id AS lead_id, l.at, coalesce(l.after->>'done_by', a.full_name, 'Admin') AS by, l.after->>'status' AS status,
+              l.after->>'stage_label' AS stage_label, l.after->>'interview_at' AS interview_at
+         FROM app.audit_log l LEFT JOIN app.admin_users a ON a.id = l.actor_id
+        WHERE l.entity_type = 'cv_lead' AND l.entity_id = ANY ($1::uuid[]) AND l.action IN ('cv_lead.stage', 'cv_lead.note')
+        ORDER BY l.id DESC
+        LIMIT 1000`,
+      [ids],
+    );
+  }
+
+  /** The stages admins have written before, offered again as they type. */
+  async stageLabels(): Promise<string[]> {
+    const rows = await this.many<{ v: string }>(
+      'SELECT DISTINCT stage_label AS v FROM app.cv_leads WHERE stage_label IS NOT NULL ORDER BY 1 LIMIT 30',
+      [],
+    );
+    return rows.map((r) => r.v);
   }
 
   /** Whose file it is and where. The one way to the key, and it is logged. */

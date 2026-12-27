@@ -2102,18 +2102,19 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [items, next_cursor, total, new_total]
+                required: [items, next_cursor, total, new_total, stage_labels]
                 properties:
                   items: { type: array, items: { $ref: '#/components/schemas/CvLead' } }
                   next_cursor: { type: [string, 'null'] }
                   total: { type: integer, minimum: 0, description: عدد اللي بيطابق الفلاتر كلها (مش الصفحة بس) }
                   new_total: { type: integer, minimum: 0, description: عدد الجديد من غير أي فلتر }
+                  stage_labels: { type: array, items: { type: string }, description: المراحل اللي الأدمن كتبها قبل كده }
   /admin/cv-leads/{id}:
     patch:
       tags: [admin]
       operationId: updateCvLead
       x-roles: [admin, senior_admin]
-      summary: تغيير حالة المتابعة بس
+      summary: مرحلة المتابعة و/أو ملاحظة. interview لازم معاها معاد، وcustom لازم معاها اسم المرحلة
       parameters: [{ $ref: '#/components/parameters/Id' }]
       requestBody:
         required: true
@@ -2121,10 +2122,13 @@ paths:
           application/json:
             schema:
               type: object
-              required: [status]
               additionalProperties: false
               properties:
                 status: { $ref: '#/components/schemas/CvLeadStatus' }
+                interview_at: { type: string, format: date-time }
+                stage_label: { type: string, minLength: 2, maxLength: 60 }
+                note: { type: string, maxLength: 500, description: فاضية تمسح الملاحظة }
+                done_by: { type: string, minLength: 2, maxLength: 60, description: اسم اللي عمل الخطوة }
       responses:
         '204': { description: اتغيّرت }
         '404': { $ref: '#/components/responses/NotFound' }
@@ -3445,7 +3449,7 @@ components:
       description: طالب أو خريج جديد، أو سنين الخبرة
     CvLeadStatus:
       type: string
-      enum: [new, contacted, unsuitable]
+      enum: [new, contacted, suitable, interview, no_show, no_answer, hired, unsuitable, custom]
     CvLead:
       type: object
       required:
@@ -3464,6 +3468,10 @@ components:
           file_name,
           has_cv,
           status,
+          interview_at,
+          stage_label,
+          note,
+          history,
           consent_version,
           created_at,
           sent_at,
@@ -3477,6 +3485,21 @@ components:
           description: null معناها مجال مش في القايمة
           oneOf: [{ $ref: '#/components/schemas/JobCategory' }, { type: 'null' }]
         category_other: { type: [string, 'null'], description: التخصص ده بكلامه }
+        interview_at: { type: [string, 'null'], format: date-time }
+        stage_label: { type: [string, 'null'], description: مرحلة كتبها الأدمن }
+        note: { type: [string, 'null'] }
+        history:
+          type: array
+          description: اللي الأدمن عمله، الأحدث الأول (آخر 20)
+          items:
+            type: object
+            required: [at, by, status, stage_label, interview_at]
+            properties:
+              at: { type: string, format: date-time }
+              by: { type: string, description: 'الاسم المكتوب، ولو مفيش فاسم حساب الأدمن' }
+              status: { type: [string, 'null'], description: null معناها الملاحظة هي اللي اتغيرت }
+              stage_label: { type: [string, 'null'] }
+              interview_at: { type: [string, 'null'], format: date-time }
         governorate: { $ref: '#/components/schemas/Governorate' }
         experience: { oneOf: [{ $ref: '#/components/schemas/CvLeadExperience' }, { type: 'null' }] }
         expected_salary: { type: [integer, 'null'] }

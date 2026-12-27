@@ -182,6 +182,8 @@ html body .stitch.cvs .cvs-do form {
   gap: 0.6rem;
 }
 html body .stitch.cvs .cvs-do .cvs-mark {
+  display: grid;
+  gap: 0.6rem;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 html body main.cvs:not(#look) .cvs-do .button {
@@ -208,6 +210,107 @@ html body .stitch.cvs .cvs-delete > summary::-webkit-details-marker {
 html body .stitch.cvs .cvs-delete > summary:hover {
   text-decoration: underline;
 }
+/* The stages open in place under the button, so nothing is cut off on a narrow screen. */
+html body .stitch.cvs .cvs-stage > summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  border: 1px solid var(--brand);
+  border-radius: 8px;
+  color: var(--brand);
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+html body .stitch.cvs .cvs-stage > summary::-webkit-details-marker {
+  display: none;
+}
+html body .stitch.cvs .cvs-stage[open] > summary {
+  background: var(--brand);
+  color: var(--surface);
+}
+html body .stitch.cvs .cvs-stage > div {
+  display: grid;
+  gap: 1rem;
+  padding-block-start: 0.75rem;
+}
+html body .stitch.cvs .cvs-stage .cvs-step {
+  display: grid;
+  gap: 0.6rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--line);
+}
+html body .stitch.cvs .cvs-stage label {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+html body main.cvs:not(#look) .cvs-stage :is(input[type='text'], input[type='datetime-local'], textarea) {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--field) !important;
+  border-radius: 8px;
+  background: var(--surface) !important;
+  color: var(--ink);
+  font: inherit;
+}
+html body .stitch.cvs .cvs-interview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.75rem;
+  margin-block-start: 0.5rem;
+  font-weight: 700;
+}
+html body .stitch.cvs .cvs-interview span {
+  color: var(--muted);
+  font-weight: 600;
+}
+html body .stitch.cvs .cvs-interview a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+html body .stitch.cvs .cvs-note {
+  margin-block-start: 0.4rem;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+/* Who did what and when: the last step in sight, the older ones folded under it. */
+html body .stitch.cvs .cvs-history {
+  margin-block-start: 0.75rem;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid var(--line);
+  font-size: 0.95rem;
+}
+html body .stitch.cvs .cvs-history :is(p, li) {
+  display: grid;
+  margin: 0;
+}
+html body .stitch.cvs .cvs-history span {
+  color: var(--muted);
+}
+html body .stitch.cvs .cvs-history summary {
+  min-block-size: 44px;
+  align-content: center;
+  color: var(--brand);
+  font-weight: 600;
+  cursor: pointer;
+}
+html body .stitch.cvs .cvs-history ol {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding-inline-start: 1rem;
+  border-inline-start: 3px solid var(--line);
+  list-style: none;
+}
 html body .stitch.cvs .cvs-pages {
   display: flex;
   align-items: center;
@@ -219,6 +322,8 @@ html body .stitch.cvs .cvs-pages {
 @media (min-width: 40rem) {
   html body .stitch.cvs .cvs-lead {
     grid-template-columns: minmax(0, 1fr) 17rem;
+    /* The open stages make the right column tall; the extra height goes under the facts, not between them and the name. */
+    grid-template-rows: max-content 1fr;
   }
   html body .stitch.cvs .cvs-facts {
     grid-row: 2;
@@ -235,6 +340,7 @@ html body .stitch.cvs .cvs-pages {
 @media (min-width: 85rem) {
   html body .stitch.cvs .cvs-lead {
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 17rem;
+    grid-template-rows: auto;
   }
   html body .stitch.cvs .cvs-facts {
     grid-area: 1 / 2;

@@ -129,9 +129,36 @@ test('LC4 a CV goes from the page to the admin: found, downloaded, marked and de
   expect(download.suggestedFilename()).toBe(`${name} - CV.pdf`);
   expect(statSync(await download.path()).size).toBe(bytes);
 
-  await row.getByRole('button', { name: 'اتكلمنا معاه' }).click();
+  // The stages open under one button; an interview takes its time, read and shown as Cairo time.
+  await row.getByText('اتكلمنا معاه', { exact: true }).click();
+  await row.getByLabel('اتعمل بواسطة').first().fill('أحمد');
+  await row.getByLabel('معاد انترفيو اتحدد (بتوقيت القاهرة)').fill('2027-07-05T14:30');
+  await row.getByRole('button', { name: 'حدد المعاد' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'الحالة اتغيرت.' })).toBeVisible();
-  await expect(row.locator('h2')).toContainText('اتكلمنا معاه');
+  await expect(row.locator('h2')).toContainText('معاد انترفيو');
+  await expect(row.locator('.cvs-interview time')).toContainText('٢:٣٠ م');
+  await expect(row.getByRole('link', { name: 'أكد المعاد على واتساب' })).toBeVisible();
+
+  await row.getByText('غيّر المرحلة').click();
+  await row.getByLabel('مرحلة تانية').fill('مستني ورقه');
+  await row.getByRole('button', { name: 'احفظ المرحلة' }).click();
+  await expect(row.locator('h2')).toContainText('مستني ورقه');
+
+  await row.getByText('ضيف ملاحظة').click();
+  await row.getByLabel('ملاحظة للإدارة بس').fill('هيبعت الورق الأحد');
+  await row.getByRole('button', { name: 'احفظ الملاحظة' }).click();
+  await expect(page.getByText('الملاحظة اتحفظت.')).toBeVisible();
+  await expect(row.locator('.cvs-note')).toHaveText('هيبعت الورق الأحد');
+  await expect(row.locator('h2')).toContainText('مستني ورقه');
+
+  await row.getByText('غيّر المرحلة').click();
+  await row.getByRole('button', { name: 'مناسب', exact: true }).click();
+  await expect(row.locator('h2')).toContainText('مناسب');
+  // The last step says what, who and when; the earlier ones are folded under it.
+  await expect(row.locator('.cvs-history > p')).toContainText('مناسب');
+  await expect(row.locator('.cvs-history > p')).toContainText('بواسطة أحمد');
+  await row.getByText('اللي قبل كده (٣)').click();
+  await expect(row.locator('.cvs-history li')).toHaveCount(3);
 
   await row.getByText('امسح بياناته').click();
   await row.getByLabel(/^متأكد؟/).check();

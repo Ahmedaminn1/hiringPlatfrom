@@ -5,10 +5,23 @@ import { decodeCursor, encodeCursor } from '../../shared/cursor.js';
 import { cleanName, MAX_DOCUMENT_BYTES, sniffCv, type FileStore } from '../../shared/file-store.js';
 import type { Ctx, Router } from '../../types.js';
 import { CvLeadInput, CvLeadsQuery, CvLeadUpdate } from './cv-lead.schemas.js';
-import { cvLeadFilters, CvLeadRepository, type CvLeadRow } from './cv-lead.repository.js';
+import { cvLeadFilters, CvLeadRepository, type CvLeadRow, type CvLeadStep } from './cv-lead.repository.js';
 
-const present = (r: CvLeadRow) => ({
+const iso = (v: Date | string): string => new Date(v).toISOString();
+
+const present = (r: CvLeadRow, steps: CvLeadStep[]) => ({
   ...r,
+  history: steps
+    .filter((s) => s.lead_id === r.id)
+    .slice(0, 20)
+    .map((s) => ({
+      at: iso(s.at),
+      by: s.by,
+      status: s.status,
+      stage_label: s.stage_label,
+      interview_at: s.interview_at && iso(s.interview_at),
+    })),
+  interview_at: r.interview_at === null ? null : new Date(r.interview_at).toISOString(),
   created_at: new Date(r.created_at).toISOString(),
   sent_at: new Date(r.sent_at).toISOString(),
   // Only for the next page's address. JSON leaves it out.
@@ -70,23 +83,30 @@ export function registerCvLeadRoutes(app: Router, { db, files, clientIp, countKe
     const q = readQuery(c, CvLeadsQuery);
     const after = q.cursor ? decodeCursor(q.cursor) : null;
     const filters = cvLeadFilters(q);
-    const { rows, totals } = await withSession(db, claims, async (tx) => {
+    const { rows, totals, stage_labels, steps } = await withSession(db, claims, async (tx) => {
       const repo = new CvLeadRepository(tx);
-      return { rows: await repo.page(filters, after, q.limit + 1), totals: await repo.totals(filters) };
+      const rows = await repo.page(filters, after, q.limit + 1);
+      return {
+        rows,
+        steps: await repo.history(rows.map((r) => r.id)),
+        totals: await repo.totals(filters),
+        stage_labels: await repo.stageLabels(),
+      };
     });
     const last = rows.length > q.limit ? rows[q.limit - 1]! : null;
     return c.json({
-      items: rows.slice(0, q.limit).map(present),
+      items: rows.slice(0, q.limit).map((r) => present(r, steps)),
       next_cursor: last && encodeCursor(last.cursor_ts, last.id),
       ...totals,
+      stage_labels,
     });
   });
 
   app.patch('/admin/cv-leads/:id', async (c) => {
     const claims = requireActor(c, 'admin');
     const id = idParam(c);
-    const { status } = await readBody(c, CvLeadUpdate);
-    await withSession(db, claims, (tx) => new CvLeadRepository(tx).mark(id, status));
+    const update = await readBody(c, CvLeadUpdate);
+    await withSession(db, claims, (tx) => new CvLeadRepository(tx).mark(id, update));
     return c.body(null, 204);
   });
 
