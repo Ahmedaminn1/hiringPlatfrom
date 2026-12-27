@@ -112,7 +112,7 @@ test('LC4 a CV goes from the page to the admin: found, downloaded, marked and de
   await asAdmin(page);
   await page.goto('/admin/cvs');
   await page.getByLabel('الاسم أو الموبايل أو الإيميل').fill(name);
-  await page.getByRole('button', { name: 'دور', exact: true }).click();
+  // The list follows what is typed, with no button to press.
   await expect(page).toHaveURL(/\?q=/);
   const row = page.locator('.cvs-lead');
   await expect(row).toHaveCount(1);
@@ -154,6 +154,7 @@ test('LC4 a CV goes from the page to the admin: found, downloaded, marked and de
   await row.getByText('غيّر المرحلة').click();
   await row.getByRole('button', { name: 'مناسب', exact: true }).click();
   await expect(row.locator('h2')).toContainText('مناسب');
+  await expect(row).toHaveAttribute('data-stage', 'suitable');
   // The last step says what, who and when; the earlier ones are folded under it.
   await expect(row.locator('.cvs-history > p')).toContainText('مناسب');
   await expect(row.locator('.cvs-history > p')).toContainText('بواسطة أحمد');
@@ -240,7 +241,6 @@ test('LC8 the admin narrows the list, turns its pages and cannot delete by one p
 
   await page.getByLabel('المجال').selectOption({ label: 'تخصص تاني' });
   await page.getByLabel('المحافظة').selectOption({ label: 'أسوان' });
-  await page.getByRole('button', { name: 'دور', exact: true }).click();
   await expect(rows).toHaveCount(1);
   await expect(rows).toContainText('عمر التجريبي');
   await expect(page.getByLabel('المحافظة')).toHaveValue('أسوان');

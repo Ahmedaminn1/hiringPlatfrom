@@ -14,6 +14,7 @@ import { OwnText } from '../../own-text';
 import { Chip } from '../../status-chip';
 import { Outcome } from '../outcome';
 import { deleteAction, markAction } from './actions';
+import { AutoSearch } from './auto-search';
 import './cvs.css';
 
 export const dynamic = 'force-dynamic';
@@ -27,11 +28,11 @@ const TONE = {
   new: 'new',
   contacted: 'warn',
   suitable: 'good',
-  interview: 'good',
+  interview: 'new',
   no_show: 'bad',
   no_answer: 'warn',
   hired: 'good',
-  unsuitable: 'neutral',
+  unsuitable: 'bad',
   custom: 'neutral',
 } as const;
 /** The stages that need nothing but a press, in the order they are offered. */
@@ -69,7 +70,7 @@ export default async function CvLeads({ searchParams }: { searchParams: Promise<
           {t('افتح صفحة الـ CV')}
         </Link>
       </header>
-      <form action={HERE} method="get" className="cvs-filters" role="search" aria-label={t('دور في السير الذاتية')}>
+      <AutoSearch action={HERE} label={t('دور في السير الذاتية')}>
         <div className="cvs-q">
           <label htmlFor="q">{t('الاسم أو الموبايل أو الإيميل')}</label>
           <input id="q" name="q" type="search" defaultValue={filters.q} maxLength={100} autoComplete="off" />
@@ -86,10 +87,12 @@ export default async function CvLeads({ searchParams }: { searchParams: Promise<
         <Choice name="status" label={t('الحالة')} value={filters.status} all={t('الكل')}>
           {STATUSES.map((s) => [s, t(CV_LEAD_STATUS[s])])}
         </Choice>
-        <button type="submit" className="button">
-          {t('دور')}
-        </button>
-      </form>
+        <noscript>
+          <button type="submit" className="button">
+            {t('دور')}
+          </button>
+        </noscript>
+      </AutoSearch>
       <Outcome sp={sp} done={t(DONE[one('done')] ?? '')} />
       {!page ? (
         <p className="error" role="alert">
@@ -221,7 +224,7 @@ async function Lead({ lead, back, doneBy }: { lead: CvLead; back: string; doneBy
     </>
   );
   return (
-    <li className="cvs-lead">
+    <li className="cvs-lead" data-stage={lead.status}>
       <div className="cvs-who">
         <h2>
           <bdi>{lead.full_name}</bdi>
