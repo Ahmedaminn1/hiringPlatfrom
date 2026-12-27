@@ -9,7 +9,7 @@ html body .stitch.cvs .cvs-open {
   font-weight: 700;
 }
 
-/* What to look for and the button on one line, the four lists under it; two by two on a phone, with the button last. */
+/* What to look for across the top, the four lists under it; two by two on a phone. */
 html body .stitch.cvs form.cvs-filters {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -24,18 +24,12 @@ html body .stitch.cvs .cvs-filters > div {
   gap: 0.35rem;
   min-inline-size: 0;
 }
-html body .stitch.cvs .cvs-filters > :is(.cvs-q, .button) {
+html body .stitch.cvs .cvs-filters > :is(.cvs-q, noscript) {
   grid-column: 1 / -1;
 }
 @media (min-width: 40rem) {
   html body .stitch.cvs form.cvs-filters {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  html body .stitch.cvs .cvs-filters > .cvs-q {
-    grid-area: 1 / 1 / auto / span 3;
-  }
-  html body .stitch.cvs .cvs-filters > .button {
-    grid-area: 1 / 4;
   }
 }
 html body .stitch.cvs .cvs-filters label {
@@ -60,10 +54,8 @@ html body main.cvs:not(#look) .cvs-filters select {
 html body main.cvs:not(#look) .cvs-filters :is(input, select):focus-visible {
   outline: 3px solid var(--band-mint) !important;
 }
-html body main.cvs:not(#look) form.cvs-filters[role='search'] > .button {
-  align-self: end;
+html body main.cvs:not(#look) .cvs-filters noscript .button {
   inline-size: 100%;
-  min-inline-size: 0;
   min-block-size: 3rem;
   margin: 0;
 }
@@ -86,18 +78,47 @@ html body .stitch.cvs :is(.cvs-found, .cvs-pages) a:not(.button) {
 }
 
 html body .stitch.cvs .cvs-list {
+  display: grid;
+  gap: 1rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
+/* The colour says where the person stands before a word is read: a band on the reading side and a light wash of it.
+   A CV nobody has touched yet has none. */
 html body .stitch.cvs .cvs-lead {
+  --stage: var(--line);
+  --wash: 0%;
   display: grid;
   gap: 1.25rem 2.5rem;
-  padding-block: 1.5rem;
-  border-block-start: 1px solid var(--line);
+  padding: 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--stage) 45%, var(--line));
+  border-inline-start: 8px solid var(--stage);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--stage) var(--wash), var(--surface));
 }
-html body .stitch.cvs .cvs-lead:first-child {
-  border-block-start: 3px solid var(--area, var(--brand));
+html body .stitch.cvs .cvs-lead:is([data-stage='suitable'], [data-stage='hired']) {
+  --stage: #1f6b46;
+  --wash: 12%;
+}
+html body .stitch.cvs .cvs-lead[data-stage='hired'] {
+  --wash: 22%;
+}
+html body .stitch.cvs .cvs-lead:is([data-stage='unsuitable'], [data-stage='no_show']) {
+  --stage: #b3261e;
+  --wash: 11%;
+}
+html body .stitch.cvs .cvs-lead:is([data-stage='contacted'], [data-stage='no_answer']) {
+  --stage: #b7791f;
+  --wash: 13%;
+}
+html body .stitch.cvs .cvs-lead[data-stage='interview'] {
+  --stage: #2563a8;
+  --wash: 11%;
+}
+html body .stitch.cvs .cvs-lead[data-stage='custom'] {
+  --stage: var(--muted);
+  --wash: 10%;
 }
 html body .stitch.cvs .cvs-who {
   display: grid;
