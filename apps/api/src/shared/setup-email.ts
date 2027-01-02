@@ -1,30 +1,41 @@
 import type { Logger } from '../types.js';
 import type { Mailer } from './mailer.js';
 
-/** The email that carries a staff member's one-time "choose your password" link. */
+/** The email that carries a one-time "choose your password" link: to company staff, or to the platform's own team. */
 export interface SetupInvite {
   name?: string | null;
   company?: string | null;
   link: string;
+  /** An account on the admin dashboard, not a company's. */
+  admin?: boolean;
 }
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const SEND_TIMEOUT_MS = 8000;
 
 /** Arabic first, English below. Names are escaped; the only link is the site's own. */
-export function setupEmail({ name, company, link }: SetupInvite) {
-  const subject = company ? `حساب «${company}» على وظفني جاهز — اعمل الباسورد` : 'حسابك على وظفني جاهز — اعمل الباسورد';
+export function setupEmail({ name, company, link, admin }: SetupInvite) {
+  const subject = admin
+    ? 'حسابك في لوحة إدارة وظفني جاهز — اعمل الباسورد'
+    : company
+      ? `حساب «${company}» على وظفني جاهز — اعمل الباسورد`
+      : 'حسابك على وظفني جاهز — اعمل الباسورد';
   const hello = name ? `أهلا ${name}،` : 'أهلا،';
-  const intro = company ? `اتعمل لك حساب على وظفني لشركة «${company}».` : 'اتعمل لك حساب شركة على وظفني.';
+  const intro = admin
+    ? 'اتعمل لك حساب في لوحة إدارة وظفني.'
+    : company
+      ? `اتعمل لك حساب على وظفني لشركة «${company}».`
+      : 'اتعمل لك حساب شركة على وظفني.';
+  const next = admin ? 'فاضل خطوة واحدة: اختار الباسورد وادخل على لوحة الإدارة.' : 'فاضل خطوة واحدة: اختار الباسورد وادخل على لوحة الشركة.';
   const note = 'اللينك ليك إنت بس: بيشتغل مرة واحدة ولمدة 72 ساعة. لو مكنتش مستني الإيميل ده، تجاهله.';
-  const english = 'Your Wuzzafny company account is ready. Use the button to choose your password (one use, valid for 72 hours).';
+  const english = `Your Wuzzafny ${admin ? 'admin' : 'company'} account is ready. Use the button to choose your password (one use, valid for 72 hours).`;
   const text = [hello, intro, '', 'اعمل الباسورد من هنا:', link, '', note, '', english, link].join('\n');
   const html = `<div dir="rtl" style="background:#f4f6fb;padding:24px;font-family:Arial,sans-serif;color:#0f172a;line-height:1.8">
 <div style="max-width:520px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden">
 <div style="background:#0a7c5a;color:#ffffff;padding:18px 28px;font-size:20px;font-weight:700">وظفني · Wuzzafny</div>
 <div style="padding:28px">
 <p style="margin:0 0 8px;font-size:18px;font-weight:700">${esc(hello)}</p>
-<p style="margin:0 0 24px">${esc(intro)}<br>فاضل خطوة واحدة: اختار الباسورد وادخل على لوحة الشركة.</p>
+<p style="margin:0 0 24px">${esc(intro)}<br>${next}</p>
 <p style="margin:0 0 24px;text-align:center"><a href="${esc(link)}" style="display:inline-block;background:#0a7c5a;color:#ffffff;text-decoration:none;font-weight:700;padding:14px 32px;border-radius:10px">اعمل الباسورد</a></p>
 <p style="margin:0 0 16px;color:#475569;font-size:13px">${esc(note)}</p>
 <p style="margin:0 0 4px;color:#475569;font-size:13px">الزرار مش شغال؟ انسخ اللينك ده في المتصفح:</p>

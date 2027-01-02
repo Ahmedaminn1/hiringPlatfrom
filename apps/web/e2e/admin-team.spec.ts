@@ -23,6 +23,8 @@ test.describe('E80-E81 admin: team and permissions', () => {
     // Ticking "follow up" alone also gives "view".
     await add.getByRole('group', { name: 'السير الذاتية' }).getByLabel('يتابع ويغير المرحلة').check();
     await add.getByRole('button', { name: 'ضيف الموظف' }).click();
+    await expect(add.getByRole('status')).toContainText('sara@example.test');
+    await add.getByText('الإيميل موصلش؟ انسخ اللينك').click();
     await expect(add.getByRole('textbox', { name: /sara@example\.test/ })).toHaveValue(/\/admin\/set-password\/b{43}$/);
     const row = page.getByRole('listitem').filter({ hasText: 'sara@example.test' });
     await expect(row).toContainText('الموارد البشرية');
@@ -40,6 +42,7 @@ test.describe('E80-E81 admin: team and permissions', () => {
     await expect(page.getByRole('status')).toContainText('التعديل اتحفظ.');
     await expect(row).toContainText('المتقدمين، السير الذاتية');
     await row.getByRole('button', { name: 'لينك باسورد جديد' }).click();
+    await row.getByText('الإيميل موصلش؟ انسخ اللينك').click();
     await expect(row.getByRole('textbox', { name: /karim@example\.test/ })).toHaveValue(/set-password\/c{43}$/);
     await row.getByText('عدل صلاحياته').click();
     await row.getByRole('button', { name: 'وقف الحساب' }).click();

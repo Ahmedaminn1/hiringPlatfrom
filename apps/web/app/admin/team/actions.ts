@@ -17,6 +17,7 @@ export interface LinkState {
   error?: string;
   link?: string;
   email?: string;
+  emailed?: boolean;
   /** What was typed, to keep the boxes filled after a refusal. */
   full_name?: string;
 }
@@ -34,7 +35,7 @@ export async function addMember(_prev: LinkState, form: FormData): Promise<LinkS
     const r = await addAdminMember({ full_name, email, department, permissions: ticked(form) }, token);
     if (!r.ok) return { ...typed, error: r.problem.message_ar };
     revalidatePath(HERE);
-    return { link: r.data.setup_link, email };
+    return { link: r.data.setup_link, emailed: r.data.emailed, email };
   } catch (e) {
     if (e instanceof ApiError) return { ...typed, error: t(NETWORK) };
     throw e;
@@ -59,7 +60,7 @@ export async function memberLink(_prev: LinkState, form: FormData): Promise<Link
   const token = await requireAdminToken(HERE);
   try {
     const r = await newAdminLink(text(form, 'id'), token);
-    return r.ok ? { link: r.data.setup_link, email } : { error: r.problem.message_ar };
+    return r.ok ? { link: r.data.setup_link, emailed: r.data.emailed, email } : { error: r.problem.message_ar };
   } catch (e) {
     if (e instanceof ApiError) return { error: t(NETWORK) };
     throw e;
