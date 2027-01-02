@@ -1577,7 +1577,7 @@ paths:
     post:
       tags: [admin]
       operationId: addAdminTeamMember
-      summary: إضافة موظف وصلاحياته؛ بيرجع لينك الباسورد مرة واحدة
+      summary: إضافة موظف وصلاحياته؛ بيبعتله لينك الباسورد على إيميله ويرجعه مرة واحدة
       x-roles: [senior_admin]
       requestBody:
         required: true
@@ -1599,10 +1599,11 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [id, setup_link]
+                required: [id, setup_link, emailed]
                 properties:
                   id: { type: string, format: uuid }
                   setup_link: { type: string, format: uri }
+                  emailed: { type: boolean }
         '409': { description: الإيميل مستخدم }
   /admin/team/{id}:
     put:
@@ -1643,10 +1644,11 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [setup_link, setup_link_expires_at]
+                required: [setup_link, setup_link_expires_at, emailed]
                 properties:
                   setup_link: { type: string, format: uri }
                   setup_link_expires_at: { type: string, format: date-time }
+                  emailed: { type: boolean }
         '404': { description: مفيش حساب موظف شغال بالرقم ده }
   /admin/job-runs:
     get:

@@ -4,6 +4,7 @@ import { withSession } from '../../db/session.js';
 import { idParam, readBody, requireActor, type ModuleDeps } from '../../http/route-kit.js';
 import { ADMIN_PERMISSIONS } from '../../shared/admin-permissions.js';
 import { newRandomToken } from '../../shared/random-token.js';
+import { sendSetupEmail } from '../../shared/setup-email.js';
 import type { Router } from '../../types.js';
 
 const Name = z.string().trim().min(2).max(80);
@@ -67,8 +68,8 @@ class AdminTeamRepository extends BaseRepository {
   }
 }
 
-export function registerAdminTeamRoutes(app: Router, { db, webBaseUrl }: ModuleDeps): void {
-  // The link is returned once, to the owner, who sends it to the person; only its hash is kept.
+export function registerAdminTeamRoutes(app: Router, { db, webBaseUrl, mailer, log }: ModuleDeps): void {
+  // The link is emailed to the person, and returned once to the owner in case the email does not arrive; only its hash is kept.
   const link = (token: string) => `${webBaseUrl}/admin/set-password/${token}`;
 
   app.get('/admin/me', async (c) => {
@@ -87,7 +88,9 @@ export function registerAdminTeamRoutes(app: Router, { db, webBaseUrl }: ModuleD
     const body = await readBody(c, NewMember);
     const t = newRandomToken();
     const id = await withSession(db, claims, (tx) => new AdminTeamRepository(tx).add(body, t.hash));
-    return c.json({ id, setup_link: link(t.token) }, 201);
+    // After the commit: the account exists even if the email does not go out.
+    const invite = { name: body.full_name, link: link(t.token), admin: true };
+    return c.json({ id, setup_link: invite.link, emailed: await sendSetupEmail(mailer, log, body.email, invite) }, 201);
   });
 
   app.put('/admin/team/:id', async (c) => {
@@ -102,7 +105,13 @@ export function registerAdminTeamRoutes(app: Router, { db, webBaseUrl }: ModuleD
     const claims = requireActor(c, 'admin');
     const id = idParam(c);
     const t = newRandomToken();
-    const expires = await withSession(db, claims, (tx) => new AdminTeamRepository(tx).link(id, t.hash));
-    return c.json({ setup_link: link(t.token), setup_link_expires_at: new Date(expires).toISOString() }, 201);
+    const { expires, member } = await withSession(db, claims, async (tx) => {
+      const repo = new AdminTeamRepository(tx);
+      // the link function refuses an unknown or disabled account first
+      return { expires: await repo.link(id, t.hash), member: (await repo.list()).find((m) => m.id === id)! };
+    });
+    const invite = { name: member.full_name, link: link(t.token), admin: true };
+    const emailed = await sendSetupEmail(mailer, log, member.email, invite);
+    return c.json({ setup_link: invite.link, setup_link_expires_at: new Date(expires).toISOString(), emailed }, 201);
   });
 }

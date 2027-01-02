@@ -105,11 +105,11 @@ export function withViews(keys: string[]): string[] {
 
 export const getAdminTeam = (token: string) => call<Member[]>('/v1/admin/team', { token });
 export const addAdminMember = (body: { full_name: string; email: string; department: string; permissions: string[] }, token: string) =>
-  call<{ id: string; setup_link: string }>('/v1/admin/team', { method: 'POST', token, body });
+  call<{ id: string; setup_link: string; emailed: boolean }>('/v1/admin/team', { method: 'POST', token, body });
 export const updateAdminMember = (
   id: string,
   body: { full_name: string; department: string; permissions: string[]; active: boolean },
   token: string,
 ) => call<unknown>(`/v1/admin/team/${encodeURIComponent(id)}`, { method: 'PUT', token, body });
 export const newAdminLink = (id: string, token: string) =>
-  call<{ setup_link: string }>(`/v1/admin/team/${encodeURIComponent(id)}/setup-link`, { method: 'POST', token });
+  call<{ setup_link: string; emailed: boolean }>(`/v1/admin/team/${encodeURIComponent(id)}/setup-link`, { method: 'POST', token });

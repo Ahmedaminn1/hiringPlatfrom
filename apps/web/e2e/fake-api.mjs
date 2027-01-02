@@ -1278,7 +1278,7 @@ createServer(async (req, res) => {
       if (member[2]) {
         res.statusCode = 201;
         const link = `http://localhost/admin/set-password/${'c'.repeat(43)}`;
-        return res.end(JSON.stringify({ setup_link: link, setup_link_expires_at: new Date().toISOString() }));
+        return res.end(JSON.stringify({ setup_link: link, setup_link_expires_at: new Date().toISOString(), emailed: true }));
       }
       const b = await readBody(req);
       Object.assign(m, {
@@ -1310,7 +1310,7 @@ createServer(async (req, res) => {
       const id = `90000000-0000-4000-8000-00000000000${team.length + 1}`;
       team.push({ ...b, id, role: 'admin', status: 'active', has_password: false, created_at: new Date().toISOString() });
       res.statusCode = 201;
-      return res.end(JSON.stringify({ id, setup_link: `http://localhost/admin/set-password/${'b'.repeat(43)}` }));
+      return res.end(JSON.stringify({ id, setup_link: `http://localhost/admin/set-password/${'b'.repeat(43)}`, emailed: true }));
     }
     const queue = (reviewQueues[who] ??= [
       reviewItem('50000000-0000-4000-8000-000000000001', 'محاسب تجريبي', 'verified', []),

@@ -11,7 +11,7 @@ export function AddForm({ children }: { children: ReactNode }) {
   const [state, action, pending] = useActionState<LinkState, FormData>(addMember, {});
   return (
     <>
-      {state.link ? <SetupLinkResult id="new-link" email={state.email ?? ''} link={state.link} emailed={false} /> : null}
+      {state.link ? <SetupLinkResult id="new-link" email={state.email ?? ''} link={state.link} emailed={state.emailed ?? false} /> : null}
       {/* A new key after a success empties the boxes for the next person. */}
       <form key={state.link ?? 'new'} action={action} onSubmit={keepFields(action)} className="form">
         <div className="team-who">
@@ -66,7 +66,7 @@ export function NewLink({ id, email }: { id: string; email: string }) {
           {state.error}
         </p>
       ) : null}
-      {state.link ? <SetupLinkResult id={`link-${id}`} email={email} link={state.link} emailed={false} renewed /> : null}
+      {state.link ? <SetupLinkResult id={`link-${id}`} email={email} link={state.link} emailed={state.emailed ?? false} renewed /> : null}
     </>
   );
 }

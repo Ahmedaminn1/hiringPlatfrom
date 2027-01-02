@@ -8,12 +8,14 @@ import { buildApp } from '../src/app.js';
 import { ADMIN_PERMISSIONS, listedNeed } from '../src/shared/admin-permissions.js';
 import { inject, makeTestDb, token, testClientIp, JWT_CFG, PEPPER } from './helpers.js';
 import type { Router } from '../src/types.js';
+import type { Email } from '../src/shared/mailer.js';
 
 const OWNER = 'ad000000-0000-0000-0000-0000000000e1';
 const NOBODY = 'f0000000-0000-0000-0000-00000000ffff';
 let app: Router;
 let raw: PGlite;
 let owner: string;
+const sent: Email[] = [];
 
 const call = (method: string, url: string, bearer: string, payload?: unknown) =>
   inject(app, { method, url: `/v1${url}`, headers: bearer ? { authorization: `Bearer ${bearer}` } : {}, payload });
@@ -27,6 +29,7 @@ before(async () => {
     clientIp: testClientIp,
     otpPepper: PEPPER,
     webBaseUrl: 'https://jobs.test',
+    mailer: { send: async (m: Email) => void sent.push(m) },
     sms: { async sendOtp() {}, async sendText() {} },
   });
   await raw.exec(
@@ -123,6 +126,19 @@ test('the company password link and stopping a company stay with the owner, what
   assert.equal((await call('POST', `/admin/staff/${NOBODY}/setup-link`, all.bearer)).statusCode, 403);
   const stop = { action: 'suspend_company', target_type: 'company', target_id: NOBODY, reason_code: 'fraud_suspected' };
   assert.equal((await call('POST', '/admin/actions', all.bearer, stop)).statusCode, 403);
+});
+
+test('the password link is emailed to the address on the account, for a new person and for a new link', async () => {
+  sent.length = 0;
+  const hr = await add('mail@a.test', []);
+  const again = (await call('POST', `/admin/team/${hr.id}/setup-link`, owner)).json() as { setup_link: string; emailed: boolean };
+  assert.equal(again.emailed, true);
+  assert.deepEqual(
+    sent.map((m) => m.to),
+    ['mail@a.test', 'mail@a.test'],
+  );
+  assert.ok(sent[1]!.text.includes(again.setup_link));
+  assert.ok(sent[1]!.subject.includes('لوحة إدارة'));
 });
 
 test('the link sets a password once; a newer link replaces it', async () => {
