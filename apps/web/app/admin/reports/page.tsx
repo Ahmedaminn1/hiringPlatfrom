@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { getAdminAudit, getAppeals, getReports } from '../../../lib/admin';
 import { auditActionLabel } from '../../../lib/audit-labels';
 import { loadForAdmin } from '../../../lib/admin-page';
+import { adminMe, can } from '../../../lib/admin-me';
 import { appealKindLabel, dateLabel, dateTimeLabel, reportReasonLabel } from '../../../lib/labels';
 import { Outcome } from '../outcome';
 import { decideReportAction } from './actions';
@@ -23,9 +24,11 @@ export default async function Reports({ searchParams }: { searchParams: Promise<
   const sp = await searchParams;
   const all = await loadForAdmin('/admin/reports', getReports);
   const open = all?.filter((r) => r.status !== 'decided') ?? [];
-  const appeals =
-    (await loadForAdmin('/admin/reports', getAppeals))?.filter((a) => a.status === 'submitted' || a.status === 'in_review') ?? [];
-  const audit = (await loadForAdmin('/admin/reports', (tk) => getAdminAudit(tk))) ?? [];
+  const me = await adminMe();
+  const decides = can(me, 'reports.manage');
+  const listed = can(me, 'appeals.view') ? await loadForAdmin('/admin/reports', getAppeals) : null;
+  const appeals = listed?.filter((a) => a.status === 'submitted' || a.status === 'in_review') ?? [];
+  const audit = can(me, 'audit.view') ? ((await loadForAdmin('/admin/reports', (tk) => getAdminAudit(tk))) ?? []) : [];
   const openCount = open.length + appeals.length;
   const th = 'px-gutter-lg py-3.5 text-light-on-surface-variant font-label text-label-md';
   const td = 'px-gutter-lg py-4 font-body text-body-md text-light-on-surface';
@@ -140,23 +143,25 @@ export default async function Reports({ searchParams }: { searchParams: Promise<
               <p className="font-label text-label-sm text-light-on-surface-variant">
                 {r.job_id ? t('رقم الوظيفة: {id}', { id: r.job_id }) : r.company_id ? t('رقم الشركة: {id}', { id: r.company_id }) : ''}
               </p>
-              <form action={decideReportAction} className="form">
-                <input type="hidden" name="id" value={r.id} />
-                {r.job_id ? <input type="hidden" name="job_id" value={r.job_id} /> : null}
-                <label htmlFor={`n-${r.id}`}>{t('سبب القرار')}</label>
-                <textarea id={`n-${r.id}`} name="note" rows={3} required minLength={10} maxLength={2000} />
-                {r.job_id ? (
-                  <button className="button" type="submit" name="decision" value="remove_job">
-                    {t('امسح الوظيفة')}
+              {decides ? (
+                <form action={decideReportAction} className="form">
+                  <input type="hidden" name="id" value={r.id} />
+                  {r.job_id ? <input type="hidden" name="job_id" value={r.job_id} /> : null}
+                  <label htmlFor={`n-${r.id}`}>{t('سبب القرار')}</label>
+                  <textarea id={`n-${r.id}`} name="note" rows={3} required minLength={10} maxLength={2000} />
+                  {r.job_id ? (
+                    <button className="button" type="submit" name="decision" value="remove_job">
+                      {t('امسح الوظيفة')}
+                    </button>
+                  ) : null}
+                  <button className={r.job_id ? 'button secondary' : 'button'} type="submit" name="decision" value="upheld">
+                    {t('البلاغ صحيح')}
                   </button>
-                ) : null}
-                <button className={r.job_id ? 'button secondary' : 'button'} type="submit" name="decision" value="upheld">
-                  {t('البلاغ صحيح')}
-                </button>
-                <button className="button secondary" type="submit" name="decision" value="dismissed">
-                  {t('ارفض البلاغ')}
-                </button>
-              </form>
+                  <button className="button secondary" type="submit" name="decision" value="dismissed">
+                    {t('ارفض البلاغ')}
+                  </button>
+                </form>
+              ) : null}
             </li>
           ))}
         </ul>

@@ -3,11 +3,12 @@ import { bodyLimit } from 'hono/body-limit';
 import { verifyToken, type JwtConfig } from './auth/jwt.js';
 import { hashFor, type SmsSender } from './auth/otp.js';
 import type { WhatsAppWebhookConfig } from './modules/index.js';
-import type { Db } from './db/session.js';
-import { forbidden, problemFor, sendError, unauthorized } from './http/errors/index.js';
+import { withSession, type Db } from './db/session.js';
+import { fail, forbidden, problemFor, sendError, unauthorized } from './http/errors/index.js';
 import { serializeError } from './logging.js';
 import { MAX_DOCUMENT_BYTES, registerAuthRoutes, registerHealthRoutes, registerModuleRoutes } from './modules/index.js';
 import type { Mailer } from './shared/mailer.js';
+import { adminMay, listedNeed } from './shared/admin-permissions.js';
 import type { FileStore } from './shared/file-store.js';
 import type { BotCheck } from './shared/turnstile.js';
 import { noopLogger, type AppEnv, type Ctx, type Logger } from './types.js';
@@ -58,6 +59,7 @@ export const PUBLIC_ROUTES: ReadonlySet<string> = new Set([
   'POST /v1/auth/candidate/login',
   'POST /v1/auth/staff/login',
   'POST /v1/auth/staff/password-setup',
+  'POST /v1/auth/admin/password-setup',
   // Batch 9: the public job page, the sectors, and the company contact form
   'GET /v1/public/categories',
   'GET /v1/public/internship-programs',
@@ -151,6 +153,18 @@ export function buildApp(opts: AppOptions): Hono<AppEnv> {
     // for company staff, /admin for platform admins. A new route under these prefixes is protected without anyone remembering to.
     const owner = areaOwner(c.req.path);
     if (owner && c.get('claims')?.actor_kind !== owner) throw forbidden();
+    // Among admins, each account opens only what the owner gave it. Read on every request, so a change applies at once.
+    if (owner === 'admin') {
+      const who = await withSession(opts.db, c.get('claims'), async (tx) => {
+        const sql = 'SELECT role::text AS role, permissions FROM app.admin_users WHERE id = app.current_user_id()';
+        return (await tx.query<{ role: string; permissions: string[] }>(sql)).rows[0];
+      });
+      if (!who) throw forbidden();
+      if (!adminMay(who, c.req.method, c.req.path)) {
+        const need = listedNeed(c.req.method, c.req.path);
+        throw need === undefined || need === 'owner' ? fail('senior_admin_required') : forbidden();
+      }
+    }
     return next();
   });
 

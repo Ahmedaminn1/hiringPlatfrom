@@ -1,0 +1,128 @@
+.team-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-block: 2rem;
+  max-width: 60rem;
+}
+.team-who {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+.team-who > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.team-matrix {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.perm-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5rem minmax(0, 1.25fr);
+  align-items: center;
+  gap: 0 1rem;
+  padding: 0.5rem 1rem;
+  border-block-start: 1px solid var(--line);
+}
+.perm-head {
+  border: 0;
+  background: color-mix(in srgb, var(--line) 55%, transparent);
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+.perm-head > span:nth-child(2) {
+  text-align: center;
+}
+.perm-group {
+  margin: 0;
+  padding: 0.4rem 1rem;
+  border-block-start: 1px solid var(--line);
+  background: color-mix(in srgb, var(--line) 25%, transparent);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+.perm-name {
+  display: flex;
+  flex-direction: column;
+}
+.perm-name small {
+  font-size: 0.8125rem;
+  opacity: 0.72;
+}
+.perm-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+/* design.css draws every checkbox label in a form as its own box, hence the long selectors. */
+html body main.team-page:not(#look):not(#look) .team-matrix label {
+  display: inline-flex;
+  width: auto;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font-weight: 400;
+  cursor: pointer;
+}
+html body main.team-page:not(#look):not(#look) .team-matrix label::before {
+  content: none;
+}
+/* Under its column heading a tick needs no word beside it; the word stays for a screen reader. */
+html body main.team-page:not(#look):not(#look) .team-matrix label.perm-see {
+  justify-content: center;
+}
+html body main.team-page:not(#look):not(#look) .team-matrix label.perm-see span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .perm-head {
+    display: none;
+  }
+  .perm-row {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .perm-name {
+    grid-column: 1 / -1;
+  }
+  html body main.team-page:not(#look):not(#look) .team-matrix label.perm-see span {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+}
+.team-list > li {
+  border-block-start: 1px solid var(--line);
+  padding-block: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.team-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+.team-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-start: 0.75rem;
+}

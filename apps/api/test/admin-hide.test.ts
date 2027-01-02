@@ -78,6 +78,6 @@ test('a hidden company is marked and its jobs leave the admin list, while the pu
 
 test('nothing in the API deletes a company or an applicant', async () => {
   for (const url of [`/admin/companies/${A}`, `/admin/applicants/${CAND}`])
-    assert.equal((await call('DELETE', url, 'admin')).statusCode, 404, url);
+    assert.ok([403, 404].includes((await call('DELETE', url, 'admin')).statusCode), url); // no such route for anyone
   assert.equal(await count(`pg_proc WHERE proname IN ('admin_delete_company','admin_delete_candidate')`), 0);
 });

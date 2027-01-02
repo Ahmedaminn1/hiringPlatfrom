@@ -1,6 +1,7 @@
 import { OwnText } from '../../own-text';
 import { getAppeals } from '../../../lib/admin';
 import { loadForAdmin } from '../../../lib/admin-page';
+import { adminMe, can } from '../../../lib/admin-me';
 import { appealKindLabel, dateLabel } from '../../../lib/labels';
 import { Outcome } from '../outcome';
 import { resolveAppealAction } from './actions';
@@ -17,6 +18,7 @@ export default async function Appeals({ searchParams }: { searchParams: Promise<
   const { t } = loc;
   const sp = await searchParams;
   const all = await loadForAdmin('/admin/appeals', getAppeals);
+  const decides = can(await adminMe(), 'appeals.manage');
   const open = all?.filter((a) => a.status === 'submitted' || a.status === 'in_review') ?? [];
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
@@ -43,17 +45,19 @@ export default async function Appeals({ searchParams }: { searchParams: Promise<
                 {t('آخر ميعاد للرد {date}', { date: dateLabel(a.due_at, loc) ?? '' })}
               </p>
               <OwnText text={a.body} />
-              <form action={resolveAppealAction} className="form">
-                <input type="hidden" name="id" value={a.id} />
-                <label htmlFor={`n-${a.id}`}>{t('الرد اللي هيتسجل')}</label>
-                <textarea id={`n-${a.id}`} name="note" rows={3} required minLength={10} maxLength={2000} />
-                <button className="button" type="submit" name="decision" value="accepted">
-                  {t('اقبل الاعتراض')}
-                </button>
-                <button className="button secondary" type="submit" name="decision" value="rejected">
-                  {t('ارفضه')}
-                </button>
-              </form>
+              {decides ? (
+                <form action={resolveAppealAction} className="form">
+                  <input type="hidden" name="id" value={a.id} />
+                  <label htmlFor={`n-${a.id}`}>{t('الرد اللي هيتسجل')}</label>
+                  <textarea id={`n-${a.id}`} name="note" rows={3} required minLength={10} maxLength={2000} />
+                  <button className="button" type="submit" name="decision" value="accepted">
+                    {t('اقبل الاعتراض')}
+                  </button>
+                  <button className="button secondary" type="submit" name="decision" value="rejected">
+                    {t('ارفضه')}
+                  </button>
+                </form>
+              ) : null}
             </li>
           ))}
         </ul>

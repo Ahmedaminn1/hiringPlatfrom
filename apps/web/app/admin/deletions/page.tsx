@@ -1,5 +1,6 @@
 import { getDeletions } from '../../../lib/admin';
 import { loadForAdmin } from '../../../lib/admin-page';
+import { adminMe, isOwner } from '../../../lib/admin-me';
 import { dateLabel } from '../../../lib/labels';
 import { Outcome } from '../outcome';
 import { executeDeletionAction } from './actions';
@@ -16,6 +17,7 @@ export default async function Deletions({ searchParams }: { searchParams: Promis
   const { t } = loc;
   const sp = await searchParams;
   const all = await loadForAdmin('/admin/deletions', getDeletions);
+  const owner = isOwner(await adminMe());
   const open = all?.filter((d) => d.status === 'open' || d.status === 'in_progress') ?? [];
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
@@ -50,18 +52,20 @@ export default async function Deletions({ searchParams }: { searchParams: Promis
                   {t('آخر ميعاد {date}', { date: dateLabel(d.due_at, loc) ?? '' })}
                 </span>
               </div>
-              <form
-                action={executeDeletionAction}
-                className="flex flex-wrap items-center justify-between gap-gutter-md border-t border-light-outline-variant pt-gutter-md"
-              >
-                <input type="hidden" name="id" value={d.id} />
-                <label className="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface">
-                  <input type="checkbox" name="confirm" required /> {t('متأكد إني عايز أمسح البيانات نهائيا')}
-                </label>
-                <button className="button secondary danger" type="submit">
-                  {t('امسح البيانات')}
-                </button>
-              </form>
+              {owner ? (
+                <form
+                  action={executeDeletionAction}
+                  className="flex flex-wrap items-center justify-between gap-gutter-md border-t border-light-outline-variant pt-gutter-md"
+                >
+                  <input type="hidden" name="id" value={d.id} />
+                  <label className="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface">
+                    <input type="checkbox" name="confirm" required /> {t('متأكد إني عايز أمسح البيانات نهائيا')}
+                  </label>
+                  <button className="button secondary danger" type="submit">
+                    {t('امسح البيانات')}
+                  </button>
+                </form>
+              ) : null}
             </li>
           ))}
         </ul>

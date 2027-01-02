@@ -167,7 +167,11 @@ test('PO4 an admin creates a company and its owner; the owner sets a password on
 test('PO5 a new setup link replaces the old one', async () => {
   const r = await call('POST', '/admin/companies', 'admin', { name: 'Two Co', owner_email: 'two@two.test', owner_name: 'Two' });
   const first = r.json().setup_link.split('/').pop();
-  const again = await call('POST', `/admin/staff/${r.json().owner_staff_id}/setup-link`, 'admin', undefined, 'issueStaffSetupLink');
+  // A new password link for a company's owner is the platform owner's alone.
+  const senior = 'ad000000-0000-0000-0000-0000000000d2';
+  await raw.exec(`INSERT INTO app.admin_users(id,full_name,email,role) VALUES ('${senior}','Senior','senior@po.test','senior_admin')`);
+  tokens.senior = await token({ actor_kind: 'admin', sub: senior });
+  const again = await call('POST', `/admin/staff/${r.json().owner_staff_id}/setup-link`, 'senior', undefined, 'issueStaffSetupLink');
   assert.equal(again.statusCode, 201);
   assert.equal(
     (await call('POST', '/auth/staff/password-setup', null, { token: first, password: 'a long enough secret' })).statusCode,
@@ -178,7 +182,7 @@ test('PO5 a new setup link replaces the old one', async () => {
     (await call('POST', '/auth/staff/password-setup', null, { token: second, password: 'a long enough secret' })).statusCode,
     204,
   );
-  assert.equal((await call('POST', `/admin/staff/${CAND}/setup-link`, 'admin')).statusCode, 404);
+  assert.equal((await call('POST', `/admin/staff/${CAND}/setup-link`, 'senior')).statusCode, 404);
 });
 
 test('PO6 share links: a published job gets one tagged link per channel; owner or recruiter only; not for a draft', async () => {

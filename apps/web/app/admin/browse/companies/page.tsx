@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getAdminCompanies } from '../../../../lib/admin';
 import { loadForAdmin } from '../../../../lib/admin-page';
+import { adminMe, can } from '../../../../lib/admin-me';
 import { numberLabel, SUBSCRIPTION_LABELS, VERIFICATION_LABELS } from '../../../../lib/labels';
 import { getLangAndT } from '../../../../lib/i18n/server';
 import { Figure, HEAD, ROW } from '../ui';
@@ -22,6 +23,7 @@ export default async function BrowseCompanies({ searchParams }: { searchParams: 
   const { t } = loc;
   const sp = await searchParams;
   const all = await loadForAdmin(HERE, getAdminCompanies);
+  const hides = can(await adminMe(), 'companies.manage');
   const q = typeof sp.q === 'string' ? sp.q.trim().toLowerCase() : '';
   const show = sp.show === 'verified' || sp.show === 'unverified' || sp.show === 'hidden' ? sp.show : undefined;
   const hidden = show === 'hidden';
@@ -111,12 +113,16 @@ export default async function BrowseCompanies({ searchParams }: { searchParams: 
                 <span className="font-body text-body-md text-light-on-surface-variant">
                   {c.subscription_status ? t(SUBSCRIPTION_LABELS[c.subscription_status] ?? c.subscription_status) : t('مفيش اشتراك')}
                 </span>
-                <ListedButton
-                  kind="companies"
-                  id={c.id}
-                  hidden={hidden}
-                  label={t(hidden ? 'رجّع {name}' : 'امسح {name}', { name: c.name })}
-                />
+                {hides ? (
+                  <ListedButton
+                    kind="companies"
+                    id={c.id}
+                    hidden={hidden}
+                    label={t(hidden ? 'رجّع {name}' : 'امسح {name}', { name: c.name })}
+                  />
+                ) : (
+                  <span />
+                )}
               </li>
             ))}
           </ul>

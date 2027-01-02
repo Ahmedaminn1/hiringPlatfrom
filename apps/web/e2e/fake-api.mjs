@@ -468,6 +468,7 @@ const employeesOf = {};
 const linkOffers = {};
 const companiesOf = {};
 const adminLists = {};
+const adminTeams = {};
 // The admin review queue, one copy per admin so the two browser projects never share it.
 const reviewQueues = {};
 const reviewItem = (id, title, company_verification, flags) => ({
@@ -1257,8 +1258,60 @@ createServer(async (req, res) => {
     return res.end(JSON.stringify({ access_token: `at-${phone}`, refresh_token: `rt-${phone}-${Date.now()}000`, expires_in: 900 }));
   }
   if (path.startsWith('/v1/admin/')) {
-    const who = /^Bearer aat-(admin2?)$/.exec(req.headers.authorization ?? '')?.[1];
+    const who = /^Bearer aat-(admin2?|hr)$/.exec(req.headers.authorization ?? '')?.[1];
     if (!who) return problem(res, 403, 'forbidden', 'مالكش صلاحية.');
+    // The owner's accounts have everything; the HR account has the CVs only.
+    const limited = who === 'hr';
+    if (path === '/v1/admin/me')
+      return res.end(
+        JSON.stringify(
+          limited
+            ? { full_name: 'سارة', department: 'الموارد البشرية', role: 'admin', permissions: ['cvs.view'] }
+            : { full_name: 'صاحب المنصة', department: '', role: 'senior_admin', permissions: [] },
+        ),
+      );
+    if (limited && path !== '/v1/admin/cv-leads') return problem(res, 403, 'forbidden', 'مالكش صلاحية.');
+    const member = /^\/v1\/admin\/team\/([^/]+)(\/setup-link)?$/.exec(path);
+    if (member) {
+      const m = (adminTeams[who] ?? []).find((x) => x.id === member[1]);
+      if (!m) return problem(res, 404, 'admin_not_found', 'مش موجود.');
+      if (member[2]) {
+        res.statusCode = 201;
+        const link = `http://localhost/admin/set-password/${'c'.repeat(43)}`;
+        return res.end(JSON.stringify({ setup_link: link, setup_link_expires_at: new Date().toISOString() }));
+      }
+      const b = await readBody(req);
+      Object.assign(m, {
+        full_name: b.full_name,
+        department: b.department,
+        permissions: b.permissions,
+        status: b.active ? 'active' : 'disabled',
+      });
+      res.statusCode = 204;
+      return res.end();
+    }
+    if (path === '/v1/admin/team') {
+      const team = (adminTeams[who] ??= [
+        {
+          id: '90000000-0000-4000-8000-000000000001',
+          full_name: 'كريم فتحي',
+          department: 'خدمة العملاء',
+          email: 'karim@example.test',
+          role: 'admin',
+          status: 'active',
+          permissions: ['cvs.view', 'cvs.manage'],
+          has_password: true,
+          created_at: '2026-12-01T10:00:00Z',
+        },
+      ]);
+      if (req.method === 'GET') return res.end(JSON.stringify(team));
+      const b = await readBody(req);
+      if (team.some((m) => m.email === b.email)) return problem(res, 409, 'email_taken', 'الإيميل ده مستخدم لحساب تاني.');
+      const id = `90000000-0000-4000-8000-00000000000${team.length + 1}`;
+      team.push({ ...b, id, role: 'admin', status: 'active', has_password: false, created_at: new Date().toISOString() });
+      res.statusCode = 201;
+      return res.end(JSON.stringify({ id, setup_link: `http://localhost/admin/set-password/${'b'.repeat(43)}` }));
+    }
     const queue = (reviewQueues[who] ??= [
       reviewItem('50000000-0000-4000-8000-000000000001', 'محاسب تجريبي', 'verified', []),
       reviewItem('50000000-0000-4000-8000-000000000002', 'سواق تجريبي', 'not_submitted', [
@@ -1848,6 +1901,13 @@ createServer(async (req, res) => {
     }
   }
   // ---- company side. Staff: owner@example.test / Passw0rd! (full rights), viewer@example.test (department manager: reads only).
+  if (path === '/v1/auth/admin/password-setup') {
+    const b = await readBody(req);
+    if (b.token !== 'b'.repeat(43))
+      return problem(res, 410, 'setup_link_invalid', 'اللينك ده مش شغال أو انتهى. اطلب لينك جديد من مسؤول المنصة.');
+    res.statusCode = 204;
+    return res.end();
+  }
   if (path === '/v1/auth/staff/password-setup') {
     const b = await readBody(req);
     // One good link and any other one is used up, as the API answers it.
@@ -1859,7 +1919,7 @@ createServer(async (req, res) => {
   }
   if (path === '/v1/auth/staff/login') {
     const b = await readBody(req);
-    const admin = { 'admin@example.test': 'admin', 'admin2@example.test': 'admin2' }[b.email];
+    const admin = { 'admin@example.test': 'admin', 'admin2@example.test': 'admin2', 'hr@example.test': 'hr' }[b.email];
     if (admin) {
       // admin_totp_required is off: the password is enough.
       if (b.password !== 'Passw0rd!') return problem(res, 401, 'invalid_credentials', 'غلط.');

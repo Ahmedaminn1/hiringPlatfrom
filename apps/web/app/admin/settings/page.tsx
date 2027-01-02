@@ -1,5 +1,7 @@
+import { redirect } from 'next/navigation';
 import { getSettings } from '../../../lib/admin';
 import { loadForAdmin } from '../../../lib/admin-page';
+import { adminMe, isOwner } from '../../../lib/admin-me';
 import { LOGIN_SETTINGS, OTP_CODE_SETTINGS, OTP_LIMIT_SETTINGS, SETTING_LABELS } from '../../../lib/labels';
 import { Outcome } from '../outcome';
 import { saveSettingsAction } from './actions';
@@ -15,6 +17,7 @@ export async function generateMetadata() {
 export default async function Settings({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { t } = await getLangAndT();
   const sp = await searchParams;
+  if (!isOwner(await adminMe())) redirect('/admin/no-access');
   const all = await loadForAdmin('/admin/settings', getSettings);
   const numbers = Object.entries(all ?? {}).filter((e): e is [string, number] => typeof e[1] === 'number');
   const grouped = new Set([...OTP_LIMIT_SETTINGS, ...OTP_CODE_SETTINGS, ...LOGIN_SETTINGS].map(([key]) => key));

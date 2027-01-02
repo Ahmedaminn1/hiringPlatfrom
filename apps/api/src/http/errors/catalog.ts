@@ -223,6 +223,7 @@ export const ERRORS = {
   appeal_closed: { status: 409, message_ar: 'الاعتراض ده اتقفل.' },
   deletion_not_found: { status: 404, message_ar: NOT_FOUND },
   deletion_not_open: { status: 409, message_ar: 'طلب المسح ده اتنفذ أو اتقفل.' },
+  admin_not_found: { status: 404, message_ar: NOT_FOUND },
   senior_admin_required: { status: 403, message_ar: 'العملية دي محتاجة مسؤول أعلى.' },
   second_admin_required: { status: 403, message_ar: 'تعليق شركة محتاج موافقة مسؤول تاني.' },
   approval_not_needed: { status: 400, message_ar: 'العملية دي مش محتاجة موافقة.' },

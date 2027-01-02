@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getAdminCompanies, getAdminPlans, getCompanyJobs, getCompanyPlan } from '../../../../lib/admin';
 import { loadForAdmin } from '../../../../lib/admin-page';
+import { adminMe, can, isOwner } from '../../../../lib/admin-me';
 import { dateLabel, jobStatusLabel, numberLabel, SUBSCRIPTION_LABELS, SUSPEND_REASONS, VERIFICATION_LABELS } from '../../../../lib/labels';
 import { getLangAndT } from '../../../../lib/i18n/server';
 import { Outcome } from '../../outcome';
@@ -31,6 +32,7 @@ export default async function AdminCompany({
   if (!UUID.test(id)) notFound();
   const here = `/admin/companies/${id}`;
   const sp = await searchParams;
+  const me = await adminMe();
   const all = await loadForAdmin(here, getAdminCompanies);
   const company = all?.find((c) => c.id === id);
   if (all && !company) notFound();
@@ -105,27 +107,29 @@ export default async function AdminCompany({
                 />
               </>
             ) : null}
-            <form action={assignPlanAction} className="form">
-              <input type="hidden" name="id" value={company.id} />
-              <label htmlFor="plan">{t('حط باقة للشركة')}</label>
-              <select id="plan" name="plan" required defaultValue="">
-                <option value="">{t('اختار الباقة')}</option>
-                {(plans ?? [])
-                  .filter((p) => p.active)
-                  .map((p) => (
-                    <option key={p.code} value={p.code}>
-                      {`${t(p.name_ar)} — ${t('{n} جنيه', { n: numberLabel(p.price_egp, loc) })}`}
-                    </option>
-                  ))}
-              </select>
-              <label className="check">
-                <input type="checkbox" name="confirm" required />
-                <span>{t('مدة جديدة هتبدأ من النهارده، والعد من الأول')}</span>
-              </label>
-              <button className="button" type="submit">
-                {t('حط الباقة')}
-              </button>
-            </form>
+            {can(me, 'packages.manage') ? (
+              <form action={assignPlanAction} className="form">
+                <input type="hidden" name="id" value={company.id} />
+                <label htmlFor="plan">{t('حط باقة للشركة')}</label>
+                <select id="plan" name="plan" required defaultValue="">
+                  <option value="">{t('اختار الباقة')}</option>
+                  {(plans ?? [])
+                    .filter((p) => p.active)
+                    .map((p) => (
+                      <option key={p.code} value={p.code}>
+                        {`${t(p.name_ar)} — ${t('{n} جنيه', { n: numberLabel(p.price_egp, loc) })}`}
+                      </option>
+                    ))}
+                </select>
+                <label className="check">
+                  <input type="checkbox" name="confirm" required />
+                  <span>{t('مدة جديدة هتبدأ من النهارده، والعد من الأول')}</span>
+                </label>
+                <button className="button" type="submit">
+                  {t('حط الباقة')}
+                </button>
+              </form>
+            ) : null}
           </section>
 
           <section aria-labelledby="jobs-h" className="adm-section">
@@ -169,53 +173,55 @@ export default async function AdminCompany({
               </div>
             )}
           </section>
-          <section aria-labelledby="stop-h" className="adm-stop">
-            <h2 id="stop-h" className="font-title text-title-lg text-light-on-surface">
-              {suspended ? t('الشركة موقوفة') : t('وقف الشركة')}
-            </h2>
-            {suspended ? (
-              <form action={unsuspendAction} className="form">
-                <p className="font-body text-body-md text-light-on-surface-variant">
-                  {t('وظايفها مش ظاهرة في الموقع، ومحدش يقدر يقدم عليها، ومتقدرش تنشر ولا تحدد مقابلات ولا تبعت عروض جديدة.')}
-                </p>
-                <input type="hidden" name="id" value={company.id} />
-                <label htmlFor="un-note">{t('ملاحظة (اختياري)')}</label>
-                <input id="un-note" name="note" type="text" maxLength={500} />
-                <button className="button" type="submit">
-                  {t('رجع الشركة')}
-                </button>
-              </form>
-            ) : (
-              <details className="admin-fold">
-                <summary className="button secondary cursor-pointer">{t('أوقف الشركة')}</summary>
-                <form action={suspendAction} className="form">
+          {isOwner(me) ? (
+            <section aria-labelledby="stop-h" className="adm-stop">
+              <h2 id="stop-h" className="font-title text-title-lg text-light-on-surface">
+                {suspended ? t('الشركة موقوفة') : t('وقف الشركة')}
+              </h2>
+              {suspended ? (
+                <form action={unsuspendAction} className="form">
                   <p className="font-body text-body-md text-light-on-surface-variant">
-                    {t(
-                      'وظايف الشركة هتختفي من الموقع، ومحدش هيقدر يقدم عليها، والشركة مش هتقدر تنشر ولا تحدد مقابلات ولا تبعت عروض جديدة. المتقدمين الحاليين بيفضلوا ظاهرين ليها. تقدر ترجعها في أي وقت.',
-                    )}
+                    {t('وظايفها مش ظاهرة في الموقع، ومحدش يقدر يقدم عليها، ومتقدرش تنشر ولا تحدد مقابلات ولا تبعت عروض جديدة.')}
                   </p>
                   <input type="hidden" name="id" value={company.id} />
-                  <label htmlFor="st-reason">{t('السبب')}</label>
-                  <select id="st-reason" name="reason_code" required defaultValue="">
-                    <option value="">{t('اختار السبب')}</option>
-                    {Object.entries(SUSPEND_REASONS).map(([code, label]) => (
-                      <option key={code} value={code}>
-                        {t(label)}
-                      </option>
-                    ))}
-                  </select>
-                  <label htmlFor="st-note">{t('ملاحظة (اختياري)')}</label>
-                  <input id="st-note" name="note" type="text" maxLength={500} />
-                  <label className="choice">
-                    <input type="checkbox" name="confirm" required /> {t('أكد إيقاف الشركة دلوقتي')}
-                  </label>
+                  <label htmlFor="un-note">{t('ملاحظة (اختياري)')}</label>
+                  <input id="un-note" name="note" type="text" maxLength={500} />
                   <button className="button" type="submit">
-                    {t('أوقف الشركة')}
+                    {t('رجع الشركة')}
                   </button>
                 </form>
-              </details>
-            )}
-          </section>
+              ) : (
+                <details className="admin-fold">
+                  <summary className="button secondary cursor-pointer">{t('أوقف الشركة')}</summary>
+                  <form action={suspendAction} className="form">
+                    <p className="font-body text-body-md text-light-on-surface-variant">
+                      {t(
+                        'وظايف الشركة هتختفي من الموقع، ومحدش هيقدر يقدم عليها، والشركة مش هتقدر تنشر ولا تحدد مقابلات ولا تبعت عروض جديدة. المتقدمين الحاليين بيفضلوا ظاهرين ليها. تقدر ترجعها في أي وقت.',
+                      )}
+                    </p>
+                    <input type="hidden" name="id" value={company.id} />
+                    <label htmlFor="st-reason">{t('السبب')}</label>
+                    <select id="st-reason" name="reason_code" required defaultValue="">
+                      <option value="">{t('اختار السبب')}</option>
+                      {Object.entries(SUSPEND_REASONS).map(([code, label]) => (
+                        <option key={code} value={code}>
+                          {t(label)}
+                        </option>
+                      ))}
+                    </select>
+                    <label htmlFor="st-note">{t('ملاحظة (اختياري)')}</label>
+                    <input id="st-note" name="note" type="text" maxLength={500} />
+                    <label className="choice">
+                      <input type="checkbox" name="confirm" required /> {t('أكد إيقاف الشركة دلوقتي')}
+                    </label>
+                    <button className="button" type="submit">
+                      {t('أوقف الشركة')}
+                    </button>
+                  </form>
+                </details>
+              )}
+            </section>
+          ) : null}
         </>
       )}
     </main>

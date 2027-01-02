@@ -108,4 +108,9 @@ export class AuthRepository extends BaseRepository {
   async staffSetPassword(tokenHash: string, passwordHash: string): Promise<void> {
     await this.exec('SELECT app.staff_set_password($1, $2)', [tokenHash, passwordHash]);
   }
+
+  /** The same for an admin the owner added (migration 084). */
+  async adminSetPassword(tokenHash: string, passwordHash: string): Promise<void> {
+    await this.exec('SELECT app.admin_set_password($1, $2)', [tokenHash, passwordHash]);
+  }
 }
