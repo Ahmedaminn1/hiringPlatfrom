@@ -2,7 +2,8 @@
 
 import { msg } from '../../../lib/i18n/lang';
 import { redirect } from 'next/navigation';
-import { adminLogin, getReviewQueue } from '../../../lib/admin';
+import { adminLogin } from '../../../lib/admin';
+import { getAdminMe } from '../../../lib/admin-me';
 import { setAdminSession } from '../../../lib/admin-session';
 import { ApiError } from '../../../lib/api';
 import { staffLogout } from '../../../lib/company';
@@ -36,8 +37,8 @@ export async function signInAdmin(_prev: AdminLoginState, form: FormData): Promi
       return { error: r.problem.code === 'totp_not_set_up' ? r.problem.message_ar : t(BAD), email, needTotp: Boolean(typed) };
     }
     tokens = r.data;
-    // The same API call signs in company staff. Only an account that can read the admin queue is kept.
-    const check = await getReviewQueue(tokens.access_token);
+    // The same API call signs in company staff. Only an admin account is kept.
+    const check = await getAdminMe(tokens.access_token);
     if (!check.ok) {
       await staffLogout(tokens.refresh_token);
       return { error: t('الحساب ده مش حساب مشرف.'), email };

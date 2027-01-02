@@ -36,6 +36,11 @@ export class AuthService {
     await this.repo((r) => r.staffSetPassword(hashToken(body.token), passwordHash));
   }
 
+  async setAdminPassword(body: PasswordSetupBody): Promise<void> {
+    const passwordHash = await hashPassword(body.password);
+    await this.repo((r) => r.adminSetPassword(hashToken(body.token), passwordHash));
+  }
+
   private repo<T>(fn: (r: AuthRepository) => Promise<T>): Promise<T> {
     return withSession(this.db, null, (tx) => fn(new AuthRepository(tx)));
   }

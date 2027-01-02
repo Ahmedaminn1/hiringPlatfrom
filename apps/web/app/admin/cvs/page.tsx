@@ -1,6 +1,7 @@
 import { cookies } from 'next/headers';
 import Link from 'next/link';
 import { loadForAdmin } from '../../../lib/admin-page';
+import { adminMe, can } from '../../../lib/admin-me';
 import { EXPERIENCE_BANDS, OTHER_CATEGORY } from '../../../lib/cv-form';
 import { CV_LEAD_FILTERS, CV_LEAD_STATUS, getCvLeads, type CvLead, type CvLeadQuery, type CvLeadStatus } from '../../../lib/cv-leads';
 import { GOVERNORATES } from '../../../lib/governorates';
@@ -170,6 +171,7 @@ function Choice({
 }
 
 async function Lead({ lead, back, doneBy }: { lead: CvLead; back: string; doneBy: string }) {
+  const me = await adminMe();
   const loc = await getLangAndT();
   const { t } = loc;
   const field = lead.category ? t(CATEGORY_LABELS[lead.category] ?? lead.category) : lead.category_other;
@@ -317,81 +319,87 @@ async function Lead({ lead, back, doneBy }: { lead: CvLead; back: string; doneBy
             <span>{t('افتح اللينك')}</span>
           </a>
         ) : null}
-        <details className="cvs-stage">
-          <summary>{lead.status === 'new' ? t('اتكلمنا معاه') : t('غيّر المرحلة')}</summary>
-          <div>
-            <form action={markAction}>
-              {/* Enter in a text box would press the first button of the form; a disabled one first stops that. */}
-              <button type="submit" disabled hidden />
-              {kept}
-              {who('stage')}
-              <div className="cvs-mark">
-                {QUICK.filter((s) => s !== lead.status).map((s) => (
-                  <button key={s} className="button secondary" type="submit" name="status" value={s}>
-                    {s === 'contacted' ? t('لسه بنفكر') : s === 'new' ? t('رجّعه جديد') : t(CV_LEAD_STATUS[s])}
+        {can(me, 'cvs.manage') ? (
+          <>
+            <details className="cvs-stage">
+              <summary>{lead.status === 'new' ? t('اتكلمنا معاه') : t('غيّر المرحلة')}</summary>
+              <div>
+                <form action={markAction}>
+                  {/* Enter in a text box would press the first button of the form; a disabled one first stops that. */}
+                  <button type="submit" disabled hidden />
+                  {kept}
+                  {who('stage')}
+                  <div className="cvs-mark">
+                    {QUICK.filter((s) => s !== lead.status).map((s) => (
+                      <button key={s} className="button secondary" type="submit" name="status" value={s}>
+                        {s === 'contacted' ? t('لسه بنفكر') : s === 'new' ? t('رجّعه جديد') : t(CV_LEAD_STATUS[s])}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="cvs-step">
+                    <label htmlFor={`at-${lead.id}`}>{t('معاد انترفيو اتحدد (بتوقيت القاهرة)')}</label>
+                    <input
+                      id={`at-${lead.id}`}
+                      name="interview_at"
+                      type="datetime-local"
+                      dir="ltr"
+                      defaultValue={lead.interview_at ? isoToCairoLocal(lead.interview_at) : ''}
+                    />
+                    <button className="button" type="submit" name="status" value="interview">
+                      {t('حدد المعاد')}
+                    </button>
+                  </div>
+                  <div className="cvs-step">
+                    <label htmlFor={`stage-${lead.id}`}>{t('مرحلة تانية')}</label>
+                    <input
+                      id={`stage-${lead.id}`}
+                      name="stage_label"
+                      type="text"
+                      list="cvs-stages"
+                      maxLength={60}
+                      autoComplete="off"
+                      placeholder={t('مثلا: مستنيين ورقه')}
+                      defaultValue={lead.stage_label ?? ''}
+                    />
+                    <button className="button secondary" type="submit" name="status" value="custom">
+                      {t('احفظ المرحلة')}
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </details>
+            <details className="cvs-stage">
+              <summary>{lead.note ? t('عدّل الملاحظة') : t('ضيف ملاحظة')}</summary>
+              <div>
+                <form action={markAction}>
+                  {kept}
+                  {who('note')}
+                  <label htmlFor={`note-${lead.id}`}>{t('ملاحظة للإدارة بس')}</label>
+                  <textarea id={`note-${lead.id}`} name="note" rows={3} maxLength={500} defaultValue={lead.note ?? ''} />
+                  <button className="button secondary" type="submit">
+                    {t('احفظ الملاحظة')}
                   </button>
-                ))}
+                </form>
               </div>
-              <div className="cvs-step">
-                <label htmlFor={`at-${lead.id}`}>{t('معاد انترفيو اتحدد (بتوقيت القاهرة)')}</label>
-                <input
-                  id={`at-${lead.id}`}
-                  name="interview_at"
-                  type="datetime-local"
-                  dir="ltr"
-                  defaultValue={lead.interview_at ? isoToCairoLocal(lead.interview_at) : ''}
-                />
-                <button className="button" type="submit" name="status" value="interview">
-                  {t('حدد المعاد')}
-                </button>
-              </div>
-              <div className="cvs-step">
-                <label htmlFor={`stage-${lead.id}`}>{t('مرحلة تانية')}</label>
-                <input
-                  id={`stage-${lead.id}`}
-                  name="stage_label"
-                  type="text"
-                  list="cvs-stages"
-                  maxLength={60}
-                  autoComplete="off"
-                  placeholder={t('مثلا: مستنيين ورقه')}
-                  defaultValue={lead.stage_label ?? ''}
-                />
-                <button className="button secondary" type="submit" name="status" value="custom">
-                  {t('احفظ المرحلة')}
-                </button>
-              </div>
-            </form>
-          </div>
-        </details>
-        <details className="cvs-stage">
-          <summary>{lead.note ? t('عدّل الملاحظة') : t('ضيف ملاحظة')}</summary>
-          <div>
-            <form action={markAction}>
-              {kept}
-              {who('note')}
-              <label htmlFor={`note-${lead.id}`}>{t('ملاحظة للإدارة بس')}</label>
-              <textarea id={`note-${lead.id}`} name="note" rows={3} maxLength={500} defaultValue={lead.note ?? ''} />
-              <button className="button secondary" type="submit">
-                {t('احفظ الملاحظة')}
+            </details>
+          </>
+        ) : null}
+        {can(me, 'cvs.delete') ? (
+          <details className="cvs-delete">
+            <summary>{t('امسح بياناته')}</summary>
+            <form action={deleteAction}>
+              <input type="hidden" name="id" value={lead.id} />
+              <input type="hidden" name="back" value={back} />
+              <label>
+                <input type="checkbox" name="confirm" required />
+                <span>{t('متأكد؟ بياناته وملفه هيتمسحوا نهائيا')}</span>
+              </label>
+              <button className="button secondary danger" type="submit">
+                {t('امسح')}
               </button>
             </form>
-          </div>
-        </details>
-        <details className="cvs-delete">
-          <summary>{t('امسح بياناته')}</summary>
-          <form action={deleteAction}>
-            <input type="hidden" name="id" value={lead.id} />
-            <input type="hidden" name="back" value={back} />
-            <label>
-              <input type="checkbox" name="confirm" required />
-              <span>{t('متأكد؟ بياناته وملفه هيتمسحوا نهائيا')}</span>
-            </label>
-            <button className="button secondary danger" type="submit">
-              {t('امسح')}
-            </button>
-          </form>
-        </details>
+          </details>
+        ) : null}
       </div>
     </li>
   );

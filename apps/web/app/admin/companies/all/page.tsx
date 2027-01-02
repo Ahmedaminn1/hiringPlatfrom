@@ -8,6 +8,7 @@ import {
   type Plan,
 } from '../../../../lib/admin';
 import { loadForAdmin } from '../../../../lib/admin-page';
+import { adminMe, can, isOwner } from '../../../../lib/admin-me';
 import { ApiError } from '../../../../lib/api';
 import { DOCUMENT_STATUS, DOCUMENT_TYPES } from '../../../../lib/documents';
 import { dateLabel, numberLabel, SUBSCRIPTION_LABELS, VERIFICATION_LABELS, VERIFICATION_REASONS } from '../../../../lib/labels';
@@ -83,6 +84,7 @@ async function DocumentButton({ d }: { d: CompanyDocument }) {
 async function Verification({ c, documents }: { c: AdminCompany; documents: CompanyDocument[] }) {
   const loc = await getLangAndT();
   const { t } = loc;
+  const decides = can(await adminMe(), 'verification.manage');
   return (
     <details className="admin-fold open:w-full">
       <summary className="button cursor-pointer">{t('مراجعة التوثيق')}</summary>
@@ -98,41 +100,45 @@ async function Verification({ c, documents }: { c: AdminCompany; documents: Comp
           ))}
         </details>
       ) : null}
-      <form action={callAction} className="form">
-        <input type="hidden" name="id" value={c.id} />
-        <label htmlFor={`ph-${c.id}`}>{t('الرقم اللي اتصلت بيه')}</label>
-        <PhoneInput id={`ph-${c.id}`} landline required />
-        <label htmlFor={`res-${c.id}`}>{t('نتيجة المكالمة')}</label>
-        <select id={`res-${c.id}`} name="result" defaultValue="passed">
-          <option value="passed">{t('نجحت')}</option>
-          <option value="failed">{t('فشلت')}</option>
-          <option value="no_answer">{t('محدش رد')}</option>
-        </select>
-        <button className="button secondary" type="submit">
-          {t('سجل المكالمة')}
-        </button>
-      </form>
-      <form action={verificationAction} className="form">
-        <input type="hidden" name="id" value={c.id} />
-        <label htmlFor={`why-${c.id}`}>{t('السبب (لو مش هتوثقها)')}</label>
-        <select id={`why-${c.id}`} name="reason_code" defaultValue="">
-          <option value="">{t('اختار السبب')}</option>
-          {Object.entries(VERIFICATION_REASONS).map(([code, label]) => (
-            <option key={code} value={code}>
-              {t(label)}
-            </option>
-          ))}
-        </select>
-        <button className="button" type="submit" name="decision" value="verified">
-          {t('وثق الشركة')}
-        </button>
-        <button className="button secondary" type="submit" name="decision" value="needs_correction">
-          {t('اطلب تصحيح')}
-        </button>
-        <button className="button secondary" type="submit" name="decision" value="rejected">
-          {t('ارفض')}
-        </button>
-      </form>
+      {decides ? (
+        <form action={callAction} className="form">
+          <input type="hidden" name="id" value={c.id} />
+          <label htmlFor={`ph-${c.id}`}>{t('الرقم اللي اتصلت بيه')}</label>
+          <PhoneInput id={`ph-${c.id}`} landline required />
+          <label htmlFor={`res-${c.id}`}>{t('نتيجة المكالمة')}</label>
+          <select id={`res-${c.id}`} name="result" defaultValue="passed">
+            <option value="passed">{t('نجحت')}</option>
+            <option value="failed">{t('فشلت')}</option>
+            <option value="no_answer">{t('محدش رد')}</option>
+          </select>
+          <button className="button secondary" type="submit">
+            {t('سجل المكالمة')}
+          </button>
+        </form>
+      ) : null}
+      {decides ? (
+        <form action={verificationAction} className="form">
+          <input type="hidden" name="id" value={c.id} />
+          <label htmlFor={`why-${c.id}`}>{t('السبب (لو مش هتوثقها)')}</label>
+          <select id={`why-${c.id}`} name="reason_code" defaultValue="">
+            <option value="">{t('اختار السبب')}</option>
+            {Object.entries(VERIFICATION_REASONS).map(([code, label]) => (
+              <option key={code} value={code}>
+                {t(label)}
+              </option>
+            ))}
+          </select>
+          <button className="button" type="submit" name="decision" value="verified">
+            {t('وثق الشركة')}
+          </button>
+          <button className="button secondary" type="submit" name="decision" value="needs_correction">
+            {t('اطلب تصحيح')}
+          </button>
+          <button className="button secondary" type="submit" name="decision" value="rejected">
+            {t('ارفض')}
+          </button>
+        </form>
+      ) : null}
     </details>
   );
 }
@@ -204,6 +210,7 @@ export default async function AllCompanies({ searchParams }: { searchParams: Pro
     ) ?? null;
   const plans = companies ? await plansOrNone() : [];
   const documents = companies ? await documentsOf(companies) : new Map<string, CompanyDocument[]>();
+  const me = await adminMe();
   return (
     <main className="stitch flex flex-col gap-gutter-lg py-8">
       <header className="flex flex-col gap-gutter-lg">
@@ -309,8 +316,10 @@ export default async function AllCompanies({ searchParams }: { searchParams: Pro
               </p>
               <div className="admin-actions flex flex-wrap items-start gap-gutter-sm border-t border-light-outline-variant pt-gutter-md">
                 {c.verification === 'pending' ? <Verification c={c} documents={documents.get(c.id) ?? []} /> : null}
-                <Subscription c={c} plans={plans} />
-                {c.owner_staff_id && c.owner_email ? <SetupLinkForm staffId={c.owner_staff_id} email={c.owner_email} /> : null}
+                {can(me, 'verification.manage') ? <Subscription c={c} plans={plans} /> : null}
+                {isOwner(me) && c.owner_staff_id && c.owner_email ? (
+                  <SetupLinkForm staffId={c.owner_staff_id} email={c.owner_email} />
+                ) : null}
               </div>
             </li>
           ))}

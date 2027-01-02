@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { getAdminAudit, getAdminCompanies, getAppeals, getCompanyLeads, getDeletions, getJobRuns, getReports } from '../../lib/admin';
 import { loadForAdmin } from '../../lib/admin-page';
+import { adminMe, can } from '../../lib/admin-me';
+import type { Result } from '../../lib/candidate';
 import { getCvLeads } from '../../lib/cv-leads';
 import { auditActionLabel } from '../../lib/audit-labels';
 import { dateTimeLabel, numberLabel } from '../../lib/labels';
@@ -32,15 +34,28 @@ async function Card({ href, label, count, tone }: { href: string; label: string;
 export default async function AdminHome() {
   const loc = await getLangAndT();
   const { t } = loc;
+  const me = await adminMe();
+  // Each block is asked for, and drawn, only when the account may open its page.
+  const see = {
+    reports: can(me, 'reports.view'),
+    appeals: can(me, 'appeals.view'),
+    deletions: can(me, 'deletions.view'),
+    leads: can(me, 'companies.manage'),
+    companies: can(me, 'verification.view'),
+    runs: can(me, 'runs.view'),
+    audit: can(me, 'audit.view'),
+    cvs: can(me, 'cvs.view'),
+  };
+  const load = <T,>(may: boolean, ask: (token: string) => Promise<Result<T>>) => (may ? loadForAdmin(HERE, ask) : Promise.resolve(null));
   const [reports, appeals, deletions, leads, companies, runs, audit, cvs] = await Promise.all([
-    loadForAdmin(HERE, getReports),
-    loadForAdmin(HERE, getAppeals),
-    loadForAdmin(HERE, getDeletions),
-    loadForAdmin(HERE, getCompanyLeads),
-    loadForAdmin(HERE, getAdminCompanies),
-    loadForAdmin(HERE, getJobRuns),
-    loadForAdmin(HERE, (t) => getAdminAudit(t)),
-    loadForAdmin(HERE, (t) => getCvLeads({ limit: '1' }, t)),
+    load(see.reports, getReports),
+    load(see.appeals, getAppeals),
+    load(see.deletions, getDeletions),
+    load(see.leads, getCompanyLeads),
+    load(see.companies, getAdminCompanies),
+    load(see.runs, getJobRuns),
+    load(see.audit, (t) => getAdminAudit(t)),
+    load(see.cvs, (t) => getCvLeads({ limit: '1' }, t)),
   ]);
   const waiting = companies?.filter((c) => c.verification === 'pending').slice(0, 5) ?? [];
   const count = <T,>(list: T[] | null, keep: (x: T) => boolean = () => true) => (list ? list.filter(keep).length : null);
@@ -52,37 +67,49 @@ export default async function AdminHome() {
           <h1 className="font-headline text-headline-lg text-light-on-surface">{t('نظرة عامة')}</h1>
           <p className="font-body text-body-md text-light-on-surface-variant">{t('بلاغات الوظايف والشركات الجديدة اللي مستنية قرار')}</p>
         </header>
-        <section className="flex flex-col gap-gutter-md">
-          <h2 className="font-headline text-headline-md text-light-on-surface">{t('مستني قرارك')}</h2>
-          <ul className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md" aria-label={t('مستني قرارك')}>
-            <Card
-              tone="steel"
-              href="/admin/companies/all?show=pending"
-              label={t('شركات مستنية توثيق')}
-              count={count(companies, (c) => c.verification === 'pending')}
-            />
-            <Card
-              tone="teal"
-              href="/admin/companies"
-              label={t('طلبات شركات جديدة')}
-              count={count(leads, (l) => l.status === 'new' || l.status === 'contacted')}
-            />
-            <Card tone="plum" href="/admin/cvs?status=new" label={t('CV جديد')} count={cvs ? cvs.new_total : null} />
-            <Card tone="red" href="/admin/reports" label={t('بلاغات مفتوحة')} count={count(reports, (r) => r.status !== 'decided')} />
-            <Card
-              tone="copper"
-              href="/admin/appeals"
-              label={t('اعتراضات مفتوحة')}
-              count={count(appeals, (a) => a.status === 'submitted' || a.status === 'in_review')}
-            />
-            <Card
-              tone="olive"
-              href="/admin/deletions"
-              label={t('طلبات مسح بيانات')}
-              count={count(deletions, (d) => d.status === 'open' || d.status === 'in_progress')}
-            />
-          </ul>
-        </section>
+        {see.companies || see.leads || see.cvs || see.reports || see.appeals || see.deletions ? (
+          <section className="flex flex-col gap-gutter-md">
+            <h2 className="font-headline text-headline-md text-light-on-surface">{t('مستني قرارك')}</h2>
+            <ul className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md" aria-label={t('مستني قرارك')}>
+              {see.companies ? (
+                <Card
+                  tone="steel"
+                  href="/admin/companies/all?show=pending"
+                  label={t('شركات مستنية توثيق')}
+                  count={count(companies, (c) => c.verification === 'pending')}
+                />
+              ) : null}
+              {see.leads ? (
+                <Card
+                  tone="teal"
+                  href="/admin/companies"
+                  label={t('طلبات شركات جديدة')}
+                  count={count(leads, (l) => l.status === 'new' || l.status === 'contacted')}
+                />
+              ) : null}
+              {see.cvs ? <Card tone="plum" href="/admin/cvs?status=new" label={t('CV جديد')} count={cvs ? cvs.new_total : null} /> : null}
+              {see.reports ? (
+                <Card tone="red" href="/admin/reports" label={t('بلاغات مفتوحة')} count={count(reports, (r) => r.status !== 'decided')} />
+              ) : null}
+              {see.appeals ? (
+                <Card
+                  tone="copper"
+                  href="/admin/appeals"
+                  label={t('اعتراضات مفتوحة')}
+                  count={count(appeals, (a) => a.status === 'submitted' || a.status === 'in_review')}
+                />
+              ) : null}
+              {see.deletions ? (
+                <Card
+                  tone="olive"
+                  href="/admin/deletions"
+                  label={t('طلبات مسح بيانات')}
+                  count={count(deletions, (d) => d.status === 'open' || d.status === 'in_progress')}
+                />
+              ) : null}
+            </ul>
+          </section>
+        ) : null}
         {waiting.length > 0 ? (
           <section className="flex flex-col gap-gutter-md" aria-labelledby="to-verify">
             <h2 id="to-verify" className="font-headline text-headline-md text-light-on-surface">
@@ -145,19 +172,25 @@ export default async function AdminHome() {
             </ul>
           </section>
         ) : null}
-        <section className="flex flex-col gap-gutter-md">
-          <h2 className="font-headline text-headline-md text-light-on-surface">{t('المنصة')}</h2>
-          <ul className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md" aria-label={t('المنصة')}>
-            <Card tone="teal" href="/admin/companies/all" label={t('الشركات')} count={count(companies)} />
-            <Card
-              tone="olive"
-              href="/admin/companies/all?show=verified"
-              label={t('شركات موثقة')}
-              count={count(companies, (c) => c.verification === 'verified')}
-            />
-            <Card tone="red" href="/admin/runs" label={t('مهام فشلت (آخر 50)')} count={count(runs, (r) => r.ok === false)} />
-          </ul>
-        </section>
+        {see.companies || see.runs ? (
+          <section className="flex flex-col gap-gutter-md">
+            <h2 className="font-headline text-headline-md text-light-on-surface">{t('المنصة')}</h2>
+            <ul className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md" aria-label={t('المنصة')}>
+              {see.companies ? <Card tone="teal" href="/admin/companies/all" label={t('الشركات')} count={count(companies)} /> : null}
+              {see.companies ? (
+                <Card
+                  tone="olive"
+                  href="/admin/companies/all?show=verified"
+                  label={t('شركات موثقة')}
+                  count={count(companies, (c) => c.verification === 'verified')}
+                />
+              ) : null}
+              {see.runs ? (
+                <Card tone="red" href="/admin/runs" label={t('مهام فشلت (آخر 50)')} count={count(runs, (r) => r.ok === false)} />
+              ) : null}
+            </ul>
+          </section>
+        ) : null}
       </div>
     </main>
   );

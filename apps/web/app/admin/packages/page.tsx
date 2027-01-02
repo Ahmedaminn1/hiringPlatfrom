@@ -1,5 +1,6 @@
 import { getAdminPlans, type AdminPlan } from '../../../lib/admin';
 import { loadForAdmin } from '../../../lib/admin-page';
+import { adminMe, can } from '../../../lib/admin-me';
 import { numberLabel } from '../../../lib/labels';
 import { getLangAndT } from '../../../lib/i18n/server';
 import { Outcome } from '../outcome';
@@ -17,6 +18,7 @@ export default async function Packages({ searchParams }: { searchParams: Promise
   const { t } = loc;
   const sp = await searchParams;
   const plans = await loadForAdmin('/admin/packages', getAdminPlans);
+  const edits = can(await adminMe(), 'packages.manage');
   const limit = (n: number | null) => (n === null ? t('من غير حد') : numberLabel(n, loc));
 
   const form = (p: AdminPlan | null) => {
@@ -87,20 +89,24 @@ export default async function Packages({ searchParams }: { searchParams: Promise
                   t('شركات عليها: {n}', { n: numberLabel(p.companies, loc) }),
                 ].join(' • ')}
               </p>
-              <details className="admin-fold">
-                <summary className="button secondary cursor-pointer">{t('تعديل')}</summary>
-                {form(p)}
-              </details>
+              {edits ? (
+                <details className="admin-fold">
+                  <summary className="button secondary cursor-pointer">{t('تعديل')}</summary>
+                  {form(p)}
+                </details>
+              ) : null}
             </li>
           ))}
         </ul>
       )}
-      <section aria-labelledby="new-plan" className="adm-section">
-        <h2 id="new-plan" className="font-title text-title-lg text-light-on-surface">
-          {t('باقة جديدة')}
-        </h2>
-        {form(null)}
-      </section>
+      {edits ? (
+        <section aria-labelledby="new-plan" className="adm-section">
+          <h2 id="new-plan" className="font-title text-title-lg text-light-on-surface">
+            {t('باقة جديدة')}
+          </h2>
+          {form(null)}
+        </section>
+      ) : null}
     </main>
   );
 }

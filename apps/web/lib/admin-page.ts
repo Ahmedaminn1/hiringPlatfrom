@@ -12,6 +12,8 @@ export async function loadForAdmin<T>(here: string, load: (token: string) => Pro
     const r = await load(token);
     if (r.ok) return r.data;
     if (r.problem.status === 401) redirect(again(here));
+    // Not one of this account's pages (an optional list is skipped by its caller before asking).
+    if (r.problem.status === 403) redirect('/admin/no-access');
   } catch (e) {
     if (!(e instanceof ApiError)) throw e;
   }

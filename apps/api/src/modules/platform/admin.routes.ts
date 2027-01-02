@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { BaseRepository } from '../../db/base-repository.js';
 import { withSession } from '../../db/session.js';
+import { fail } from '../../http/errors/index.js';
 import { idParam, readBody, readQuery, requireActor, type ModuleDeps } from '../../http/route-kit.js';
 import { hashToken, newRandomToken } from '../../shared/random-token.js';
 import { StaffAccess } from '../../shared/staff-access.js';
@@ -73,6 +74,13 @@ class AdminRepository extends BaseRepository {
     ]);
   }
 
+  mayStop(): Promise<boolean> {
+    return this.scalar<boolean>(
+      `SELECT app.is_senior_admin()
+              OR EXISTS (SELECT 1 FROM app.admin_users WHERE id = app.current_user_id() AND 'companies.stop' = ANY(permissions)) AS v`,
+    );
+  }
+
   approve(i: z.infer<typeof ApprovalInput>, hash: string): Promise<Date | string> {
     return this.scalar('SELECT app.approve_admin_action($1::app.admin_action_kind, $2, $3, $4) AS v', [
       i.action,
@@ -128,7 +136,13 @@ export function registerAdminRoutes(app: Router, { db }: ModuleDeps): void {
   app.post('/admin/actions', async (c) => {
     const claims = requireActor(c, 'admin');
     const body = await readBody(c, ActionInput);
-    return c.json({ id: await withSession(db, claims, (tx) => new AdminRepository(tx).perform(body)) }, 201);
+    const id = await withSession(db, claims, async (tx) => {
+      const repo = new AdminRepository(tx);
+      // Taking a job down belongs to deciding reports; stopping an account or a company does not come with it.
+      if (body.action !== 'hide_job' && !(await repo.mayStop())) throw fail('senior_admin_required');
+      return repo.perform(body);
+    });
+    return c.json({ id }, 201);
   });
 
   /** A senior admin approves one company suspension; the token goes to the admin who will act (30 minutes, once). */

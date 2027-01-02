@@ -58,6 +58,11 @@ export function registerAuthRoutes(app: Router, deps: AuthDeps): void {
     return c.body(null, 204);
   });
 
+  app.post('/auth/admin/password-setup', async (c) => {
+    await service.setAdminPassword(await readBody(c, PasswordSetupBody));
+    return c.body(null, 204);
+  });
+
   app.post('/auth/refresh', async (c) => c.json(await service.refresh((await readBody(c, RefreshBody)).refresh_token)));
 
   app.post('/auth/logout', async (c) => {

@@ -1,0 +1,17 @@
+/* Who is signed in, and their department, at the top of the dashboard's menu. */
+.side .side-who {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border-inline-start: 3px solid #6cf5bc;
+}
+html body .side .side-who strong {
+  color: #fff;
+  font-size: 1rem;
+}
+html body .side .side-who span {
+  color: rgb(255 255 255 / 75%);
+  font-size: 0.8125rem;
+}

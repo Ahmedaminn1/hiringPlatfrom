@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getApplicants } from '../../../../lib/admin';
 import { loadForAdmin } from '../../../../lib/admin-page';
+import { adminMe, can } from '../../../../lib/admin-me';
 import { applicantsLabel, dayAndClock, numberLabel, type Loc } from '../../../../lib/labels';
 import { getLangAndT } from '../../../../lib/i18n/server';
 import { HEAD, ROW } from '../ui';
@@ -34,6 +35,7 @@ export default async function BrowseApplicants({ searchParams }: { searchParams:
   const q = typeof sp.q === 'string' ? sp.q.trim().slice(0, 100) : '';
   const hidden = sp.show === 'hidden';
   const people = await loadForAdmin(HERE, (tk) => getApplicants(q, hidden, tk));
+  const hides = can(await adminMe(), 'applicants.manage');
   return (
     <main className="stitch adm-page">
       <header className="adm-head area-band">
@@ -90,12 +92,16 @@ export default async function BrowseApplicants({ searchParams }: { searchParams:
                 </div>
                 <span className="font-body text-body-md adm-num">{t('{n} وظيفة', { n: numberLabel(p.applications_count ?? 0, loc) })}</span>
                 <AppliedAt at={p.last_applied_at} loc={loc} />
-                <ListedButton
-                  kind="applicants"
-                  id={p.id}
-                  hidden={hidden}
-                  label={t(hidden ? 'رجّع {name}' : 'امسح {name}', { name: p.full_name })}
-                />
+                {hides ? (
+                  <ListedButton
+                    kind="applicants"
+                    id={p.id}
+                    hidden={hidden}
+                    label={t(hidden ? 'رجّع {name}' : 'امسح {name}', { name: p.full_name })}
+                  />
+                ) : (
+                  <span />
+                )}
               </li>
             ))}
           </ul>

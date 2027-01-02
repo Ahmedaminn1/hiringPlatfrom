@@ -2,6 +2,7 @@ import { OwnText } from '../../own-text';
 import { msg } from '../../../lib/i18n/lang';
 import { getReviewQueue, type ReviewItem } from '../../../lib/admin';
 import { requireAdminToken } from '../../../lib/admin-session';
+import { adminMe, can } from '../../../lib/admin-me';
 import { ApiError } from '../../../lib/api';
 import {
   JOB_RETURN_REASONS,
@@ -91,6 +92,7 @@ export default async function ReviewQueue({ searchParams }: { searchParams: Prom
 }
 
 async function Job({ job: j }: { job: ReviewItem }) {
+  const decides = can(await adminMe(), 'reports.manage');
   const loc = await getLangAndT();
   const { t } = loc;
   const { salary, schedule } = j;
@@ -174,38 +176,40 @@ async function Job({ job: j }: { job: ReviewItem }) {
           </section>
         ) : null}
       </div>
-      <div className="flex flex-col gap-gutter-sm border-t border-light-outline-variant pt-gutter-md">
-        <div className="flex flex-wrap items-center gap-gutter-sm">
-          <form action={reviewAction}>
-            <input type="hidden" name="id" value={j.id} />
-            <input type="hidden" name="decision" value="publish" />
-            <button className="button" type="submit">
-              {msg('انشر الوظيفة')}
-            </button>
-          </form>
-          <details className="flex-1 min-w-[16rem]">
-            <summary className="button secondary cursor-pointer">{msg('رجعها للشركة')}</summary>
-            <form action={reviewAction} className="form mt-gutter-sm">
+      {decides ? (
+        <div className="flex flex-col gap-gutter-sm border-t border-light-outline-variant pt-gutter-md">
+          <div className="flex flex-wrap items-center gap-gutter-sm">
+            <form action={reviewAction}>
               <input type="hidden" name="id" value={j.id} />
-              <input type="hidden" name="decision" value="return_to_company" />
-              <label htmlFor={`reason-${j.id}`}>{msg('السبب')}</label>
-              <select id={`reason-${j.id}`} name="reason_code" required defaultValue="">
-                <option value="">{msg('اختار السبب')}</option>
-                {Object.entries(JOB_RETURN_REASONS).map(([code, label]) => (
-                  <option key={code} value={code}>
-                    {t(label)}
-                  </option>
-                ))}
-              </select>
-              <label htmlFor={`note-${j.id}`}>{msg('ملاحظة للشركة (اختياري)')}</label>
-              <textarea id={`note-${j.id}`} name="note" rows={3} maxLength={1000} />
-              <button className="button secondary" type="submit">
-                {msg('ابعت الإرجاع')}
+              <input type="hidden" name="decision" value="publish" />
+              <button className="button" type="submit">
+                {msg('انشر الوظيفة')}
               </button>
             </form>
-          </details>
+            <details className="flex-1 min-w-[16rem]">
+              <summary className="button secondary cursor-pointer">{msg('رجعها للشركة')}</summary>
+              <form action={reviewAction} className="form mt-gutter-sm">
+                <input type="hidden" name="id" value={j.id} />
+                <input type="hidden" name="decision" value="return_to_company" />
+                <label htmlFor={`reason-${j.id}`}>{msg('السبب')}</label>
+                <select id={`reason-${j.id}`} name="reason_code" required defaultValue="">
+                  <option value="">{msg('اختار السبب')}</option>
+                  {Object.entries(JOB_RETURN_REASONS).map(([code, label]) => (
+                    <option key={code} value={code}>
+                      {t(label)}
+                    </option>
+                  ))}
+                </select>
+                <label htmlFor={`note-${j.id}`}>{msg('ملاحظة للشركة (اختياري)')}</label>
+                <textarea id={`note-${j.id}`} name="note" rows={3} maxLength={1000} />
+                <button className="button secondary" type="submit">
+                  {msg('ابعت الإرجاع')}
+                </button>
+              </form>
+            </details>
+          </div>
         </div>
-      </div>
+      ) : null}
     </article>
   );
 }

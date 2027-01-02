@@ -6,9 +6,9 @@ import { setPassword, type SetupState } from './actions';
 import { PasswordInput } from '../../../password-input';
 import { useT } from '../../../../lib/i18n/client';
 
-export function SetupForm({ token }: { token: string }) {
+export function SetupForm({ token, save = setPassword }: { token: string; save?: typeof setPassword }) {
   const t = useT();
-  const [state, action, pending] = useActionState<SetupState, FormData>(setPassword, {});
+  const [state, action, pending] = useActionState<SetupState, FormData>(save, {});
   const marked = (field: SetupState['field']) => ({
     'aria-invalid': state.field === field ? true : undefined,
     'aria-describedby': state.field === field ? 'setup-error' : undefined,

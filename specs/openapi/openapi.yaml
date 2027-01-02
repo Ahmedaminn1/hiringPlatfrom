@@ -407,6 +407,28 @@ paths:
           description: OK
           content: { application/json: { schema: { $ref: '#/components/schemas/TokenPair' } } }
         '401': { $ref: '#/components/responses/Unauthorized' }
+  /auth/admin/password-setup:
+    post:
+      tags: [auth]
+      operationId: setAdminPassword
+      summary: موظف الإدارة بيعمل الباسورد من اللينك اللي صاحب المنصة بعتهوله (مرة واحدة)
+      security: []
+      x-roles: [anonymous]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token, password]
+              additionalProperties: false
+              properties:
+                token: { type: string, pattern: '^[A-Za-z0-9_-]{43}$' }
+                password: { type: string, format: password, minLength: 10, maxLength: 256 }
+      responses:
+        '204': { description: اتعمل؛ يقدر يسجل دخول }
+        '410': { description: اللينك مش شغال أو انتهى }
+
   /auth/staff/password-setup:
     post:
       tags: [auth]
@@ -1507,6 +1529,125 @@ paths:
                     },
                 },
             }
+  /admin/me:
+    get:
+      tags: [admin]
+      operationId: getAdminMe
+      summary: حساب الأدمن اللي داخل وصلاحياته
+      x-roles: [admin, senior_admin]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [full_name, department, role, permissions]
+                properties:
+                  full_name: { type: string }
+                  department: { type: string }
+                  role: { type: string, enum: [admin, senior_admin] }
+                  permissions: { type: array, items: { type: string, enum: [companies.view, companies.manage, companies.stop, applicants.view, applicants.manage, cvs.view, cvs.manage, cvs.delete, reports.view, reports.manage, appeals.view, appeals.manage, deletions.view, verification.view, verification.manage, packages.view, packages.manage, internships.view, internships.manage, whatsapp.view, audit.view, runs.view] } }
+  /admin/team:
+    get:
+      tags: [admin]
+      operationId: listAdminTeam
+      summary: فريق الإدارة وصلاحيات كل واحد
+      x-roles: [senior_admin]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required: [id, full_name, department, email, role, status, permissions, has_password, created_at]
+                  properties:
+                    id: { type: string, format: uuid }
+                    full_name: { type: string }
+                    department: { type: string }
+                    email: { type: string }
+                    role: { type: string, enum: [admin, senior_admin] }
+                    status: { type: string, enum: [active, disabled] }
+                    permissions: { type: array, items: { type: string, enum: [companies.view, companies.manage, companies.stop, applicants.view, applicants.manage, cvs.view, cvs.manage, cvs.delete, reports.view, reports.manage, appeals.view, appeals.manage, deletions.view, verification.view, verification.manage, packages.view, packages.manage, internships.view, internships.manage, whatsapp.view, audit.view, runs.view] } }
+                    has_password: { type: boolean }
+                    created_at: { type: string, format: date-time }
+    post:
+      tags: [admin]
+      operationId: addAdminTeamMember
+      summary: إضافة موظف وصلاحياته؛ بيرجع لينك الباسورد مرة واحدة
+      x-roles: [senior_admin]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [full_name, email, permissions]
+              additionalProperties: false
+              properties:
+                full_name: { type: string, minLength: 2, maxLength: 80 }
+                department: { type: string, maxLength: 60 }
+                email: { type: string, format: email, maxLength: 254 }
+                permissions: { type: array, items: { type: string, enum: [companies.view, companies.manage, companies.stop, applicants.view, applicants.manage, cvs.view, cvs.manage, cvs.delete, reports.view, reports.manage, appeals.view, appeals.manage, deletions.view, verification.view, verification.manage, packages.view, packages.manage, internships.view, internships.manage, whatsapp.view, audit.view, runs.view] } }
+      responses:
+        '201':
+          description: اتضاف
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, setup_link]
+                properties:
+                  id: { type: string, format: uuid }
+                  setup_link: { type: string, format: uri }
+        '409': { description: الإيميل مستخدم }
+  /admin/team/{id}:
+    put:
+      tags: [admin]
+      operationId: updateAdminTeamMember
+      summary: تعديل الاسم والصلاحيات، أو إيقاف الحساب وتشغيله
+      x-roles: [senior_admin]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [full_name, permissions, active]
+              additionalProperties: false
+              properties:
+                full_name: { type: string, minLength: 2, maxLength: 80 }
+                department: { type: string, maxLength: 60 }
+                permissions: { type: array, items: { type: string, enum: [companies.view, companies.manage, companies.stop, applicants.view, applicants.manage, cvs.view, cvs.manage, cvs.delete, reports.view, reports.manage, appeals.view, appeals.manage, deletions.view, verification.view, verification.manage, packages.view, packages.manage, internships.view, internships.manage, whatsapp.view, audit.view, runs.view] } }
+                active: { type: boolean }
+      responses:
+        '204': { description: اتحفظ }
+        '404': { description: مفيش حساب موظف بالرقم ده }
+  /admin/team/{id}/setup-link:
+    post:
+      tags: [admin]
+      operationId: newAdminSetupLink
+      summary: لينك باسورد جديد (القديم بيبطل)
+      x-roles: [senior_admin]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '201':
+          description: اللينك
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [setup_link, setup_link_expires_at]
+                properties:
+                  setup_link: { type: string, format: uri }
+                  setup_link_expires_at: { type: string, format: date-time }
+        '404': { description: مفيش حساب موظف شغال بالرقم ده }
   /admin/job-runs:
     get:
       tags: [admin]
